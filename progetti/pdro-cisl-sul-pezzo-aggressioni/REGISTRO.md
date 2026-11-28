@@ -17,3 +17,8 @@ Andrea Ricci) con grafiche e testi, e un post «per far vedere quanto la CISL FP
 - Sfondo delle schede: fotogrammi del servizio Telenuovo, sfocati e virati sul verde. Musica: quella del Nodo al dito
   (pianoforte e arpa) sotto le schede.
 - Fonti dei numeri: articolo Telenuovo del 28/11 e intervista a Giovanna Vullo.
+
+## Uscita (28/11/2026)
+- 341,2 s, 1920x1080, 25 fps, −15,9 LUFS, 142 MB; copia d'invio 28 MB in chat.
+- Asset HeyGen: https://resource2.heygen.ai/video/67650dc5db4d48b297af1efd37eb5870/original.mp4
+- Robin: in attesa dell'OK di Achille.
