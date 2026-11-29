@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 11 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Undicesima finestra. Franco è infermiere di pronto soccorso. Stanotte un paziente gli ha messo le mani addosso.",
    "testo_sottotitoli": "Undicesima finestra. Franco è infermiere di pronto soccorso. Stanotte un paziente gli ha messo le mani addosso.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Franco – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Lui ha detto che non è niente, che succede, che fa parte del mestiere. Ma le mani gli tremano ancora mentre compila la scheda.",
    "testo_sottotitoli": "Lui ha detto che non è niente, che succede, che fa parte del mestiere. Ma le mani gli tremano ancora mentre compila la scheda.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack si siede accanto a lui, senza fretta. Un'aggressione non è parte del mestiere, [short pause] dice. Va segnalata. E chi l'ha subita non deve affrontarla da solo.",
    "testo_sottotitoli": "Jack si siede accanto a lui, senza fretta. Un'aggressione non è parte del mestiere, dice. Va segnalata. E chi l'ha subita non deve affrontarla da solo.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Al cambio turno Franco consegna la luce a Sara, appena assunta, che lo guarda con gli occhi spalancati. [short pause] [brightly] Domani, dodicesima finestra.",
    "testo_sottotitoli": "Al cambio turno Franco consegna la luce a Sara, appena assunta, che lo guarda con gli occhi spalancati. Domani, dodicesima finestra.",
