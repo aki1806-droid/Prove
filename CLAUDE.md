@@ -118,3 +118,9 @@ Dal 18 novembre 2026 (Achille): in tutti i materiali **per l'AOUP** (video, vola
 sempre **cisl.fp@aopd.veneto.it**, insieme ad Achille 391 127 1018 e Giovanna Vullo 389 928 5301.
 `fp.padova.rovigo@cisl.it` resta la mail della struttura provinciale (materiali provinciali, piè di pagina con le sedi).
 
+## Facebook AOUP: sempre tutte e due le pagine
+
+Dal 29 novembre 2026 (Achille): nei caricamenti per l'AOUP su Robin si mettono **entrambe** le pagine Facebook,
+**Sanità Social Club** (profilo 29022, collegata il 29/11) e **CISL FP - Sanità AOUP Social Club** (18051, bloccata da Facebook
+dal 18/11 con OAuthException 368, ma va lasciata nei post). Quindi i canali AOUP sono: YouTube 18260, TikTok 18053,
+Instagram 18045, Facebook 29022 e 18051.
