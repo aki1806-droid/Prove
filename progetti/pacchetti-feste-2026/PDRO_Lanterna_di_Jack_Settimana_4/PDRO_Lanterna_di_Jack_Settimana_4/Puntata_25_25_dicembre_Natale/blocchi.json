@@ -1,0 +1,77 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 25 (25 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 25 si apre",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Natale. Il biglietto di Jack.",
+   "testo_sottotitoli": "Natale. Il biglietto di Jack.",
+   "parole": 5,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Il biglietto di Jack",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[happy] Non ero io il fuoco. Ero solo il primo a passarlo. Adesso la lanterna è vostra. Tenetela accesa anche quando le feste saranno finite.",
+   "testo_sottotitoli": "Non ero io il fuoco. Ero solo il primo a passarlo. Adesso la lanterna è vostra. Tenetela accesa anche quando le feste saranno finite.",
+   "parole": 24,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Lettura lenta, il testo del biglietto si scrive a mano mentre la voce legge. Musica: carillon della prima puntata."
+  },
+  {
+   "scena": 3,
+   "titolo": "La parola incisa",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Nessuno ha più visto Jack. Ma sotto la lanterna, in portineria, qualcuno ha notato una parola incisa nel legno, consumata dalle mani di chi l'aveva portata prima di lui: insieme.",
+   "testo_sottotitoli": "Nessuno ha più visto Jack. Ma sotto la lanterna, in portineria, qualcuno ha notato una parola incisa nel legno, consumata dalle mani di chi l'aveva portata prima di lui: insieme.",
+   "parole": 30,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Zoom sulla base della lanterna: la parola incisa nel legno."
+  },
+  {
+   "scena": 4,
+   "titolo": "La morale",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Perché una luce da sola si spegne. Passata di mano, illumina un ospedale intero. E non solo a Natale.",
+   "testo_sottotitoli": "Perché una luce da sola si spegne. Passata di mano, illumina un ospedale intero. E non solo a Natale.",
+   "parole": 19,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": "img/x_vigilia.jpg",
+   "regia": "Campane di Natale, coro, tutto il calore possibile."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. La storia di Jack è finita, la nostra no: noi ci siamo tutto l'anno. Se in questo Avvento hai ricevuto una luce, passala: iscriviti a CISL FP. Buon Natale.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. La storia di Jack è finita, la nostra no: noi ci siamo tutto l'anno. Se in questo Avvento hai ricevuto una luce, passala: iscriviti a CISL FP. Buon Natale.",
+   "parole": 36,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "titolo": "FESTE 07 – \"Meteo in corsia\"",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Sigla – meteo in corsia",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[newsreader] Buonasera e benvenuti al meteo in corsia! [short pause] Vediamo cosa ci aspetta questo dicembre, reparto per reparto.",
+   "testo_sottotitoli": "Buonasera e benvenuti al meteo in corsia. Vediamo cosa ci aspetta questo dicembre, reparto per reparto.",
+   "parole": 16,
+   "frame": [
+    "S01A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Sigla da telegiornale (whoosh + jingle di quattro note). Il sole spunta dalla nuvola. Ticker rosso che scorre in basso."
+  },
+  {
+   "scena": 2,
+   "titolo": "Nebbia sui riposi",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[newsreader] Sul turno di notte, nebbia fitta sui riposi, [short pause] con visibilità ridotta sul piano ferie.",
+   "testo_sottotitoli": "Sul turno di notte, nebbia fitta sui riposi, con visibilità ridotta sul piano ferie.",
+   "parole": 14,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le icone di nebbia entrano una alla volta; la nebbia scorre (animazione lenta)."
+  },
+  {
+   "scena": 3,
+   "titolo": "Il fronte dei cambi turno",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[dramatically] Da nord avanza un fronte di cambi turno all'ultimo minuto, [short pause] con possibili rovesci di straordinari, soprattutto nel fine settimana.",
+   "testo_sottotitoli": "Da nord avanza un fronte di cambi turno all'ultimo minuto, con possibili rovesci di straordinari, soprattutto nel fine settimana.",
+   "parole": 19,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Freccia rossa che avanza sulla mappa, tuono (leggero) sul lampo."
+  },
+  {
+   "scena": 4,
+   "titolo": "Temperature in picchiata",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[chuckles] Temperature in picchiata... quando provi a capire da solo il cedolino.",
+   "testo_sottotitoli": "Temperature in picchiata quando provi a capire da solo il cedolino.",
+   "parole": 11,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il termometro scende di colpo con un fischio comico."
+  },
+  {
+   "scena": 5,
+   "titolo": "L'alta pressione",
+   "tipo": "CLIP + GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[excited] Ma attenzione: da ovest arriva un'area di alta pressione. [short pause] Si chiama informazione. [warmly] Dove passa, la nebbia si dirada.",
+   "testo_sottotitoli": "Ma attenzione: da ovest arriva un'area di alta pressione. Si chiama informazione. Dove passa, la nebbia si dirada.",
+   "parole": 18,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": "img/x_nebbia.jpg",
+   "regia": "Su \"si chiama informazione\" le icone diventano soli. Poi `img/x_nebbia.jpg` animata: i raggi di sole bucano la nebbia."
+  },
+  {
+   "scena": 6,
+   "titolo": "Previsioni per il nuovo anno",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[brightly] Previsioni per il nuovo anno: schiarite su contratto e diritti, [short pause] per chi non resta da solo sotto la pioggia.",
+   "testo_sottotitoli": "Previsioni per il nuovo anno: schiarite su contratto e diritti, per chi non resta da solo sotto la pioggia.",
+   "parole": 19,
+   "frame": [
+    "S06A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il sole cresce e \"scalda\" lo studio (bilanciamento colore verso il caldo)."
+  },
+  {
+   "scena": 7,
+   "titolo": "Il consiglio del meteo",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Il consiglio del meteo: non uscite senza ombrello. [short pause] Il nostro si chiama CISL FP, [happy] e sotto ci si sta in tanti.",
+   "testo_sottotitoli": "Il consiglio del meteo: non uscite senza ombrello. Il nostro si chiama CISL FP, e sotto ci si sta in tanti.",
+   "parole": 21,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": null,
+   "regia": "L'ombrello si apre di scatto (whoosh) e la pioggia si ferma sopra di lui."
+  },
+  {
+   "scena": 8,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Il meteo è uno scherzo, la nebbia sui diritti purtroppo no. Se nel tuo reparto il cielo è coperto, chiamaci: le previsioni le facciamo insieme, con il contratto in mano. E iscriviti, perché sotto un ombrello grande non si bagna nessuno. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Il meteo è uno scherzo, la nebbia sui diritti purtroppo no. Se nel tuo reparto il cielo è coperto, chiamaci: le previsioni le facciamo insieme, con il contratto in mano. E iscriviti, perché sotto un ombrello grande non si bagna nessuno. Ci trovi qui.",
+   "parole": 51,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra."
+  }
+ ]
+}

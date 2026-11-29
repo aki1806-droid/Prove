@@ -1,0 +1,118 @@
+{
+ "titolo": "FESTE 10 – \"La Befana fa i conti\"",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Hook – arriva la Befana",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] La notte tra il cinque e il sei gennaio, la Befana passa anche in ospedale. [short pause] [playfully] Calza per calza, reparto per reparto.",
+   "testo_sottotitoli": "La notte tra il cinque e il sei gennaio, la Befana passa anche in ospedale. Calza per calza, reparto per reparto.",
+   "parole": 21,
+   "frame": [
+    "S01A"
+   ],
+   "foto_da_animare": "img/x_befana.jpg",
+   "regia": "`img/x_befana.jpg` animata: la Befana vola sui tetti, la scopa lascia una scia di scintille. Musica da fiaba con fisarmonica."
+  },
+  {
+   "scena": 2,
+   "titolo": "Le calze dolci",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Nella calza di chi ha lavorato a Natale, a Santo Stefano e a Capodanno: [happy] dolci. Tanti dolci.",
+   "testo_sottotitoli": "Nella calza di chi ha lavorato a Natale, a Santo Stefano e a Capodanno: dolci. Tanti dolci.",
+   "parole": 17,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le calze si riempiono di dolci che cadono dall'alto (rimbalzi), campanellini."
+  },
+  {
+   "scena": 3,
+   "titolo": "La calza col carbone",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[mischievously] Nella calza di chi dice tanto non cambia niente... [short pause] [deadpan] carbone.",
+   "testo_sottotitoli": "Nella calza di chi dice tanto non cambia niente: carbone.",
+   "parole": 10,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il carbone cade nella calza con un \"clonk\" sordo. Pausa comica."
+  },
+  {
+   "scena": 4,
+   "titolo": "Una scintilla",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[wise] Ma la Befana è saggia. Sa che il carbone non è una punizione: [short pause] è combustibile. [warmly] Basta una scintilla, e anche il carbone accende un fuoco.",
+   "testo_sottotitoli": "Ma la Befana è saggia. Sa che il carbone non è una punizione: è combustibile. Basta una scintilla, e anche il carbone accende un fuoco.",
+   "parole": 25,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Una scintilla cade sul carbone e si accende il fuoco (crepitio, bagliore che sale)."
+  },
+  {
+   "scena": 5,
+   "titolo": "Farsi sentire insieme",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[sincere] La scintilla è semplice. [short pause] Smettere di lamentarsi da soli, [brightly] e cominciare a farsi sentire INSIEME.",
+   "testo_sottotitoli": "La scintilla è semplice. Smettere di lamentarsi da soli, e cominciare a farsi sentire insieme.",
+   "parole": 15,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La riga grigia si spegne, quella rossa si accende come una brace."
+  },
+  {
+   "scena": 6,
+   "titolo": "Ma non i diritti",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[thoughtful] Si dice che l'Epifania tutte le feste si porti via. [short pause] [firmly] Ma non i diritti. [warmly] Quelli restano, se qualcuno li custodisce tutto l'anno.",
+   "testo_sottotitoli": "Si dice che l'Epifania tutte le feste si porti via. Ma non i diritti. Quelli restano, se qualcuno li custodisce tutto l'anno.",
+   "parole": 22,
+   "frame": [
+    "S06A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il proverbio si \"spazza via\" con un colpo di scopa, poi compare MA NON I DIRITTI."
+  },
+  {
+   "scena": 7,
+   "titolo": "Il biglietto nella calza",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] E in fondo a ogni calza, quest'anno, la Befana ha lasciato un biglietto. [short pause] [playfully] Con il nostro numero.",
+   "testo_sottotitoli": "E in fondo a ogni calza, quest'anno, la Befana ha lasciato un biglietto. Con il nostro numero.",
+   "parole": 17,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Zoom sulla calza, il biglietto spunta fuori. Campanellino."
+  },
+  {
+   "scena": 8,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Le feste finiscono, il lavoro riprende, e noi ci siamo tutto l'anno. Se nella tua calza hai trovato carbone, non buttarlo: accendiamo un fuoco insieme. Iscriviti a CISL FP. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Le feste finiscono, il lavoro riprende, e noi ci siamo tutto l'anno. Se nella tua calza hai trovato carbone, non buttarlo: accendiamo un fuoco insieme. Iscriviti a CISL FP. Ci trovi qui.",
+   "parole": 39,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 20 (20 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 20 si apre",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Ventesima finestra. Mina ha un contratto a termine. Scade a primavera.",
+   "testo_sottotitoli": "Ventesima finestra. Mina ha un contratto a termine. Scade a primavera.",
+   "parole": 11,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Mina – il problema",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Pensa che iscriversi a un sindacato, per una precaria, sia un rischio. Meglio non farsi notare, si dice. Meglio aspettare di avere un problema.",
+   "testo_sottotitoli": "Pensa che iscriversi a un sindacato, per una precaria, sia un rischio. Meglio non farsi notare, si dice. Meglio aspettare di avere un problema.",
+   "parole": 24,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e_rx.jpg",
+   "regia": "`img/e_rx.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack scuote la testa. Non si aspetta il problema per conoscerci, [short pause] dice. I diritti valgono anche per chi ha un contratto a termine. E chi è più fragile ha più bisogno di non restare solo.",
+   "testo_sottotitoli": "Jack scuote la testa. Non si aspetta il problema per conoscerci, dice. I diritti valgono anche per chi ha un contratto a termine. E chi è più fragile ha più bisogno di non restare solo.",
+   "parole": 35,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Mina tiene la luce stretta. Ma domani è la notte più lunga dell'anno. E qualcosa, in ospedale, sta per cambiare. [short pause] [brightly] Domani, ventunesima finestra.",
+   "testo_sottotitoli": "Mina tiene la luce stretta. Ma domani è la notte più lunga dell'anno. E qualcosa, in ospedale, sta per cambiare. Domani, ventunesima finestra.",
+   "parole": 23,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Iscriversi è un tuo diritto anche con un contratto a termine, e nessuno può discriminarti per questo. Non aspettare un problema per conoscerci. Domani, la ventunesima finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Iscriversi è un tuo diritto anche con un contratto a termine, e nessuno può discriminarti per questo. Non aspettare un problema per conoscerci. Domani, la ventunesima finestra.",
+   "parole": 34,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

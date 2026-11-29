@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 10 (10 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 10 si apre",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Decima finestra. Elena lavora in amministrazione, tra pratiche e cartelle, da quasi vent'anni.",
+   "testo_sottotitoli": "Decima finestra. Elena lavora in amministrazione, tra pratiche e cartelle, da quasi vent'anni.",
+   "parole": 13,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Elena – il problema",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Ha visto passare bandi per incarichi e progressioni. Ogni volta lo ha saputo troppo tardi, o non ha capito se poteva partecipare.",
+   "testo_sottotitoli": "Ha visto passare bandi per incarichi e progressioni. Ogni volta lo ha saputo troppo tardi, o non ha capito se poteva partecipare.",
+   "parole": 22,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e_uff.jpg",
+   "regia": "`img/e_uff.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack sfoglia una cartella con lei. Incarichi e progressioni, [short pause] dice, si preparano prima. Informati quando escono i criteri, non quando escono le graduatorie.",
+   "testo_sottotitoli": "Jack sfoglia una cartella con lei. Incarichi e progressioni, dice, si preparano prima. Informati quando escono i criteri, non quando escono le graduatorie.",
+   "parole": 23,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Elena accompagna la luce fino al pronto soccorso, dove Franco ha appena vissuto una notte difficile. [short pause] [brightly] Domani, undicesima finestra.",
+   "testo_sottotitoli": "Elena accompagna la luce fino al pronto soccorso, dove Franco ha appena vissuto una notte difficile. Domani, undicesima finestra.",
+   "parole": 19,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Incarichi e progressioni: segui i nostri aggiornamenti e chiedici quando e come partecipare. Iscriviti e passa la luce. Domani, l'undicesima finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Incarichi e progressioni: segui i nostri aggiornamenti e chiedici quando e come partecipare. Iscriviti e passa la luce. Domani, l'undicesima finestra.",
+   "parole": 28,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}
