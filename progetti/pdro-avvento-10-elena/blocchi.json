@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Elena – il problema",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Ha visto passare bandi per incarichi e progressioni. Ogni volta lo ha saputo troppo tardi, o non ha capito se poteva partecipare.",
    "testo_sottotitoli": "Ha visto passare bandi per incarichi e progressioni. Ogni volta lo ha saputo troppo tardi, o non ha capito se poteva partecipare.",
@@ -63,7 +63,7 @@
   {
    "scena": 5,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Incarichi e progressioni: segui i nostri aggiornamenti e chiedici quando e come partecipare. Iscriviti e passa la luce. Domani, l'undicesima finestra.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Incarichi e progressioni: segui i nostri aggiornamenti e chiedici quando e come partecipare. Iscriviti e passa la luce. Domani, l'undicesima finestra.",

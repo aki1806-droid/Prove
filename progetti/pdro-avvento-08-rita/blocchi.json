@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 8 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Ottava finestra. È l'Immacolata. Fuori la città è in festa. Rita risponde al centralino dell'ospedale.",
    "testo_sottotitoli": "Ottava finestra. È l'Immacolata. Fuori la città è in festa. Rita risponde al centralino dell'ospedale.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack le fa compagnia tra una telefonata e l'altra. Lavorare nei festivi ha un valore, [short pause] dice. Controlla come ti viene pagato. E se il conto non torna, fallo controllare.",
    "testo_sottotitoli": "Jack le fa compagnia tra una telefonata e l'altra. Lavorare nei festivi ha un valore, dice. Controlla come ti viene pagato. E se il conto non torna, fallo controllare.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Rita passa una chiamata a Omar, infermiere in medicina, che le chiede: ma cosa cambia con il nuovo contratto? Rita gli passa anche la luce. [short pause] [brightly] Domani, nona finestra.",
    "testo_sottotitoli": "Rita passa una chiamata a Omar, infermiere in medicina, che le chiede: ma cosa cambia con il nuovo contratto? Rita gli passa anche la luce. Domani, nona finestra.",
@@ -63,7 +63,7 @@
   {
    "scena": 5,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Sul festivo infrasettimanale abbiamo aperto delle vertenze. Se lavori nei festivi, verifica il cedolino con noi. Iscriviti e passa la luce. Domani, la nona finestra.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Sul festivo infrasettimanale abbiamo aperto delle vertenze. Se lavori nei festivi, verifica il cedolino con noi. Iscriviti e passa la luce. Domani, la nona finestra.",

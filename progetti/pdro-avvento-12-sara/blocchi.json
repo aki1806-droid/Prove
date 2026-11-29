@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Sara – il problema",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Periodo di prova, ferie, turni, mensa, divisa: nessuno le ha spiegato niente. E lei ha paura di chiedere, per non sembrare impreparata.",
    "testo_sottotitoli": "Periodo di prova, ferie, turni, mensa, divisa: nessuno le ha spiegato niente. E lei ha paura di chiedere, per non sembrare impreparata.",
@@ -63,7 +63,7 @@
   {
    "scena": 5,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se sei appena arrivato, vieni a trovarci: rispondiamo a tutte le domande, anche a quelle che ti sembrano banali. Iscriviti e passa la luce. Domani, la tredicesima finestra.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se sei appena arrivato, vieni a trovarci: rispondiamo a tutte le domande, anche a quelle che ti sembrano banali. Iscriviti e passa la luce. Domani, la tredicesima finestra.",

@@ -30,7 +30,7 @@ def stira(src, L):
 for i in range(4):
     sid = f'S{i + 1:02d}'; d = T[i]['durata'] + XF; L = d + 0.1
     out = f'{D}/clip2/{sid}.mp4'
-    if i < 3:
+    if i < 3 or not os.path.exists(f'{D}/clip_ai/S04B.mp4'):
         src = f'{D}/clip_ai/' + ('S01' if i == 0 else f'{sid}A') + '.mp4'
         ff('-i', src, '-vf', stira(src, L) + ',format=yuv420p', '-an', '-c:v', 'libx264', '-crf', '16', out)
     else:   # lista dei nomi, poi il palazzo con «DOMANI»: metà e metà, dissolvenza
@@ -49,7 +49,7 @@ for s in B['scene'][:4]:
         vuoto.save(f'{D}/overlay_clip/{f}.png')
 fr = Image.open(f'{D}/grafiche/S02A.jpg').convert('RGB'); a = np.array(fr).astype(int)
 bianco = ((a[:, 150:930] > 228).all(2)).sum(1)
-ycap = next(y for y in range(700, 1750) if bianco[y] > 180)
+ycap = next((y for y in range(700, 1750) if bianco[y] > 180), 1450)
 al = np.zeros(1920)
 al[:175] = 1; al[175:215] = np.linspace(1, 0, 40)
 y0 = ycap - 70; al[y0:y0 + 45] = np.linspace(0, 1, 45); al[y0 + 45:] = 1
