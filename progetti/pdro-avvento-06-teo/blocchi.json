@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 6 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Sesta finestra. Teo è fisioterapista, e da due mesi è papà.",
    "testo_sottotitoli": "Sesta finestra. Teo è fisioterapista, e da due mesi è papà.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Teo – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Vorrebbe stare di più con suo figlio. Ha sentito parlare di part-time, di congedi, di permessi. Ma ogni volta che prova a informarsi trova un modulo diverso e una risposta diversa.",
    "testo_sottotitoli": "Vorrebbe stare di più con suo figlio. Ha sentito parlare di part-time, di congedi, di permessi. Ma ogni volta che prova a informarsi trova un modulo diverso e una risposta diversa.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack gli mostra la lanterna. Le strade ci sono, [short pause] dice. Part-time, congedi parentali, permessi. Bisogna solo trovare quella giusta per te. E da soli ci si perde.",
    "testo_sottotitoli": "Jack gli mostra la lanterna. Le strade ci sono, dice. Part-time, congedi parentali, permessi. Bisogna solo trovare quella giusta per te. E da soli ci si perde.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Teo incontra Luca, l'operatore sociosanitario che non si ferma mai, neanche per mangiare. Gli lascia la luce. [short pause] [brightly] Domani, settima finestra.",
    "testo_sottotitoli": "Teo incontra Luca, l'operatore sociosanitario che non si ferma mai, neanche per mangiare. Gli lascia la luce. Domani, settima finestra.",
