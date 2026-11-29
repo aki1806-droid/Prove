@@ -14,3 +14,4 @@ di TNE e Telenuovo con Achille, Giovanna Vullo e Andrea Ricci.
 - Post Robin 1251922 programmato alle 15:52 su Instagram 18045 (post), Facebook 18051, TikTok 18053 (foto). Testo del post
   approvato, con il link al video YouTube non in elenco su Facebook e TikTok; su Instagram senza link (non cliccabile, e il
   video non in elenco non si trova sul canale).
+- Uscita alle 15:52: Instagram https://www.instagram.com/p/DgVFkpaGGj-/ · TikTok https://www.tiktok.com/@cislfpaop/video/7713606361161944342 . Facebook 18051 rifiutato: OAuthException 368 «Per ragioni di sicurezza è stato limitato l'accesso del tuo account al sito per alcuni giorni» (causa dei rifiuti dal 18/11).
