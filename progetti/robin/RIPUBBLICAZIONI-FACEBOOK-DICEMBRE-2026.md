@@ -16,3 +16,17 @@ originali. Etichetta Robin «Ripubblicazione Facebook». Post Robin 1253735–12
 
 Da notare nei testi originali (non modificati): 1197851 «Il Bugiardino» dice «Data e luogo: a breve» per l'assemblea
 (ora fissata al 7/12); 1178685 e 1192586 parlano della produttività «con lo stipendio di novembre».
+
+## La lanterna di Jack, settimana 2 (programmata il 29/11 dopo l'OK di Achille)
+
+| finestra | puntata 7:00 | storia 7:05 |
+|---|---|---|
+| 8 | 1253914 | 1253915 |
+| 9 | 1253916 | 1253917 |
+| 10 | 1253918 | 1253919 |
+| 11 | 1253920 | 1253921 |
+| 12 | 1253922 | 1253923 |
+| 13 | 1253924 | 1253925 |
+| 14 | 1253926 | 1253927 |
+
+Tutte su YouTube 18260, TikTok 18053, Instagram 18045, Facebook 29022 + 18051, con i due commenti. Strumento: `strumenti/avvento/post_robin.py`.

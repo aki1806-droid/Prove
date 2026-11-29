@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 13 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Tredicesima finestra. È Santa Lucia, la notte in cui, si dice, arriva la luce. Lucia è operatrice in pediatria.",
    "testo_sottotitoli": "Tredicesima finestra. È Santa Lucia, la notte in cui, si dice, arriva la luce. Lucia è operatrice in pediatria.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Lucia – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Quest'anno però non aspetta che qualcuno le porti un dono. Osservando i colleghi ha capito una cosa: la luce arriva quando qualcuno decide di portarla.",
    "testo_sottotitoli": "Quest'anno però non aspetta che qualcuno le porti un dono. Osservando i colleghi ha capito una cosa: la luce arriva quando qualcuno decide di portarla.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Per la prima volta è Lucia a cercare Jack, e non il contrario. Voglio portarla anch'io, gli dice. E Jack, per la prima volta, le affida la lanterna per un'ora.",
    "testo_sottotitoli": "Per la prima volta è Lucia a cercare Jack, e non il contrario. Voglio portarla anch'io, gli dice. E Jack, per la prima volta, le affida la lanterna per un'ora.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Lucia gira il reparto e accende una piccola luce in ogni stanza. All'alba la porta a Bruno, del laboratorio, che conta i giorni alla pensione. [short pause] [brightly] Domani, quattordicesima finestra.",
    "testo_sottotitoli": "Lucia gira il reparto e accende una piccola luce in ogni stanza. All'alba la porta a Bruno, del laboratorio, che conta i giorni alla pensione. Domani, quattordicesima finestra.",

@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 14 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Quattordicesima finestra. Bruno è tecnico di laboratorio. Tra un anno, forse due, andrà in pensione. O forse no: non lo sa.",
    "testo_sottotitoli": "Quattordicesima finestra. Bruno è tecnico di laboratorio. Tra un anno, forse due, andrà in pensione. O forse no: non lo sa.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Bruno – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Ha sentito parlare di fondi pensione, di riscatti, di calcoli. Ogni collega gli dice una cosa diversa, e lui rimanda da anni.",
    "testo_sottotitoli": "Ha sentito parlare di fondi pensione, di riscatti, di calcoli. Ogni collega gli dice una cosa diversa, e lui rimanda da anni.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack guarda le vecchie foto sul bancone. Il futuro si costruisce oggi, [short pause] dice. Non rimandare: chiedi una consulenza, e saprai finalmente dove sei.",
    "testo_sottotitoli": "Jack guarda le vecchie foto sul bancone. Il futuro si costruisce oggi, dice. Non rimandare: chiedi una consulenza, e saprai finalmente dove sei.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Bruno porta la luce ad Anna, infermiera e mamma di tre figli, che del welfare non sa quasi niente. [short pause] [brightly] Domani, quindicesima finestra.",
    "testo_sottotitoli": "Bruno porta la luce ad Anna, infermiera e mamma di tre figli, che del welfare non sa quasi niente. Domani, quindicesima finestra.",

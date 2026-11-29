@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 15 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Quindicesima finestra. Anna è infermiera, e a casa la aspettano tre figli e una lista di spese infinita.",
    "testo_sottotitoli": "Quindicesima finestra. Anna è infermiera, e a casa la aspettano tre figli e una lista di spese infinita.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Anna – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Una collega le ha parlato di welfare, di contributi, di scadenze. Ma lei non ha tempo di cercare, e ha paura di perdere l'occasione.",
    "testo_sottotitoli": "Una collega le ha parlato di welfare, di contributi, di scadenze. Ma lei non ha tempo di cercare, e ha paura di perdere l'occasione.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack le lascia la luce accanto al telefono. Il welfare esiste, [short pause] dice. Le scadenze anche. Scopri cosa puoi chiedere, prima che il tempo scada.",
    "testo_sottotitoli": "Jack le lascia la luce accanto al telefono. Il welfare esiste, dice. Le scadenze anche. Scopri cosa puoi chiedere, prima che il tempo scada.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Anna porta la luce a Pietro, operatore sociosanitario, che da mesi assiste il padre malato. [short pause] [brightly] Domani, sedicesima finestra.",
    "testo_sottotitoli": "Anna porta la luce a Pietro, operatore sociosanitario, che da mesi assiste il padre malato. Domani, sedicesima finestra.",
