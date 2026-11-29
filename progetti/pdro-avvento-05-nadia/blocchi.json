@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 5 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Quinta finestra. Nadia è ostetrica. Ha appena aiutato a nascere il terzo bambino della notte.",
    "testo_sottotitoli": "Quinta finestra. Nadia è ostetrica. Ha appena aiutato a nascere il terzo bambino della notte.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Nadia – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Le hanno chiesto di fare un corso obbligatorio. Nel suo giorno libero, e senza sapere se quelle ore le verranno riconosciute.",
    "testo_sottotitoli": "Le hanno chiesto di fare un corso obbligatorio. Nel suo giorno libero, e senza sapere se quelle ore le verranno riconosciute.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack guarda il neonato e sussurra: l'aggiornamento è un dovere, ma anche un diritto. Le ore di formazione hanno delle regole. Chiedi come funzionano, prima di regalarle.",
    "testo_sottotitoli": "Jack guarda il neonato e sussurra: l'aggiornamento è un dovere, ma anche un diritto. Le ore di formazione hanno delle regole. Chiedi come funzionano, prima di regalarle.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Nadia porta la luce a Teo, il fisioterapista, che le chiede un caffè e un consiglio. [short pause] [brightly] Domani, sesta finestra.",
    "testo_sottotitoli": "Nadia porta la luce a Teo, il fisioterapista, che le chiede un caffè e un consiglio. Domani, sesta finestra.",
