@@ -27,17 +27,32 @@ def stira(src, L):
     return f'setpts=PTS*{k:.4f},{COVER},trim=0:{L:.3f},setpts=PTS-STARTPTS'
 
 
+def statica(img, L):
+    """niente clip: la grafica ferma con un lento avvicinamento"""
+    return ['-loop', '1', '-framerate', '30', '-t', f'{L:.3f}', '-i', img], (f"[0:v]scale=1080:1920,setsar=1,zoompan=z='min(1.0+0.00025*on,1.04)':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,trim=0:{L:.3f},setpts=PTS-STARTPTS")
+
+
+def pezzo(f, L):
+    c = f'{D}/clip_ai/{f}.mp4'
+    if os.path.exists(c):
+        return ['-i', c], f'[0:v]{stira(c, L)}'
+    return statica(f'{D}/grafiche/{f}.jpg', L)
+
+
 for i in range(4):
     sid = f'S{i + 1:02d}'; d = T[i]['durata'] + XF; L = d + 0.1
-    out = f'{D}/clip2/{sid}.mp4'
-    if i < 3 or not os.path.exists(f'{D}/clip_ai/S04B.mp4'):
-        src = f'{D}/clip_ai/' + ('S01' if i == 0 else f'{sid}A') + '.mp4'
-        ff('-i', src, '-vf', stira(src, L) + ',format=yuv420p', '-an', '-c:v', 'libx264', '-crf', '16', out)
-    else:   # lista dei nomi, poi il palazzo con «DOMANI»: metà e metà, dissolvenza
-        a, b = f'{D}/clip_ai/S04A.mp4', f'{D}/clip_ai/S04B.mp4'; la = L / 2 + XF / 2; lb = L - la + XF
-        ff('-i', a, '-i', b, '-filter_complex', f'[0:v]{stira(a, la)}[a];[1:v]{stira(b, lb)}[b];'
-           f'[a][b]xfade=transition=fade:duration={XF}:offset={la - XF:.3f},format=yuv420p[v]', '-map', '[v]', '-an',
-           '-c:v', 'libx264', '-crf', '16', out)
+    out = f'{D}/clip2/{sid}.mp4'; fr = B['scene'][i]['frame']
+    tr = f'{D}/clip_ai/{sid}.mp4'          # clip di passaggio da A a B (la porticina, la fiammella da un nome all'altro)
+    if os.path.exists(tr) or len(fr) == 1:
+        ins, fl = (['-i', tr], f'[0:v]{stira(tr, L)}') if os.path.exists(tr) else pezzo(fr[0], L)
+        ff(*ins, '-filter_complex', fl + ',format=yuv420p[v]', '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '16', out)
+    else:   # due frame: metà e metà, dissolvenza
+        la = L / 2 + XF / 2; lb = L - la + XF
+        ia, fa = pezzo(fr[0], la); ib, fb = pezzo(fr[1], lb)
+        fb = fb.replace('[0:v]', '[1:v]')
+        ff(*ia, *ib, '-filter_complex', f'{fa}[a];{fb}[b];[a][b]xfade=transition=fade:duration={XF}:offset={la - XF:.3f},format=yuv420p[v]',
+           '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '16', out)
     B['scene'][i]['tipo'] = 'CLIP'
 B['scene'][4]['tipo'] = 'GRAFICA'
 json.dump(B, open(f'{D}/blocchi.json', 'w'), ensure_ascii=False, indent=1)
@@ -47,14 +62,15 @@ vuoto = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
 for s in B['scene'][:4]:
     for f in s['frame']:
         vuoto.save(f'{D}/overlay_clip/{f}.png')
-fr = Image.open(f'{D}/grafiche/S02A.jpg').convert('RGB'); a = np.array(fr).astype(int)
+fr = Image.open(f'{D}/grafiche/' + B['scene'][1]['frame'][0] + '.jpg').convert('RGB'); a = np.array(fr).astype(int)
 bianco = ((a[:, 150:930] > 228).all(2)).sum(1)
-ycap = next((y for y in range(700, 1750) if bianco[y] > 180), 1450)
+ycap = next((y for y in range(700, 1750) if bianco[y] > 180), 1920 + 70)   # senza didascalia: solo la testata resta fissa
 al = np.zeros(1920)
 al[:175] = 1; al[175:215] = np.linspace(1, 0, 40)
-y0 = ycap - 70; al[y0:y0 + 45] = np.linspace(0, 1, 45); al[y0 + 45:] = 1
+y0 = ycap - 70
+if y0 < 1900: al[y0:y0 + 45] = np.linspace(0, 1, 45); al[y0 + 45:] = 1
 m = (np.repeat(al[:, None], 1080, 1) * 255).astype(np.uint8)
-o = fr.convert('RGBA'); o.putalpha(Image.fromarray(m)); o.save(f'{D}/overlay_clip/S02A.png')
+o = fr.convert('RGBA'); o.putalpha(Image.fromarray(m)); o.save(f'{D}/overlay_clip/' + B['scene'][1]['frame'][0] + '.png')
 
 # effetti: porticina e campanellino sulla finestra che si apre, soffio sulla lanterna, clic e campanellino sul palazzo
 d1 = T[0]['durata']; d4 = T[3]['durata'] + XF
