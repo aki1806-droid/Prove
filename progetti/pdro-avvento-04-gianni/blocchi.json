@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 4 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Quarta finestra. Gianni lavora nella logistica dell'ospedale. A giugno aveva prenotato le ferie per Natale.",
    "testo_sottotitoli": "Quarta finestra. Gianni lavora nella logistica dell'ospedale. A giugno aveva prenotato le ferie per Natale.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Gianni – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Una settimana fa gliele hanno tolte. Servizio, gli hanno detto. Nessuna spiegazione, nessuna alternativa. E lui aveva già promesso ai nipoti che sarebbe stato a casa.",
    "testo_sottotitoli": "Una settimana fa gliele hanno tolte. Servizio, gli hanno detto. Nessuna spiegazione, nessuna alternativa. E lui aveva già promesso ai nipoti che sarebbe stato a casa.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack appoggia la lanterna sugli scaffali. Le ferie sono un diritto, [short pause] dice, non una gentile concessione. E quando si cambiano, si cambiano con delle regole.",
    "testo_sottotitoli": "Jack appoggia la lanterna sugli scaffali. Le ferie sono un diritto, dice, non una gentile concessione. E quando si cambiano, si cambiano con delle regole.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Gianni sale in maternità a consegnare un carrello. Lì c'è Nadia, l'ostetrica. Le lascia la luce. [short pause] [brightly] Domani, quinta finestra.",
    "testo_sottotitoli": "Gianni sale in maternità a consegnare un carrello. Lì c'è Nadia, l'ostetrica. Le lascia la luce. Domani, quinta finestra.",
