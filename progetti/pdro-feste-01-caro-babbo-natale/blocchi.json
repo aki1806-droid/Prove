@@ -1,0 +1,123 @@
+{
+ "titolo": "FESTE 01 – \"Caro Babbo Natale\"",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Hook – la lettera",
+   "tipo": "CLIP + GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Caro Babbo Natale, sono Giulia, infermiera. [proudly] Quest'anno sono stata brava. Tanti turni, poche lamentele. [short pause] [chuckles] Beh... quasi.",
+   "testo_sottotitoli": "Caro Babbo Natale, sono Giulia, infermiera. Quest'anno sono stata brava. Tanti turni, poche lamentele. Beh, quasi.",
+   "parole": 16,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": "img/x_lettera.jpg",
+   "regia": "`img/x_lettera.jpg` animata: fiammella della candela, lucine che pulsano. S01B: la lettera si scrive parola per parola (effetto penna); su \"Beh... quasi\" evidenziatore giallo e risatina."
+  },
+  {
+   "scena": 2,
+   "titolo": "La lista dei desideri",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[dreamy] Per Natale vorrei tre cose. [short pause] Un turno pubblicato IN TEMPO. Un riposo che resti un riposo. [chuckles] E un cedolino che si capisca... senza il traduttore.",
+   "testo_sottotitoli": "Per Natale vorrei tre cose. Un turno pubblicato in tempo. Un riposo che resti un riposo. E un cedolino che si capisca senza il traduttore.",
+   "parole": 25,
+   "frame": [
+    "S02A",
+    "S02B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le tre caselle si compilano una alla volta (tick a penna). S02B: le tre parole giganti battono a tempo con la musica (cut secco su ogni desiderio)."
+  },
+  {
+   "scena": 3,
+   "titolo": "Il desiderio più difficile",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Ah, e un'ultima cosa. [short pause] Vorrei qualcuno che mi risponda, quando chiedo se una cosa mi spetta. [sighs] Lo so... questa è la più difficile.",
+   "testo_sottotitoli": "Ah, e un'ultima cosa. Vorrei qualcuno che mi risponda quando chiedo se una cosa mi spetta. Lo so, questa è la più difficile.",
+   "parole": 23,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Push-in lento sulla riga evidenziata. Musica che si abbassa: è il cuore emotivo del video."
+  },
+  {
+   "scena": 4,
+   "titolo": "Arriva la risposta",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[curious] Pochi giorni dopo arriva una busta rossa, con il timbro del Polo Nord. [warmly] Cara Giulia, ho letto la tua lista. [short pause] [whispers] Ti devo confessare una cosa.",
+   "testo_sottotitoli": "Pochi giorni dopo arriva una busta rossa, con il timbro del Polo Nord. Cara Giulia, ho letto la tua lista. Ti devo confessare una cosa.",
+   "parole": 25,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "S04A: la busta rossa cade sul tavolo (thud + campanellini). S04B: la busta si apre e la lettera sale verso la camera. Da qui la voce si fa più \"complice\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "La confessione di Babbo Natale",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Alcune di queste cose non stanno nella mia slitta. [short pause] Non si regalano: [dramatically] si CONTRATTANO. [warmly] E per contrattarle non basta un elfo. Servono tante persone, insieme.",
+   "testo_sottotitoli": "Alcune di queste cose non stanno nella mia slitta. Non si regalano: si contrattano. E per contrattarle non basta un elfo. Servono tante persone, insieme.",
+   "parole": 25,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Stacco netto su \"si contrattano\": S05B con un colpo di campane. È la frase chiave del video."
+  },
+  {
+   "scena": 6,
+   "titolo": "L'indirizzo",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[brightly] Però ti lascio un indirizzo. Lì leggono i cedolini, conoscono il contratto e rispondono alle domande. [chuckles] Sono un po' meno barbuti di me... [warmly] ma lavorano tutto l'anno.",
+   "testo_sottotitoli": "Però ti lascio un indirizzo. Lì leggono i cedolini, conoscono il contratto e rispondono alle domande. Sono un po' meno barbuti di me, ma lavorano tutto l'anno.",
+   "parole": 27,
+   "frame": [
+    "S06A",
+    "S06B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Su \"meno barbuti\" piccola pausa comica (risata della voce). S06B: il biglietto da visita si gira come una carta (flip 3D)."
+  },
+  {
+   "scena": 7,
+   "titolo": "Firma e post scriptum",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Un abbraccio, Babbo Natale. [short pause] [playfully] Post scriptum: porta anche una collega. [happy] Funziona meglio in due.",
+   "testo_sottotitoli": "Un abbraccio, Babbo Natale. Post scriptum: porta anche una collega. Funziona meglio in due.",
+   "parole": 14,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La firma si traccia da sola (effetto penna). Il post-it arriva dal basso con un \"pop\". Sorriso nella voce."
+  },
+  {
+   "scena": 8,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Babbo Natale ha ragione: certe cose non scendono dal camino. Si conquistano insieme, e al tavolo contano i numeri di chi si iscrive. Scrivici la tua lista: noi la leggiamo davvero. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Babbo Natale ha ragione: certe cose non scendono dal camino. Si conquistano insieme, e al tavolo contano i numeri di chi si iscrive. Scrivici la tua lista: noi la leggiamo davvero. Ci trovi qui.",
+   "parole": 41,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

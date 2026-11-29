@@ -1,0 +1,122 @@
+{
+ "titolo": "FESTE 02 – \"Canto di Natale in corsia\"",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Strofa prima – Ernesto",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Ernesto lavora in ospedale da ventidue anni. [short pause] E da ventidue anni ripete la stessa frase: [sarcastic] il sindacato? Io me la cavo da solo.",
+   "testo_sottotitoli": "Ernesto lavora in ospedale da ventidue anni. E da ventidue anni ripete la stessa frase: il sindacato? Io me la cavo da solo.",
+   "parole": 23,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Apertura da vecchio film: proiettore che gira, grana, flicker leggero. La pergamena con la frase di Ernesto entra con una folata di vento."
+  },
+  {
+   "scena": 2,
+   "titolo": "Il primo fantasma",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[mysteriously] La notte della vigilia, in fondo al corridoio, si accende una luce fredda. [whispers] Una figura avvolta nella nebbia gli dice: [slowly] sono il Fantasma dei Natali Passati. [short pause] Vieni con me.",
+   "testo_sottotitoli": "La notte della vigilia, in fondo al corridoio, si accende una luce fredda. Una figura avvolta nella nebbia gli dice: sono il Fantasma dei Natali Passati. Vieni con me.",
+   "parole": 29,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/x_spettro.jpg",
+   "regia": "`img/x_spettro.jpg` animata: lo spettro si avvicina, nebbia che scorre a terra, luce fredda che pulsa. Sound design: vento, campane lontane, un respiro."
+  },
+  {
+   "scena": 3,
+   "titolo": "Il passato",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Gli mostra un reparto di tanti anni fa. Diritti che oggi Ernesto dà per scontati, e che allora non c'erano. [curious] Chi credi che li abbia scritti?, chiede lo spettro. [dramatically] Non te li ha regalati NESSUNO.",
+   "testo_sottotitoli": "Gli mostra un reparto di tanti anni fa. Diritti che oggi Ernesto dà per scontati, e che allora non c'erano. Chi credi che li abbia scritti?, chiede lo spettro. Non te li ha regalati nessuno.",
+   "parole": 35,
+   "frame": [
+    "S03A",
+    "S03B"
+   ],
+   "foto_da_animare": null,
+   "regia": "S03A in seppia con graffi da pellicola. Stacco secco su S03B con un rintocco di campana."
+  },
+  {
+   "scena": 4,
+   "titolo": "Il presente",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Poi arriva il Fantasma del Natale Presente. Gli mostra una collega al telefono con la CISL FP: scopre di avere diritto a una cosa che nessuno le aveva mai detto. [short pause] Ernesto quel diritto ce l'ha. [slowly] Ma non l'ha mai chiesto.",
+   "testo_sottotitoli": "Poi arriva il Fantasma del Natale Presente. Gli mostra una collega al telefono con la CISL FP: scopre di avere diritto a una cosa che nessuno le aveva mai detto. Ernesto quel diritto ce l'ha. Ma non l'ha mai chiesto.",
+   "parole": 40,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le due bolle compaiono come messaggi (suono di notifica d'epoca, campanello da banco). Su \"mai chiesto\" la musica si ferma un istante."
+  },
+  {
+   "scena": 5,
+   "titolo": "Il futuro",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[ominous] L'ultimo spettro non parla. [short pause] Indica un tavolo di trattativa. Dalla parte dei lavoratori le sedie sono sempre più vuote. [slowly] E le sedie vuote... non trattano.",
+   "testo_sottotitoli": "L'ultimo spettro non parla. Indica un tavolo di trattativa. Dalla parte dei lavoratori le sedie sono sempre più vuote. E le sedie vuote non trattano.",
+   "parole": 25,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": null,
+   "regia": "S05A: la lampada oscilla, le sedie dei lavoratori si svuotano una dopo l'altra (dissolvenze). Silenzio, solo un orologio che ticchetta."
+  },
+  {
+   "scena": 6,
+   "titolo": "Il risveglio",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[excited] Ernesto si sveglia di colpo. È la mattina di Natale! [happy] Apre la finestra e chiama il primo collega che passa: [chuckles] scusa, sai dov'è la CISL FP?",
+   "testo_sottotitoli": "Ernesto si sveglia di colpo. È la mattina di Natale. Apre la finestra e chiama il primo collega che passa: scusa, sai dov'è la CISL FP?",
+   "parole": 26,
+   "frame": [
+    "S06A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Luce calda che invade lo schermo dopo il buio: campane a festa, uccellini, musica che esplode in maggiore."
+  },
+  {
+   "scena": 7,
+   "titolo": "La morale",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Non serve un fantasma per capirlo. [short pause] I diritti di ieri li ha conquistati chi si è unito. [slowly] Quelli di domani dipendono da chi si unisce OGGI.",
+   "testo_sottotitoli": "Non serve un fantasma per capirlo. I diritti di ieri li ha conquistati chi si è unito. Quelli di domani dipendono da chi si unisce oggi.",
+   "parole": 26,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Due righe che compaiono a tempo con la voce, ornamento che si disegna sotto."
+  },
+  {
+   "scena": 8,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ernesto è inventato, ma quella frase l'abbiamo sentita tante volte: io me la cavo da solo. Da soli si risolve poco. Insieme si scrive il contratto. Iscriviti a CISL FP, e non aspettare i fantasmi. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ernesto è inventato, ma quella frase l'abbiamo sentita tante volte: io me la cavo da solo. Da soli si risolve poco. Insieme si scrive il contratto. Iscriviti a CISL FP, e non aspettare i fantasmi. Ci trovi qui.",
+   "parole": 45,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra."
+  }
+ ]
+}
