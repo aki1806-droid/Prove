@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 2 (2 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 2 si apre",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Seconda finestra. Ivo, tecnico di radiologia, fissa il suo cedolino come se fosse una lastra difficile da leggere.",
+   "testo_sottotitoli": "Seconda finestra. Ivo, tecnico di radiologia, fissa il suo cedolino come se fosse una lastra difficile da leggere.",
+   "parole": 18,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Ivo – il problema",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Una voce è più bassa del solito. Un'altra non c'è proprio. Ha chiesto, e gli hanno detto di aspettare. Da tre mesi aspetta.",
+   "testo_sottotitoli": "Una voce è più bassa del solito. Un'altra non c'è proprio. Ha chiesto, e gli hanno detto di aspettare. Da tre mesi aspetta.",
+   "parole": 23,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e_rx.jpg",
+   "regia": "`img/e_rx.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack si siede accanto a lui. Un cedolino non si legge da soli, [short pause] dice. Ci sono persone che lo leggono riga per riga, e ti spiegano ogni voce.",
+   "testo_sottotitoli": "Jack si siede accanto a lui. Un cedolino non si legge da soli, dice. Ci sono persone che lo leggono riga per riga, e ti spiegano ogni voce.",
+   "parole": 28,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Ivo si alza, finalmente sollevato. In spogliatoio c'è Chiara, che si allaccia le scarpe a fine turno. Ivo le lascia la luce. [short pause] [brightly] Domani, terza finestra.",
+   "testo_sottotitoli": "Ivo si alza, finalmente sollevato. In spogliatoio c'è Chiara, che si allaccia le scarpe a fine turno. Ivo le lascia la luce. Domani, terza finestra.",
+   "parole": 25,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se nel tuo cedolino c'è una voce che non capisci, portacelo: lo leggiamo insieme. Iscriviti e passa la luce a un collega. Domani si apre la terza finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se nel tuo cedolino c'è una voce che non capisci, portacelo: lo leggiamo insieme. Iscriviti e passa la luce a un collega. Domani si apre la terza finestra.",
+   "parole": 35,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

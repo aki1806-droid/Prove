@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 7 (7 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 7 si apre",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Settima finestra. Luca, operatore sociosanitario, mangia un panino in piedi davanti al carrello.",
+   "testo_sottotitoli": "Settima finestra. Luca, operatore sociosanitario, mangia un panino in piedi davanti al carrello.",
+   "parole": 13,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Luca – il problema",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Fa turni lunghi, spesso salta la pausa, e non ha mai capito se gli spetta il buono pasto. Non ha mai chiesto. Gli sembrava di disturbare.",
+   "testo_sottotitoli": "Fa turni lunghi, spesso salta la pausa, e non ha mai capito se gli spetta il buono pasto. Non ha mai chiesto. Gli sembrava di disturbare.",
+   "parole": 26,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e_spog.jpg",
+   "regia": "`img/e_spog.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack gli mette la lanterna accanto al panino. Il buono pasto ha delle regole, [short pause] dice. Se ti spetta, non è un favore. Chiedi, e fattelo spiegare.",
+   "testo_sottotitoli": "Jack gli mette la lanterna accanto al panino. Il buono pasto ha delle regole, dice. Se ti spetta, non è un favore. Chiedi, e fattelo spiegare.",
+   "parole": 26,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] A fine turno Luca passa dal centralino. Lì c'è Rita, che domani lavora anche se è festa. Le lascia la luce. [short pause] [brightly] Domani, ottava finestra.",
+   "testo_sottotitoli": "A fine turno Luca passa dal centralino. Lì c'è Rita, che domani lavora anche se è festa. Le lascia la luce. Domani, ottava finestra.",
+   "parole": 24,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Sul buono pasto abbiamo aperto anche delle vertenze: se pensi che ti spetti, verifichiamolo insieme. Iscriviti e passa la luce. Domani, l'ottava finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Sul buono pasto abbiamo aperto anche delle vertenze: se pensi che ti spetti, verifichiamolo insieme. Iscriviti e passa la luce. Domani, l'ottava finestra.",
+   "parole": 30,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}
