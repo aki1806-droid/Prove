@@ -13,7 +13,7 @@ html,body{width:210mm;height:297mm;background:var(--n);font-family:I;-webkit-pri
 .p{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--n);color:#fff}
 .hero{position:absolute;inset:0 0 auto 0;height:182mm;background:url(sedia.jpg) center 62%/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,31,18,.55) 0%,rgba(4,31,18,0) 26%,rgba(4,31,18,0) 58%,var(--n) 99%)}
-.logo{position:absolute;z-index:3;left:12mm;top:10mm;background:#fff;border-radius:3mm;padding:2mm 3.4mm}.logo img{height:10.5mm;display:block}
+.logo{position:absolute;z-index:3;left:12mm;top:9mm;background:#fff;border-radius:3mm;padding:2mm 3.4mm}.logo img{height:10.5mm;display:block}
 .tag{position:absolute;z-index:3;right:12mm;top:12mm;font-weight:800;font-size:8pt;letter-spacing:.32em;color:var(--g)}
 .tag b{display:block;text-align:right;font-weight:600;color:#fff;letter-spacing:.2em;margin-top:1mm;opacity:.85}
 .kick{position:absolute;z-index:3;left:12mm;top:34mm;font-family:D;font-weight:300;font-size:27pt;line-height:1.02;letter-spacing:-.02em;color:#fff}
@@ -43,7 +43,7 @@ html,body{width:210mm;height:297mm;background:var(--n);font-family:I;-webkit-pri
 .r i{font-style:normal;font-family:D;font-weight:900;font-size:11pt;color:var(--g);width:6.5mm;flex:none}
 .r small{font-weight:500;color:var(--m);font-size:7.4pt}
 /* fondo */
-.foot{position:absolute;left:0;right:0;bottom:0;height:42mm;background:var(--g);color:var(--v);display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 12mm;gap:6mm}
+.foot{position:absolute;box-shadow:0 -6mm 14mm rgba(255,214,10,.18);left:0;right:0;bottom:0;height:42mm;background:var(--g);color:var(--v);display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 12mm;gap:6mm}
 .foot .big{font-family:D;font-weight:900;font-size:22pt;line-height:.95;letter-spacing:-.035em}
 .foot .t{margin-top:2.2mm;font-size:8.6pt;font-weight:600;line-height:1.35}
 .foot .t b{font-weight:900}
@@ -52,13 +52,39 @@ html,body{width:210mm;height:297mm;background:var(--n);font-family:I;-webkit-pri
 .q img{width:22mm;height:22mm;display:block;background:#fff;border-radius:2mm;padding:1.2mm}
 .q div{margin-top:1.2mm;font-size:6.2pt;font-weight:900;letter-spacing:.08em;line-height:1.15}
 .cards{position:absolute;right:-6mm;top:206mm;width:58mm;height:62mm;background:url(carte.jpg) center 40%/cover;opacity:.0}
+
+/* --- luce e titolo grande --- */
+.beam{position:absolute;z-index:1;left:0;right:0;top:0;height:190mm;pointer-events:none;
+ background:radial-gradient(ellipse 34% 62% at 50% 0%,rgba(255,226,120,.34) 0%,rgba(255,214,10,.12) 45%,rgba(255,214,10,0) 72%);mix-blend-mode:screen}
+.cone{position:absolute;z-index:1;left:50%;top:-10mm;width:150mm;height:150mm;transform:translateX(-50%);pointer-events:none;
+ background:conic-gradient(from 180deg at 50% 0%,rgba(255,214,10,0) 0deg,rgba(255,214,10,0) 162deg,rgba(255,228,140,.20) 172deg,rgba(255,240,190,.30) 180deg,rgba(255,228,140,.20) 188deg,rgba(255,214,10,0) 198deg);mix-blend-mode:screen;filter:blur(2.5mm)}
+.halo{position:absolute;z-index:1;left:50%;top:118mm;width:130mm;height:60mm;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,214,10,.28),rgba(255,214,10,0));mix-blend-mode:screen;pointer-events:none}
+.vign{position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.head{position:absolute;z-index:3;left:12mm;right:12mm;top:28mm;text-align:center}
+.head .a{font-family:D;font-weight:900;font-size:66pt;line-height:.86;letter-spacing:-.04em;
+ background:linear-gradient(180deg,#FFF6C9 0%,#FFE45C 38%,#FFD60A 62%,#E9A800 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 4mm rgba(255,214,10,.45)) drop-shadow(0 1.2mm 0 rgba(0,0,0,.35))}
+.head .b{margin-top:2.5mm;font-weight:900;font-size:15pt;letter-spacing:.42em;color:#fff;text-shadow:0 0 3mm rgba(255,214,10,.55)}
+.head .c{margin-top:2mm;font-weight:600;font-size:8.6pt;letter-spacing:.22em;color:#D9E8DE;opacity:.9}
+.head .line{width:46mm;height:.5mm;margin:3.2mm auto 0;background:linear-gradient(90deg,rgba(255,214,10,0),#FFD60A,rgba(255,214,10,0))}
+.kick2{position:absolute;z-index:3;left:12mm;top:128mm;font-family:D;font-weight:300;font-size:19pt;line-height:1.05;letter-spacing:-.015em;color:#fff;text-shadow:0 1mm 4mm rgba(0,0,0,.6)}
+.kick2 em{font-style:normal;font-family:D;font-weight:900;color:#FFD60A}
+.title .d{background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 48%,#FFE45C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5mm rgba(255,214,10,.35))}
+.title .d span{color:#FFD60A;-webkit-text-fill-color:#FFD60A}
+.title .dd{display:inline-block;vertical-align:top;margin-left:4mm;margin-top:3mm;font-weight:900;font-size:11pt;letter-spacing:.3em;color:#FFD60A;line-height:1.3}
+.title .dd b{display:block;color:#fff;font-weight:700;letter-spacing:.18em;font-size:8.5pt}
+.foot{background:linear-gradient(115deg,#FFE45C 0%,#FFD60A 45%,#F2B800 100%)}
+.bar{background:linear-gradient(90deg,rgba(255,214,10,.10),rgba(255,214,10,.02) 60%,rgba(255,214,10,.08));padding:0 4mm}
+.bar,.odg,.title{z-index:3}.foot{z-index:4}.vign{height:200mm;bottom:auto}
 </style></head><body><div class="p">
 <div class="hero"></div>
 <div class="logo"><img src="logo.png"></div>
-<div class="tag">ASSEMBLEA GENERALE<b>COMPARTO AOUP</b></div>
-<div class="kick">Lunedì mattina<br>c’è un posto<br><em>che ti aspetta.</em></div>
+<div class="beam"></div><div class="cone"></div><div class="halo"></div><div class="vign"></div>
+<div class="head"><div class="a">ASSEMBLEA</div><div class="b">GENERALE DEL COMPARTO</div><div class="line"></div><div class="c">AZIENDA OSPEDALE-UNIVERSITÀ DI PADOVA</div></div>
+<div class="kick2">C’è un posto<br><em>che ti aspetta.</em></div>
 <div class="seat">RISERVATO A TE</div>
-<div class="title"><div class="d">7<span>.</span>12</div>
+<div class="title"><div class="d" style="display:inline-block">7<span>.</span>12</div><div class="dd">LUNEDÌ<b>DICEMBRE 2026</b></div>
 <div class="s">Dieci domande. Dieci risposte. <b>Carte alla mano.</b></div></div>
 <div class="bar">
 <div><div class="l">QUANDO</div><div class="v">7:30 → 13:00<small>Lunedì 7 dicembre 2026</small></div></div>
