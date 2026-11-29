@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Mina – il problema",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Pensa che iscriversi a un sindacato, per una precaria, sia un rischio. Meglio non farsi notare, si dice. Meglio aspettare di avere un problema.",
    "testo_sottotitoli": "Pensa che iscriversi a un sindacato, per una precaria, sia un rischio. Meglio non farsi notare, si dice. Meglio aspettare di avere un problema.",
@@ -63,7 +63,7 @@
   {
    "scena": 5,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Iscriversi è un tuo diritto anche con un contratto a termine, e nessuno può discriminarti per questo. Non aspettare un problema per conoscerci. Domani, la ventunesima finestra.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Iscriversi è un tuo diritto anche con un contratto a termine, e nessuno può discriminarti per questo. Non aspettare un problema per conoscerci. Domani, la ventunesima finestra.",

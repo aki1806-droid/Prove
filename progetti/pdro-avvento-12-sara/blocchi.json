@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 12 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Dodicesima finestra. Sara è stata assunta da un mese. Ha il contratto in mano e mille domande in testa.",
    "testo_sottotitoli": "Dodicesima finestra. Sara è stata assunta da un mese. Ha il contratto in mano e mille domande in testa.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Sara – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Periodo di prova, ferie, turni, mensa, divisa: nessuno le ha spiegato niente. E lei ha paura di chiedere, per non sembrare impreparata.",
    "testo_sottotitoli": "Periodo di prova, ferie, turni, mensa, divisa: nessuno le ha spiegato niente. E lei ha paura di chiedere, per non sembrare impreparata.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack le lascia la luce e un consiglio. Chi è appena arrivato ha più domande di tutti, ed è giusto così. E con l'iscrizione hai consulenza e assistenza quando serve.",
    "testo_sottotitoli": "Jack le lascia la luce e un consiglio. Chi è appena arrivato ha più domande di tutti, ed è giusto così. E con l'iscrizione hai consulenza e assistenza quando serve.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Uscendo, Sara incontra Lucia, che inizia la notte proprio il giorno di Santa Lucia. Le lascia la luce. [short pause] [brightly] Domani, tredicesima finestra.",
    "testo_sottotitoli": "Uscendo, Sara incontra Lucia, che inizia la notte proprio il giorno di Santa Lucia. Le lascia la luce. Domani, tredicesima finestra.",

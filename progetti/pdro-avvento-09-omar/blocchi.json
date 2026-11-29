@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 9 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Nona finestra. Omar, infermiere in medicina, ha sentito dieci versioni diverse sul nuovo contratto.",
    "testo_sottotitoli": "Nona finestra. Omar, infermiere in medicina, ha sentito dieci versioni diverse sul nuovo contratto.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Omar – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Al bar dicono che è già tutto deciso. In reparto dicono che non arriverà mai. Sui social ognuno ha la sua verità. Omar non sa più a chi credere.",
    "testo_sottotitoli": "Al bar dicono che è già tutto deciso. In reparto dicono che non arriverà mai. Sui social ognuno ha la sua verità. Omar non sa più a chi credere.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack ride piano. Il contratto non si legge al bar, [short pause] dice. Si legge sulle carte, con qualcuno che le conosce. E chiedere a chi le ha sul tavolo non costa niente.",
    "testo_sottotitoli": "Jack ride piano. Il contratto non si legge al bar, dice. Si legge sulle carte, con qualcuno che le conosce. E chiedere a chi le ha sul tavolo non costa niente.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Omar porta la luce a Elena, dell'amministrazione, che ha mille domande su incarichi e progressioni. [short pause] [brightly] Domani, decima finestra.",
    "testo_sottotitoli": "Omar porta la luce a Elena, dell'amministrazione, che ha mille domande su incarichi e progressioni. Domani, decima finestra.",

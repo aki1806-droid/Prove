@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Paolo – il problema",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Lo cambiano ogni settimana, spesso all'ultimo. Lui ha smesso di fare programmi: niente cene, niente partite del figlio. Tanto, [short pause] dice, non cambia niente.",
    "testo_sottotitoli": "Lo cambiano ogni settimana, spesso all'ultimo. Lui ha smesso di fare programmi: niente cene, niente partite del figlio. Tanto, dice, non cambia niente.",
@@ -63,7 +63,7 @@
   {
    "scena": 5,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. La programmazione dei turni è un tema che portiamo ai tavoli con l'azienda. Se nel tuo reparto è un problema, segnalacelo. Iscriviti e passa la luce. Domani, la diciannovesima finestra.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. La programmazione dei turni è un tema che portiamo ai tavoli con l'azienda. Se nel tuo reparto è un problema, segnalacelo. Iscriviti e passa la luce. Domani, la diciannovesima finestra.",

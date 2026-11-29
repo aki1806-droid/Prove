@@ -1,3 +1,9 @@
 narratore d9RX9T0FcmwXLJtLRVEU
 achille dl9FkokhEM7GP8fJ5XtT
 nodo_narratore L43N289K1pjuHB0Vxi3l
+clip S01 0b993854b03c49ea8e7bc27d161b674c
+clip S02A d9ba76fa15b84e7284c484943bf60de1
+clip S03A 6bd6aa94720e480bbed5771ca4c38213
+clip S04A b7fea236b62642cd92bd7e9d28969746
+clip S04B 2bdff4de7f7f4cfba4dbd176b32462f4
+avatar_video c6ecc0a23ad79b08c846598ed4c10bc1
