@@ -193,8 +193,10 @@ def monta():
             c = hk[0] if i == 0 and hk else f'{D}/clip2/{sid}.mp4'
             k = max(1.0, d / (dur(c) - 0.05))
             ins += ['-i', c]
+            # clip2/fisso: le clip hanno già il loro movimento (e scritte vicino ai bordi): niente zoom in più
+            zc = '' if os.path.exists(f'{D}/clip2/fisso') else f"zoompan=z='min(1.0+0.0004*on,1.08)':d=1:s=1080x1920:fps={FPS},"
             fil.append(f'[0:v]setpts=PTS*{k:.4f},fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,'
-                       f"zoompan=z='min(1.0+0.0004*on,1.08)':d=1:s=1080x1920:fps={FPS},trim=0:{d:.3f},setpts=PTS-STARTPTS,format=yuv420p[b]")
+                       f"{zc}trim=0:{d:.3f},setpts=PTS-STARTPTS,format=yuv420p[b]")
             acc = 'b'
             for j, f in enumerate(fr):
                 ins += ['-loop', '1', '-t', f'{d:.3f}', '-i', f'{D}/overlay_clip/{f}.png']
