@@ -12,4 +12,4 @@ Solo AOUP · 9:16 · 45.1 s · uscita prevista il 7 dicembre alle 7:00, con la s
 - **Suoni**: musica della serie (carillon), porticina, campanellino, soffio della fiamma, clic.
 - **Contatti**: cisl.fp@aopd.veneto.it nella scheda finale e nel TESTO_POST; «Storia di fantasia» nel post.
 - **Asset HeyGen (account 1)**: 4898e21ac7f54a3fb67d4650fd04ac91 – https://resource2.heygen.ai/video/4898e21ac7f54a3fb67d4650fd04ac91/original.mp4
-- **Robin**: dopo l'OK di Achille (YouTube 18260, TikTok 18053, Instagram 18045, Facebook 29022 + 18051).
+- **Robin** (OK di Achille del 29/11): post 1253861 il 7 dicembre alle 7:00 su YouTube 18260, TikTok 18053, Instagram reel 18045, Facebook 29022 + 18051; storia della finestra 7 alle 7:05 (post 1253862, Instagram 18045 e Facebook 29022 + 18051).
