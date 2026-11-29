@@ -7,3 +7,10 @@ di TNE e Telenuovo con Achille, Giovanna Vullo e Andrea Ricci.
 - Citazione vera di Giovanna Vullo dal servizio TNE: «abbiamo chiesto all'amministrazione un intervento urgente».
 - Numeri dall'articolo Telenuovo del 28/11 (due infermieri in una notte, quattro infortuni in dieci giorni).
 - Nel telefono i fotogrammi veri dei servizi: Giovanna (TNE), Achille e Andrea Ricci (Telenuovo).
+
+## Logo e pubblicazione (29/11/2026)
+- Logo ufficiale CISL FP Padova Rovigo mandato da Achille (logo_ufficiale.png) in alto a destra su fondo bianco; tolto il logo
+  piccolo dentro il telefono. JPG per i social.
+- Post Robin 1251922 programmato alle 15:52 su Instagram 18045 (post), Facebook 18051, TikTok 18053 (foto). Testo del post
+  approvato, con il link al video YouTube non in elenco su Facebook e TikTok; su Instagram senza link (non cliccabile, e il
+  video non in elenco non si trova sul canale).
