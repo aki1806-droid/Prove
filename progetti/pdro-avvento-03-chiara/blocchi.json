@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 3 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Terza finestra. Chiara è operatrice sociosanitaria. Ha appena finito il turno di notte, e tra poche ore deve tornare.",
    "testo_sottotitoli": "Terza finestra. Chiara è operatrice sociosanitaria. Ha appena finito il turno di notte, e tra poche ore deve tornare.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Chiara – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Smonta all'alba, rientra nel pomeriggio. Pensa che sia normale, perché nessuno le ha mai detto il contrario. È stanca, ma non vuole sembrare quella che si lamenta.",
    "testo_sottotitoli": "Smonta all'alba, rientra nel pomeriggio. Pensa che sia normale, perché nessuno le ha mai detto il contrario. È stanca, ma non vuole sembrare quella che si lamenta.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack le sorride. Turni, riposi, reperibilità: le regole ci sono, le dice. Conoscerle non è lamentarsi. È il primo dei diritti.",
    "testo_sottotitoli": "Jack le sorride. Turni, riposi, reperibilità: le regole ci sono, le dice. Conoscerle non è lamentarsi. È il primo dei diritti.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Chiara passa la luce a Gianni, della logistica, che sta fissando il piano ferie con aria cupa. [short pause] [brightly] Domani, quarta finestra.",
    "testo_sottotitoli": "Chiara passa la luce a Gianni, della logistica, che sta fissando il piano ferie con aria cupa. Domani, quarta finestra.",
