@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 2 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Seconda finestra. Ivo, tecnico di radiologia, fissa il suo cedolino come se fosse una lastra difficile da leggere.",
    "testo_sottotitoli": "Seconda finestra. Ivo, tecnico di radiologia, fissa il suo cedolino come se fosse una lastra difficile da leggere.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Ivo – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Una voce è più bassa del solito. Un'altra non c'è proprio. Ha chiesto, e gli hanno detto di aspettare. Da tre mesi aspetta.",
    "testo_sottotitoli": "Una voce è più bassa del solito. Un'altra non c'è proprio. Ha chiesto, e gli hanno detto di aspettare. Da tre mesi aspetta.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack si siede accanto a lui. Un cedolino non si legge da soli, [short pause] dice. Ci sono persone che lo leggono riga per riga, e ti spiegano ogni voce.",
    "testo_sottotitoli": "Jack si siede accanto a lui. Un cedolino non si legge da soli, dice. Ci sono persone che lo leggono riga per riga, e ti spiegano ogni voce.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Ivo si alza, finalmente sollevato. In spogliatoio c'è Chiara, che si allaccia le scarpe a fine turno. Ivo le lascia la luce. [short pause] [brightly] Domani, terza finestra.",
    "testo_sottotitoli": "Ivo si alza, finalmente sollevato. In spogliatoio c'è Chiara, che si allaccia le scarpe a fine turno. Ivo le lascia la luce. Domani, terza finestra.",
