@@ -124,3 +124,15 @@ Dal 29 novembre 2026 (Achille): nei caricamenti per l'AOUP su Robin si mettono *
 **Sanità Social Club** (profilo 29022, collegata il 29/11) e **CISL FP - Sanità AOUP Social Club** (18051, bloccata da Facebook
 dal 18/11 con OAuthException 368, ma va lasciata nei post). Quindi i canali AOUP sono: YouTube 18260, TikTok 18053,
 Instagram 18045, Facebook 29022 e 18051.
+
+## Ogni post ha due commenti
+
+Dal 30 novembre 2026 (Achille): **ogni post** pubblicato sui social ha sempre due commenti:
+1. un commento che **invita agli altri social** (YouTube, Instagram, TikTok, Facebook, canale WhatsApp);
+2. un commento **con lo stesso stile comunicativo del post** (una domanda, un invito a raccontare o a taggare un collega,
+   nel tono della serie).
+Su Facebook vanno in `platform_options.facebook.comments` (due voci). Instagram e YouTube accettano un solo primo commento
+(`instagram.comment`, `youtube.comment`): lì i due testi vanno insieme nello stesso commento. TikTok non ha commenti da API.
+Le storie non hanno commenti. Canali AOUP: YouTube https://www.youtube.com/@CISLFPAOUP, Instagram
+https://www.instagram.com/cislaop, TikTok https://www.tiktok.com/@cislfpaop, Facebook https://www.facebook.com/sanitasocialclub,
+WhatsApp https://whatsapp.com/channel/0029Vb3QaUS1HsppE8X4ow0R.
