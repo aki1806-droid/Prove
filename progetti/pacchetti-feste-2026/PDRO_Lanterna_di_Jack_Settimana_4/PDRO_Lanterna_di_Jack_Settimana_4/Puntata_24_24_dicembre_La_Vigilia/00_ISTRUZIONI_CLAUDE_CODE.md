@@ -31,4 +31,4 @@ Avvicinare i colleghi alla CISL FP Padova Rovigo e invitarli a iscriversi, con u
 ## Checklist
 - [ ] Account HeyGen confermato da Achille
 - [ ] Dicitura "storia di fantasia" nella descrizione
-- [ ] Contatti: Achille 391 127 1018 · Giovanna Vullo 389 928 5301 · fp.padova.rovigo@cisl.it
+- [ ] Contatti: Achille 391 127 1018 · Giovanna Vullo 389 928 5301 · cisl.fp@aopd.veneto.it

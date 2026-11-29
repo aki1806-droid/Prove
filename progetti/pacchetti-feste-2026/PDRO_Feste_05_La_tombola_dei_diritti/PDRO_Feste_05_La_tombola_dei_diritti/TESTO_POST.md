@@ -13,7 +13,7 @@ Da soli si arriva all'ambo. Insieme si fa tombola!
 
 📞 Achille Pagliaro 391 127 1018
 📞 Giovanna Vullo 389 928 5301
-✉️ fp.padova.rovigo@cisl.it
+✉️ cisl.fp@aopd.veneto.it
 
 Le regole sui riposi prevedono eccezioni e deroghe nei servizi sanitari: per il tuo caso chiedi una verifica.
 #TombolaDeiDiritti #CISLFP #PadovaRovigo #Riposi #Natale

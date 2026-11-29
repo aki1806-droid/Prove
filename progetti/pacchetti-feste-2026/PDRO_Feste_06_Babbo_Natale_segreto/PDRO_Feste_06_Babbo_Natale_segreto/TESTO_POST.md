@@ -9,7 +9,7 @@ Costo: zero euro. Valore: difficile da calcolare.
 
 📞 Achille Pagliaro 391 127 1018
 📞 Giovanna Vullo 389 928 5301
-✉️ fp.padova.rovigo@cisl.it
+✉️ cisl.fp@aopd.veneto.it
 
 Storia di fantasia.
 #BabboNataleSegreto #PortaUnCollega #CISLFP #PadovaRovigo #Natale

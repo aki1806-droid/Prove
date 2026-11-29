@@ -7,7 +7,7 @@ Ma da ovest arriva l'alta pressione: si chiama INFORMAZIONE. Dove passa, la nebb
 
 📞 Achille Pagliaro 391 127 1018
 📞 Giovanna Vullo 389 928 5301
-✉️ fp.padova.rovigo@cisl.it
+✉️ cisl.fp@aopd.veneto.it
 
 Parodia di fantasia.
 #MeteoInCorsia #CISLFP #PadovaRovigo #Sanità

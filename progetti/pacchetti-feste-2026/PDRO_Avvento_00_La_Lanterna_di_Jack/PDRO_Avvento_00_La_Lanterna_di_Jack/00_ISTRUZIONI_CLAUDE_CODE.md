@@ -35,4 +35,4 @@ In `allegati/finestre_storie/` ci sono 24 card 1080×1920 (dall'1 al 24 dicembre
 ## Checklist
 - [ ] Account HeyGen confermato da Achille
 - [ ] Dicitura "storia di fantasia" nella descrizione
-- [ ] Contatti: Achille 391 127 1018 · Giovanna Vullo 389 928 5301 · fp.padova.rovigo@cisl.it
+- [ ] Contatti: Achille 391 127 1018 · Giovanna Vullo 389 928 5301 · cisl.fp@aopd.veneto.it

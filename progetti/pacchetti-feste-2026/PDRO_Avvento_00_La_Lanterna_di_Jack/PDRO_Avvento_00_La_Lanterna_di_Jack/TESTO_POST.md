@@ -9,7 +9,7 @@ Dal 1° dicembre, ogni giorno una nuova puntata e una nuova finestra, fino a Nat
 
 📞 Achille Pagliaro 391 127 1018
 📞 Giovanna Vullo 389 928 5301
-✉️ fp.padova.rovigo@cisl.it
+✉️ cisl.fp@aopd.veneto.it
 
 Storia di fantasia: personaggi e situazioni sono inventati.
 #CalendarioCISLFP #Avvento #PassaLaLuce #CISLFP #PadovaRovigo #Sanità

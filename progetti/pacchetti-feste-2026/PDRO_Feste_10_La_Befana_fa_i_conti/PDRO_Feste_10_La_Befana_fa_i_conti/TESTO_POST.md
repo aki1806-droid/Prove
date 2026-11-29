@@ -10,7 +10,7 @@ L'Epifania tutte le feste si porta via. Ma non i diritti.
 
 📞 Achille Pagliaro 391 127 1018
 📞 Giovanna Vullo 389 928 5301
-✉️ fp.padova.rovigo@cisl.it
+✉️ cisl.fp@aopd.veneto.it
 
 Storia di fantasia.
 #Befana #Epifania #CISLFP #PadovaRovigo
