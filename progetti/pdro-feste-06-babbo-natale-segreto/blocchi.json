@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – il Babbo Natale segreto",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[cheerful] In reparto quest'anno si fa il Babbo Natale segreto! [short pause] [playfully] Tetto di spesa: dieci euro.",
    "testo_sottotitoli": "In reparto quest'anno si fa il Babbo Natale segreto. Tetto di spesa: dieci euro.",
@@ -33,7 +33,7 @@
   {
    "scena": 3,
    "titolo": "Il regalo di Anna",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Poi Anna apre il suo. Una scatola leggera. [short pause] [curious] Dentro c'è solo un biglietto.",
    "testo_sottotitoli": "Poi Anna apre il suo. Una scatola leggera. Dentro c'è solo un biglietto.",
@@ -104,7 +104,7 @@
   {
    "scena": 8,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Anna e la sua collega sono inventate. Ma succede spesso: qualcuno arriva da noi perché un collega gli ha detto vieni, ti accompagno. Fallo anche tu. Iscriviti a CISL FP e porta chi ha bisogno di una risposta. Ci trovi qui.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Anna e la sua collega sono inventate. Ma succede spesso: qualcuno arriva da noi perché un collega gli ha detto vieni, ti accompagno. Fallo anche tu. Iscriviti a CISL FP e porta chi ha bisogno di una risposta. Ci trovi qui.",

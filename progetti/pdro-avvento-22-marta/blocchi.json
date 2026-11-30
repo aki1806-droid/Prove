@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 22 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Ventiduesima finestra. Marta stringe la piccola luce che Jack le aveva lasciato la prima notte. È ancora accesa.",
    "testo_sottotitoli": "Ventiduesima finestra. Marta stringe la piccola luce che Jack le aveva lasciato la prima notte. È ancora accesa.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "La luce di Marta",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Allora capisce. Le luci che Jack ha acceso in questi giorni non si sono spente. Sono passate di mano, di reparto in reparto, di turno in turno.",
    "testo_sottotitoli": "Allora capisce. Le luci che Jack ha acceso in questi giorni non si sono spente. Sono passate di mano, di reparto in reparto, di turno in turno.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La catena",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Marta sale le scale e porta la sua fiamma a Luca. Luca la porta a Sara. Sara a Paolo. E il buio, piano piano, arretra.",
    "testo_sottotitoli": "Marta sale le scale e porta la sua fiamma a Luca. Luca la porta a Sara. Sara a Paolo. E il buio, piano piano, arretra.",
@@ -49,7 +49,7 @@
   {
    "scena": 4,
    "titolo": "Ognuno porta la sua",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Non serve la lanterna di Jack, pensa Marta. Basta che ognuno porti la sua. [short pause] [brightly] Domani, ventitreesima finestra.",
    "testo_sottotitoli": "Non serve la lanterna di Jack, pensa Marta. Basta che ognuno porti la sua. Domani, ventitreesima finestra.",

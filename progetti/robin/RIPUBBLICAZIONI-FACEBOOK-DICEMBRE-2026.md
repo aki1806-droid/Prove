@@ -30,3 +30,13 @@ Da notare nei testi originali (non modificati): 1197851 «Il Bugiardino» dice �
 | 14 | 1253926 | 1253927 |
 
 Tutte su YouTube 18260, TikTok 18053, Instagram 18045, Facebook 29022 + 18051, con i due commenti. Strumento: `strumenti/avvento/post_robin.py`.
+
+## La lanterna di Jack, settimana 3
+
+| finestra | puntata 7:00 | storia 7:05 |
+|---|---|---|
+| 15 | 1253932 | 1253933 |
+| 16 | 1253934 | 1253935 |
+| 17 | 1253936 | 1253937 |
+| 18 | 1253938 | 1253939 |
+| 19 | 1253940 | 1253941 |

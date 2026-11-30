@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 19 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Diciannovesima finestra. Dario è il collega del prima o poi. Prima o poi mi iscrivo. Prima o poi mi informo.",
    "testo_sottotitoli": "Diciannovesima finestra. Dario è il collega del prima o poi. Prima o poi mi iscrivo. Prima o poi mi informo.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Dario – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Stanotte Jack gli racconta di una stanza dove si trattano turni, risorse e contratti. Da una parte l'azienda. Dall'altra chi rappresenta i lavoratori. E lì i numeri pesano.",
    "testo_sottotitoli": "Stanotte Jack gli racconta di una stanza dove si trattano turni, risorse e contratti. Da una parte l'azienda. Dall'altra chi rappresenta i lavoratori. E lì i numeri pesano.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Ogni nome in più, [short pause] dice Jack, è una sedia in più al tavolo. Dario ci pensa. Poi prende il telefono e, per la prima volta, il prima o poi diventa adesso.",
    "testo_sottotitoli": "Ogni nome in più, dice Jack, è una sedia in più al tavolo. Dario ci pensa. Poi prende il telefono e, per la prima volta, il prima o poi diventa adesso.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Dario porta la luce a Mina, che ha un contratto a termine e paura di esporsi. [short pause] [brightly] Domani, ventesima finestra.",
    "testo_sottotitoli": "Dario porta la luce a Mina, che ha un contratto a termine e paura di esporsi. Domani, ventesima finestra.",

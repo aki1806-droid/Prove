@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 17 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Diciassettesima finestra. Giulia è infermiera, e da qualche anno è anche delegata in reparto.",
    "testo_sottotitoli": "Diciassettesima finestra. Giulia è infermiera, e da qualche anno è anche delegata in reparto.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Giulia – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Lo fa nelle pause, al cambio turno, rispondendo ai messaggi la sera. A volte si chiede se serva davvero.",
    "testo_sottotitoli": "Lo fa nelle pause, al cambio turno, rispondendo ai messaggi la sera. A volte si chiede se serva davvero.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack le mostra le finestre accese fino a quella sera. Ognuna, [short pause] dice, è passata anche dalle tue mani. Un volto che conosci, quando serve: è questo che fa la differenza.",
    "testo_sottotitoli": "Jack le mostra le finestre accese fino a quella sera. Ognuna, dice, è passata anche dalle tue mani. Un volto che conosci, quando serve: è questo che fa la differenza.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Giulia porta la luce a Paolo, che continua a guardare il foglio dei turni scritto a matita. [short pause] [brightly] Domani, diciottesima finestra.",
    "testo_sottotitoli": "Giulia porta la luce a Paolo, che continua a guardare il foglio dei turni scritto a matita. Domani, diciottesima finestra.",

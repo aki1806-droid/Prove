@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 20 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Ventesima finestra. Mina ha un contratto a termine. Scade a primavera.",
    "testo_sottotitoli": "Ventesima finestra. Mina ha un contratto a termine. Scade a primavera.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Mina – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Pensa che iscriversi a un sindacato, per una precaria, sia un rischio. Meglio non farsi notare, si dice. Meglio aspettare di avere un problema.",
    "testo_sottotitoli": "Pensa che iscriversi a un sindacato, per una precaria, sia un rischio. Meglio non farsi notare, si dice. Meglio aspettare di avere un problema.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack scuote la testa. Non si aspetta il problema per conoscerci, [short pause] dice. I diritti valgono anche per chi ha un contratto a termine. E chi è più fragile ha più bisogno di non restare solo.",
    "testo_sottotitoli": "Jack scuote la testa. Non si aspetta il problema per conoscerci, dice. I diritti valgono anche per chi ha un contratto a termine. E chi è più fragile ha più bisogno di non restare solo.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Mina tiene la luce stretta. Ma domani è la notte più lunga dell'anno. E qualcosa, in ospedale, sta per cambiare. [short pause] [brightly] Domani, ventunesima finestra.",
    "testo_sottotitoli": "Mina tiene la luce stretta. Ma domani è la notte più lunga dell'anno. E qualcosa, in ospedale, sta per cambiare. Domani, ventunesima finestra.",

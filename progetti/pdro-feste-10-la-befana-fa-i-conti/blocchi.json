@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – arriva la Befana",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] La notte tra il cinque e il sei gennaio, la Befana passa anche in ospedale. [short pause] [playfully] Calza per calza, reparto per reparto.",
    "testo_sottotitoli": "La notte tra il cinque e il sei gennaio, la Befana passa anche in ospedale. Calza per calza, reparto per reparto.",
@@ -103,7 +103,7 @@
   {
    "scena": 8,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Le feste finiscono, il lavoro riprende, e noi ci siamo tutto l'anno. Se nella tua calza hai trovato carbone, non buttarlo: accendiamo un fuoco insieme. Iscriviti a CISL FP. Ci trovi qui.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Le feste finiscono, il lavoro riprende, e noi ci siamo tutto l'anno. Se nella tua calza hai trovato carbone, non buttarlo: accendiamo un fuoco insieme. Iscriviti a CISL FP. Ci trovi qui.",

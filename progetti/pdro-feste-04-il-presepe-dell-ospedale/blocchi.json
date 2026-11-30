@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – il presepe",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Quest'anno, nel presepe... [short pause] [playfully] al posto dei pastori ci sono loro.",
    "testo_sottotitoli": "Quest'anno, nel presepe, al posto dei pastori ci sono loro.",
@@ -62,7 +62,7 @@
   {
    "scena": 5,
    "titolo": "La stella cometa",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] E sopra il presepe c'è la stella cometa. Non risolve i problemi da sola. [short pause] Fa una cosa più semplice: [slowly] indica la strada.",
    "testo_sottotitoli": "E sopra il presepe c'è la stella cometa. Non risolve i problemi da sola. Fa una cosa più semplice: indica la strada.",
@@ -104,7 +104,7 @@
   {
    "scena": 8,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. A Natale tanti di voi saranno in servizio, come le statuine di questo presepe. Grazie. E ricordate: non siete figure di contorno. Se hai un dubbio, un problema, una domanda, segui la stella: iscriviti a CISL FP. Ci trovi qui.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. A Natale tanti di voi saranno in servizio, come le statuine di questo presepe. Grazie. E ricordate: non siete figure di contorno. Se hai un dubbio, un problema, una domanda, segui la stella: iscriviti a CISL FP. Ci trovi qui.",

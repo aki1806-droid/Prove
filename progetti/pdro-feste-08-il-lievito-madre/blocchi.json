@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – il segreto",
-   "tipo": "CLIP + GRAFICA",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[curious] Sai qual è il segreto di un panettone vero? [short pause] Non è la farina. Non è il burro. [warmly] È il lievito madre.",
    "testo_sottotitoli": "Sai qual è il segreto di un panettone vero? Non è la farina. Non è il burro. È il lievito madre.",
@@ -90,7 +90,7 @@
   {
    "scena": 7,
    "titolo": "La morale",
-   "tipo": "CLIP",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] A Natale tutti tagliano il panettone. [short pause] Pochi pensano a chi ha custodito il lievito.",
    "testo_sottotitoli": "A Natale tutti tagliano il panettone. Pochi pensano a chi ha custodito il lievito.",
@@ -104,7 +104,7 @@
   {
    "scena": 8,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni diritto che trovi nel tuo contratto è stato custodito da qualcuno prima di te. Adesso tocca a noi. Iscriviti a CISL FP: nutriamo il lievito insieme, così il panettone cresce anche per chi verrà dopo. Ci trovi qui.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni diritto che trovi nel tuo contratto è stato custodito da qualcuno prima di te. Adesso tocca a noi. Iscriviti a CISL FP: nutriamo il lievito insieme, così il panettone cresce anche per chi verrà dopo. Ci trovi qui.",

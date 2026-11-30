@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – la tombola",
-   "tipo": "CLIP + GRAFICA",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[cheerful] A Natale si gioca a tombola! [short pause] Noi abbiamo preparato una cartella speciale: [excited] la tombola dei diritti. [playfully] Le regole sono semplici. Esce un numero... scopri un diritto.",
    "testo_sottotitoli": "A Natale si gioca a tombola. Noi abbiamo preparato una cartella speciale: la tombola dei diritti. Le regole sono semplici. Esce un numero, scopri un diritto.",
@@ -105,7 +105,7 @@
   {
    "scena": 8,
    "titolo": "Chiusura – Achille",
-   "tipo": "AVATAR",
+   "tipo": "GRAFICA",
    "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
    "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Questa tombola è un gioco, ma i numeri sono veri, e dietro ogni numero c'è un diritto. Se qualcosa nella tua cartella non torna, chiamaci. E se vuoi fare tombola davvero, iscriviti a CISL FP. Ci trovi qui.",
    "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Questa tombola è un gioco, ma i numeri sono veri, e dietro ogni numero c'è un diritto. Se qualcosa nella tua cartella non torna, chiamaci. E se vuoi fare tombola davvero, iscriviti a CISL FP. Ci trovi qui.",

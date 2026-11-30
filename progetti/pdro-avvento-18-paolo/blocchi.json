@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 18 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Diciottesima finestra. Paolo guarda il foglio dei turni. È scritto a matita. Di nuovo.",
    "testo_sottotitoli": "Diciottesima finestra. Paolo guarda il foglio dei turni. È scritto a matita. Di nuovo.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Paolo – il problema",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Lo cambiano ogni settimana, spesso all'ultimo. Lui ha smesso di fare programmi: niente cene, niente partite del figlio. Tanto, [short pause] dice, non cambia niente.",
    "testo_sottotitoli": "Lo cambiano ogni settimana, spesso all'ultimo. Lui ha smesso di fare programmi: niente cene, niente partite del figlio. Tanto, dice, non cambia niente.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La luce di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Jack prende la matita e la spezza a metà. I turni si programmano, [short pause] dice, e i cambi hanno delle regole. Non cambia niente solo se nessuno chiede che cambi.",
    "testo_sottotitoli": "Jack prende la matita e la spezza a metà. I turni si programmano, dice, e i cambi hanno delle regole. Non cambia niente solo se nessuno chiede che cambi.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La luce passa di mano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Paolo porta la luce a Dario, il collega che ripete sempre: prima o poi mi iscrivo. [short pause] [brightly] Domani, diciannovesima finestra.",
    "testo_sottotitoli": "Paolo porta la luce a Dario, il collega che ripete sempre: prima o poi mi iscrivo. Domani, diciannovesima finestra.",

@@ -3,6 +3,7 @@ trascrizione della sessione e gli id da audio/sessioni.txt (righe Â«clip Sxx idÂ
     python3 scarica_clip.py NN [NN ...]"""
 import glob, json, os, subprocess, sys
 Q = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(os.path.dirname(Q))
+SERIE = os.environ.get('SERIE', 'pdro-avvento')   # SERIE=pdro-feste per le storie delle Feste
 url = {}
 for p in glob.glob('/root/.claude/projects/-home-user/*.jsonl'):
     for l in open(p, errors='ignore'):
@@ -17,7 +18,7 @@ for p in glob.glob('/root/.claude/projects/-home-user/*.jsonl'):
                 except Exception: continue
                 if isinstance(j, dict) and j.get('video_url'): url[j['video_id']] = j['video_url']
 for n in sys.argv[1:]:
-    d = glob.glob(f'{P}/pdro-avvento-{n}-*')[0]; os.makedirs(f'{d}/clip_ai', exist_ok=True); os.makedirs(f'{d}/avatar', exist_ok=True)
+    d = glob.glob(f'{P}/{SERIE}-{n}-*')[0]; os.makedirs(f'{d}/clip_ai', exist_ok=True); os.makedirs(f'{d}/avatar', exist_ok=True)
     for l in open(f'{d}/audio/sessioni.txt'):
         p = l.split()
         if p[0] == 'clip':
