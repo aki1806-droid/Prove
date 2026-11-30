@@ -11,5 +11,6 @@ Solo AOUP · 9:16 · 61.2 s · uscita il 24 dicembre alle 18:30 (calendario: `ro
   `monta_feste.sh`.
 - **Suoni**: musica della serie, campanellino in apertura e in chiusura.
 - **Contatti**: cisl.fp@aopd.veneto.it; «Storia di fantasia» nel post.
-- **Asset HeyGen (account 1)**: 6a2adee29b824ba9bf7525809971019b – https://resource2.heygen.ai/video/6a2adee29b824ba9bf7525809971019b/original.mp4
+- **Asset HeyGen (account 1)**: 472e3126c18d42d9b5b7c0089e351aed – https://resource2.heygen.ai/video/472e3126c18d42d9b5b7c0089e351aed/original.mp4
 - **Robin**: post 1254019 il 24 dicembre alle 18:30 su YouTube 18260, TikTok 18053, Instagram reel 18045, Facebook 29022 + 18051, con i due commenti.
+- **Correzione del 30/11** (Achille): nuova clip della nebbia (b7378db95ad24bddb7158fb40430fe46), la nebbia si dirada al sole; fascia «La nebbia si dirada» tenuta ferma (feste_clip, fascia .73). Video sostituito nel post 1254019; asset precedente 6a2adee29b824ba9bf7525809971019b.
