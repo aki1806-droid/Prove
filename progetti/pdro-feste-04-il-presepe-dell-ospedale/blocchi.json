@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – il presepe",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Quest'anno, nel presepe... [short pause] [playfully] al posto dei pastori ci sono loro.",
    "testo_sottotitoli": "Quest'anno, nel presepe, al posto dei pastori ci sono loro.",
@@ -19,7 +19,7 @@
   {
    "scena": 2,
    "titolo": "Le statuine",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[amused] L'infermiera che porta i farmaci invece dei doni. L'operatore con il carrello. Il tecnico che fa le lastre vicino alla capanna. [chuckles] E l'addetta alle pulizie, che spazza la strada prima che passino i Re Magi.",
    "testo_sottotitoli": "L'infermiera che porta i farmaci invece dei doni. L'operatore con il carrello. Il tecnico che fa le lastre vicino alla capanna. E l'addetta alle pulizie, che spazza la strada prima che passino i Re Magi.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "Tutte lavorano",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[matter-of-fact] Tutte le statuine lavorano. La notte di Natale, il giorno di Natale... [short pause] e anche a Santo Stefano.",
    "testo_sottotitoli": "Tutte le statuine lavorano. La notte di Natale, il giorno di Natale, e anche a Santo Stefano.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "I pensieri delle statuine",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Però ogni statuina ha un pensiero. [short pause] Il turno cambiato all'ultimo. Il riposo saltato. [slowly] Il contratto che nessuno le ha mai spiegato.",
    "testo_sottotitoli": "Però ogni statuina ha un pensiero. Il turno cambiato all'ultimo. Il riposo saltato. Il contratto che nessuno le ha mai spiegato.",
@@ -62,7 +62,7 @@
   {
    "scena": 5,
    "titolo": "La stella cometa",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] E sopra il presepe c'è la stella cometa. Non risolve i problemi da sola. [short pause] Fa una cosa più semplice: [slowly] indica la strada.",
    "testo_sottotitoli": "E sopra il presepe c'è la stella cometa. Non risolve i problemi da sola. Fa una cosa più semplice: indica la strada.",
@@ -76,7 +76,7 @@
   {
    "scena": 6,
    "titolo": "Cosa vogliamo essere",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[sincere] Ecco cosa vogliamo essere. Non i Re Magi, che arrivano una volta all'anno con i regali. [warmly] La stella, che c'è OGNI notte e ti indica dove trovare risposte.",
    "testo_sottotitoli": "Ecco cosa vogliamo essere. Non i Re Magi, che arrivano una volta all'anno con i regali. La stella, che c'è ogni notte e ti indica dove trovare risposte.",
@@ -90,7 +90,7 @@
   {
    "scena": 7,
    "titolo": "La stella c'è",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Se nel presepe del tuo reparto qualcuno si sente una statuina dimenticata, [short pause] diglielo: [warmly] la stella c'è.",
    "testo_sottotitoli": "Se nel presepe del tuo reparto qualcuno si sente una statuina dimenticata, diglielo: la stella c'è.",
