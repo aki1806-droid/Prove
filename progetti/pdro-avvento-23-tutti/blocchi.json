@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 23 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] Ventitreesima finestra. È l'antivigilia, e in ospedale succede una cosa mai vista.",
    "testo_sottotitoli": "Ventitreesima finestra. È l'antivigilia, e in ospedale succede una cosa mai vista.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Tutti passano la luce",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Ivo porta la luce in radiologia. Chiara in spogliatoio. Gianni in magazzino. Nadia in sala parto. Rita al centralino. Franco al pronto soccorso. Bruno in laboratorio. Giulia in ogni stanza del suo reparto.",
    "testo_sottotitoli": "Ivo porta la luce in radiologia. Chiara in spogliatoio. Gianni in magazzino. Nadia in sala parto. Rita al centralino. Franco al pronto soccorso. Bruno in laboratorio. Giulia in ogni stanza del suo reparto.",
@@ -35,7 +35,7 @@
   {
    "scena": 3,
    "titolo": "Le finestre buie si contano sulle dita",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Ognuno ne accende una per un collega che ancora non conosceva la storia. E quel collega ne accende un'altra. Le finestre buie, ormai, si contano sulle dita.",
    "testo_sottotitoli": "Ognuno ne accende una per un collega che ancora non conosceva la storia. E quel collega ne accende un'altra. Le finestre buie, ormai, si contano sulle dita.",
@@ -49,7 +49,7 @@
   {
    "scena": 4,
    "titolo": "Manca una persona",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Domani è la vigilia. E all'appello manca una sola persona: tu. [short pause] [brightly] Domani, ventiquattresima finestra.",
    "testo_sottotitoli": "Domani è la vigilia. E all'appello manca una sola persona: tu. Domani, ventiquattresima finestra.",

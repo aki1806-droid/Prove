@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 24 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Ventiquattresima finestra. La vigilia di Natale.",
    "testo_sottotitoli": "Ventiquattresima finestra. La vigilia di Natale.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Tutto acceso",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[happy] L'ospedale è acceso tutto. Nessuna finestra al buio. Nel cortile, chi smonta dal turno e chi lo inizia si scambiano gli auguri, con una piccola luce in mano.",
    "testo_sottotitoli": "L'ospedale è acceso tutto. Nessuna finestra al buio. Nel cortile, chi smonta dal turno e chi lo inizia si scambiano gli auguri, con una piccola luce in mano.",
@@ -35,7 +35,7 @@
   {
    "scena": 3,
    "titolo": "Il biglietto",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Marta finalmente apre il biglietto trovato in portineria. Sono poche parole, scritte con una calligrafia antica.",
    "testo_sottotitoli": "Marta finalmente apre il biglietto trovato in portineria. Sono poche parole, scritte con una calligrafia antica.",
@@ -49,7 +49,7 @@
   {
    "scena": 4,
    "titolo": "Domani",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Che cosa c'è scritto, lo scopriremo domani. Il giorno di Natale.",
    "testo_sottotitoli": "Che cosa c'è scritto, lo scopriremo domani. Il giorno di Natale.",
