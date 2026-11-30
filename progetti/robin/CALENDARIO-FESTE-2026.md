@@ -6,7 +6,7 @@ Heygen 2 maglione crema. La Tombola (05) approvata così com'è da Achille il 30
 | data | storia |
 |---|---|
 | 18/12 | 01 Caro Babbo Natale | post 1253998 |
-| 19/12 | 02 Canto di Natale in corsia |
+| 19/12 | 02 Canto di Natale in corsia | post 1254005 |
 | 20/12 | 03 La renna di riserva |
 | 21/12 | 04 Il presepe dell'ospedale |
 | 22/12 | 05 La tombola dei diritti |
