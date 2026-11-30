@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 21 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[slowly] Ventunesima finestra. È il solstizio d'inverno, la notte più lunga dell'anno.",
    "testo_sottotitoli": "Ventunesima finestra. È il solstizio d'inverno, la notte più lunga dell'anno.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "L'attesa",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[cautiously] Alle undici di sera tutti aspettano la luce in fondo al corridoio. A mezzanotte, ancora niente. All'una, Marta scende in portineria.",
    "testo_sottotitoli": "Alle undici di sera tutti aspettano la luce in fondo al corridoio. A mezzanotte, ancora niente. All'una, Marta scende in portineria.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La portineria vuota",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[whispers] La sedia di Jack è vuota. La lanterna è sul bancone. Spenta. Accanto c'è un biglietto piegato in due, che nessuno ha il coraggio di aprire.",
    "testo_sottotitoli": "La sedia di Jack è vuota. La lanterna è sul bancone. Spenta. Accanto c'è un biglietto piegato in due, che nessuno ha il coraggio di aprire.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "Il buio",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[slowly] Per la prima volta, nei corridoi, c'è solo buio. E qualcuno comincia ad avere paura. [short pause] [brightly] Domani, ventiduesima finestra.",
    "testo_sottotitoli": "Per la prima volta, nei corridoi, c'è solo buio. E qualcuno comincia ad avere paura. Domani, ventiduesima finestra.",
