@@ -10,7 +10,7 @@ Heygen 2 maglione crema. La Tombola (05) approvata così com'è da Achille il 30
 | 20/12 | 03 La renna di riserva | post 1254007 |
 | 21/12 | 04 Il presepe dell'ospedale | post 1254009 |
 | 22/12 | 05 La tombola dei diritti | post 1254010 |
-| 23/12 | 06 Babbo Natale segreto |
+| 23/12 | 06 Babbo Natale segreto | post 1254013 |
 | 24/12 | 07 Meteo in corsia |
 | 25/12 | 08 Il lievito madre |
 | 26/12 | 09 Buoni propositi |
