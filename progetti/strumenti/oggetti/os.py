@@ -229,7 +229,9 @@ def monta():
     # catena con dissolvenze
     ins = sum([['-i', p] for p, _ in pezzi], []); fil, acc, off = [], '0:v', 0.0
     for i in range(1, len(pezzi)):
-        off += pezzi[i - 1][1]; fil.append(f'[{acc}][{i}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]'); acc = f'x{i}'
+        # stacco_finale nella cartella: niente dissolvenza verso la scena di chiusura (le scritte non si sovrappongono alla scheda)
+        dx = 0.04 if i == len(pezzi) - 1 and os.path.exists(f'{D}/stacco_finale') else XF
+        off += pezzi[i - 1][1]; fil.append(f'[{acc}][{i}:v]xfade=transition=fade:duration={dx}:offset={off:.3f}[x{i}]'); acc = f'x{i}'
     tot = sum(x for _, x in pezzi); ult = tempi[-1]
     # un progetto può portare la sua scheda logo (logo_card.png nella cartella, 1080x1920 con alfa)
     LOGO_CARD = f'{D}/logo_card.png' if os.path.exists(f'{D}/logo_card.png') else f'{QUI}/logo_card.png'
