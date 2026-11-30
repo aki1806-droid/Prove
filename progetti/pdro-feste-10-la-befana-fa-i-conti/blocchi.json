@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – arriva la Befana",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[storytelling] La notte tra il cinque e il sei gennaio, la Befana passa anche in ospedale. [short pause] [playfully] Calza per calza, reparto per reparto.",
    "testo_sottotitoli": "La notte tra il cinque e il sei gennaio, la Befana passa anche in ospedale. Calza per calza, reparto per reparto.",
@@ -19,7 +19,7 @@
   {
    "scena": 2,
    "titolo": "Le calze dolci",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Nella calza di chi ha lavorato a Natale, a Santo Stefano e a Capodanno: [happy] dolci. Tanti dolci.",
    "testo_sottotitoli": "Nella calza di chi ha lavorato a Natale, a Santo Stefano e a Capodanno: dolci. Tanti dolci.",
@@ -33,7 +33,7 @@
   {
    "scena": 3,
    "titolo": "La calza col carbone",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[mischievously] Nella calza di chi dice tanto non cambia niente... [short pause] [deadpan] carbone.",
    "testo_sottotitoli": "Nella calza di chi dice tanto non cambia niente: carbone.",
@@ -47,7 +47,7 @@
   {
    "scena": 4,
    "titolo": "Una scintilla",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[wise] Ma la Befana è saggia. Sa che il carbone non è una punizione: [short pause] è combustibile. [warmly] Basta una scintilla, e anche il carbone accende un fuoco.",
    "testo_sottotitoli": "Ma la Befana è saggia. Sa che il carbone non è una punizione: è combustibile. Basta una scintilla, e anche il carbone accende un fuoco.",
@@ -61,7 +61,7 @@
   {
    "scena": 5,
    "titolo": "Farsi sentire insieme",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[sincere] La scintilla è semplice. [short pause] Smettere di lamentarsi da soli, [brightly] e cominciare a farsi sentire INSIEME.",
    "testo_sottotitoli": "La scintilla è semplice. Smettere di lamentarsi da soli, e cominciare a farsi sentire insieme.",
@@ -75,7 +75,7 @@
   {
    "scena": 6,
    "titolo": "Ma non i diritti",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[thoughtful] Si dice che l'Epifania tutte le feste si porti via. [short pause] [firmly] Ma non i diritti. [warmly] Quelli restano, se qualcuno li custodisce tutto l'anno.",
    "testo_sottotitoli": "Si dice che l'Epifania tutte le feste si porti via. Ma non i diritti. Quelli restano, se qualcuno li custodisce tutto l'anno.",
@@ -89,7 +89,7 @@
   {
    "scena": 7,
    "titolo": "Il biglietto nella calza",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] E in fondo a ogni calza, quest'anno, la Befana ha lasciato un biglietto. [short pause] [playfully] Con il nostro numero.",
    "testo_sottotitoli": "E in fondo a ogni calza, quest'anno, la Befana ha lasciato un biglietto. Con il nostro numero.",
