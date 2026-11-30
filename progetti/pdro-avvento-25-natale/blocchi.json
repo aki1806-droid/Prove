@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "La finestra 25 si apre",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Natale. Il biglietto di Jack.",
    "testo_sottotitoli": "Natale. Il biglietto di Jack.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Il biglietto di Jack",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[happy] Non ero io il fuoco. Ero solo il primo a passarlo. Adesso la lanterna è vostra. Tenetela accesa anche quando le feste saranno finite.",
    "testo_sottotitoli": "Non ero io il fuoco. Ero solo il primo a passarlo. Adesso la lanterna è vostra. Tenetela accesa anche quando le feste saranno finite.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "La parola incisa",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Nessuno ha più visto Jack. Ma sotto la lanterna, in portineria, qualcuno ha notato una parola incisa nel legno, consumata dalle mani di chi l'aveva portata prima di lui: insieme.",
    "testo_sottotitoli": "Nessuno ha più visto Jack. Ma sotto la lanterna, in portineria, qualcuno ha notato una parola incisa nel legno, consumata dalle mani di chi l'aveva portata prima di lui: insieme.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "La morale",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Perché una luce da sola si spegne. Passata di mano, illumina un ospedale intero. E non solo a Natale.",
    "testo_sottotitoli": "Perché una luce da sola si spegne. Passata di mano, illumina un ospedale intero. E non solo a Natale.",

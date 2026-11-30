@@ -1,0 +1,17 @@
+# Storie delle Feste 2026: calendario (Achille, 30/11)
+
+Una al giorno dal 18 dicembre, in ordine; solo AOUP; narratore Luca Ward (ElevenLabs diretto), chiusura Achille con avatar
+Heygen 2 maglione crema. La Tombola (05) approvata così com'è da Achille il 30/11.
+
+| data | storia |
+|---|---|
+| 18/12 | 01 Caro Babbo Natale |
+| 19/12 | 02 Canto di Natale in corsia |
+| 20/12 | 03 La renna di riserva |
+| 21/12 | 04 Il presepe dell'ospedale |
+| 22/12 | 05 La tombola dei diritti |
+| 23/12 | 06 Babbo Natale segreto |
+| 24/12 | 07 Meteo in corsia |
+| 25/12 | 08 Il lievito madre |
+| 26/12 | 09 Buoni propositi |
+| 27/12 | 10 La Befana fa i conti |
