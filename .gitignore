@@ -26,3 +26,7 @@ progetti/strumenti/venti/node_modules
 *.wav
 *.mov
 *.m4a
+
+# copie dei suoni comuni nelle puntate (gli originali stanno in strumenti/avvento/suoni)
+progetti/pdro-avvento-*/suoni/*.mp3
+progetti/pdro-feste-*/suoni/*.mp3
