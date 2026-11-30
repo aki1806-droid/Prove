@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – la lettera",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Caro Babbo Natale, sono Giulia, infermiera. [proudly] Quest'anno sono stata brava. Tanti turni, poche lamentele. [short pause] [chuckles] Beh... quasi.",
    "testo_sottotitoli": "Caro Babbo Natale, sono Giulia, infermiera. Quest'anno sono stata brava. Tanti turni, poche lamentele. Beh, quasi.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "La lista dei desideri",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[dreamy] Per Natale vorrei tre cose. [short pause] Un turno pubblicato IN TEMPO. Un riposo che resti un riposo. [chuckles] E un cedolino che si capisca... senza il traduttore.",
    "testo_sottotitoli": "Per Natale vorrei tre cose. Un turno pubblicato in tempo. Un riposo che resti un riposo. E un cedolino che si capisca senza il traduttore.",
@@ -35,7 +35,7 @@
   {
    "scena": 3,
    "titolo": "Il desiderio più difficile",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Ah, e un'ultima cosa. [short pause] Vorrei qualcuno che mi risponda, quando chiedo se una cosa mi spetta. [sighs] Lo so... questa è la più difficile.",
    "testo_sottotitoli": "Ah, e un'ultima cosa. Vorrei qualcuno che mi risponda quando chiedo se una cosa mi spetta. Lo so, questa è la più difficile.",
@@ -49,7 +49,7 @@
   {
    "scena": 4,
    "titolo": "Arriva la risposta",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[curious] Pochi giorni dopo arriva una busta rossa, con il timbro del Polo Nord. [warmly] Cara Giulia, ho letto la tua lista. [short pause] [whispers] Ti devo confessare una cosa.",
    "testo_sottotitoli": "Pochi giorni dopo arriva una busta rossa, con il timbro del Polo Nord. Cara Giulia, ho letto la tua lista. Ti devo confessare una cosa.",
@@ -64,7 +64,7 @@
   {
    "scena": 5,
    "titolo": "La confessione di Babbo Natale",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[gently] Alcune di queste cose non stanno nella mia slitta. [short pause] Non si regalano: [dramatically] si CONTRATTANO. [warmly] E per contrattarle non basta un elfo. Servono tante persone, insieme.",
    "testo_sottotitoli": "Alcune di queste cose non stanno nella mia slitta. Non si regalano: si contrattano. E per contrattarle non basta un elfo. Servono tante persone, insieme.",
@@ -79,7 +79,7 @@
   {
    "scena": 6,
    "titolo": "L'indirizzo",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[brightly] Però ti lascio un indirizzo. Lì leggono i cedolini, conoscono il contratto e rispondono alle domande. [chuckles] Sono un po' meno barbuti di me... [warmly] ma lavorano tutto l'anno.",
    "testo_sottotitoli": "Però ti lascio un indirizzo. Lì leggono i cedolini, conoscono il contratto e rispondono alle domande. Sono un po' meno barbuti di me, ma lavorano tutto l'anno.",
@@ -94,7 +94,7 @@
   {
    "scena": 7,
    "titolo": "Firma e post scriptum",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Un abbraccio, Babbo Natale. [short pause] [playfully] Post scriptum: porta anche una collega. [happy] Funziona meglio in due.",
    "testo_sottotitoli": "Un abbraccio, Babbo Natale. Post scriptum: porta anche una collega. Funziona meglio in due.",
