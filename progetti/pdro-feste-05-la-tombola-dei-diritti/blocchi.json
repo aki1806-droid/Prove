@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – la tombola",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[cheerful] A Natale si gioca a tombola! [short pause] Noi abbiamo preparato una cartella speciale: [excited] la tombola dei diritti. [playfully] Le regole sono semplici. Esce un numero... scopri un diritto.",
    "testo_sottotitoli": "A Natale si gioca a tombola. Noi abbiamo preparato una cartella speciale: la tombola dei diritti. Le regole sono semplici. Esce un numero, scopri un diritto.",
@@ -20,7 +20,7 @@
   {
    "scena": 2,
    "titolo": "Esce l'uno",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[announcer] Primo numero: l'uno! [warmly] Il primo passo. Prima di ogni diritto c'è il diritto di sapere. Informarsi non è mai tempo perso.",
    "testo_sottotitoli": "Primo numero: l'uno. Il primo passo. Prima di ogni diritto c'è il diritto di sapere. Informarsi non è mai tempo perso.",
@@ -34,7 +34,7 @@
   {
    "scena": 3,
    "titolo": "Esce l'undici",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[announcer] Esce l'undici! [matter-of-fact] Le ore di riposo consecutive che, di regola, ti spettano tra un turno e l'altro. [firmly] Undici. Non dieci, non nove.",
    "testo_sottotitoli": "Esce l'undici. Le ore di riposo consecutive che, di regola, ti spettano tra un turno e l'altro. Undici. Non dieci, non nove.",
@@ -48,7 +48,7 @@
   {
    "scena": 4,
    "titolo": "Esce il ventiquattro",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[announcer] Esce il ventiquattro! Le ore di riposo consecutive che, di regola, ti spettano ogni settimana, in aggiunta alle undici. [curious] Ci sono eccezioni? [short pause] Sì, ma anche le eccezioni hanno delle regole.",
    "testo_sottotitoli": "Esce il ventiquattro. Le ore di riposo consecutive che, di regola, ti spettano ogni settimana, in aggiunta alle undici. Ci sono eccezioni? Sì, ma anche le eccezioni hanno delle regole.",
@@ -62,7 +62,7 @@
   {
    "scena": 5,
    "titolo": "Esce il trentasei",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[announcer] Esce il trentasei! Le ore della settimana lavorativa ordinaria nella sanità pubblica. [firmly] Quelle in più non sono un favore: si contano, e si pagano o si recuperano.",
    "testo_sottotitoli": "Esce il trentasei. Le ore della settimana lavorativa ordinaria nella sanità pubblica. Quelle in più non sono un favore: si contano, e si pagano o si recuperano.",
@@ -76,7 +76,7 @@
   {
    "scena": 6,
    "titolo": "Esce il novanta",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[mysteriously] E poi esce il novanta. [short pause] Nella smorfia, il novanta è la paura. [softly] La paura di chiedere, di disturbare, di sembrare quello che si lamenta. [warmly] Ecco: noi siamo qui per togliertela.",
    "testo_sottotitoli": "E poi esce il novanta. Nella smorfia, il novanta è la paura. La paura di chiedere, di disturbare, di sembrare quello che si lamenta. Ecco: noi siamo qui per togliertela.",
@@ -91,7 +91,7 @@
   {
    "scena": 7,
    "titolo": "Tombola!",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[curious] E la tombola? Si fa quando la cartella è piena. [chuckles] Da soli si arriva all'ambo, forse al terno. [excited] Insieme... si fa TOMBOLA!",
    "testo_sottotitoli": "E la tombola? Si fa quando la cartella è piena. Da soli si arriva all'ambo, forse al terno. Insieme si fa tombola.",
