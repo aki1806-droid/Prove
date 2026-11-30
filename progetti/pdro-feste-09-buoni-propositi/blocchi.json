@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – mezzanotte meno uno",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Capodanno, mezzanotte meno un minuto. [short pause] In corsia, Davide scrive la sua lista di buoni propositi.",
    "testo_sottotitoli": "Capodanno, mezzanotte meno un minuto. In corsia, Davide scrive la sua lista di buoni propositi.",
@@ -19,7 +19,7 @@
   {
    "scena": 2,
    "titolo": "Uno: la palestra",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[playfully] Uno: andare in palestra. [short pause] [chuckles] Sappiamo già come finirà.",
    "testo_sottotitoli": "Uno: andare in palestra. Sappiamo già come finirà.",
@@ -33,7 +33,7 @@
   {
    "scena": 3,
    "titolo": "Due: dormire",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[amused] Due: dormire di più. [short pause] Compatibilmente con i turni. [sarcastic] Cancellato.",
    "testo_sottotitoli": "Due: dormire di più. Compatibilmente con i turni. Cancellato.",
@@ -47,7 +47,7 @@
   {
    "scena": 4,
    "titolo": "Tre: il contratto",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[matter-of-fact] Tre: leggere finalmente il contratto. Tutto. Da solo. [sighs] Cancellato anche questo.",
    "testo_sottotitoli": "Tre: leggere finalmente il contratto. Tutto. Da solo. Cancellato anche questo.",
@@ -61,7 +61,7 @@
   {
    "scena": 5,
    "titolo": "Il proposito giusto",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Poi Davide scrive un proposito diverso. [short pause] Uno che rende possibili tutti gli altri: [warmly] non affrontare più le cose da solo.",
    "testo_sottotitoli": "Poi Davide scrive un proposito diverso. Uno che rende possibili tutti gli altri: non affrontare più le cose da solo.",
@@ -76,7 +76,7 @@
   {
    "scena": 6,
    "titolo": "Uno e due gennaio",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[thoughtful] Il primo gennaio tutti fanno promesse. [short pause] Il due gennaio si vede chi le mantiene.",
    "testo_sottotitoli": "Il primo gennaio tutti fanno promesse. Il due gennaio si vede chi le mantiene.",
@@ -90,7 +90,7 @@
   {
    "scena": 7,
    "titolo": "Si mantiene in pochi minuti",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[brightly] Questo proposito si mantiene in pochi minuti: iscriversi alla CISL FP. [warmly] E il contratto, poi, lo leggiamo insieme.",
    "testo_sottotitoli": "Questo proposito si mantiene in pochi minuti: iscriversi alla CISL FP. E il contratto, poi, lo leggiamo insieme.",
