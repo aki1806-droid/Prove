@@ -5,7 +5,7 @@
   {
    "scena": 1,
    "titolo": "Hook – il Babbo Natale segreto",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[cheerful] In reparto quest'anno si fa il Babbo Natale segreto! [short pause] [playfully] Tetto di spesa: dieci euro.",
    "testo_sottotitoli": "In reparto quest'anno si fa il Babbo Natale segreto. Tetto di spesa: dieci euro.",
@@ -19,7 +19,7 @@
   {
    "scena": 2,
    "titolo": "I soliti regali",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[amused] Arrivano i soliti regali. Una tazza. Le calze con le renne. [chuckles] Il TERZO gel igienizzante dell'anno.",
    "testo_sottotitoli": "Arrivano i soliti regali. Una tazza. Le calze con le renne. Il terzo gel igienizzante dell'anno.",
@@ -33,7 +33,7 @@
   {
    "scena": 3,
    "titolo": "Il regalo di Anna",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[softly] Poi Anna apre il suo. Una scatola leggera. [short pause] [curious] Dentro c'è solo un biglietto.",
    "testo_sottotitoli": "Poi Anna apre il suo. Una scatola leggera. Dentro c'è solo un biglietto.",
@@ -47,7 +47,7 @@
   {
    "scena": 4,
    "titolo": "Il biglietto",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[warmly] Ho visto che ti preoccupi per il tuo contratto a termine. Ci sono passata anch'io. [short pause] A gennaio vieni con me alla CISL FP: a me hanno spiegato i miei diritti, uno per uno. [smiling] Il caffè lo offro io.",
    "testo_sottotitoli": "Ho visto che ti preoccupi per il tuo contratto a termine. Ci sono passata anch'io. A gennaio vieni con me alla CISL FP: a me hanno spiegato i miei diritti, uno per uno. Il caffè lo offro io.",
@@ -62,7 +62,7 @@
   {
    "scena": 5,
    "titolo": "Lo scontrino",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[playfully] Costo del regalo: zero euro. [short pause] [warmly] Valore: difficile da calcolare.",
    "testo_sottotitoli": "Costo del regalo: zero euro. Valore: difficile da calcolare.",
@@ -76,7 +76,7 @@
   {
    "scena": 6,
    "titolo": "La morale",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[sincere] Il regalo più utile che puoi fare a un collega non si compra. [short pause] È dirgli: non sei solo, [warmly] e so dove trovare risposte.",
    "testo_sottotitoli": "Il regalo più utile che puoi fare a un collega non si compra. È dirgli: non sei solo, e so dove trovare risposte.",
@@ -90,7 +90,7 @@
   {
    "scena": 7,
    "titolo": "L'invito",
-   "tipo": "GRAFICA",
+   "tipo": "CLIP",
    "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
    "testo_voce": "[brightly] Quest'anno fai un Babbo Natale segreto diverso. [excited] Porta un collega con te.",
    "testo_sottotitoli": "Quest'anno fai un Babbo Natale segreto diverso. Porta un collega con te.",
