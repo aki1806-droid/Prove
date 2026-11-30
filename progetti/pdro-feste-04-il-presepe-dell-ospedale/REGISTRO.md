@@ -11,5 +11,6 @@ Solo AOUP · 9:16 · 70.0 s · uscita il 21 dicembre alle 18:30 (calendario: `ro
   `monta_feste.sh`.
 - **Suoni**: musica della serie, campanellino in apertura e in chiusura.
 - **Contatti**: cisl.fp@aopd.veneto.it; «Storia di fantasia» nel post.
-- **Asset HeyGen (account 1)**: 749ab17377204f1fb9e658bafb963e4c – https://resource2.heygen.ai/video/749ab17377204f1fb9e658bafb963e4c/original.mp4
+- **Asset HeyGen (account 1)**: f83d0b515d2b441b83432fb7acdd668d – https://resource2.heygen.ai/video/f83d0b515d2b441b83432fb7acdd668d/original.mp4
 - **Robin**: post 1254009 il 21 dicembre alle 18:30 su YouTube 18260, TikTok 18053, Instagram reel 18045, Facebook 29022 + 18051, con i due commenti.
+- **Correzione del 30/11** (Achille): stacco netto verso la scheda di chiusura (file `stacco_finale`), la scritta della scena 7 non si sovrappone più alla scheda. Video sostituito nel post 1254009; asset precedente 749ab17377204f1fb9e658bafb963e4c.

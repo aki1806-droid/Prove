@@ -10,7 +10,7 @@ D = os.path.abspath(sys.argv[1]); XF = 0.35
 T = json.load(open(f'{D}/audio/tempi.json')); B = json.load(open(f'{D}/blocchi.json'))
 # dove comincia il testo da tenere fermo (frazione dell'altezza); «su» = testo in alto: si tiene ferma la parte sopra
 FASCIA = {'01/S01A': .60, '01/S04A': .66, '02/S02A': .62, '03/S01A': .76, '03/S03A': .64, '03/S05A': .68, '04/S01A': .78,
-          '04/S05A': .58, '05/S01A': .74, '06/S01A': .60, '06/S03A': .66, '07/S05B': .85, '08/S01A': .76, '08/S07A': .50,
+          '04/S05A': .58, '05/S01A': .74, '06/S01A': .60, '06/S03A': .66, '07/S05B': .73, '08/S01A': .76, '08/S07A': .50,
           '09/S01A': .66, '10/S01A': .72, '10/S07A': ('su', .36)}
 NN = os.path.basename(D).split('-')[2]
 os.makedirs(f'{D}/clip2', exist_ok=True); os.makedirs(f'{D}/overlay_clip', exist_ok=True); os.makedirs(f'{D}/_fermi', exist_ok=True)
