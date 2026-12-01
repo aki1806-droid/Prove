@@ -1,0 +1,124 @@
+[
+ {
+  "file": "p00",
+  "layout": "cover",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Tasse al 15% · salario accessorio",
+  "title": "Pronto<br>Soccorso:<br><em>il semaforo</em><br>torna verde",
+  "sem": true
+ },
+ {
+  "file": "p01",
+  "layout": "semaforo",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Ricordi il semaforo?",
+  "title": "Tasse al <em>15%</em><br>sul salario<br>accessorio",
+  "da": "g",
+  "a": "v",
+  "t": 1.8
+ },
+ {
+  "file": "p03",
+  "layout": "soglia",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Il problema",
+  "title": "Il reddito presunto<br><b>supera i 50.000 €</b>",
+  "base": 62,
+  "tot": 86,
+  "soglia": 72,
+  "etichetta": "50.000 €",
+  "leg": [
+   "Stipendio",
+   "Indennità di Pronto Soccorso"
+  ]
+ },
+ {
+  "file": "p04",
+  "layout": "statement",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Interpretazione restrittiva",
+  "title": "Tassazione<br><b>penalizzata</b>",
+  "sub": "Una lettura restrittiva della norma ha pesato <strong>sullo stipendio</strong> di chi ha preso l'indennità."
+ },
+ {
+  "file": "p06",
+  "layout": "statement",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Le nostre verifiche",
+  "title": "Possiamo<br><em>dirlo</em>",
+  "wm": "✓"
+ },
+ {
+  "file": "p07",
+  "layout": "split",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Perché stare tranquilli",
+  "title": "Due <em>garanzie</em>",
+  "cards": [
+   {
+    "tone": "on",
+    "ic": "①",
+    "k": "Conguaglio fiscale",
+    "d": "Rimette a posto la tassazione dello stipendio"
+   },
+   {
+    "ic": "②",
+    "k": "Interpello",
+    "d": "Pronuncia dell'Agenzia delle Entrate quasi certa"
+   }
+  ]
+ },
+ {
+  "file": "p08",
+  "layout": "semaforo",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Pronto Soccorso",
+  "title": "Il beneficio<br><em>resta</em>",
+  "sub": "<strong>Nessuna rinuncia</strong> da presentare.",
+  "da": "g",
+  "a": "v",
+  "t": 1.2
+ },
+ {
+  "file": "p09",
+  "layout": "semaforo",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Attenzione",
+  "title": "Solo con reddito<br>da <em>lavoro<br>dipendente</em>",
+  "size": "s",
+  "da": "g"
+ },
+ {
+  "file": "p10",
+  "layout": "formula",
+  "chip": "Il semaforo · parte 2",
+  "kicker": "Se hai altri redditi",
+  "title": "Fai la <em>somma</em>",
+  "parti": [
+   "Stipendio",
+   "+",
+   "Altri redditi",
+   "=",
+   "Il tuo totale"
+  ],
+  "sub": "Sopra i <strong>50.000 €</strong> il semaforo resta giallo: valuta il tuo caso."
+ },
+ {
+  "file": "p12",
+  "layout": "closing",
+  "chip": false,
+  "slogan": "Meno attese · Più diritti",
+  "contatti": [
+   [
+    "Achille",
+    "391 127 1018"
+   ],
+   [
+    "Giovanna Vullo",
+    "389 928 5301"
+   ]
+  ],
+  "mail": "cisl.fp@aopd.veneto.it",
+  "cta": "Indennità di Pronto Soccorso? Guardiamo insieme il tuo cedolino"
+ }
+]

@@ -193,6 +193,35 @@ ol li em{font-style:normal;color:${YL}}
 .mail{margin-top:${V ? 34 : 28}px;font:800 ${V ? 40 : 36}px/1.2 'Inter';color:${YL}}
 .closing .cta{margin-top:30px;font:600 ${V ? 38 : 34}px/1.4 'Inter';color:${MIST}}
 
+
+/* semaforo */
+.semrow{display:flex;align-items:center;gap:${V ? 50 : 110}px;flex-direction:${V ? 'column-reverse' : 'row'};${V ? 'align-items:flex-start' : ''}}
+.semrow .txt{flex:1}
+.sem{flex:none;width:${V ? 230 : 250}px;padding:30px 0;border-radius:60px;background:#0c1a12;border:6px solid #1f3a29;
+  display:flex;flex-direction:column;align-items:center;gap:26px;box-shadow:0 40px 80px rgba(0,0,0,.5);${V ? 'width:230px;gap:24px;padding:28px 0;border-radius:56px;align-self:center;' : ''}}
+.lux{width:${V ? 165 : 170}px;height:${V ? 165 : 170}px;border-radius:50%;background:#2a3a30;position:relative}
+.lux i{position:absolute;inset:0;border-radius:50%;opacity:0}
+.lux.r i{background:radial-gradient(circle at 40% 35%,#ff8a9b,${RD} 60%);box-shadow:0 0 70px ${RD}}
+.lux.g i{background:radial-gradient(circle at 40% 35%,#fff3a0,${YL} 60%);box-shadow:0 0 70px ${YL}}
+.lux.v i{background:radial-gradient(circle at 40% 35%,#b9ffcb,#19c25b 60%);box-shadow:0 0 80px #19c25b}
+@keyframes accendi{from{opacity:0}to{opacity:1}}
+@keyframes spegni{from{opacity:1}to{opacity:0}}
+/* soglia */
+.soglia{position:relative;margin-top:${V ? 70 : 50}px;height:${V ? 120 : 110}px;border-radius:60px;background:rgba(255,255,255,.1);overflow:visible}
+.soglia .riemp{position:absolute;left:0;top:0;bottom:0;border-radius:60px;transform-origin:left center}
+.soglia .a{background:${YL}} .soglia .b{background:${RD}}
+.soglia .linea{position:absolute;top:-46px;bottom:-46px;width:8px;background:${WH};border-radius:4px}
+.soglia .linea b{position:absolute;top:-58px;left:50%;transform:translateX(-50%);white-space:nowrap;font:900 ${V ? 44 : 40}px/1 'Archivo';font-stretch:75%;color:${WH}}
+.leg{display:flex;gap:40px;margin-top:${V ? 90 : 76}px;flex-wrap:wrap;font:700 ${V ? 34 : 30}px/1.2 'Inter'}
+.leg span{display:flex;align-items:center;gap:14px}
+.leg i{width:34px;height:34px;border-radius:10px;display:inline-block}
+/* formula */
+.formula{display:flex;align-items:center;gap:${V ? 22 : 34}px;flex-wrap:wrap;margin-top:${V ? 60 : 50}px;${V ? 'flex-direction:column;align-items:stretch' : ''}}
+.formula .t{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:26px;padding:${V ? '28px 36px' : '30px 38px'};
+  font:800 ${V ? 46 : 42}px/1.15 'Inter';text-align:center}
+.formula .t.tot{background:${YL};color:${DK};border-color:${YL}}
+.formula .op{font:900 ${V ? 70 : 80}px/1 'Archivo';color:${LIME};text-align:center}
+
 /* --- animazioni: tutte ferme, le fa avanzare il capture --- */
 @keyframes sali{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes velo{from{opacity:0}to{opacity:1}}
@@ -230,11 +259,11 @@ const L = {
     ${kick(c.kicker, .1)}
     <div class="covrow">
       <div class="cover"><h1 style="${st('sali', .8, .2)}">${c.title}</h1></div>
-      <div class="badge7">
+      ${c.sem ? `<div class="sem" style="${st('sali', .8, .4)}">${['r','g','v'].map(k => `<div class="lux ${k}"><i style="${k === 'g' ? `animation:accendi .3s .6s both paused, spegni .3s 1.6s forwards paused` : k === 'v' ? `animation:accendi .35s 1.7s both paused` : ''}"></i></div>`).join('')}</div>` : `<div class="badge7">
         <div class="strike" style="--k:0;animation:barra .5s 1.0s both paused, velo .4s .5s both paused">7 €</div>
         <div class="freccia" style="${st('velo', .4, 1.3)}">→</div>
         <div class="ten" style="--r:-4deg;${st('pop', .6, 1.5)}">10 €?</div>
-      </div>
+      </div>`}
     </div>`),
 
   ticket: (c) => frame(c, `
@@ -278,6 +307,37 @@ const L = {
           <text x="${x1 - (V ? 150 : 140)}" y="${flat - 240 - 53}" text-anchor="middle" font-size="${V ? 32 : 30}" font-weight="800" fill="${WH}">prezzi: su</text></g>
       </svg>`);
   },
+
+  semaforo: (c) => {
+    // luci: 'r','g','v'. c.da -> c.a: la luce c.da e' accesa, poi si spegne e si accende c.a
+    const lux = ['r', 'g', 'v'].map((k) => {
+      let a = '';
+      if (k === c.da && c.a && c.a !== c.da) a = `animation:accendi .3s .3s both paused, spegni .3s ${c.t || 1.6}s forwards paused`;
+      else if (k === c.da) a = `animation:accendi .3s .3s both paused`;
+      else if (k === c.a) a = `animation:accendi .35s ${(c.t || 1.6) + .1}s both paused`;
+      return `<div class="lux ${k}"><i style="${a}"></i></div>`;
+    }).join('');
+    return frame(c, `<div class="semrow">
+      <div class="txt">${kick(c.kicker)}<h1 class="${c.size || 'm'}" style="${st('sali', .8, .25)}">${c.title}</h1>
+        ${c.sub ? `<div class="sub" style="${st('velo', .7, .8)}">${c.sub}</div>` : ''}</div>
+      <div class="sem" style="${st('sali', .8, .1)}">${lux}</div></div>`);
+  },
+
+  soglia: (c) => frame(c, `${kick(c.kicker)}
+    <h1 class="s" style="${st('sali', .8, .25)}">${c.title}</h1>
+    <div class="soglia" style="margin-top:${V ? 150 : 120}px">
+      <div class="riemp b" style="width:${c.tot}%;${st('riga', 1.0, 1.7)}"></div>
+      <div class="riemp a" style="width:${c.base}%;${st('riga', 1.0, .7)}"></div>
+      <div class="linea" style="left:${c.soglia}%;${st('velo', .4, .5)}"><b>${c.etichetta}</b></div>
+    </div>
+    <div class="leg" style="${st('velo', .6, 2.3)}">${c.leg.map((l, i) => `<span><i style="background:${i ? RD : YL}"></i>${l}</span>`).join('')}</div>`),
+
+  formula: (c) => frame(c, `${kick(c.kicker)}
+    <h1 class="s" style="${st('sali', .8, .25)}">${c.title}</h1>
+    <div class="formula">${c.parti.map((p, i) => i % 2
+      ? `<div class="op" style="${st('velo', .3, .6 + i * .35)}">${p}</div>`
+      : `<div class="t ${i === c.parti.length - 1 ? 'tot' : ''}" style="${st('pop', .5, .6 + i * .35)}">${p}</div>`).join('')}</div>
+    ${c.sub ? `<div class="sub" style="${st('velo', .7, 2.2)}">${c.sub}</div>` : ''}`),
 
   barre: (c) => frame(c, `${kick(c.kicker)}
     <h1 class="s" style="${st('sali', .8, .25)}">${c.title}</h1>
