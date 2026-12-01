@@ -96,7 +96,8 @@ for x in dif['t']:
     suoni.append(['colpo', round(x, 3), 0.33])
 suoni.append(['boom', round(dif.get('finale_t', P[-1]['a']), 3), 0.55])
 
-R = {'bordi': [round(x, 3) for x in bordi], 'coda_racconto': 1.4, 'coda_achille': 1.6, 'racconto': EL,
+coda = max(1.4, round(dif['t'][-1] - P[-1]['b'] + 2.2, 2))   # l'ultima casella resta almeno due secondi
+R = {'bordi': [round(x, 3) for x in bordi], 'coda_racconto': coda, 'coda_achille': 1.6, 'racconto': EL,
      'differenze': dif, 'chiusura': PROD['chiusura'], 'suoni': suoni}
 json.dump(R, open(f'{D}/grafica/regia.json', 'w'), ensure_ascii=False, indent=1)
 print(os.path.basename(D), 'scritte', scritte, 'finale', dif.get('finale'), 'bordi', R['bordi'])

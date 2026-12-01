@@ -6,7 +6,7 @@
   31.66,
   38.26
  ],
- "coda_racconto": 1.4,
+ "coda_racconto": 2.58,
  "coda_achille": 1.6,
  "racconto": [
   {
@@ -50,18 +50,18 @@
    "k": "parola",
    "t": 24.34,
    "fino": 26.87,
-   "size": 92,
+   "size": 80,
    "y": 1500,
    "righe": [
     [
-     "Tutti dicevano: è",
+     "Tutti dicevano:",
      "p",
      24.34
     ],
     [
-     "la notte, si sa.",
+     "è la notte, si sa.",
      "a",
-     25.5
+     25.36
     ]
    ]
   }
