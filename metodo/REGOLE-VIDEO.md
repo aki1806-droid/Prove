@@ -22,7 +22,8 @@ Tutte insieme, in una sola domanda a scelte multiple, appena arriva un pacchetto
 |---|---|---|
 | **Con quale strumento faccio la voce?** | «HeyGen come passante» · «ElevenLabs diretto» | Si chiede **ogni volta**, anche se l'ultima risposta è stata la stessa |
 | **È per il provinciale o solo per l'Azienda Ospedale-Università?** | «Provinciale» (Padova e Rovigo: AOUP, ULSS 6 Euganea, ULSS 5 Polesana, IOV) · «Solo AOUP» | Regola dal 21/10/2026. Decide territori, canali WhatsApp e delegati |
-| **Su quale account HeyGen lavoro?** | di solito «quello del connettore» | I pacchetti PDRO lo chiedono sempre |
+| **Su quale accesso HeyGen lavoro?** | «connettore HeyGen» (account 1) · «chiave API» (account 1, portafoglio a parte) · «Heygen 2» (account 2) | Dal 15/11/2026 si chiede sempre; con Heygen 2 si chiede anche l'avatar (§12.1) |
+| **Quando lo programmo su Robin?** | data e ora, oppure «non ancora» | Si pubblica solo dopo l'OK di Achille |
 | **Le grafiche/immagini come le faccio?** | animate · ferme con zoom · foto animate · clip in movimento | Dipende dal tipo di video |
 | **Che look dell'avatar?** (YouTube) | finora «19 Microfono a clip» | È lo stesso look del reel CISL: `e6d73d660d354b94b0a50c9692b7c34e` |
 
@@ -256,3 +257,47 @@ Regole delle grafiche:
 8. Provinciale = tre territori + delegati; niente riferimenti validi solo per l'AOUP.
 9. Un montaggio alla volta, `nohup` + log, attenzione ai riavvii del container.
 10. Foglio di fotogrammi e labiale → copia sotto i 30 MB → originale su HeyGen sotto i 200 MB → registro → commit e push → invio.
+
+---
+
+## 12. Aggiornamenti dal 15 novembre al 1 dicembre 2026
+
+### 12.1 HeyGen: tre strade, si chiede sempre quale
+- **Connettore HeyGen** (`mcp__Heygen__*`) e **chiave API** (`progetti/strumenti/heygen_api.py`) sono l'account 1;
+  **«Heygen 2»** (`mcp__Heygen_2__*`) è un **account diverso**: asset, video e voci non passano da uno all'altro.
+- Heygen 2 non ha «Aki with a lapel microphone». Avatar foto da usare (gruppo `077af0c52e344e008baf027e8100f676`):
+  `29605ba211d24a55bccc96c39cb2d8b4` maglione crema (verticale) · `d9da868060f946c7a5b04dd81fc99938` giacca e cravatta blu
+  (orizzontale) · `ded19f7e23e74c14b6cd70a483ea9943` cardigan beige mani giunte · `690f805f4f5b4963af6b680cc3f71bc9`
+  maglione nero alla scrivania · `c5076ef10dd44a2b8ef08a90392e9f9d` cardigan beige al microfono.
+- Si usano come sull'altro account: `create_video_from_avatar`, audio caricato su Heygen 2, **webm**, 1080p.
+- **Mai una cornice** attorno all'avatar: scontornato a testa e spalle, taglio fuori quadro in basso, alone se i vestiti
+  sono scuri. L'avatar resta fermo sull'ultimo fotogramma fino alla fine del video, non sparisce.
+- Regola completa: `metodo/HEYGEN-2.md`.
+
+### 12.2 Contatti e canali AOUP
+- Mail di contatto nei materiali **per l'AOUP**: sempre **cisl.fp@aopd.veneto.it**, con Achille 391 127 1018 e Giovanna
+  Vullo 389 928 5301. `fp.padova.rovigo@cisl.it` resta per il provinciale e per il piè di pagina con le sedi.
+- Robin, canali AOUP: YouTube 18260, TikTok 18053, Instagram 18045, Facebook **29022 e 18051 tutte e due** (la 18051 è
+  bloccata da Facebook dal 18/11 ma va lasciata nei post).
+
+### 12.3 Ogni post ha due commenti
+1. uno che **invita agli altri social** (YouTube, Instagram, TikTok, Facebook, canale WhatsApp);
+2. uno **nello stile del post** (una domanda, un invito a raccontare o a taggare un collega).
+- Facebook: due voci in `platform_options.facebook.comments`; Instagram e YouTube: un solo commento con i due testi;
+  TikTok e storie: niente commenti.
+
+### 12.4 Pronuncia
+- Le parole che il TTS accenta male si scrivono **con l'accento** nel testo voce: **«arretràti»** (non «arrètrati»).
+  Prima di generare si controllano i testi voce anche per questo, oltre che per «OSS» e per i numeri.
+
+### 12.5 Allineamento delle parole senza crediti
+- Con ElevenLabs diretto, i tempi delle parole si possono ricavare in locale: `progetti/strumenti/leggende/allinea.py`
+  (faster-whisper «small» + allineamento al copione). Errore mediano 0,09 s rispetto alla trascrizione ElevenLabs.
+
+### 12.6 Serie «Leggende di corsia» (dal 1/12/2026)
+- 15 fiabe e leggende rilette in ospedale, 9:16, circa 1:10. Voce ElevenLabs diretto (Luca Ward narratore, Achille in
+  chiusura), Heygen 2 maglione crema, **solo AOUP**, Robin martedì e venerdì alle 18:30 dal 29 dicembre.
+- Struttura fissa: 5 illustrazioni animate (gpt-image 9:16 2K → Heygen 2 `image_to_video` 8 s) con le parole chiave a tempo,
+  tavola «Le differenze» a schermo pieno, chiusura di Achille con i contatti AOUP.
+- Strumenti in `progetti/strumenti/leggende/`: `allinea.py`, `genera_regia.py`, `motore.html` + `rendi.mjs`, `monta.py`,
+  `monta_tutte.sh`, `post_robin.py`. Copioni e regie in `progetti/pdro-leggende-di-corsia/`.
