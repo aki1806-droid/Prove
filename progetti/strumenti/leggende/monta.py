@@ -27,6 +27,8 @@ def norm(s):
 
 
 def T(w):
+    if isinstance(w, (int, float)):
+        return float(w)
     m = re.match(r'^([^#$+-]+)(?:#(\d+))?(\$)?([+-][\d.]+)?$', w); k = 0
     for p in P:
         if norm(p['w']) == norm(m[1]):
@@ -58,7 +60,7 @@ def rendi(nome, scena, durata, usc):
 
 
 # 1) grafiche
-rendi('racconto', {'inizio': 0, 'el': R['racconto'], 'prova': [1.5, 4, 8.5, 13, 18.5, 22, 27, 33, 37.5, 41.5, 45]},
+rendi('racconto', {'inizio': 0, 'el': R['racconto'], 'prova': R.get('prova', [1.5, 4, 8.5, 13, 18.5, 22, 27, 33, 37.5, 41.5, 45])},
       B[4] + 0.5, f'{M}/racconto.mov')
 i6 = B[4] - XF / 2
 rendi('differenze', {'inizio': i6, 'el': [{'k': 'testata'}, {'k': 'differenze', 'righe': json.load(open(f'{D}/../pdro-leggende-di-corsia/copioni.json'))[int(ep['n']) - 1]['diff'], **R['differenze']}],
@@ -95,7 +97,10 @@ run('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', f'{M}/fondo.mp4', '-i', f'{
 # 4) audio: voce, Achille, musica bassa, effetti sulle parole
 S = f'{QUI}/suoni'
 t7 = TOT - lun[6] + XF / 2          # inizio scena 7 (fine della dissolvenza)
-ev = [('boom', 0.25, 0.55), ('vento', 0.0, 0.32), ('scintilla', T('voci') - 0.1, 0.5), ('etereo', T('arretrati') - 0.2, 0.35),
+if 'suoni' in R:
+    ev = [tuple(e) for e in R['suoni']] + [('scintilla', t7 + 0.1, 0.4)]
+else:  # puntata 01, regia scritta a mano
+    ev = [('boom', 0.25, 0.55), ('vento', 0.0, 0.32), ('scintilla', T('voci') - 0.1, 0.5), ('etereo', T('arretrati') - 0.2, 0.35),
       ('whoosh', B[0] - 0.4, 0.4), ('whoosh', B[1] - 0.4, 0.4), ('drone', B[2] - 0.3, 0.55), ('vento', B[2], 0.28),
       ('pagina', T('arretrati#2'), 0.5), ('boom', B[3] - 0.2, 0.45), ('colpo', T('pifferaio'), 0.35), ('colpo', T('noi'), 0.35),
       ('colpo', T('lui'), 0.35), ('colpo', T('noi#2'), 0.35), ('colpo', T('quando'), 0.35), ('boom', T('restiamo'), 0.6),

@@ -1,0 +1,256 @@
+{
+ "bordi": [
+  10.62,
+  18.92,
+  27.6,
+  34.7,
+  40.72
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 10.62,
+   "fino": 12.37,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Aveva un foglio",
+     "p",
+     10.62
+    ],
+    [
+     "da firmare.",
+     "a",
+     11.36
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.04,
+   "fino": 18.67,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Firma qui, e torni",
+     "p",
+     17.04
+    ],
+    [
+     "a casa prima.",
+     "a",
+     18.02
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 21.08,
+   "fino": 23.55,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Si srotolava",
+     "p",
+     21.08
+    ],
+    [
+     "sul pavimento,",
+     "p",
+     21.64
+    ],
+    [
+     "fino alla porta.",
+     "a",
+     22.56
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 27.6,
+   "fino": 29.43,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Lei firmò,",
+     "p",
+     27.6
+    ],
+    [
+     "in fretta.",
+     "a",
+     28.56
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 32.54,
+   "fino": 34.45,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Quella che cambiava",
+     "p",
+     32.54
+    ],
+    [
+     "tutto il resto.",
+     "a",
+     33.38
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   42.02,
+   44.44,
+   47.68,
+   48.76,
+   50.46,
+   51.76
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Prima di firmare,",
+    "p"
+   ],
+   [
+    "portacelo.",
+    "a"
+   ]
+  ],
+  "sotto": "Una firma non si cancella. Una domanda in più, sì."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   10.22,
+   0.4
+  ],
+  [
+   "whoosh",
+   18.52,
+   0.4
+  ],
+  [
+   "whoosh",
+   27.2,
+   0.4
+  ],
+  [
+   "whoosh",
+   34.3,
+   0.4
+  ],
+  [
+   "drone",
+   27.3,
+   0.5
+  ],
+  [
+   "vento",
+   27.6,
+   0.26
+  ],
+  [
+   "boom",
+   34.5,
+   0.45
+  ],
+  [
+   "scintilla",
+   10.54,
+   0.32
+  ],
+  [
+   "pagina",
+   16.96,
+   0.32
+  ],
+  [
+   "scintilla",
+   21.0,
+   0.32
+  ],
+  [
+   "pagina",
+   27.52,
+   0.32
+  ],
+  [
+   "scintilla",
+   32.46,
+   0.32
+  ],
+  [
+   "colpo",
+   42.02,
+   0.33
+  ],
+  [
+   "colpo",
+   44.44,
+   0.33
+  ],
+  [
+   "colpo",
+   47.68,
+   0.33
+  ],
+  [
+   "colpo",
+   48.76,
+   0.33
+  ],
+  [
+   "colpo",
+   50.46,
+   0.33
+  ],
+  [
+   "colpo",
+   51.76,
+   0.33
+  ],
+  [
+   "boom",
+   52.42,
+   0.55
+  ]
+ ]
+}

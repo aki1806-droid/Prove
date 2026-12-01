@@ -18,7 +18,7 @@ const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', a
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 pg.on('pageerror', e => { console.error('ERRORE', e.message); process.exit(1); });
 await pg.goto('file://' + path.join(QUI, 'motore.html'));
-await pg.evaluate(d => window.prepara(d), { base: 'file://' + base, scena, parole, ep });
+await pg.evaluate(d => window.prepara(d), { base: 'file://' + base, scena, parole, ep, i0 });
 const fot = async t => Buffer.from(await pg.evaluate(t => { window.disegna(t); return document.getElementById('c').toDataURL('image/png').slice(22); }, t), 'base64');
 if (prova) {
   fs.mkdirSync(usc, { recursive: true });

@@ -1,0 +1,268 @@
+{
+ "bordi": [
+  9.46,
+  19.48,
+  26.18,
+  34.94,
+  43.24
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 9.46,
+   "fino": 12.17,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Ogni mattina",
+     "p",
+     9.46
+    ],
+    [
+     "appendeva in",
+     "p",
+     10.12
+    ],
+    [
+     "bacheca una novità.",
+     "a",
+     10.9
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 13.44,
+   "fino": 14.63,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Ferie raddoppiate.",
+     "a",
+     13.44
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 22.88,
+   "fino": 24.55,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Nessuno guardava",
+     "p",
+     22.88
+    ],
+    [
+     "il naso.",
+     "a",
+     23.7
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 29.0,
+   "fino": 31.15,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Ci si inciampava",
+     "p",
+     29.0
+    ],
+    [
+     "andando in sala.",
+     "a",
+     30.1
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 34.94,
+   "fino": 37.35,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Allora",
+     "p",
+     34.94
+    ],
+    [
+     "una collega fece",
+     "p",
+     35.3
+    ],
+    [
+     "una cosa semplice.",
+     "a",
+     36.1
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   44.58,
+   46.98,
+   48.62,
+   50.08,
+   51.78,
+   53.08
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Prima di condividere",
+    "p"
+   ],
+   [
+    "una notizia,",
+    "p"
+   ],
+   [
+    "guarda la fonte.",
+    "a"
+   ]
+  ],
+  "sotto": "Il naso lungo lasciamolo alle fiabe."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.06,
+   0.4
+  ],
+  [
+   "whoosh",
+   19.08,
+   0.4
+  ],
+  [
+   "whoosh",
+   25.78,
+   0.4
+  ],
+  [
+   "whoosh",
+   34.54,
+   0.4
+  ],
+  [
+   "drone",
+   25.88,
+   0.5
+  ],
+  [
+   "vento",
+   26.18,
+   0.26
+  ],
+  [
+   "boom",
+   34.74,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.38,
+   0.32
+  ],
+  [
+   "pagina",
+   13.36,
+   0.32
+  ],
+  [
+   "scintilla",
+   22.8,
+   0.32
+  ],
+  [
+   "pagina",
+   28.92,
+   0.32
+  ],
+  [
+   "scintilla",
+   34.86,
+   0.32
+  ],
+  [
+   "colpo",
+   44.58,
+   0.33
+  ],
+  [
+   "colpo",
+   46.98,
+   0.33
+  ],
+  [
+   "colpo",
+   48.62,
+   0.33
+  ],
+  [
+   "colpo",
+   50.08,
+   0.33
+  ],
+  [
+   "colpo",
+   51.78,
+   0.33
+  ],
+  [
+   "colpo",
+   53.08,
+   0.33
+  ],
+  [
+   "boom",
+   54.98,
+   0.55
+  ]
+ ],
+ "prova": [
+  3,
+  10.66,
+  14.64,
+  24.08,
+  30.2,
+  36.14
+ ]
+}

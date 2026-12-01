@@ -1,0 +1,236 @@
+{
+ "bordi": [
+  8.44,
+  18.36,
+  26.42,
+  32.32,
+  39.6
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 8.44,
+   "fino": 11.41,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Poi, dagli scogli,",
+     "p",
+     8.44
+    ],
+    [
+     "arrivò un canto.",
+     "a",
+     10.14
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 12.7,
+   "fino": 14.05,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Arretrati",
+     "p",
+     12.7
+    ],
+    [
+     "in arrivo.",
+     "a",
+     13.26
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 26.42,
+   "fino": 28.15,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Molti volevano",
+     "p",
+     26.42
+    ],
+    [
+     "virare.",
+     "a",
+     27.38
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 29.24,
+   "fino": 32.07,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Credere,",
+     "p",
+     29.24
+    ],
+    [
+     "finalmente, a una",
+     "p",
+     30.1
+    ],
+    [
+     "buona notizia.",
+     "a",
+     31.24
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   40.94,
+   42.34,
+   44.1,
+   45.72,
+   48.32,
+   49.62
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Quando l'annuncio",
+    "p"
+   ],
+   [
+    "è troppo bello,",
+    "p"
+   ],
+   [
+    "chiediti dov'è scritto.",
+    "a"
+   ]
+  ],
+  "sotto": "Legati ai documenti."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   8.04,
+   0.4
+  ],
+  [
+   "whoosh",
+   17.96,
+   0.4
+  ],
+  [
+   "whoosh",
+   26.02,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.92,
+   0.4
+  ],
+  [
+   "drone",
+   26.12,
+   0.5
+  ],
+  [
+   "vento",
+   26.42,
+   0.26
+  ],
+  [
+   "boom",
+   32.12,
+   0.45
+  ],
+  [
+   "scintilla",
+   8.36,
+   0.32
+  ],
+  [
+   "pagina",
+   12.62,
+   0.32
+  ],
+  [
+   "scintilla",
+   26.34,
+   0.32
+  ],
+  [
+   "pagina",
+   29.16,
+   0.32
+  ],
+  [
+   "colpo",
+   40.94,
+   0.33
+  ],
+  [
+   "colpo",
+   42.34,
+   0.33
+  ],
+  [
+   "colpo",
+   44.1,
+   0.33
+  ],
+  [
+   "colpo",
+   45.72,
+   0.33
+  ],
+  [
+   "colpo",
+   48.32,
+   0.33
+  ],
+  [
+   "colpo",
+   49.62,
+   0.33
+  ],
+  [
+   "boom",
+   51.92,
+   0.55
+  ]
+ ]
+}

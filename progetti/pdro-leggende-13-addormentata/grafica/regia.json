@@ -1,0 +1,231 @@
+{
+ "bordi": [
+  9.2,
+  13.88,
+  23.16,
+  31.2,
+  38.72
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 9.2,
+   "fino": 10.83,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Lo appoggiò",
+     "p",
+     9.2
+    ],
+    [
+     "sul comodino.",
+     "a",
+     9.76
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 12.68,
+   "fino": 13.63,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E si addormentò.",
+     "a",
+     12.68
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 21.02,
+   "fino": 22.91,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "E i rovi crescevano",
+     "p",
+     21.02
+    ],
+    [
+     "sulle pareti.",
+     "a",
+     22.12
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 31.2,
+   "fino": 33.53,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "In questa",
+     "p",
+     31.2
+    ],
+    [
+     "fiaba non arriva",
+     "p",
+     31.52
+    ],
+    [
+     "nessun principe.",
+     "a",
+     32.5
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   39.7,
+   41.38,
+   43.12,
+   45.46,
+   47.08,
+   48.38
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Svegliarsi in tempo,",
+    "p"
+   ],
+   [
+    "a volte,",
+    "p"
+   ],
+   [
+    "vale molto.",
+    "a"
+   ]
+  ],
+  "sotto": "Ti avvisiamo noi quando qualcosa ti riguarda."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   8.8,
+   0.4
+  ],
+  [
+   "whoosh",
+   13.48,
+   0.4
+  ],
+  [
+   "whoosh",
+   22.76,
+   0.4
+  ],
+  [
+   "whoosh",
+   30.8,
+   0.4
+  ],
+  [
+   "drone",
+   22.86,
+   0.5
+  ],
+  [
+   "vento",
+   23.16,
+   0.26
+  ],
+  [
+   "boom",
+   31.0,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.12,
+   0.32
+  ],
+  [
+   "pagina",
+   12.6,
+   0.32
+  ],
+  [
+   "scintilla",
+   20.94,
+   0.32
+  ],
+  [
+   "pagina",
+   31.12,
+   0.32
+  ],
+  [
+   "colpo",
+   39.7,
+   0.33
+  ],
+  [
+   "colpo",
+   41.38,
+   0.33
+  ],
+  [
+   "colpo",
+   43.12,
+   0.33
+  ],
+  [
+   "colpo",
+   45.46,
+   0.33
+  ],
+  [
+   "colpo",
+   47.08,
+   0.33
+  ],
+  [
+   "colpo",
+   48.38,
+   0.33
+  ],
+  [
+   "boom",
+   48.78,
+   0.55
+  ]
+ ]
+}

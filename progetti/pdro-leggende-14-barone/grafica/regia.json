@@ -1,0 +1,231 @@
+{
+ "bordi": [
+  10.64,
+  17.58,
+  24.3,
+  32.22,
+  40.42
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 13.76,
+   "fino": 15.65,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Il fango",
+     "p",
+     13.76
+    ],
+    [
+     "gli arrivava",
+     "p",
+     14.18
+    ],
+    [
+     "alla cintura.",
+     "a",
+     14.64
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 22.48,
+   "fino": 23.29,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Da solo.",
+     "a",
+     22.48
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 27.22,
+   "fino": 29.59,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Perché più tirava,",
+     "p",
+     27.22
+    ],
+    [
+     "più affondava.",
+     "a",
+     28.56
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 34.88,
+   "fino": 36.89,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Tenevano una corda",
+     "p",
+     34.88
+    ],
+    [
+     "lunghissima.",
+     "a",
+     35.82
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   41.82,
+   43.78,
+   45.4,
+   47.32,
+   49.34,
+   50.64
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Una corda tenuta",
+    "p"
+   ],
+   [
+    "in tanti",
+    "p"
+   ],
+   [
+    "regge di più.",
+    "a"
+   ]
+  ],
+  "sotto": "Iscriviti a CISL FP, e afferra la corda."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   10.24,
+   0.4
+  ],
+  [
+   "whoosh",
+   17.18,
+   0.4
+  ],
+  [
+   "whoosh",
+   23.9,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.82,
+   0.4
+  ],
+  [
+   "drone",
+   24.0,
+   0.5
+  ],
+  [
+   "vento",
+   24.3,
+   0.26
+  ],
+  [
+   "boom",
+   32.02,
+   0.45
+  ],
+  [
+   "scintilla",
+   13.68,
+   0.32
+  ],
+  [
+   "pagina",
+   22.4,
+   0.32
+  ],
+  [
+   "scintilla",
+   27.14,
+   0.32
+  ],
+  [
+   "pagina",
+   34.8,
+   0.32
+  ],
+  [
+   "colpo",
+   41.82,
+   0.33
+  ],
+  [
+   "colpo",
+   43.78,
+   0.33
+  ],
+  [
+   "colpo",
+   45.4,
+   0.33
+  ],
+  [
+   "colpo",
+   47.32,
+   0.33
+  ],
+  [
+   "colpo",
+   49.34,
+   0.33
+  ],
+  [
+   "colpo",
+   50.64,
+   0.33
+  ],
+  [
+   "boom",
+   49.78,
+   0.55
+  ]
+ ]
+}

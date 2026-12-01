@@ -1,0 +1,203 @@
+{
+ "bordi": [
+  10.52,
+  18.54,
+  25.28,
+  34.52,
+  40.12
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 9.14,
+   "fino": 10.27,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Si chiama",
+     "p",
+     9.14
+    ],
+    [
+     "Mazariol.",
+     "a",
+     9.38
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 18.54,
+   "fino": 19.79,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Sposta le scadenze.",
+     "a",
+     18.54
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 31.4,
+   "fino": 34.27,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Mentre il Mazariol",
+     "p",
+     31.4
+    ],
+    [
+     "ride, seduto",
+     "p",
+     32.3
+    ],
+    [
+     "sul cartello.",
+     "a",
+     33.3
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   41.4,
+   43.42,
+   45.12,
+   46.72,
+   48.38,
+   49.68
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Non girare da solo",
+    "p"
+   ],
+   [
+    "nella nebbia.",
+    "a"
+   ]
+  ],
+  "sotto": "Conosciamo la strada, e ti accompagniamo."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   10.12,
+   0.4
+  ],
+  [
+   "whoosh",
+   18.14,
+   0.4
+  ],
+  [
+   "whoosh",
+   24.88,
+   0.4
+  ],
+  [
+   "whoosh",
+   34.12,
+   0.4
+  ],
+  [
+   "drone",
+   24.98,
+   0.5
+  ],
+  [
+   "vento",
+   25.28,
+   0.26
+  ],
+  [
+   "boom",
+   34.32,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.06,
+   0.32
+  ],
+  [
+   "pagina",
+   18.46,
+   0.32
+  ],
+  [
+   "scintilla",
+   31.32,
+   0.32
+  ],
+  [
+   "colpo",
+   41.4,
+   0.33
+  ],
+  [
+   "colpo",
+   43.42,
+   0.33
+  ],
+  [
+   "colpo",
+   45.12,
+   0.33
+  ],
+  [
+   "colpo",
+   46.72,
+   0.33
+  ],
+  [
+   "colpo",
+   48.38,
+   0.33
+  ],
+  [
+   "colpo",
+   49.68,
+   0.33
+  ],
+  [
+   "boom",
+   51.38,
+   0.55
+  ]
+ ]
+}

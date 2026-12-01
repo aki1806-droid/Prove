@@ -1,0 +1,186 @@
+{
+ "bordi": [
+  8.7,
+  16.76,
+  24.34,
+  31.66,
+  38.26
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 16.76,
+   "fino": 18.77,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Gli spuntava",
+     "p",
+     16.76
+    ],
+    [
+     "il pelo",
+     "p",
+     17.2
+    ],
+    [
+     "della stanchezza.",
+     "a",
+     17.52
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 24.34,
+   "fino": 26.87,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Tutti dicevano: è",
+     "p",
+     24.34
+    ],
+    [
+     "la notte, si sa.",
+     "a",
+     25.5
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   39.58,
+   41.94,
+   44.9,
+   47.5,
+   48.94,
+   50.24
+  ],
+  "finale": "Va rispettato.",
+  "finale_t": 48.94
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Le regole valgono",
+    "p"
+   ],
+   [
+    "anche di notte.",
+    "a"
+   ]
+  ],
+  "sotto": "Chi lavora di notte tiene in piedi l'ospedale."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   8.3,
+   0.4
+  ],
+  [
+   "whoosh",
+   16.36,
+   0.4
+  ],
+  [
+   "whoosh",
+   23.94,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.26,
+   0.4
+  ],
+  [
+   "drone",
+   24.04,
+   0.5
+  ],
+  [
+   "vento",
+   24.34,
+   0.26
+  ],
+  [
+   "boom",
+   31.46,
+   0.45
+  ],
+  [
+   "scintilla",
+   16.68,
+   0.32
+  ],
+  [
+   "pagina",
+   24.26,
+   0.32
+  ],
+  [
+   "colpo",
+   39.58,
+   0.33
+  ],
+  [
+   "colpo",
+   41.94,
+   0.33
+  ],
+  [
+   "colpo",
+   44.9,
+   0.33
+  ],
+  [
+   "colpo",
+   47.5,
+   0.33
+  ],
+  [
+   "colpo",
+   48.94,
+   0.33
+  ],
+  [
+   "colpo",
+   50.24,
+   0.33
+  ],
+  [
+   "boom",
+   48.94,
+   0.55
+  ]
+ ]
+}
