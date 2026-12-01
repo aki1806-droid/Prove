@@ -1,0 +1,197 @@
+<title>Leggende di corsia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: una notte di fiaba gotica, una lanterna arancio per pagina; 15 tavole come carte di un mazzo, la struttura in 7 scene come una striscia di pellicola */
+:root{
+  --notte:#0f1316;        /* fondo: notte blu-verde */
+  --nebbia:#182024;       /* superfici */
+  --bruma:#26323a;        /* bordi */
+  --pergamena:#ece3d2;    /* testo */
+  --cenere:#a59c8c;       /* testo secondario */
+  --lanterna:#e8892b;     /* accento: luce della zucca */
+  --cisl:#3bb273;         /* il «noi» delle differenze */
+  --f-display:"IM Fell English SC","Iowan Old Style",Georgia,serif;
+  --f-corsivo:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --f-testo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--notte);color:var(--pergamena);font-family:var(--f-testo);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+header{display:grid;gap:14px;max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lanterna);font-weight:600}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,8vw,84px);line-height:.95;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--lanterna)}
+.lead{font-family:var(--f-corsivo);font-style:italic;font-size:20px;color:var(--pergamena);margin:0}
+.meta{color:var(--cenere);margin:0;max-width:65ch}
+h2{font-family:var(--f-display);font-weight:400;font-size:30px;margin:0 0 14px}
+.pellicola{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.fotogramma{background:var(--nebbia);border:1px solid var(--bruma);padding:12px 10px;display:grid;gap:4px;align-content:start}
+.fotogramma b{font-family:var(--f-display);font-weight:400;font-size:17px;color:var(--lanterna)}
+.fotogramma span{font-size:13px;color:var(--cenere)}
+.fotogramma.noi b{color:var(--cisl)}
+.mazzo{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.tavola{background:var(--nebbia);border:1px solid var(--bruma);display:grid;grid-template-rows:auto 1fr;min-width:0}
+.tavola figure{margin:0;position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:#000}
+.tavola img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;left:12px;top:10px;font-family:var(--f-display);font-size:26px;color:var(--pergamena);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.fonte{position:absolute;right:10px;bottom:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:rgba(15,19,22,.78);color:var(--pergamena);padding:4px 8px}
+.corpo{padding:16px 18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.corpo h3{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.05;margin:0;text-wrap:balance}
+.attacco{font-family:var(--f-corsivo);font-style:italic;font-size:16.5px;color:var(--pergamena);margin:0;border-left:2px solid var(--lanterna);padding-left:10px}
+.riga{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:14px}
+.riga dt{color:var(--cenere);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.riga dd{margin:0}
+dl{margin:0;display:grid;gap:7px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;margin-top:2px}
+.diff div{padding:7px 9px}
+.diff .lui{background:#2a1d12;color:#f0c79a}
+.diff .noi{background:#12271c;color:#a9e2c2}
+.note{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.note div{border-top:1px solid var(--bruma);padding-top:12px}
+.note h4{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lanterna)}
+.note p{margin:0;color:var(--cenere);max-width:60ch}
+@media (max-width:760px){.pellicola{grid-template-columns:repeat(2,minmax(0,1fr))}.mazzo{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Proposta di filone · nato da «Jack O'Lantern – versione sindacale»</div>
+    <h1>Leggende <em>di corsia</em></h1>
+    <p class="lead">Quindici fiabe, miti e leggende raccontati da Luca Ward. In ognuna c'è un «Jack» di turno, e alla fine le differenze.</p>
+    <p class="meta">Stesso formato del reel di Halloween: verticale 9:16, circa 90 secondi, narrazione gotica e ironica, illustrazioni animate e chiusura di Achille con i contatti. Le immagini qui sotto sono anteprime di stile, non ancora le scene definitive.</p>
+  </header>
+
+  <section>
+    <h2>La struttura di ogni puntata</h2>
+    <div class="pellicola">
+      <div class="fotogramma"><b>1 · C'era una volta</b><span>La leggenda, illustrazione animata, titolo arancio</span></div>
+      <div class="fotogramma"><b>2 · Il trucco</b><span>Il personaggio e il suo inganno</span></div>
+      <div class="fotogramma"><b>3 · In corsia</b><span>La stessa storia, in reparto oggi</span></div>
+      <div class="fotogramma"><b>4 · Il conto</b><span>Quando il trucco presenta il conto</span></div>
+      <div class="fotogramma"><b>5 · L'immagine</b><span>Il simbolo che resta in testa</span></div>
+      <div class="fotogramma noi"><b>6 · Le differenze</b><span>Lui a sinistra, CISL FP a destra</span></div>
+      <div class="fotogramma noi"><b>7 · Achille</b><span>Chiusura con avatar e contatti</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Le quindici leggende</h2>
+    <div class="mazzo">
+
+      <article class="tavola"><figure><img src="img/01.jpg" alt="Un suonatore di flauto in una strada notturna, con biglietti luminosi che lo seguono"><span class="num">I</span><span class="fonte">Il pifferaio di Hamelin</span></figure>
+        <div class="corpo"><h3>Il pifferaio delle voci</h3>
+          <p class="attacco">«Un giorno, in un ospedale come il vostro, arrivò un suonatore. Non suonava musica. Suonava voci.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Voci di corridoio e notizie false su contratto e arretrati.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Chi segue la musica si perde. Le notizie si controllano alla fonte.</dd></div></dl>
+          <div class="diff"><div class="lui">Suona quello che vuoi sentire</div><div class="noi">Dice quello che sa</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/02.jpg" alt="Un burattino di legno dal naso lunghissimo davanti a una bacheca in corridoio"><span class="num">II</span><span class="fonte">Pinocchio</span></figure>
+        <div class="corpo"><h3>Il naso di legno</h3>
+          <p class="attacco">«A ogni promessa in bacheca, il naso cresceva di un palmo. A fine mese attraversava il reparto.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Le bufale appese in bacheca e girate nelle chat.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Un contatore del naso in sovrimpressione: lo si accorcia con un documento.</dd></div></dl>
+          <div class="diff"><div class="lui">Promette, il naso cresce</div><div class="noi">Mostra le carte</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/03.jpg" alt="Uno sconosciuto in mantello rosso porge una penna a un'operatrice, il contratto si srotola sul pavimento"><span class="num">III</span><span class="fonte">Faust</span></figure>
+        <div class="corpo"><h3>Il patto in fondo alla pagina</h3>
+          <p class="attacco">«Il contratto era lunghissimo. Lui lo firmò in fretta. Il diavolo, come sempre, stava nei dettagli.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Firmare senza leggere: cambi d'orario, part-time, accordi individuali.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>La clausola in fondo si illumina. Prima di firmare, si legge insieme.</dd></div></dl>
+          <div class="diff"><div class="lui">«Firma qui, è una formalità»</div><div class="noi">«Leggiamolo prima, riga per riga»</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/04.jpg" alt="Un vampiro elegante beve da un calice pieno di quadranti d'orologio dietro un'infermiera"><span class="num">IV</span><span class="fonte">Il vampiro</span></figure>
+        <div class="corpo"><h3>Il Conte delle ore</h3>
+          <p class="attacco">«Non beveva sangue. Beveva minuti. Dieci qui, venti là, e nessuno se ne accorgeva.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Ore in più che spariscono, cambi turno che allungano la giornata.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>L'aglio non serve: contro il Conte funziona contare le ore.</dd></div></dl>
+          <div class="diff"><div class="lui">Le ore spariscono</div><div class="noi">Le ore si contano</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/05.jpg" alt="Un lupo mannaro gentile in divisa ulula alla luna sul tetto di un ospedale"><span class="num">V</span><span class="fonte">Il lupo mannaro</span></figure>
+        <div class="corpo"><h3>La notte del lupo</h3>
+          <p class="attacco">«Di giorno era un collega tranquillo. Poi arrivava la notte. Tre di fila.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Le notti, il riposo dopo la notte, chi dorme quando gli altri vivono.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>La luna diventa il calendario dei turni: anche le notti hanno regole.</dd></div></dl>
+          <div class="diff"><div class="lui">«È la notte, si sa»</div><div class="noi">Le regole valgono anche di notte</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/06.jpg" alt="Un labirinto con pareti di pile di moduli, l'ombra di un minotauro e un filo verde luminoso"><span class="num">VI</span><span class="fonte">Il Minotauro</span></figure>
+        <div class="corpo"><h3>Il labirinto delle carte</h3>
+          <p class="attacco">«Il labirinto non aveva muri di pietra. Aveva muri di moduli. E in fondo, qualcosa respirava.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Pratiche, domande, scadenze: chi entra da solo non trova l'uscita.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Il filo di Arianna, verde: il delegato che conosce la strada.</dd></div></dl>
+          <div class="diff"><div class="lui">Ti lascia nel labirinto</div><div class="noi">Ti dà il filo</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/07.jpg" alt="Una nave passa tra le sirene, un marinaio in divisa è legato all'albero con un fascicolo"><span class="num">VII</span><span class="fonte">Ulisse e le sirene</span></figure>
+        <div class="corpo"><h3>Il canto delle sirene</h3>
+          <p class="attacco">«Cantavano di aumenti, di arretrati, di date certe. Erano bellissime. E sugli scogli c'erano già tante barche.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Annunci troppo belli per essere veri.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Ulisse si lega all'albero maestro: per noi l'albero sono i documenti.</dd></div></dl>
+          <div class="diff"><div class="lui">Canta</div><div class="noi">Mette per iscritto</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/08.jpg" alt="Una gorgone in un corridoio, colleghi trasformati in statue, un'infermiera alza uno scudo a specchio"><span class="num">VIII</span><span class="fonte">Medusa</span></figure>
+        <div class="corpo"><h3>Lo sguardo di Medusa</h3>
+          <p class="attacco">«Bastava un'occhiata. Chi stava per chiedere restava lì, con la mano alzata. Di pietra.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>La paura di chiedere, di disturbare, di sembrare quello che si lamenta.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Lo scudo a specchio: chi chiede insieme non resta di pietra.</dd></div></dl>
+          <div class="diff"><div class="lui">Ti fa tacere</div><div class="noi">Chiede con te</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/09.jpg" alt="Una figura spinge un masso con la griglia dei turni su una salita, colleghi con lanterne arrivano ad aiutare"><span class="num">IX</span><span class="fonte">Sisifo</span></figure>
+        <div class="corpo"><h3>Il masso dei turni</h3>
+          <p class="attacco">«Ogni mese lo spingeva in cima. Ogni mese il masso tornava giù. Sopra c'era scritto: turni scoperti.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Coprire sempre i buchi, da soli, senza fine.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Gli dei non l'avevano previsto: il masso, spinto in tanti, sale.</dd></div></dl>
+          <div class="diff"><div class="lui">«Arrangiati»</div><div class="noi">Si spinge insieme</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/10.jpg" alt="Un folletto col berretto rosso su un cartello con le frecce in tutte le direzioni, un operatore smarrito con la lanterna"><span class="num">X</span><span class="fonte">Leggenda veneta</span></figure>
+        <div class="corpo"><h3>Il Mazariol</h3>
+          <p class="attacco">«Nelle nostre campagne lo sanno tutti: se pesti l'orma del Mazariol, perdi la strada di casa.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Modulistica e scadenze che fanno perdere l'orientamento.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Una leggenda del nostro territorio: chi conosce la strada ti riporta a casa.</dd></div></dl>
+          <div class="diff"><div class="lui">Ti fa girare in tondo</div><div class="noi">Ti indica la strada</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/11.jpg" alt="Una casetta di zucchero nel bosco, due giovani operatori davanti e una scia di foglietti bianchi"><span class="num">XI</span><span class="fonte">Hansel e Gretel</span></figure>
+        <div class="corpo"><h3>La casetta di zucchero</h3>
+          <p class="attacco">«Nel bosco c'era una casetta fatta di proposte dolcissime. Troppo dolci.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Offerte che sembrano vantaggi e nascondono un prezzo.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Le molliche sono i cedolini: chi li conserva ritrova sempre la strada.</dd></div></dl>
+          <div class="diff"><div class="lui">Ti attira col dolce</div><div class="noi">Ti fa leggere l'etichetta</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/12.jpg" alt="Un gigante d'argilla in corsia, un'infermiera gli posa sulla fronte una striscia di pergamena luminosa"><span class="num">XII</span><span class="fonte">Il Golem</span></figure>
+        <div class="corpo"><h3>Il gigante d'argilla</h3>
+          <p class="attacco">«Era fortissimo. Portava tutto, senza mai chiedere niente. Gli mancava solo una parola.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Lavorare tanto senza conoscere i propri diritti.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>La parola sulla fronte che lo sveglia: sapere.</dd></div></dl>
+          <div class="diff"><div class="lui">Esegue</div><div class="noi">Sa cosa gli spetta</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/13.jpg" alt="Una giovane in divisa dorme tra i rovi con un libro chiuso sul petto, un raggio di sole entra dalla finestra"><span class="num">XIII</span><span class="fonte">La bella addormentata</span></figure>
+        <div class="corpo"><h3>La bella addormentata nel contratto</h3>
+          <p class="attacco">«Si addormentò il giorno dell'assunzione. Quando si svegliò, il contratto era cambiato tre volte.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Restare indietro mentre regole e accordi cambiano.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Nessun principe: a svegliarla è un collega con la notizia giusta.</dd></div></dl>
+          <div class="diff"><div class="lui">Ti lascia dormire</div><div class="noi">Ti tiene aggiornato</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/14.jpg" alt="Un barone in parrucca a cavallo affonda nella palude e si tira per i capelli, a riva colleghi tendono una corda"><span class="num">XIV</span><span class="fonte">Il barone di Münchhausen</span></figure>
+        <div class="corpo"><h3>Il barone nella palude</h3>
+          <p class="attacco">«Il barone giurava di essersi tirato fuori dalla palude da solo, per i capelli. Il barone, però, raccontava un sacco di frottole.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>«Io me la cavo da solo.»</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Comico: più tira, più affonda. A riva c'è una corda, tenuta in tanti.</dd></div></dl>
+          <div class="diff"><div class="lui">Si tira per i capelli</div><div class="noi">Tende la corda</div></div></div></article>
+
+      <article class="tavola"><figure><img src="img/15.jpg" alt="Un'operatrice apre un vaso antico a forma di busta, escono ombre e sul fondo brilla una piccola luce"><span class="num">XV</span><span class="fonte">Il vaso di Pandora</span></figure>
+        <div class="corpo"><h3>Il vaso della busta paga</h3>
+          <p class="attacco">«Gli dei le avevano detto di non aprirlo. Ma era il ventisette del mese.»</p>
+          <dl><div class="riga"><dt>Il tema</dt><dd>Il cedolino che nessuno capisce: voci, sigle, trattenute.</dd></div>
+              <div class="riga"><dt>La svolta</dt><dd>Escono tutti i dubbi, ma in fondo resta una luce: chi te lo legge riga per riga.</dd></div></dl>
+          <div class="diff"><div class="lui">Ti lascia coi dubbi</div><div class="noi">Te lo spiega</div></div></div></article>
+
+    </div>
+  </section>
+
+  <section class="note">
+    <div><h4>Il filo comune</h4><p>Ogni leggenda ha il suo «Jack»: chi promette, confonde o lascia soli. La scena delle differenze chiude sempre allo stesso modo, così la serie si riconosce dalla prima puntata.</p></div>
+    <div><h4>Da decidere insieme</h4><p>Quali leggende tenere o sostituire, l'ordine e il ritmo di uscita, se è solo AOUP o provinciale, lo strumento per la voce e l'accesso HeyGen.</p></div>
+    <div><h4>Cosa resta uguale</h4><p>Narratore Luca Ward, testi senza cifre nel parlato, nessun nome di persone o sigle, contatti e chiusura di Achille in fondo a ogni puntata.</p></div>
+  </section>
+</div>
