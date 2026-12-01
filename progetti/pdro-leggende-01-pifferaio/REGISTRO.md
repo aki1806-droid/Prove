@@ -30,3 +30,8 @@ dell'OK di Achille (../pdro-leggende-di-corsia/copioni.json, pagina https://clau
 | PDRO_Leggende_01_Il-pifferaio-delle-voci (1080x1920, 25 fps) | 1:17 | 0bfdce0aed1a468ba4886458213042a2 |
 https://resource2.heygen.ai/video/0bfdce0aed1a468ba4886458213042a2/original.mp4 — −16,6 LUFS, picco −1,4 dBFS.
 Copia d'invio 29,8 MB. Fuori da git.
+
+## Correzione (01/12/2026, Achille: errore di pronuncia «arrètrati»)
+Voce del narratore e di Achille rifatte con «arretràti» scritto con l'accento (eleven_v4); parole riallineate in locale
+(../strumenti/leggende/allinea.py), avatar crema rifatto (video 6eca3f385dbde036641927478ba7a07f, audio fccfc7b9…).
+Nuova uscita 1:15, asset **f76d5407e19046639d58fefab67a86d3** (sostituisce 0bfdce0a…). Stessa correzione sulla 07.
