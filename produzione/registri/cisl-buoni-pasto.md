@@ -1,5 +1,42 @@
 # Registro — CISL FP «Buoni pasto statali: via il tetto dei 7 euro?»
 
+## Versione 2 — consegnata il 1° dicembre 2026 (Heygen 2)
+
+| campo | valore |
+|---|---|
+| account | **Heygen 2** (account 2), scelto da Achille dopo l'esaurimento dei crediti dell'account 1 |
+| per chi | **solo AOUP** — chiusura con cisl.fp@aopd.veneto.it, Achille 391 127 1018, Giovanna Vullo 389 928 5301 |
+| video 16:9 | `69fd3fdefce81c34ec7e614e3293c956` — **239,4 s (3:59)**, 1080p, 30 scene |
+| short 9:16 | `17664f27d1d0a2c1843e6b3520717f9e` — **77,8 s**, 1080p, 8 scene |
+| avatar 16:9 | `c5076ef10dd44a2b8ef08a90392e9f9d` cardigan beige al microfono (orizzontale), scelto da Achille |
+| avatar 9:16 | `ded19f7e23e74c14b6cd70a483ea9943` cardigan beige mani giunte (verticale) |
+| sottotitoli | **non impressi**; SRT a parte: `cisl-buoni-pasto-16x9.srt`, `cisl-buoni-pasto-short.srt` |
+| originale 16:9 | https://resource2.heygen.ai/video/229d51f24734429580046a244856010b/original.mp4 (83,7 MB, risponde 206) |
+| originale short | https://resource2.heygen.ai/video/3fdd817aba114d7e88f8051108dcce15/original.mp4 (33,4 MB, risponde 206) |
+| copie d'invio | 16:9 28,4 MB (855 kbps, due passate) · short 28,2 MB (2.832 kbps) |
+| batch Heygen 2 | `a3720e382a12426584beef65b3c9fe3b` (62 file) · `9c034a53d392443ab25e09756ef2b52b` (chiusura AOUP) · `81c718ae942348f8bf8ed6453876c135` (originali) |
+| id | `copioni/cisl-bp-assets-heygen2.json`, scene in `copioni/cisl-bp-scene16-heygen2.json` e `cisl-bp-scene9-heygen2.json` |
+
+**Una trappola nuova**: in 9:16 `create_video_from_studio` **non ritaglia** un avatar
+orizzontale, lo mette in una striscia su fondo bianco. Il primo short
+(`933ed8e14423896a98fad8afdeaa2919`) è uscito così ed è stato scartato: nei verticali
+si usa un look verticale.
+
+**Controlli fatti**: foglio di fotogrammi di tutti e due (un fotogramma ogni 8 s nel
+16:9, ogni 2,5 s nello short), `ffmpeg -v error` pulito su originali e copie, durate
+contro l'attesa (239,6 → 239,4 s).
+**Non fatto**: il controllo del labiale per correlazione (§4 delle regole) — con
+`create_video_from_studio` l'audio è quello caricato, quindi lo scarto è zero per
+costruzione, ma non l'ho misurato.
+
+### Da fare (Achille)
+- Approvare i testi social in `cisl-buoni-pasto-post.md` e il link del canale WhatsApp AOUP.
+- Data e ora su Robin.
+- Verificare prima di pubblicare se l'emendamento Giovine è stato approvato o modificato.
+- Musica: non aggiunta.
+
+## Versione 1 — bloccata (account 1 senza crediti)
+
 Video informativo CISL FP dall'articolo de *Il Messaggero* del 30 novembre 2026
 (p. 12, «Buoni pasto per gli statali, aumento in Manovra. "Via il limite dei 7
 euro"»). Stesse regole del canale — avatar intero e mai coperto, una slide per
