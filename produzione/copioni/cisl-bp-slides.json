@@ -1,0 +1,194 @@
+[
+ {
+  "file": "c01",
+  "layout": "cover",
+  "kicker": "Pubblico impiego · le novità",
+  "title": "Buoni pasto<br><em>statali:</em><br>via il tetto?"
+ },
+ {
+  "file": "c03",
+  "layout": "ticket",
+  "kicker": "Il punto di partenza",
+  "title": "Fermo<br>a <em>7 euro</em>",
+  "sub": "Il valore massimo nella pubblica amministrazione, fissato da una norma del 2012.",
+  "stamp": "Mai toccato",
+  "fonte": "Fonte: Il Messaggero, 30 novembre 2026"
+ },
+ {
+  "file": "c04",
+  "layout": "prezzi",
+  "kicker": "Quattordici anni dopo",
+  "title": "I prezzi salgono,<br>il buono <em>no</em>",
+  "fonte": "Andamento illustrativo"
+ },
+ {
+  "file": "c05",
+  "layout": "barre",
+  "kicker": "Dati Istat · ott. 2021 – ott. 2025",
+  "title": "La spesa corre<br><em>più dell'inflazione</em>",
+  "rows": [
+   {
+    "label": "Prodotti alimentari",
+    "val": "+24,9%",
+    "pct": 100,
+    "col": "r"
+   },
+   {
+    "label": "Indice generale dei prezzi",
+    "val": "+17,3%",
+    "pct": 69,
+    "col": "y"
+   }
+  ],
+  "fonte": "Fonte: Istat, citato da Il Messaggero"
+ },
+ {
+  "file": "c06",
+  "layout": "cartellino",
+  "kicker": "Tradotto nel carrello",
+  "title": "7 euro di oggi<br>valgono <em>5,60</em>",
+  "limite": "Potere d'acquisto sui soli prodotti alimentari, base ottobre 2021: 7 € ÷ 1,249. È un conto sul carrello, non sull'inflazione generale."
+ },
+ {
+  "file": "c09",
+  "layout": "statement",
+  "kicker": "La proposta",
+  "title": "Emendamento<br><em>Giovine</em> (FdI)",
+  "sub": "Uno dei <strong>172 emendamenti supersegnalati</strong> della maggioranza. Interviene sulla norma del 2012 che fissa il tetto.",
+  "fonte": "Fonte: Il Messaggero, 30 novembre 2026",
+  "wm": "172"
+ },
+ {
+  "file": "c10",
+  "layout": "statement",
+  "kicker": "Che cosa fa",
+  "title": "Via il limite<br>dei <b>7 euro</b>",
+  "sub": "Gli importi li potrà fissare la <strong>contrattazione collettiva nazionale</strong>.",
+  "wm": "7€"
+ },
+ {
+  "file": "c12",
+  "layout": "flusso",
+  "kicker": "Nessun aumento automatico",
+  "title": "Come si arriva<br>al <em>nuovo valore</em>",
+  "steps": [
+   "La norma viene approvata in Manovra",
+   "Trattativa fra Aran e sindacati",
+   "Rinnovo del contratto",
+   "Il nuovo valore del buono"
+  ]
+ },
+ {
+  "file": "c13",
+  "layout": "split",
+  "kicker": "Chi paga",
+  "title": "I soldi <em>da dove</em> arrivano",
+  "cards": [
+   {
+    "tone": "on",
+    "ic": "✓",
+    "k": "Sì",
+    "d": "Risorse già destinate alla contrattazione collettiva nazionale"
+   },
+   {
+    "tone": "no",
+    "ic": "✕",
+    "k": "No",
+    "d": "Nessuno stanziamento nuovo"
+   }
+  ]
+ },
+ {
+  "file": "c14",
+  "layout": "memo",
+  "kicker": "Da ricordare",
+  "text": "Non è un regalo<br>dall'alto.<br>È uno spazio:<br><em>si riempie trattando.</em>"
+ },
+ {
+  "file": "c16",
+  "layout": "split",
+  "kicker": "La soglia fiscale dal 2026",
+  "title": "Perché proprio <em>10 euro</em>",
+  "cards": [
+   {
+    "tone": "on",
+    "k": "Buono elettronico",
+    "big": "10 €",
+    "d": "esente al giorno: niente Irpef, niente contributi"
+   },
+   {
+    "k": "Buono cartaceo",
+    "big": "4 €",
+    "d": "la soglia di esenzione resta qui"
+   }
+  ]
+ },
+ {
+  "file": "c17",
+  "layout": "statement",
+  "size": "m",
+  "kicker": "Attenzione",
+  "title": "Soglia fiscale<br><b>≠</b> obbligo",
+  "sub": "Le amministrazioni <strong>non sono obbligate</strong> a riconoscerla. Ma è il riferimento su cui si costruisce la richiesta.",
+  "wm": "≠"
+ },
+ {
+  "file": "c18",
+  "layout": "split",
+  "kicker": "La disparità",
+  "title": "Privato e pubblico,<br><em>due pesi</em>",
+  "cards": [
+   {
+    "tone": "on",
+    "k": "Settore privato",
+    "big": "10 €",
+    "d": "buoni elettronici esentasse, già oggi"
+   },
+   {
+    "tone": "no",
+    "k": "Pubblica amministrazione",
+    "big": "7 €",
+    "d": "tetto fermo dal 2012"
+   }
+  ]
+ },
+ {
+  "file": "c19",
+  "layout": "quote",
+  "long": true,
+  "kicker": "Cisl Fp",
+  "text": "Da molto tempo chiediamo che venga superata la disparità con il privato e che si dia una risposta concreta all'aumento del costo della vita."
+ },
+ {
+  "file": "c20",
+  "layout": "giant",
+  "kicker": "Sanità",
+  "num": "4",
+  "unit": "€",
+  "sub": "C'è chi riceve buoni pasto da appena quattro euro."
+ },
+ {
+  "file": "c22",
+  "layout": "quote",
+  "kicker": "Cisl Fp",
+  "text": "Nella contrattazione ci deve essere la possibilità di aumentare.",
+  "target": "Traguardo: 10 euro"
+ },
+ {
+  "file": "c23",
+  "layout": "elenco",
+  "kicker": "In sintesi",
+  "title": "Tre cose <em>da sapere</em>",
+  "rows": [
+   "Il tetto dei <em>7 euro</em> può cadere",
+   "Niente automatismi: si decide al tavolo con l'<em>Aran</em>",
+   "Il traguardo è <em>10 euro</em>, come nel privato"
+  ]
+ },
+ {
+  "file": "c26",
+  "layout": "closing",
+  "slogan": "Meno attese · Più diritti",
+  "cta": "Iscriviti · Condividi con un collega"
+ }
+]
