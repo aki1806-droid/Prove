@@ -189,6 +189,17 @@
   "file": "c26",
   "layout": "closing",
   "slogan": "Meno attese · Più diritti",
-  "cta": "Iscriviti · Condividi con un collega"
+  "cta": "Un dubbio sul tuo buono pasto? Scrivici · Condividi con un collega",
+  "contatti": [
+   [
+    "Achille",
+    "391 127 1018"
+   ],
+   [
+    "Giovanna Vullo",
+    "389 928 5301"
+   ]
+  ],
+  "mail": "cisl.fp@aopd.veneto.it"
  }
 ]

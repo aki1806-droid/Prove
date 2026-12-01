@@ -186,6 +186,11 @@ ol li em{font-style:normal;color:${YL}}
 .closing .bigl{background:${WH};border-radius:30px;padding:26px 40px;display:inline-block}
 .closing .bigl img{height:${V ? 230 : 200}px;display:block}
 .closing .slogan{margin-top:56px;font:900 ${V ? 72 : 70}px/1 'Archivo';font-stretch:75%;text-transform:uppercase;color:${YL};letter-spacing:.02em}
+.contatti{display:flex;gap:${V ? 22 : 30}px;margin-top:${V ? 50 : 44}px;flex-direction:${V ? 'column' : 'row'};justify-content:center}
+.ct{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:22px;padding:${V ? '24px 40px' : '22px 34px'};text-align:center}
+.ct .n{font:700 ${V ? 26 : 22}px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;color:${MIST}}
+.ct .v{font:900 ${V ? 54 : 48}px/1.1 'Archivo';font-stretch:75%;color:${WH};margin-top:10px}
+.mail{margin-top:${V ? 34 : 28}px;font:800 ${V ? 40 : 36}px/1.2 'Inter';color:${YL}}
 .closing .cta{margin-top:30px;font:600 ${V ? 38 : 34}px/1.4 'Inter';color:${MIST}}
 
 /* --- animazioni: tutte ferme, le fa avanzare il capture --- */
@@ -332,7 +337,9 @@ const L = {
   closing: (c) => frame({ ...c, chip: false }, `
     <div class="bigl" style="${st('pop', .7, .2)}"><img src="${LOGO}"></div>
     <div class="slogan" style="${st('sali', .7, .8)}">${c.slogan}</div>
-    <div class="cta" style="${st('velo', .7, 1.3)}">${c.cta}</div>`, { cls: 'closing' }),
+    ${c.contatti ? `<div class="contatti">${c.contatti.map((k, i) => `<div class="ct" style="${st('sali', .6, 1.1 + i * .25)}"><div class="n">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('')}</div>` : ''}
+    ${c.mail ? `<div class="mail" style="${st('velo', .6, 1.7)}">${c.mail}</div>` : ''}
+    <div class="cta" style="${st('velo', .7, 2.0)}">${c.cta}</div>`, { cls: 'closing' }),
 };
 
 const cards = JSON.parse(fs.readFileSync(cardsPath, 'utf8'));
