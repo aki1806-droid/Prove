@@ -1,0 +1,23 @@
+{
+ "bordi": ["il", "cosi", "poi", "perche", "ecco"],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {"k": "testata"},
+  {"k": "braci", "n": 45, "alto": 0.9},
+  {"k": "titolo", "t": 0.4, "fino": 6.2},
+  {"k": "parola", "t": "non", "fino": "voci$", "righe": [["Non suonava musica.", "p"], ["Suonava voci.", "a", "suonava#2"]]},
+  {"k": "parola", "t": "arretrati", "fino": "lunedi$", "size": 76, "y": 1420, "righe": [["«Arretrati domani»", "p"], ["«Contratto firmato»", "p", "contratto"], ["«Turni cambiati da lunedì»", "p", "turni"]]},
+  {"k": "parola", "t": "nessuna", "fino": "firma$", "righe": [["E nessuna", "p"], ["aveva una firma.", "a", "firma"]]},
+  {"k": "parola", "t": "reparto", "fino": "seguirono$", "righe": [["Reparto", "p"], ["dopo reparto", "a", "dopo"]]},
+  {"k": "parola", "t": "nessuno", "fino": "musica#2$", "size": 84, "righe": [["Nessuno chiedeva", "p"], ["da dove arrivasse", "a", "arrivasse"], ["la musica.", "a", "musica#2"]]},
+  {"k": "parola", "t": "gli", "fino": "arrivati$", "righe": [["Gli arretrati", "p"], ["non erano arrivati.", "a", "non#2"]]},
+  {"k": "parola", "t": "le", "fino": "sbagliate$", "righe": [["Le date", "p"], ["erano sbagliate.", "a", "sbagliate"]]},
+  {"k": "parola", "t": "lontano", "fino": "tornare$", "righe": [["Lontano,", "p"], ["senza sapere", "p", "senza"], ["come tornare.", "a", "tornare"]]},
+  {"k": "parola", "t": "regola", "fino": "chi#5-0.15", "righe": [["Una regola sola:", "a"]]},
+  {"k": "parola", "t": "chi#5", "fino": "dice$+0.3", "size": 80, "righe": [["Chi lo suona", "p"], ["non deve mai rispondere", "a", "rispondere"], ["di quello che dice.", "p", "dice"]]}
+ ],
+ "differenze": {"t": ["pifferaio", "noi", "lui", "noi#2", "quando", "noi#3"], "finale": "Noi restiamo.", "finale_t": "restiamo$+0.1"},
+ "chiusura": {"titolo": [["Prima di seguire", "p"], ["una melodia,", "p"], ["chiedi chi la suona.", "a"]], "sotto": "Le voci corrono più veloci dei fatti."},
+ "clip_prompt_note": "clip_ai/S01..S05.mp4 (Heygen 2 image_to_video, 8 s)"
+}

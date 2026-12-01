@@ -40,7 +40,11 @@ function carica(src) { return new Promise((ok, ko) => { const i = new Image(); i
 window.prepara = async dati => {
   D = dati; LOGO = await carica(dati.base + '/logo.png');
   await document.fonts.load('80px F'); await document.fonts.load('italic 40px FI'); await document.fonts.load('900 40px M'); await document.fonts.load('800 40px M');
-  for (const e of D.scena.el) { for (const k of ['t', 'fino']) if (e[k] != null && !Array.isArray(e[k])) e['_' + k] = T(e[k]); if (Array.isArray(e.t)) e._tt = e.t.map(T); }
+  for (const e of D.scena.el) {
+    for (const k of ['t', 'fino', 'finale_t']) if (e[k] != null && !Array.isArray(e[k])) e['_' + k] = T(e[k]);
+    if (Array.isArray(e.t)) e._tt = e.t.map(T);
+    if (e.righe && e.k === 'parola') e._rt = e.righe.map((r, i) => r[2] != null ? T(r[2]) : e._t + i * .18);
+  }
 };
 
 function ombra(b = 24, a = .55, y = 6) { g.shadowColor = `rgba(0,0,0,${a})`; g.shadowBlur = b; g.shadowOffsetY = y; }
@@ -81,9 +85,10 @@ function scriviCentrato(txt, y, font, col, p, glow) {
 }
 
 function titolo(e, t) {
-  const t0 = e._t ?? 0.2; velo(1180, H, .85);
+  const t0 = e._t ?? 0.2; if (e._fino != null && t > e._fino + .6) return;
+  g.save(); if (e._fino != null) g.globalAlpha = cl(1 - (t - e._fino) / .6); velo(1180, H, .85);
   const pe = eOut((t - t0) / .8);
-  g.save(); g.globalAlpha = pe; g.font = 'italic 46px FI'; g.textAlign = 'center'; g.fillStyle = BRACE; ombra(16, .6, 3);
+  g.save(); g.globalAlpha *= pe; g.font = 'italic 46px FI'; g.textAlign = 'center'; g.fillStyle = BRACE; ombra(16, .6, 3);
   g.fillText(`Leggenda ${D.ep.romano} · ${D.ep.fonte}`, W / 2, 1360 + (1 - pe) * 20); g.restore();
   // il titolo, parola per parola, con un bagliore che si spegne
   const parole = D.ep.titolo.split(' '), righe = []; let r = [];
@@ -96,7 +101,7 @@ function titolo(e, t) {
     for (const p of rr) {
       const tp = t0 + .45 + k * .22, pp = (t - tp) / .55, w = g.measureText(p + ' ').width;
       if (pp > 0) {
-        g.save(); g.globalAlpha = cl(pp * 1.6); const s = 1 + (1 - eBack(pp)) * .18;
+        g.save(); g.globalAlpha *= cl(pp * 1.6); const s = 1 + (1 - eBack(pp)) * .18;
         g.translate(x + g.measureText(p).width / 2, y0 + ri * lh); g.scale(s, s);
         const bag = cl(1.2 - (t - tp)) ; g.shadowColor = `rgba(255,140,40,${.9 * bag + .25})`; g.shadowBlur = 50;
         g.fillStyle = ARANCIO; g.textAlign = 'center'; g.fillText(p, 0, 0);
@@ -107,7 +112,8 @@ function titolo(e, t) {
   });
   // filetto sotto
   const pf = eOut((t - t0 - .45 - k * .22) / .6), yl = y0 + (righe.length - 1) * lh + 52;
-  g.save(); g.globalAlpha = pf; g.strokeStyle = 'rgba(240,138,44,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 220 * pf, yl); g.lineTo(W / 2 + 220 * pf, yl); g.stroke(); g.restore();
+  g.save(); g.globalAlpha *= pf; g.strokeStyle = 'rgba(240,138,44,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 220 * pf, yl); g.lineTo(W / 2 + 220 * pf, yl); g.stroke(); g.restore();
+  g.restore();
 }
 
 function parola(e, t) {
@@ -117,7 +123,7 @@ function parola(e, t) {
   const size = e.size || 92, y = e.y || 1500, lh = size * 1.12;
   velo(y - 260, H, .7 * cl(p));
   e.righe.forEach(([txt, col], i) => {
-    const pi = (t - t0 - i * .18) / .45, pp = Math.min(pi, pout);
+    const pi = (t - e._rt[i]) / .45, pp = Math.min(pi, pout);
     const font = (e.font === 'm') ? `900 ${size * .78}px M` : `${size}px F`;
     scriviCentrato(txt, y + i * lh, font, col === 'a' ? ARANCIO : col === 'v' ? VERDE : PERGAMENA, pp, col === 'a' ? 'rgba(255,140,40,.55)' : null);
   });
@@ -130,27 +136,33 @@ function differenze(e, t) {
   for (let i = 0; i < 6; i++) { const x = (rnd(i) * W + t * (12 + i * 4)) % (W + 600) - 300, y = 300 + rnd(i + 2) * 1300; const n = g.createRadialGradient(x, y, 0, x, y, 420); n.addColorStop(0, 'rgba(160,190,190,.06)'); n.addColorStop(1, 'rgba(160,190,190,0)'); g.fillStyle = n; g.fillRect(0, 0, W, H); }
   braci(t, 40, .8);
   const t0 = e._tt ? e._tt[0] - 1.2 : .2;
-  scriviCentrato('Le differenze', 380, '112px F', ARANCIO, (t - t0) / .6, 'rgba(255,140,40,.6)');
+  scriviCentrato('Le differenze', 430, '112px F', ARANCIO, (t - t0) / .6, 'rgba(255,140,40,.6)');
   // intestazioni
   const pc = eOut((t - t0 - .4) / .5), cx = [W / 2 - 236, W / 2 + 236], cw = 440;
   [['LUI', '#3a2414', ARANCIO], ['CISL FP', '#123422', VERDE]].forEach(([s, bg, fg], i) => {
-    g.save(); g.globalAlpha = pc; g.fillStyle = bg; ombra(20, .5, 6); g.beginPath(); g.roundRect(cx[i] - cw / 2, 470, cw, 96, 20); g.fill(); noOmbra();
-    g.strokeStyle = fg; g.lineWidth = 2.5; g.stroke(); g.fillStyle = fg; g.font = '900 44px M'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '4px'; g.fillText(s, cx[i], 520); g.restore();
+    g.save(); g.globalAlpha = pc; g.fillStyle = bg; ombra(20, .5, 6); g.beginPath(); g.roundRect(cx[i] - cw / 2, 530, cw, 100, 20); g.fill(); noOmbra();
+    g.strokeStyle = fg; g.lineWidth = 2.5; g.stroke(); g.fillStyle = fg; g.font = '900 44px M'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '4px'; g.fillText(s, cx[i], 582); g.restore();
   });
   e.righe.forEach(([lui, noi], i) => {
-    const tl = e._tt ? e._tt[i * 2] : t0 + 1 + i * 2, tn = e._tt ? e._tt[i * 2 + 1] : tl + .8, y = 640 + i * 250;
+    const tl = e._tt ? e._tt[i * 2] : t0 + 1 + i * 2, tn = e._tt ? e._tt[i * 2 + 1] : tl + .8, y = 690 + i * 275;
     [[lui, tl, 0, '#2b1b10', '#f6cf9f'], [noi, tn, 1, '#0f2a1c', '#c4f0d6']].forEach(([s, tt, c, bg, fg]) => {
       const p = (t - tt) / .45; if (p <= 0) return; const x = cx[c] - cw / 2, dx = (1 - eOut(p)) * (c ? 60 : -60);
-      g.save(); g.globalAlpha = cl(p * 1.4); g.translate(dx, 0); ombra(18, .45, 5); g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, cw, 210, 22); g.fill(); noOmbra();
-      g.fillStyle = fg; g.font = '800 40px M'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.save(); g.globalAlpha = cl(p * 1.4); g.translate(dx, 0); ombra(18, .45, 5); g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, cw, 240, 22); g.fill(); noOmbra();
+      g.fillStyle = fg; g.font = '800 46px M'; g.textAlign = 'center'; g.textBaseline = 'middle';
       const parole = s.split(' '), rr = []; let r = '';
       for (const w of parole) { const pr = r ? r + ' ' + w : w; if (g.measureText(pr).width > cw - 56 && r) { rr.push(r); r = w; } else r = pr; } rr.push(r);
-      rr.forEach((l, k) => g.fillText(l, cx[c], y + 105 + (k - (rr.length - 1) / 2) * 50));
+      rr.forEach((l, k) => g.fillText(l, cx[c], y + 120 + (k - (rr.length - 1) / 2) * 56));
       g.restore();
-      if (c === 1 && p < 1.2) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = cl(1 - p) * .55; g.fillStyle = VERDE; g.beginPath(); g.roundRect(x, y, cw, 210, 22); g.fill(); g.restore(); }
+      if (c === 1 && p < 1.2) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = cl(1 - p) * .55; g.fillStyle = VERDE; g.beginPath(); g.roundRect(x, y, cw, 240, 22); g.fill(); g.restore(); }
     });
   });
-  // le due colonne che si separano: «Noi restiamo»
+  if (e.finale) {
+    const pf = (t - e._finale_t) / .5; if (pf > 0) {
+      scriviCentrato(e.finale, 1640, '150px F', ARANCIO, pf, 'rgba(255,140,40,.7)');
+      const pl = eOut(pf - .3); g.save(); g.globalAlpha = cl(pf); g.strokeStyle = 'rgba(63,191,122,.9)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(W / 2 - 280 * pl, 1690); g.lineTo(W / 2 + 280 * pl, 1690); g.stroke(); g.restore();
+    }
+  }
 }
 
 function chiusura(e, t) {
