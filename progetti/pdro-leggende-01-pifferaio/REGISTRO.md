@@ -23,3 +23,10 @@ dell'OK di Achille (../pdro-leggende-di-corsia/copioni.json, pagina https://clau
   taglio sul bordo inferiore, **nessuna cornice**. Dissolvenze 0,6 s centrate sui cambi di scena.
 - Suoni dal catalogo HeyGen (musica «Flautista Oscuro» 1e23bfd9…, vento, boom, whoosh, scintille, pagina, colpi), −16 LUFS.
 - Regia della puntata: grafica/regia.json.
+
+## Uscita (01/12/2026)
+| Video | Durata | Asset HeyGen (account 1) |
+|---|---|---|
+| PDRO_Leggende_01_Il-pifferaio-delle-voci (1080x1920, 25 fps) | 1:17 | 0bfdce0aed1a468ba4886458213042a2 |
+https://resource2.heygen.ai/video/0bfdce0aed1a468ba4886458213042a2/original.mp4 — −16,6 LUFS, picco −1,4 dBFS.
+Copia d'invio 29,8 MB. Fuori da git.
