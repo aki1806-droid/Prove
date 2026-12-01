@@ -77,7 +77,7 @@ for i in range(5):
 ins += ['-i', f'{M}/differenze.mp4']; fil.append('[5:v]fps=25,setsar=1,format=yuv420p[p5]')
 # chiusura: avatar a testa e spalle (righe 100-900 del webm), in basso a destra, taglio sul bordo inferiore, niente cornice
 ins += ['-i', f'{M}/chiusura.mp4', '-c:v', 'libvpx-vp9', '-i', f'{D}/avatar/achille.webm']
-fil.append(f'[7:v]crop=1080:800:0:100,fps=25,setpts=PTS-STARTPTS+{XF / 2 + 0.4:.2f}/TB,format=yuva420p[av];'
+fil.append(f'[7:v]crop=1080:800:0:100,fps=25,tpad=stop_mode=clone:stop_duration=4,setpts=PTS-STARTPTS+{XF / 2 + 0.4:.2f}/TB,format=yuva420p[av];'
            f'[6:v]fps=25,setsar=1[ch];[ch][av]overlay=302:1120:eof_action=pass,format=yuv420p[p6]')
 acc, off = 'p0', 0
 for i in range(1, 7):
