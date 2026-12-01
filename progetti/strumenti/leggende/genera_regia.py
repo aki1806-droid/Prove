@@ -25,7 +25,7 @@ bordi = [a(sc[0]['i0']) for sc in scene[1:]]
 
 
 DEBOLI = {'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'una', 'uno', 'di', 'a', 'da', 'in', 'con', 'su', 'per', 'tra', 'fra', 'e', 'o',
-          'che', 'del', 'della', 'dei', 'delle', 'al', 'alla', 'ai', 'nel', 'nella', 'sul', 'sulla', 'non', 'si', 'ci', 'ti', 'mi', 'lo', 'chi'}
+          'che', 'del', 'della', 'dei', 'delle', 'al', 'alla', 'ai', 'nel', 'nella', 'sul', 'sulla', 'non', 'si', 'ci', 'ti', 'mi', 'lo', 'chi', 'è', 'ha', 'sono', 'era'}
 
 
 def righe(testo, i0):
