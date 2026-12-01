@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- Motore grafico delle «Leggende di corsia». Disegna in un canvas 1080x1920 (trasparente) gli elementi di una scena,
+     messi a tempo sulle parole della voce. Lo pilota rendi.mjs:  await prepara(dati); disegna(t)
+     dati = {base, scena:{tipo, durata, el:[...]}, parole:[{w,a,b}], ep:{n, titolo, romano}}
+     Tipi di elemento:
+       {k:'testata'}                                  logo in alto a sinistra e pastiglia della serie a destra
+       {k:'titolo', t:0.2}                            titolo della puntata a colpi, con brace e fumo (scena 1)
+       {k:'parola', t:'ancora', fino:'ancora', righe:[[testo, colore]], y:1450, size:96}   parola chiave sopra la clip
+       {k:'differenze', righe:[[lui, noi]], t:[ancore]} tavola delle differenze a schermo pieno (scena 6)
+       {k:'chiusura', titolo:[..], sotto:'...'}       scheda di Achille con i contatti (scena 7)
+       {k:'braci'}                                    braci e polvere che salgono -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(font/fell-sc.woff2)}
+@font-face{font-family:FI;font-style:italic;src:url(font/fell-it.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(font/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(font/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, cv = document.getElementById('c'), g = cv.getContext('2d');
+let D = null, LOGO = null;
+const ARANCIO = '#f08a2c', BRACE = '#ffb347', PERGAMENA = '#f3e8d3', VERDE = '#3fbf7a', NOTTE = '#0c1114';
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eOut = p => 1 - Math.pow(1 - cl(p), 3), eIO = p => (p = cl(p), p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const eBack = p => { p = cl(p); const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+function rnd(n) { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+// ancora: numero (secondi) | «parola» | «parola#2» | «parola$» (fine) | «parola+0.3»
+function T(v) {
+  if (typeof v === 'number') return v;
+  const m = /^([^#+\-$]+)(?:#(\d+))?(\$)?([+-][\d.]+)?$/.exec(v); if (!m) throw new Error('ancora ' + v);
+  const w = norm(m[1]), n = +(m[2] || 1); let k = 0;
+  for (const p of D.parole) if (norm(p.w) === w && ++k === n) return (m[3] ? p.b : p.a) + (+(m[4] || 0));
+  throw new Error('parola non trovata: ' + v);
+}
+function carica(src) { return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error(src)); i.src = src; }); }
+
+window.prepara = async dati => {
+  D = dati; LOGO = await carica(dati.base + '/logo.png');
+  await document.fonts.load('80px F'); await document.fonts.load('italic 40px FI'); await document.fonts.load('900 40px M'); await document.fonts.load('800 40px M');
+  for (const e of D.scena.el) { for (const k of ['t', 'fino']) if (e[k] != null && !Array.isArray(e[k])) e['_' + k] = T(e[k]); if (Array.isArray(e.t)) e._tt = e.t.map(T); }
+};
+
+function ombra(b = 24, a = .55, y = 6) { g.shadowColor = `rgba(0,0,0,${a})`; g.shadowBlur = b; g.shadowOffsetY = y; }
+function noOmbra() { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0; }
+
+function testata() {
+  g.save(); ombra(18, .45, 4);
+  const lw = 210, lh = LOGO.height * lw / LOGO.width; g.drawImage(LOGO, 46, 56, lw, lh);
+  g.font = '800 27px M'; const txt = 'LEGGENDE DI CORSIA', tw = g.measureText(txt).width, h = 58, x = W - 46 - tw - 56, y = 66;
+  g.fillStyle = 'rgba(12,17,20,.72)'; g.beginPath(); g.roundRect(x, y, tw + 56, h, h / 2); g.fill(); noOmbra();
+  g.strokeStyle = 'rgba(240,138,44,.75)'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = PERGAMENA; g.textBaseline = 'middle'; g.letterSpacing = '3px'; g.fillText(txt, x + 28, y + h / 2 + 1); g.letterSpacing = '0px';
+  g.restore();
+}
+
+function braci(t, n = 70, alto = 1) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const v = 40 + rnd(i) * 90, x0 = rnd(i + 3) * W, ciclo = (H + 200) / v, ph = (t + rnd(i + 7) * ciclo) % ciclo;
+    const y = H + 60 - ph * v, x = x0 + Math.sin(t * (0.6 + rnd(i + 9)) + i) * 26, r = 1.4 + rnd(i + 5) * 3.4;
+    const vita = cl(1 - (H - y) / (H * (0.55 + rnd(i + 11) * 0.45) * alto)); if (vita <= 0) continue;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r * 4); gr.addColorStop(0, `rgba(255,190,110,${.85 * vita})`); gr.addColorStop(1, 'rgba(255,120,40,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 4, 0, 7); g.fill();
+  }
+  g.restore();
+}
+
+function velo(y0, y1, a = .78) {   // sfumatura scura dietro le scritte basse
+  const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(8,11,13,0)'); gr.addColorStop(.45, `rgba(8,11,13,${a * .75})`); gr.addColorStop(1, `rgba(8,11,13,${a})`);
+  g.fillStyle = gr; g.fillRect(0, y0, W, y1 - y0);
+}
+
+function scriviCentrato(txt, y, font, col, p, glow) {
+  g.save(); g.font = font; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.globalAlpha = cl(p); const dy = (1 - eOut(p)) * 28;
+  if (glow) { g.shadowColor = glow; g.shadowBlur = 34; g.fillStyle = col; g.fillText(txt, W / 2, y + dy); }
+  ombra(20, .7, 5); g.fillStyle = col; g.fillText(txt, W / 2, y + dy); g.restore();
+}
+
+function titolo(e, t) {
+  const t0 = e._t ?? 0.2; velo(1180, H, .85);
+  const pe = eOut((t - t0) / .8);
+  g.save(); g.globalAlpha = pe; g.font = 'italic 46px FI'; g.textAlign = 'center'; g.fillStyle = BRACE; ombra(16, .6, 3);
+  g.fillText(`Leggenda ${D.ep.romano} · ${D.ep.fonte}`, W / 2, 1360 + (1 - pe) * 20); g.restore();
+  // il titolo, parola per parola, con un bagliore che si spegne
+  const parole = D.ep.titolo.split(' '), righe = []; let r = [];
+  g.font = '122px F';
+  for (const p of parole) { const prova = [...r, p].join(' '); if (g.measureText(prova).width > 940 && r.length) { righe.push(r); r = [p]; } else r.push(p); }
+  righe.push(r);
+  let k = 0; const y0 = 1500, lh = 128;
+  righe.forEach((rr, ri) => {
+    const larg = g.measureText(rr.join(' ')).width; let x = W / 2 - larg / 2;
+    for (const p of rr) {
+      const tp = t0 + .45 + k * .22, pp = (t - tp) / .55, w = g.measureText(p + ' ').width;
+      if (pp > 0) {
+        g.save(); g.globalAlpha = cl(pp * 1.6); const s = 1 + (1 - eBack(pp)) * .18;
+        g.translate(x + g.measureText(p).width / 2, y0 + ri * lh); g.scale(s, s);
+        const bag = cl(1.2 - (t - tp)) ; g.shadowColor = `rgba(255,140,40,${.9 * bag + .25})`; g.shadowBlur = 50;
+        g.fillStyle = ARANCIO; g.textAlign = 'center'; g.fillText(p, 0, 0);
+        noOmbra(); ombra(14, .6, 4); g.fillStyle = ARANCIO; g.fillText(p, 0, 0); g.restore();
+      }
+      x += w; k++;
+    }
+  });
+  // filetto sotto
+  const pf = eOut((t - t0 - .45 - k * .22) / .6), yl = y0 + (righe.length - 1) * lh + 52;
+  g.save(); g.globalAlpha = pf; g.strokeStyle = 'rgba(240,138,44,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 220 * pf, yl); g.lineTo(W / 2 + 220 * pf, yl); g.stroke(); g.restore();
+}
+
+function parola(e, t) {
+  const t0 = e._t, t1 = e._fino ?? (t0 + 3);
+  if (t < t0 - .05 || t > t1 + .6) return;
+  const pin = (t - t0) / .45, pout = 1 - (t - t1) / .5, p = Math.min(pin, pout);
+  const size = e.size || 92, y = e.y || 1500, lh = size * 1.12;
+  velo(y - 260, H, .7 * cl(p));
+  e.righe.forEach(([txt, col], i) => {
+    const pi = (t - t0 - i * .18) / .45, pp = Math.min(pi, pout);
+    const font = (e.font === 'm') ? `900 ${size * .78}px M` : `${size}px F`;
+    scriviCentrato(txt, y + i * lh, font, col === 'a' ? ARANCIO : col === 'v' ? VERDE : PERGAMENA, pp, col === 'a' ? 'rgba(255,140,40,.55)' : null);
+  });
+}
+
+function differenze(e, t) {
+  // fondo: notte con nebbia
+  g.fillStyle = NOTTE; g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(W / 2, 760, 80, W / 2, 900, 1100); gr.addColorStop(0, 'rgba(40,70,72,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 6; i++) { const x = (rnd(i) * W + t * (12 + i * 4)) % (W + 600) - 300, y = 300 + rnd(i + 2) * 1300; const n = g.createRadialGradient(x, y, 0, x, y, 420); n.addColorStop(0, 'rgba(160,190,190,.06)'); n.addColorStop(1, 'rgba(160,190,190,0)'); g.fillStyle = n; g.fillRect(0, 0, W, H); }
+  braci(t, 40, .8);
+  const t0 = e._tt ? e._tt[0] - 1.2 : .2;
+  scriviCentrato('Le differenze', 380, '112px F', ARANCIO, (t - t0) / .6, 'rgba(255,140,40,.6)');
+  // intestazioni
+  const pc = eOut((t - t0 - .4) / .5), cx = [W / 2 - 236, W / 2 + 236], cw = 440;
+  [['LUI', '#3a2414', ARANCIO], ['CISL FP', '#123422', VERDE]].forEach(([s, bg, fg], i) => {
+    g.save(); g.globalAlpha = pc; g.fillStyle = bg; ombra(20, .5, 6); g.beginPath(); g.roundRect(cx[i] - cw / 2, 470, cw, 96, 20); g.fill(); noOmbra();
+    g.strokeStyle = fg; g.lineWidth = 2.5; g.stroke(); g.fillStyle = fg; g.font = '900 44px M'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '4px'; g.fillText(s, cx[i], 520); g.restore();
+  });
+  e.righe.forEach(([lui, noi], i) => {
+    const tl = e._tt ? e._tt[i * 2] : t0 + 1 + i * 2, tn = e._tt ? e._tt[i * 2 + 1] : tl + .8, y = 640 + i * 250;
+    [[lui, tl, 0, '#2b1b10', '#f6cf9f'], [noi, tn, 1, '#0f2a1c', '#c4f0d6']].forEach(([s, tt, c, bg, fg]) => {
+      const p = (t - tt) / .45; if (p <= 0) return; const x = cx[c] - cw / 2, dx = (1 - eOut(p)) * (c ? 60 : -60);
+      g.save(); g.globalAlpha = cl(p * 1.4); g.translate(dx, 0); ombra(18, .45, 5); g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, cw, 210, 22); g.fill(); noOmbra();
+      g.fillStyle = fg; g.font = '800 40px M'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const parole = s.split(' '), rr = []; let r = '';
+      for (const w of parole) { const pr = r ? r + ' ' + w : w; if (g.measureText(pr).width > cw - 56 && r) { rr.push(r); r = w; } else r = pr; } rr.push(r);
+      rr.forEach((l, k) => g.fillText(l, cx[c], y + 105 + (k - (rr.length - 1) / 2) * 50));
+      g.restore();
+      if (c === 1 && p < 1.2) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = cl(1 - p) * .55; g.fillStyle = VERDE; g.beginPath(); g.roundRect(x, y, cw, 210, 22); g.fill(); g.restore(); }
+    });
+  });
+  // le due colonne che si separano: «Noi restiamo»
+}
+
+function chiusura(e, t) {
+  g.fillStyle = NOTTE; g.fillRect(0, 0, W, H);
+  // lucine che si accendono una dopo l'altra (dalla lanterna di Jack)
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 46; i++) {
+    const x = 60 + rnd(i + 1) * 960, y = 980 + rnd(i + 21) * 860, ta = .3 + i * .09, a = cl((t - ta) / .5) * (.65 + .35 * Math.sin(t * 2 + i));
+    if (a <= 0) continue; const r = 10 + rnd(i + 4) * 20; const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.4);
+    gr.addColorStop(0, `rgba(255,205,120,${.9 * a})`); gr.addColorStop(.4, `rgba(255,160,60,${.45 * a})`); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.4, 0, 7); g.fill();
+  }
+  g.restore();
+  const p = eOut((t - .1) / .6);
+  e.titolo.forEach(([s, col], i) => scriviCentrato(s, 300 + i * 112, '104px F', col === 'a' ? ARANCIO : PERGAMENA, (t - .1 - i * .2) / .6, col === 'a' ? 'rgba(255,140,40,.55)' : null));
+  scriviCentrato(e.sotto, 300 + e.titolo.length * 112 + 10, 'italic 46px FI', PERGAMENA, (t - .7) / .6);
+  // scheda contatti, a sinistra (l'avatar entra in basso a destra)
+  const pc = eOut((t - .6) / .6), x = 56, y = 700, w = 600;
+  g.save(); g.globalAlpha = pc; g.translate(0, (1 - pc) * 30); ombra(26, .5, 8);
+  g.fillStyle = '#f7f1e6'; g.beginPath(); g.roundRect(x, y, w, 520, 22); g.fill(); noOmbra();
+  g.fillStyle = '#1f7a4c'; g.beginPath(); g.roundRect(x, y, w, 84, [22, 22, 0, 0]); g.fill();
+  g.fillStyle = '#fff'; g.font = '900 34px M'; g.textBaseline = 'middle'; g.letterSpacing = '2px'; g.fillText('PER INFORMAZIONI', x + 32, y + 44); g.letterSpacing = '0px';
+  g.fillStyle = '#4a4036'; g.font = '800 30px M'; g.fillText('Achille Pagliaro', x + 32, y + 136);
+  g.fillStyle = '#16120e'; g.font = '900 58px M'; g.fillText('391 127 1018', x + 32, y + 196);
+  g.fillStyle = '#4a4036'; g.font = '800 30px M'; g.fillText('Giovanna Vullo', x + 32, y + 270);
+  g.fillStyle = '#16120e'; g.font = '900 58px M'; g.fillText('389 928 5301', x + 32, y + 330);
+  g.strokeStyle = '#d9cdb8'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 32, y + 392); g.lineTo(x + w - 32, y + 392); g.stroke();
+  g.fillStyle = '#1f7a4c'; g.font = '800 37px M'; g.fillText('cisl.fp@aopd.veneto.it', x + 32, y + 450);
+  g.restore();
+  const pi = eOut((t - 1) / .5);
+  g.save(); g.globalAlpha = pi; g.fillStyle = '#1f7a4c'; ombra(14, .45, 4); g.beginPath(); g.roundRect(x, y + 556, 380, 72, 36); g.fill(); noOmbra();
+  g.fillStyle = '#fff'; g.font = '900 31px M'; g.textBaseline = 'middle'; g.letterSpacing = '2px'; g.fillText('ISCRIVITI A CISL FP', x + 34, y + 593); g.restore();
+}
+
+window.disegna = t => {
+  g.clearRect(0, 0, W, H);
+  const S = D.scena;
+  for (const e of S.el) {
+    if (e.k === 'differenze') differenze(e, t);
+    else if (e.k === 'chiusura') chiusura(e, t);
+    else if (e.k === 'braci') braci(t, e.n || 60, e.alto || 1);
+  }
+  for (const e of S.el) {
+    if (e.k === 'titolo') titolo(e, t);
+    else if (e.k === 'parola') parola(e, t);
+  }
+  if (S.el.some(e => e.k === 'testata')) testata();
+};
+</script></body></html>
