@@ -33,12 +33,13 @@ const testata = (scuro) => `<div class="l logo"><img src="../materiali/logo-cisl
 
 const SC = {
   // 1. il contatore 792
-  1(t, T) {
-    const k = dolce(cl(t / 2.2)); const n = Math.round(792 * k);
-    const colpo = t > 2.2 ? Math.exp(-(t - 2.2) * 6) : 0;
+  1(t, T, z) {
+    const D = z[0] || 2.2;   // durata del contatore
+    const k = dolce(cl(t / D)); const n = Math.round(792 * k);
+    const colpo = t > D ? Math.exp(-(t - D) * 6) : 0;
     return `<div class="pieno"></div><div class="trama"></div>${testata()}
     <div class="l P giallo" style="left:0;right:0;top:560px;text-align:center;font-weight:900;font-size:${400 + 40 * colpo}px;line-height:1;letter-spacing:-12px;text-shadow:0 20px 60px rgba(0,0,0,.35)">${n}</div>
-    <div class="l P" style="left:0;right:0;top:1020px;text-align:center;font-weight:900;font-size:84px;${entra(t, 1.6, 60)}">POSTI DA<br>INFERMIERE</div>`;
+    <div class="l P" style="left:0;right:0;top:1020px;text-align:center;font-weight:900;font-size:84px;${entra(t, D - 0.6, 60)}">POSTI DA<br>INFERMIERE</div>`;
   },
   // 2. videoclip reparto: tempo pieno e indeterminato
   2(t) {
@@ -47,14 +48,15 @@ const SC = {
     <div class="l P" style="left:60px;right:60px;top:640px;font-weight:900;font-size:110px;line-height:1.02;${entra(t, 0.8)}">Concorso<br><span class="giallo">Azienda Zero</span></div>`;
   },
   // 3. le dodici aziende
-  3(t) {
+  3(t, T, z) {
+    const passo = z[1] || 0.28, acceso = z[0] || (0.3 + 12 * passo);
     const A = [[110, 'Ulss 1 Dolomiti'], [40, 'Ulss 2 Marca Trevigiana'], [100, 'Ulss 3 Serenissima'], [100, 'Ulss 4 Veneto Orientale'],
       [25, 'Ulss 5 Polesana'], [5, 'Ulss 6 Euganea'], [90, 'Ulss 7 Pedemontana'], [100, 'Ulss 8 Berica'], [1, 'Ulss 9 Scaligera'],
       [120, 'Azienda Ospedale-Università Padova'], [100, 'AOUI Verona'], [1, 'Istituto Oncologico Veneto']];
     let h = '';
     A.forEach(([n, s], i) => {
-      const x = 48 + (i % 2) * 500, y = 560 + Math.floor(i / 2) * 142, t0 = 0.3 + i * 0.28, aoup = i === 9;
-      const acc = aoup ? cl((t - 0.3 - 12 * 0.28) * 2) : 0;
+      const x = 48 + (i % 2) * 500, y = 560 + Math.floor(i / 2) * 142, t0 = 0.3 + i * passo, aoup = i === 9;
+      const acc = aoup ? cl((t - acceso) * 2.5) : 0;
       h += `<div class="l card" style="left:${x}px;top:${y}px;width:484px;height:124px;display:flex;align-items:center;gap:20px;padding:0 24px;
         ${entra(t, t0, 50)};${aoup ? `background:rgba(255,214,10,${0.15 + 0.85 * acc});color:${acc > .5 ? '#10261A' : '#fff'};box-shadow:0 0 ${60 * acc}px rgba(255,214,10,.6)` : ''}">
         <div class="P" style="font-weight:900;font-size:58px;width:120px;color:${aoup && acc > .5 ? '#10261A' : '#FFD60A'}">${n}</div>
@@ -112,8 +114,8 @@ const SC = {
     <div class="l bianca" style="left:60px;right:60px;top:500px;padding:40px 48px 30px;${entra(t, 0.2)}">
       <div style="font:800 30px Poppins;letter-spacing:3px;color:#0B6B3A">GRUPPO TELEGRAM · GRATUITO</div>
       <div class="P" style="font-weight:900;font-size:70px;line-height:1.05;margin:10px 0 18px">Entra nel gruppo<br>dei candidati</div>
-      ${v.map((s, i) => { const m = molla(t - t0s[i]); return `<div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-top:2px solid #e3ece6;opacity:${cl((t - t0s[i]) * 4)}">
-        <div style="width:64px;height:64px;border-radius:50%;background:#0B6B3A;display:flex;align-items:center;justify-content:center;transform:scale(${m})">
+      ${v.map((s, i) => { const m = molla(t - t0s[i]); return `<div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-top:2px solid #e3ece6;opacity:${0.4 + 0.6 * cl((t - t0s[i]) * 4)}">
+        <div style="width:64px;height:64px;border-radius:50%;background:${t >= t0s[i] ? '#0B6B3A' : '#c9d6ce'};display:flex;align-items:center;justify-content:center;transform:scale(${m})">
           <svg width="38" height="38" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#FFD60A" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26" stroke-dashoffset="${26 * (1 - cl((t - t0s[i]) * 3))}"/></svg></div>
         <div class="P" style="font-weight:800;font-size:50px">${s}</div></div>`; }).join('')}
     </div>`;
