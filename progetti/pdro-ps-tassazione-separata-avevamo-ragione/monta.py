@@ -1,8 +1,11 @@
 """Montaggio «Riavvolgiamo il nastro» · arretrati PS/SUEM, tassazione separata (9:16, 1080x1920, 30 fps).
-    python3 monta.py            -> PDRO_PS_Tassazione_Separata_Avevamo_Ragione.mp4
-Voci: audio/scena_NN.wav (Luca Ward 1-8, Achille 9 con atempo 1,12), tempi in audio/parole.json (scegli_take.py).
+    python3 monta.py aoup         -> ..._AOUP.mp4: chiusura di Achille con l'avatar, scheda con le due mail
+    python3 monta.py provinciale  -> ..._PROVINCIALE.mp4: tutto con la voce di Luca Ward, senza avatar, schermata dei
+                                     referenti di tutti i territori (grafiche/S09A_referenti.jpg, crea_referenti.py)
+Voci: audio/scena_NN.wav (Luca Ward 1-8 e 09p, Achille 09 con atempo 1,12), tempi in audio/parole.json (scegli_take.py).
 Avatar Heygen 2 cardigan beige (avatar/achille.webm), scontornato a testa e spalle, in basso a destra, senza cornice."""
-import difflib, json, os, re, subprocess, unicodedata
+import difflib, json, os, re, subprocess, sys, unicodedata
+V = sys.argv[1] if len(sys.argv) > 1 else 'aoup'
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 M = 'montaggio'; os.makedirs(M, exist_ok=True)
 FPS = 30; XF = 0.25
@@ -20,8 +23,8 @@ def dur(p):
 
 
 VOCE = {n: dur(f'audio/scena_{n}.wav') for n in P}
-LEAD = {'01': 0.3, '02': 0.4, '03': 0.3, '04': 0.3, '05': 1.7, '06': 0.3, '07': 0.3, '08': 0.4, '09': 0.4}
-TAIL = {'09': 2.0}
+LEAD = {'01': 0.3, '02': 0.4, '03': 0.3, '04': 0.3, '05': 1.7, '06': 0.3, '07': 0.3, '08': 0.4, '09': 0.4, '09p': 0.4}
+TAIL = {'09': 2.0, '09p': 3.5}
 # segmenti: (tipo, sorgente, durata | None = il resto della scena, opzioni)
 SEG = {
     '01': [('clip', 'C1_avevamo_ragione', 3.6), ('foto', 'ps_notte', 2.2, '▶ PLAY', 'DIC 2026'), ('img', 'S01B', None)],
@@ -33,8 +36,9 @@ SEG = {
     '07': [('foto', 'n_consegne', 2.2, '▶ PLAY', 'DIC 2026'), ('img', 'S07A', None)],
     '08': [('img', 'S08A', None)],
     '09': [('img', 'S09A_mail2', None)],
+    '09p': [('img', 'S09A_referenti', None)],
 }
-SC = sorted(SEG)
+SC = [n for n in sorted(SEG) if not n.startswith('09')] + ['09' if V == 'aoup' else '09p']; ULT = SC[-1]
 L = {n: LEAD[n] + VOCE[n] + TAIL.get(n, 0.45) for n in SC}
 T0 = {}; t = 0
 for n in SC:
@@ -89,9 +93,9 @@ def seg_file(n, i):
     return f'{M}/s{n}_{i}.mp4'
 
 
-RIFAI = not os.path.exists(f'{M}/scena_09_provinciale.mp4')   # cancella montaggio/scena_*.mp4 per rifare segmenti e scene
+FATTA = lambda n: os.path.exists(f'{M}/scena_{n}.mp4')   # cancella montaggio/scena_NN.mp4 per rifare quella scena
 ENC = ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
-for n in (SC if RIFAI else []):
+for n in [x for x in SC if not FATTA(x)]:
     S = SEG[n]; fissi = sum(s[2] for s in S if s[2]); resto = L[n] - fissi + XF * (len(S) - 1)
     for i, s in enumerate(S):
         d = s[2] or resto; out = seg_file(n, i)
@@ -124,8 +128,7 @@ for n in (SC if RIFAI else []):
 
 # ---------------------------------------------------------------- 2) scene (dissolvenze brevi dentro la scena)
 # due versioni: AOUP (chiusura con l'avatar di Achille e tutte e due le mail) e provinciale (senza avatar, scheda originale)
-VERSIONI = {'aoup': 'S09A_mail2', 'provinciale': 'S09A'}
-for n in (SC if RIFAI else []):
+for n in [x for x in SC if not FATTA(x)]:
     S = SEG[n]; ins = sum([['-i', seg_file(n, i)] for i in range(len(S))], []); fil = []; acc = '0:v'; off = 0
     for i in range(1, len(S)):
         off += dur(seg_file(n, i - 1)) - XF
@@ -134,11 +137,7 @@ for n in (SC if RIFAI else []):
         run('ffmpeg', '-v', 'error', '-y', '-i', seg_file(n, 0), '-c:v', 'libvpx-vp9', '-i', 'avatar/achille.webm', '-filter_complex',
             f'[1:v]crop=1080:960:0:40,scale=520:-2,fps={FPS},tpad=stop_mode=clone:stop_duration=6,'
             f'setpts=PTS-STARTPTS+{LEAD[n]}/TB,format=yuva420p[av];[0:v][av]overlay=x=W-w:y=H-h:eof_action=repeat[v]',
-            '-map', '[v]', '-t', f'{L[n]:.3f}', *ENC, f'{M}/scena_09_aoup.mp4')
-        N = int(round(L[n] * FPS)) + 1
-        run('ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{L[n]:.3f}', '-i', 'grafiche/S09A.jpg', '-vf',
-            f"scale=1620:2880:flags=lanczos,zoompan=z='1+0.045*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS}",
-            *ENC, f'{M}/scena_09_provinciale.mp4')
+            '-map', '[v]', '-t', f'{L[n]:.3f}', *ENC, f'{M}/scena_09.mp4')
         continue
     if not fil:
         fil.append('[0:v]null[x0]'); acc = 'x0'
@@ -167,7 +166,7 @@ def sottotitoli(V):
             blocchi.append(cur)
         for j, b in enumerate(blocchi):
             a = base + b[0][1][0]; e = base + (blocchi[j + 1][0][1][0] if j + 1 < len(blocchi) else b[-1][1][1] + 0.35)
-            st = 'S9' if (n == '09' and V == 'aoup') else 'S'
+            st = 'S9' if n == '09' else 'S'
             ass.append(f"Dialogue: 0,{ts(a)},{ts(e - 0.02)},{st},,0,0,0,,{' '.join(c[0] for c in b)}")
     open(f'{M}/sub_{V}.ass', 'w').write('\n'.join(ass) + '\n')
 
@@ -180,9 +179,9 @@ if not os.path.exists(FT):
 tagli = [T0[n] for n in SC[1:]]
 
 # ---------------------------------------------------------------- 4) video intero: scene, disturbo VHS sui tagli, sottotitoli
-for V in VERSIONI:
+if True:
     sottotitoli(V)
-    files = [f'{M}/scena_{n}.mp4' if n != '09' else f'{M}/scena_09_{V}.mp4' for n in SC]
+    files = [f'{M}/scena_{n}.mp4' for n in SC]
     cin = sum([['-i', f] for f in files], [])
     cf = ';'.join(f'[{i}:v]setsar=1,format=yuv420p,setrange=tv[c{i}]' for i in range(len(SC))) + ';' + ''.join(f'[c{i}]' for i in range(len(SC))) + f'concat=n={len(SC)}:v=1:a=0[v]'
     en = '+'.join(f'between(t,{x:.3f},{x + 0.17:.3f})' for x in tagli)
@@ -197,14 +196,14 @@ ev = [('glitch', x - 0.05, 0.5) for x in tagli]
 ev += [('clunk', T0['01'] + 1.0, 0.5), ('timbro', T0['01'] + 1.85, 0.55),
        ('rewind', T0['02'] + 0.05, 0.45), ('clunk', T0['02'] + 3.1, 0.6), ('pop', T0['03'] + 2.43, 0.5),
        ('ff', T0['04'] + 0.0, 0.45), ('timbro', T0['05'] + 1.42, 0.8), ('pop', T0['06'] + 0.15, 0.35),
-       ('clunk', T0['08'] + 0.05, 0.5), ('clunk', T0['09'] + 0.05, 0.4)]
+       ('clunk', T0['08'] + 0.05, 0.5), ('clunk', T0[ULT] + 0.05, 0.4)]
 ev += [('pop', parola('07', w) - 0.05, 0.5) for w in ('Tieni', 'Controlla', 'se')]
 ins = []; fil = []; nomi = []
 for j, n in enumerate(SC):
     ins += ['-i', f'audio/scena_{n}.wav']; d = int((T0[n] + LEAD[n]) * 1000)
     fil.append(f'[{j}:a]aresample=48000,adelay={d}|{d},pan=stereo|c0=c0|c1=c0[v{j}]'); nomi.append(f'v{j}')
 k = len(SC); ins += ['-i', 'suoni/musica.mp3']
-fine_voce = T0['09'] + LEAD['09'] + VOCE['09']
+fine_voce = T0[ULT] + LEAD[ULT] + VOCE[ULT]
 fil.append(f"[{k}:a]aresample=48000,atrim=0:{TOT:.2f},volume='if(lt(t,0.35),0.5,if(lt(t,{fine_voce:.2f}),0.13,0.32))':eval=frame,"
            f"afade=t=out:st={TOT - 1.6:.2f}:d=1.6[m]"); nomi.append('m')
 for i, (s, x, v) in enumerate(ev):
@@ -212,9 +211,9 @@ for i, (s, x, v) in enumerate(ev):
     fil.append(f'[{k + 1 + i}:a]aresample=48000,volume={v},adelay={d}|{d}[e{i}]'); nomi.append(f'e{i}')
 fil.append(''.join(f'[{x}]' for x in nomi) + f'amix=inputs={len(nomi)}:normalize=0:duration=longest,atrim=0:{TOT:.3f},'
            'loudnorm=I=-15:TP=-1.5:LRA=11[a]')
-run('ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fil), '-map', '[a]', '-ar', '48000', f'{M}/audio.wav')
-for V in VERSIONI:
+run('ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fil), '-map', '[a]', '-ar', '48000', f'{M}/audio_{V}.wav')
+if True:
     OUT = f'PDRO_PS_Tassazione_Separata_Avevamo_Ragione_{V.upper()}.mp4'
-    run('ffmpeg', '-v', 'error', '-y', '-i', f'{M}/video_{V}.mp4', '-i', f'{M}/audio.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    run('ffmpeg', '-v', 'error', '-y', '-i', f'{M}/video_{V}.mp4', '-i', f'{M}/audio_{V}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT)
     print(OUT, round(TOT, 2), 's')

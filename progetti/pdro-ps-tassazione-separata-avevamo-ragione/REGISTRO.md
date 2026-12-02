@@ -27,5 +27,16 @@ comunicazione aziendale del 2/12/2026, prot. 86229. Testi del pacchetto usati co
 | versione | copia d'invio | asset account 1 |
 |---|---|---|
 | AOUP (con avatar) | `PDRO_PS_Tassazione_Separata_Avevamo_Ragione_AOUP_invio.mp4` 28 MB | 87fbc5daf887483aa3c74a9e6381378c |
-| provinciale (senza avatar) | `PDRO_PS_Tassazione_Separata_Avevamo_Ragione_PROVINCIALE_invio.mp4` 28 MB | 6ec49c6433a44ae8b66d89d0227d422d |
+| provinciale (solo Luca Ward, referenti) | `PDRO_PS_Tassazione_Separata_Avevamo_Ragione_PROVINCIALE_invio.mp4` 28 MB, 120 s | 6a3fb9197dd744d2ab9636ae5d0dfdf4 (la prima, con la scheda del pacchetto, era 6ec49c6433a44ae8b66d89d0227d422d) |
 Link: `https://resource2.heygen.ai/video/<asset>/original.mp4`. Non ancora programmato su Robin.
+
+## Provinciale rifatta (2/12, Achille: «oltre a togliere l'avatar inserisci la schermata con tutti i numeri dei referenti
+provinciali e usa solo la voce di luca ward per tutto il video»)
+- Chiusura letta da Luca Ward (scena `09p`, flow sessione Je1fk8jjTCpcM5UF3sMP). **Testo adattato da Claude, da
+  approvare**: «Su questa vicenda la CISL FP non ha mai cambiato idea, e oggi arriva la conferma. È una vittoria di chi
+  lavora in Pronto Soccorso e nel SUEM, giorno e notte. Se vuoi un sindacato che non molla, iscriviti a CISL FP. Per
+  qualsiasi dubbio, contatta il tuo delegato di riferimento.» (tolto «Sono Achille Pagliaro, CISL FP Padova Rovigo» e
+  «Ci trovi qui», aggiunta la formula di `metodo/REFERENTI-CISL-FP.md`).
+- Schermata `grafiche/S09A_referenti.jpg` (`crea_referenti.py`): AOUP (Achille, Giovanna Vullo, cisl.fp@aopd.veneto.it),
+  ULSS 6 (Turato, Bergo, Bedon, Piovan), ULSS 5 (Cogo), IOV (Turato), fp.padova.rovigo@cisl.it; resta 3,5 s dopo la voce.
+- `monta.py aoup` / `monta.py provinciale`.
