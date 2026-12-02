@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@400;500;600;700&family=Kalam:wght@700&display=block');
+@page{size:210mm 297mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:794px;height:1123px}
+body{font-family:Poppins,sans-serif;position:relative;overflow:hidden;color:#0b2b1a;
+  background:linear-gradient(160deg,#eaf6fb 0%,#f6fbff 45%,#e3f3ea 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--v:#0b6a37;--v2:#0e8a45;--vs:#064a26;--g:#ffe12e;--r:#e3172b}
+.hero{position:absolute;right:-30px;top:-10px;width:520px;height:520px;
+  -webkit-mask-image:radial-gradient(75% 75% at 62% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(75% 75% at 62% 45%,#000 55%,transparent 100%)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.fondo-basso{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,transparent,#cfead9 60%,#b9e0c8)}
+.onda{position:absolute;left:-40px;right:-40px;bottom:96px;height:70px;background:var(--v2);opacity:.18;border-radius:50%;transform:rotate(-2deg)}
+/* pennellate */
+.pen{position:absolute;display:inline-block;color:#fff;font-family:'Barlow Condensed';font-style:italic;font-weight:900;text-transform:uppercase;
+  line-height:.92;padding:10px 26px 12px 22px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.pen:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c,var(--v));
+  clip-path:polygon(2% 12%,8% 4%,20% 9%,33% 2%,47% 8%,61% 1%,76% 7%,90% 2%,99% 9%,97% 24%,100% 41%,96% 58%,99% 76%,95% 92%,84% 97%,70% 93%,56% 99%,41% 94%,27% 99%,13% 94%,3% 98%,0% 82%,3% 63%,0% 44%,3% 27%)}
+.pen.r{--c:var(--r)} .pen.s{--c:var(--vs)}
+.giallo{color:var(--g)}
+.evid{background:linear-gradient(transparent 12%,var(--g) 12%,var(--g) 88%,transparent 88%);padding:0 4px;color:#0b2b1a;font-weight:700}
+/* testata */
+.logo{position:absolute;left:30px;top:26px;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.logo img{height:74px;display:block}
+.focus{left:238px;top:34px;font-size:27px;transform:rotate(-4deg)}
+.focus small{display:block;font-size:19px;color:#fff;letter-spacing:.5px}
+.sopra{left:34px;top:150px;font-size:24px;--c:var(--vs);transform:rotate(-2deg)}
+.titolo{left:24px;top:190px;font-size:94px;transform:rotate(-4deg);padding:12px 34px 16px 26px}
+.titolo span{display:block}
+.sotto{left:40px;top:410px;font-size:31px;transform:rotate(-3deg);padding:12px 30px}
+.sotto b{color:var(--g)}
+/* cartelli */
+.card{position:absolute;background:rgba(255,255,255,.94);border-radius:16px;box-shadow:0 12px 30px rgba(10,60,30,.16)}
+.etic{font-size:28px;transform:rotate(-4deg)}
+.cosa{left:236px;top:500px;width:536px;padding:15px 20px 13px 66px;font-size:14.4px;line-height:1.38}
+.cosa .ico{position:absolute;left:16px;top:20px;width:42px;height:42px}
+.cosa .ironia{margin-top:5px;font-family:Kalam;font-size:16.5px;color:var(--r);line-height:1.15}
+.e-cosa{left:22px;top:520px}
+/* percorso */
+.e-perc{left:36px;top:694px;font-size:27px}
+.percorso{position:absolute;left:20px;top:752px;width:480px;height:200px}
+.freccia{position:absolute;left:30px;right:20px;top:46px;height:14px;background:linear-gradient(90deg,var(--v2),#7cc34a);border-radius:8px}
+
+.tappa{position:absolute;top:0;width:150px;text-align:center;font-size:13.4px;line-height:1.25;font-weight:600}
+.tappa .cerchio{width:104px;height:104px;margin:0 auto 8px;border-radius:50%;background:#fff;border:7px solid var(--v2);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.tappa b{display:block;font:italic 900 21px/1 'Barlow Condensed';text-transform:uppercase;color:var(--v);margin-bottom:3px}
+.tappa .cerchio.ok{border-color:var(--g);background:var(--v2)}
+/* cosa fare */
+.fare{left:512px;top:706px;width:262px;padding:50px 14px 8px 14px;font-size:13.2px;line-height:1.27}
+.e-fare{left:524px;top:682px;font-size:25px}
+.voce{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid #dfece4}
+.voce:last-child{border-bottom:0}
+.spunta{flex:0 0 26px;height:26px;border-radius:50%;background:#38b24a;color:#fff;font:900 17px/26px Poppins;text-align:center}
+.spunta.att{background:#f39c12}
+/* post-it */
+.postit{position:absolute;left:26px;top:962px;width:236px;height:136px;background:#fff27a;transform:rotate(-5deg);
+  box-shadow:0 12px 22px rgba(0,0,0,.2);padding:16px 12px 8px 16px;font-family:Kalam;font-size:15.5px;line-height:1.2;color:#203}
+.postit:before{content:"";position:absolute;left:50%;top:-12px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b6b,#b3001b);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.postit .t{font-size:16px;color:var(--r);margin-bottom:3px}
+.postit s{color:#7a6}
+.ovale{position:absolute;left:290px;top:966px;width:282px;height:126px;background:var(--v);border-radius:50%;transform:rotate(-4deg);
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+  font:italic 900 22px/1.02 'Barlow Condensed';text-transform:uppercase;box-shadow:0 12px 24px rgba(0,0,0,.25);padding:0 26px}
+.frecciaman{position:absolute;left:250px;top:1004px;width:56px}
+.contatti{position:absolute;right:10px;top:984px;width:196px;text-align:center;font-size:12.3px;line-height:1.35;font-weight:600;color:var(--vs)}
+.contatti .big{font:italic 900 26px/1 'Barlow Condensed';color:var(--v);margin-bottom:4px}
+.contatti .tel{font-size:13.5px}
+.contatti .mail{display:inline-block;margin-top:5px;background:var(--v);color:#fff;border-radius:20px;padding:3px 9px;font-size:11.6px}
+.motto{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10.5px;color:#2b5a3d;opacity:.85}
+</style></head><body>
+<div class="hero"><img src="hero.jpg"></div>
+<div class="onda"></div><div class="fondo-basso"></div>
+
+<div class="logo"><img src="logo.png"></div>
+<div class="pen focus s">📣 <span class="giallo">Focus</span><small>Pronto Soccorso · tasse al 15%</small></div>
+
+<div class="pen sopra">🚦 Il semaforo del 15% · parte 2</div>
+<div class="pen titolo"><span>Allarme</span><span class="giallo">rientrato!</span></div>
+<div class="pen r sotto">Indennità di PS: <b>il beneficio resta</b>.<br>Niente rinuncia, niente crisi di nervi!</div>
+
+<div class="card cosa">
+  <svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0e8a45"/><path d="M14 15h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H22l-7 6v-6h-1a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3z" fill="#fff"/><rect x="16" y="20" width="16" height="2.6" rx="1.3" fill="#0e8a45"/><rect x="16" y="25" width="11" height="2.6" rx="1.3" fill="#0e8a45"/></svg>
+  Per chi ha ricevuto l'<b>indennità di Pronto Soccorso</b>, un'interpretazione restrittiva della norma ha fatto salire il
+  <span class="evid">reddito presunto oltre i 50.000 €</span> e la tassazione dello stipendio ha subito una penalizzazione importante.
+  E in tanti si sono chiesti: <b>devo rinunciare al beneficio?</b>
+  <div class="ironia">Tranquilli: nessuno è diventato ricco all'improvviso. Era solo il reddito «presunto». 😅</div>
+</div>
+<div class="pen etic e-cosa">Cosa è<br>successo?</div>
+
+<div class="pen e-perc">Le due garanzie</div>
+<div class="percorso">
+  <div class="freccia"></div>
+  <div class="tappa" style="left:0">
+    <div class="cerchio"><svg width="52" height="52" viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4" fill="#0e8a45"/><rect x="13" y="9" width="22" height="9" rx="2" fill="#fff"/><g fill="#ffe12e"><rect x="13" y="22" width="6" height="5" rx="1"/><rect x="21" y="22" width="6" height="5" rx="1"/><rect x="29" y="22" width="6" height="5" rx="1"/><rect x="13" y="30" width="6" height="5" rx="1"/><rect x="21" y="30" width="6" height="5" rx="1"/><rect x="29" y="30" width="6" height="9" rx="1"/></g></svg></div>
+    <b>1 · Conguaglio fiscale</b>rimette a posto la tassazione dello stipendio</div>
+  <div class="tappa" style="left:160px">
+    <div class="cerchio"><svg width="54" height="54" viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z" fill="#0e8a45"/><path d="M30 6v8h8" fill="#0a5f30"/><rect x="15" y="20" width="18" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="26" width="14" height="2.6" rx="1.3" fill="#fff"/><circle cx="33" cy="35" r="8" fill="#ffe12e"/><path d="M29.5 35l2.5 2.5 4.5-5" stroke="#0b6a37" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
+    <b>2 · Interpello</b>pronuncia dell'Agenzia delle Entrate ormai quasi certa</div>
+  <div class="tappa" style="left:320px">
+    <div class="cerchio ok"><svg width="56" height="56" viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#ffe12e" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <b>Risultato</b>il beneficio resta: potete stare tranquilli</div>
+</div>
+
+<div class="card fare">
+  <div class="voce"><div class="spunta">✓</div><div><span class="evid">SOLO</span> reddito da lavoro dipendente? <b>Non devi presentare la rinuncia.</b></div></div>
+  <div class="voce"><div class="spunta att">!</div><div>Hai <span class="evid">ALTRI REDDITI</span>? Devi <b>sommarli</b> e valutare il tuo totale.</div></div>
+  <div class="voce"><div class="spunta">✓</div><div>Hai un dubbio sul tuo caso? <b>Guardiamo insieme il tuo cedolino.</b></div></div>
+</div>
+<div class="pen etic e-fare">Cosa devi<br><span class="giallo">fare tu?</span></div>
+
+<div class="postit"><div class="t">Lista anti-panico:</div>
+☑ Respirare<br>☒ <s>Firmare la rinuncia</s><br>☑ Tornare in turno sereni<br>☐ Altri redditi? Somma!</div>
+<svg class="frecciaman" viewBox="0 0 60 40"><path d="M4 30 C20 8, 38 6, 52 16" stroke="#0b6a37" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 8 L54 17 L42 22" stroke="#0b6a37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="ovale"><div>Le emergenze le gestite <span class="giallo">voi</span>.<br>Quella fiscale<br>la gestiamo <span class="giallo">noi</span>.</div></div>
+
+<div class="contatti"><div class="big">Scrivici!</div>
+  <div class="tel">Achille 391 127 1018</div><div class="tel">Giovanna Vullo 389 928 5301</div>
+  <div class="mail">cisl.fp@aopd.veneto.it</div></div>
+<div class="motto">CISL FP Padova Rovigo · Azienda Ospedale-Università Padova · Meno attese, più diritti</div>
+</body></html>
