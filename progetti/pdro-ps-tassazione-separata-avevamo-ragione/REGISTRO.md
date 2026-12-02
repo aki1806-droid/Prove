@@ -40,3 +40,11 @@ provinciali e usa solo la voce di luca ward per tutto il video»)
 - Schermata `grafiche/S09A_referenti.jpg` (`crea_referenti.py`): AOUP (Achille, Giovanna Vullo, cisl.fp@aopd.veneto.it),
   ULSS 6 (Turato, Bergo, Bedon, Piovan), ULSS 5 (Cogo), IOV (Turato), fp.padova.rovigo@cisl.it; resta 3,5 s dopo la voce.
 - `monta.py aoup` / `monta.py provinciale`.
+
+## Robin (2/12, Achille: «programma per le 19 su tutti i canali cisl», versione provinciale)
+- Post **1270327**, 2/12 alle 19:00: Sanità Social Club 29022, pagina 18051, Instagram 18045 (reel), TikTok 18053.
+  Media Robin 2503481, asset account 1 6a3fb9197dd744d2ab9636ae5d0dfdf4.
+- Testo `TESTO_POST_PROVINCIALE.md`: quello del pacchetto con i contatti sostituiti dai delegati di tutti i territori.
+- Commento di stile: «Anche a te ad aprile gli arretrati sono arrivati «schiacciati» in una sola busta? ⏪ Raccontaci
+  com'è andata e tagga un collega di Pronto Soccorso o del SUEM che deve saperlo.» + invito agli altri social.
+- **YouTube 18260 escluso** (limite di 5 al giorno): nel promemoria del 3/12 alle 8:40 insieme ai due video PS parte 2.
