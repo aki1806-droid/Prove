@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=block');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:Inter,sans-serif;color:#fff;position:relative}
+:root{--fondo:#06381F;--scheda:#0B4A2A;--acc:#0B6B3A;--giallo:#FFD60A;--scuro:#10261A}
+.l{position:absolute}
+.pieno{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 35%,#0d5a33 0%,#06381F 60%,#042a17 100%)}
+.trama{position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(135deg,#fff 0 2px,transparent 2px 26px)}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,16,.78) 0%,rgba(4,30,16,.15) 30%,rgba(4,30,16,.25) 55%,rgba(4,30,16,.85) 82%,rgba(4,30,16,.92) 100%)}
+.logo{left:48px;top:54px;background:#fff;border-radius:22px;padding:14px 20px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.logo img{width:250px;display:block}
+.etic{right:52px;top:92px;font:700 24px Poppins;letter-spacing:3px;color:#fff;opacity:.9;text-align:right}
+.P{font-family:Poppins}
+.giallo{color:var(--giallo)}
+.card{background:var(--scheda);border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.chip{display:inline-block;background:var(--giallo);color:var(--scuro);font:800 40px Poppins;padding:14px 30px;border-radius:60px}
+.bianca{background:#fff;color:var(--scuro);border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fascia{left:0;right:0;bottom:0;height:150px;background:var(--giallo);color:var(--scuro);display:flex;align-items:center;justify-content:center;font:900 54px Poppins}
+</style></head><body>
+<div id="root"></div>
+<script>
+const Q = new URLSearchParams(location.search);
+// molla smorzata: 0 -> 1 con un piccolo rimbalzo
+const molla = (t, k = 1) => t <= 0 ? 0 : 1 - Math.exp(-7 * t * k) * Math.cos(11 * t * k);
+const dolce = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const entra = (t, t0, dy = 80) => { const m = molla(t - t0); return `opacity:${cl((t - t0) * 4)};transform:translateY(${(1 - m) * dy}px) scale(${0.92 + 0.08 * m})`; };
+const testata = (scuro) => `<div class="l logo"><img src="../materiali/logo-cisl-fp-padova-rovigo.png"></div>
+  <div class="l etic">CONCORSO AZIENDA ZERO<br>VENETO · 2026</div>`;
+
+const SC = {
+  // 1. il contatore 792
+  1(t, T) {
+    const k = dolce(cl(t / 2.2)); const n = Math.round(792 * k);
+    const colpo = t > 2.2 ? Math.exp(-(t - 2.2) * 6) : 0;
+    return `<div class="pieno"></div><div class="trama"></div>${testata()}
+    <div class="l P giallo" style="left:0;right:0;top:560px;text-align:center;font-weight:900;font-size:${400 + 40 * colpo}px;line-height:1;letter-spacing:-12px;text-shadow:0 20px 60px rgba(0,0,0,.35)">${n}</div>
+    <div class="l P" style="left:0;right:0;top:1020px;text-align:center;font-weight:900;font-size:84px;${entra(t, 1.6, 60)}">POSTI DA<br>INFERMIERE</div>`;
+  },
+  // 2. videoclip reparto: tempo pieno e indeterminato
+  2(t) {
+    return `<div class="velo"></div>${testata()}
+    <div class="l" style="left:60px;top:520px;${entra(t, 0.3)}"><span class="chip">TEMPO PIENO E INDETERMINATO</span></div>
+    <div class="l P" style="left:60px;right:60px;top:640px;font-weight:900;font-size:110px;line-height:1.02;${entra(t, 0.8)}">Concorso<br><span class="giallo">Azienda Zero</span></div>`;
+  },
+  // 3. le dodici aziende
+  3(t) {
+    const A = [[110, 'Ulss 1 Dolomiti'], [40, 'Ulss 2 Marca Trevigiana'], [100, 'Ulss 3 Serenissima'], [100, 'Ulss 4 Veneto Orientale'],
+      [25, 'Ulss 5 Polesana'], [5, 'Ulss 6 Euganea'], [90, 'Ulss 7 Pedemontana'], [100, 'Ulss 8 Berica'], [1, 'Ulss 9 Scaligera'],
+      [120, 'Azienda Ospedale-Università Padova'], [100, 'AOUI Verona'], [1, 'Istituto Oncologico Veneto']];
+    let h = '';
+    A.forEach(([n, s], i) => {
+      const x = 48 + (i % 2) * 500, y = 560 + Math.floor(i / 2) * 142, t0 = 0.3 + i * 0.28, aoup = i === 9;
+      const acc = aoup ? cl((t - 0.3 - 12 * 0.28) * 2) : 0;
+      h += `<div class="l card" style="left:${x}px;top:${y}px;width:484px;height:124px;display:flex;align-items:center;gap:20px;padding:0 24px;
+        ${entra(t, t0, 50)};${aoup ? `background:rgba(255,214,10,${0.15 + 0.85 * acc});color:${acc > .5 ? '#10261A' : '#fff'};box-shadow:0 0 ${60 * acc}px rgba(255,214,10,.6)` : ''}">
+        <div class="P" style="font-weight:900;font-size:58px;width:120px;color:${aoup && acc > .5 ? '#10261A' : '#FFD60A'}">${n}</div>
+        <div style="font:600 27px/1.15 Inter">${s}</div></div>`;
+    });
+    return `<div class="pieno"></div><div class="trama"></div>${testata()}
+    <div class="l P" style="left:48px;right:48px;top:300px;font-weight:900;font-size:86px;line-height:1.05;${entra(t, 0)}">Dove sono<br>i <span class="giallo">792 posti</span></div>
+    ${h}`;
+  },
+  // 4. videoclip studio: domanda online
+  4(t, T, z) {
+    const v = [['Domanda online', 0.3], ['30 giorni dalla Gazzetta Ufficiale', z[0] || 2.6], ['Una sola azienda', z[1] || 5.0]];
+    return `<div class="velo"></div>${testata()}
+    ${v.map(([s, t0], i) => `<div class="l card" style="left:60px;right:60px;top:${520 + i * 190}px;height:160px;display:flex;align-items:center;gap:28px;padding:0 36px;background:${i === 2 ? '#FFD60A' : 'rgba(11,74,42,.92)'};color:${i === 2 ? '#10261A' : '#fff'};${entra(t, t0)}">
+      <div class="P" style="font-weight:900;font-size:64px;width:70px;color:${i === 2 ? '#0B6B3A' : '#FFD60A'}">${i + 1}</div>
+      <div class="P" style="font-weight:800;font-size:${s.length > 20 ? 46 : 58}px;line-height:1.1">${s}</div></div>`).join('')}
+    <div class="l" style="left:60px;right:60px;top:1110px;font:600 36px Inter;${entra(t, (z[1] || 5) + 0.8, 40)}">Dopo la scadenza la scelta non si cambia.</div>`;
+  },
+  // 5. i cento punti
+  5(t, T, z) {
+    const B = [['Prova scritta', 30, 'sufficienza a 21'], ['Prova pratica', 20, 'sufficienza a 14'], ['Prova orale', 20, 'sufficienza a 14, con inglese e informatica'], ['Titoli', 30, 'carriera, studio, pubblicazioni, curriculum']];
+    const t0s = z.length ? z : [0.5, 1.4, 2.3, 3.2];
+    let somma = 0; let h = '';
+    B.forEach(([s, p, sub], i) => {
+      const f = dolce(cl((t - t0s[i]) / 0.9)); somma += p * f;
+      h += `<div class="l" style="left:60px;right:60px;top:${560 + i * 190}px;${entra(t, t0s[i] - 0.2, 40)}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="P" style="font-weight:800;font-size:46px">${s}</div>
+        <div class="P giallo" style="font-weight:900;font-size:60px">${Math.round(p * f)}</div></div>
+        <div style="height:34px;border-radius:20px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden">
+          <div style="height:100%;width:${f * p / 30 * 100}%;background:#FFD60A;border-radius:20px"></div></div>
+        <div style="font:500 26px Inter;opacity:.85;margin-top:8px">${sub}</div></div>`;
+    });
+    return `<div class="pieno"></div><div class="trama"></div>${testata()}
+    <div class="l P" style="left:60px;right:60px;top:300px;font-weight:900;font-size:86px;line-height:1.05;${entra(t, 0)}">Tre prove<br>e i <span class="giallo">titoli</span></div>
+    ${h}
+    <div class="l" style="left:60px;right:60px;top:1330px;display:flex;align-items:center;justify-content:space-between;${entra(t, t0s[3] + 0.6, 40)}">
+      <div class="P" style="font-weight:800;font-size:52px">In tutto</div>
+      <div class="P giallo" style="font-weight:900;font-size:120px;line-height:1">${Math.round(somma)}</div></div>`;
+  },
+  // 6. videoclip alba: le date non ci sono ancora
+  6(t) {
+    const p = 1 + 0.08 * Math.sin(t * 6);
+    return `<div class="velo"></div>${testata()}
+    <div class="l bianca" style="left:240px;width:600px;top:560px;height:620px;overflow:hidden;${entra(t, 0.3)}">
+      <div style="background:#0B6B3A;color:#fff;font:800 40px Poppins;text-align:center;padding:26px 0;letter-spacing:2px">DATA DELLE PROVE</div>
+      <div style="display:flex;gap:18px;justify-content:center;margin-top:36px">${['GG', 'MM', 'AAAA'].map(x => `<div style="width:${x.length > 2 ? 200 : 140}px;height:110px;border:4px dashed #b9c9bf;border-radius:18px;display:flex;align-items:center;justify-content:center;font:700 34px Inter;color:#9aaba1">${x}</div>`).join('')}</div>
+      <div class="P" style="text-align:center;font-weight:900;font-size:220px;line-height:1.2;color:#0B6B3A;transform:scale(${p})">?</div></div>
+    <div class="l P" style="left:60px;right:60px;top:1230px;text-align:center;font-weight:900;font-size:70px;${entra(t, 1.0, 40)}">Ancora <span class="giallo">non ci sono</span></div>`;
+  },
+  // 7. videoclip colleghi: il gruppo Telegram
+  7(t, T, z) {
+    const v = ['Bando', 'Scadenza', 'Date delle prove', 'Risposte ai dubbi'];
+    const t0s = z.length ? z : [1.5, 2.1, 2.7, 3.3];
+    return `<div class="velo"></div>${testata()}
+    <div class="l bianca" style="left:60px;right:60px;top:500px;padding:40px 48px 30px;${entra(t, 0.2)}">
+      <div style="font:800 30px Poppins;letter-spacing:3px;color:#0B6B3A">GRUPPO TELEGRAM · GRATUITO</div>
+      <div class="P" style="font-weight:900;font-size:70px;line-height:1.05;margin:10px 0 18px">Entra nel gruppo<br>dei candidati</div>
+      ${v.map((s, i) => { const m = molla(t - t0s[i]); return `<div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-top:2px solid #e3ece6;opacity:${cl((t - t0s[i]) * 4)}">
+        <div style="width:64px;height:64px;border-radius:50%;background:#0B6B3A;display:flex;align-items:center;justify-content:center;transform:scale(${m})">
+          <svg width="38" height="38" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#FFD60A" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26" stroke-dashoffset="${26 * (1 - cl((t - t0s[i]) * 3))}"/></svg></div>
+        <div class="P" style="font-weight:800;font-size:50px">${s}</div></div>`; }).join('')}
+    </div>`;
+  },
+  // 8. QR grande, logo, fascia gialla
+  8(t) {
+    return `<div class="pieno"></div><div class="trama"></div>
+    <div class="l P" style="left:0;right:0;top:150px;text-align:center;font-weight:900;font-size:76px;line-height:1.05;${entra(t, 0.1, 50)}">Entra nel gruppo<br><span class="giallo">dei candidati</span></div>
+    <div class="l bianca" style="left:180px;width:720px;top:380px;padding:44px 60px 26px;text-align:center;${entra(t, 0.3, 60)}">
+      <img src="../materiali/qr-telegram.png" style="width:600px;height:600px;display:block;image-rendering:pixelated">
+      <div class="P" style="font-weight:800;font-size:40px;margin-top:14px;color:#0B6B3A">Inquadra ed entra</div></div>
+    <div class="l" style="left:0;right:0;top:1260px;display:flex;justify-content:center;${entra(t, 0.6, 40)}">
+      <div style="background:#fff;border-radius:22px;padding:14px 24px"><img src="../materiali/logo-cisl-fp-padova-rovigo.png" style="width:300px;display:block"></div></div>
+    <div class="l fascia" style="${entra(t, 0.9, 150)}">Poche promesse, molti fatti.</div>`;
+  },
+};
+window.disegna = (n, t, T, z) => { document.getElementById('root').innerHTML = SC[n](t, T, z || []); };
+window.sfondo = (src) => { document.body.style.background = src ? `url(${src}) center/cover` : 'transparent'; };
+if (Q.get('n')) { if (Q.get('bg')) sfondo(Q.get('bg')); disegna(+Q.get('n'), +Q.get('t'), 0, []); }
+</script>
+</body></html>
