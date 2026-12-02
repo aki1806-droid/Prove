@@ -232,6 +232,16 @@ const ACCORDI = {
     "Specificità infermieristica e tutela del malato più che raddoppiate dal 2026",
     "Indennità durante le ferie, aggressioni, intelligenza artificiale"],
     [["ARAN", "sì"], ["CISL FP", "sì"], ["FP CGIL", "sì"], ["UIL FPL", "sì"], ["FIALS", "sì"], ["Nursind, Nursing Up", "sì"]]],
+  "20": ["Coordinatori · nuova fascia economica", "18 novembre 2026", "Preintesa", [
+    "+1.000 € l'anno a tutti gli incarichi di coordinamento, dal 1° gennaio 2027",
+    "Fascia III: da 7.000 a 8.000 € · fascia IV: da 8.000 a 9.000 €",
+    "Supera l'intesa del 10 dicembre 2025, che non viene applicata"],
+    [["Azienda", "sì"], ["RSU", ""], ["CISL FP", "sì"], ["FIALS", ""], ["Nursing Up", "sì"], ["Nursind", "sì"]]],
+  "21": ["Sciopero e servizi essenziali · contingenti minimi", "20 novembre 2026", "Accordo integrativo", [
+    "Sostituisce le regole aziendali del 20 aprile 2000, non più adatte ai reparti di oggi",
+    "Chi è comandato può farsi sostituire da un collega, entro 72 ore prima",
+    "L'Azienda non può sostituire chi sciopera né cambiare i carichi di lavoro"],
+    [["Azienda", "sì"], ["RSU", ""], ["FP CGIL", "sì"], ["CISL FP", "sì"], ["UIL FP", "sì"], ["FIALS", ""], ["Nursing Up", "sì"], ["Nursind", "sì"]]],
   "19": ["Dichiarazione congiunta", "23 dicembre 2025", "Dichiarazione congiunta", [
     "Tre tavoli permanenti: personale, riorganizzazioni, benessere",
     "OSS nel turno di notte delle Chirurgie in 12-18 mesi",
@@ -262,12 +272,13 @@ async function frontespizio(n, sezione) {
   const parti = firmeProprie || [["Azienda", "sì"], ["RSU", FIRME[n]["RSU"]], ["CISL FP", FIRME[n]["CISL FP"]], ["FIALS", FIRME[n]["FIALS"]],
     ["Nursing Up", FIRME[n]["NURSING UP"]], ["Nursind", FIRME[n]["NURSIND"]]];
   for (let i = 0; i < parti.length; i++) {
-    const x = M + (i % 3) * 2.45, y = 2.25 + Math.floor(i / 3) * 0.72;
+    const cols = parti.length > 6 ? 4 : 3, passo = cols === 4 ? 1.85 : 2.45, cw = passo - 0.15;
+    const x = M + (i % cols) * passo, y = 2.25 + Math.floor(i / cols) * 0.72;
     const firmato = !!parti[i][1], cisl = parti[i][0] === "CISL FP";
-    card(s, x, y, 2.3, 0.58, cisl ? C.accent2 : (firmato ? C.background2 : "F3F3F3"));
+    card(s, x, y, cw, 0.58, cisl ? C.accent2 : (firmato ? C.background2 : "F3F3F3"));
     s.addText([{ text: firmato ? "✔  " : "–  ", options: { color: firmato ? HEX.accent1 : "9AA5A0", bold: true } },
       { text: parti[i][0], options: { bold: true, color: firmato ? HEX.dk2 : "8A948F" } }],
-      { x: x + 0.18, y, w: 2.0, h: 0.58, fontSize: parti[i][0].length > 12 ? 12 : 15, valign: "middle", margin: 0, isTextBox: true });
+      { x: x + 0.15, y, w: cw - 0.2, h: 0.58, fontSize: cols === 4 ? 12 : (parti[i][0].length > 12 ? 12 : 15), valign: "middle", margin: 0, isTextBox: true });
   }
   s.addText("COSA CONTIENE", { x: M, y: 3.75, w: 7, h: 0.3, fontSize: 12, bold: true, color: C.accent1,
     charSpacing: 3, margin: 0, isTextBox: true });
@@ -298,6 +309,12 @@ async function frontespizio(n, sezione) {
   return s;
 }
 
+
+// Le bozze arrivate dall'Azienda e non ancora firmate: si dice chiaro sulla slide.
+function timbroBozza(s, x, y) {
+  s.addText("BOZZA · DA FIRMARE", { x, y, w: 2.9, h: 0.5, fontSize: 16, bold: true, color: C.accent3, align: "center",
+    valign: "middle", rotate: -6, margin: 0, isTextBox: true, line: { color: HEX.accent3, width: 2.5 }, objectName: "timbro-bozza" });
+}
 
 // Mini video dell'argomento, incorporato: parte con un clic in presentazione.
 const MINI = path.join(QUI, "..", "video", "mini");
@@ -875,6 +892,20 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     s.addNotes("Stessi importi del 2025. Stanziamento 265.000 €, integrabile in corso d'anno se serve.");
   }
   {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S2 });
+    kicker(s, "Novità · bozza di preintesa arrivata dall'Azienda");
+    s.addText("I gettoni non bastavano: altri 35.000 €", { placeholder: "title" });
+    numero(s, "+35.000 €", "ai gettoni emergenza del 2026: lo stanziamento per gettoni e pacchetti estivi sale da 265.000 a 300.000 €", M, 1.5, 5.6, { size: 60, lab: 18, hLab: 1.2 });
+    testo(s, [
+      { text: "Perché: ", options: { bold: true } }, { text: "nel 2026 i gettoni sono stati usati più del previsto, per coprire i turni davanti ad assenze improvvise", options: { breakLine: true } },
+      { text: "Da dove: ", options: { bold: true } }, { text: "dai risparmi stimati di altre progettualità", options: { breakLine: true } },
+      { text: "Cosa non cambia: ", options: { bold: true } }, { text: "importi e regole dell'accordo del 15 aprile 2026", options: {} },
+    ], M, 4.05, 5.6, 2.2, { fontSize: 16 });
+    await foglio(s, "gettoni-35mila", 6.75, 1.75, 5.9, "Bozza di preintesa «Gettoni emergenza e pacchetti estivi» 2026 · pag. 2");
+    timbroBozza(s, 9.7, 4.75);
+    s.addNotes("Bozza di preintesa trasmessa dall'Azienda (data e firme ancora in bianco): integra di 35.000 € le risorse dei gettoni emergenza, usando parte dei risparmi stimati di altre progettualità; criteri e modalità restano quelli dell'accordo del 15/04/2026. Dire in sala che è una bozza: diventa efficace con la firma e il parere del Collegio sindacale.");
+  }
+  {
     const s = pres.addSlide({ masterName: "SCURO", sectionTitle: S2 });
     kicker(s, "Ferie estive · accordo 15/04/2026", HEX.accent2);
     s.addText("Tre settimane d'estate, scritte nero su bianco", { placeholder: "title" });
@@ -1026,6 +1057,28 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     s.addNotes("La dichiarazione del 23/12/2025 è la base di quello che è arrivato a novembre: sperimentazione OSS H24 nelle Chirurgie. Collegamenti con i punti 7 (andamenti occupazionali) e 8 (retention e benessere). Pediatria: chi è stato assegnato d'ufficio alla nuova Pediatria ha la promessa di spostamento, auspicabilmente entro il 2026 (dichiarazione 10/02/2026).");
   }
   await frontespizio("03", S2);
+  await frontespizio("21", S2);
+  {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S2 });
+    kicker(s, "Novità · accordo integrativo del 20 novembre 2026");
+    s.addText("Sciopero: regole nuove dopo 26 anni", { placeholder: "title" });
+    const d = [["Sei comandato ma vuoi scioperare?", "Puoi farti sostituire da un collega della tua unità operativa: modulo firmato da entrambi, entro 72 ore prima (art. 5)"],
+      ["Sei di notte, festivo o reperibile?", "Entri nel contingente, ma conservi il diritto di dire che aderisci (art. 4)"],
+      ["Chi è comandato lo sa prima", "Elenco sull'intranet almeno 5 giorni prima, più avviso in reparto e per mail (art. 4)"],
+      ["L'Azienda ha due divieti", "Non può sostituire chi sciopera con esterni, né cambiare i carichi per svuotare lo sciopero (art. 9)"]];
+    for (let i = 0; i < d.length; i++) {
+      const y = 1.5 + i * 1.02;
+      card(s, M, y, 6.35, 0.9, i === 0 ? C.accent2 : C.background2);
+      s.addText([{ text: d[i][0], options: { bold: true, fontSize: 15, color: HEX.dk2, breakLine: true } }, { text: d[i][1], options: { fontSize: 12.5, color: HEX.dk1 } }],
+        { x: M + 0.2, y, w: 5.95, h: 0.9, valign: "middle", margin: 0, isTextBox: true });
+    }
+    testo(s, [{ text: "Da sapere: ", options: { bold: true } },
+      { text: "preavviso di 10 giorni; primo sciopero al massimo 24 ore; niente scioperi ad agosto, dal 23 dicembre al 7 gennaio e nei giorni di Pasqua. Ferie e permessi nel giorno di sciopero solo se autorizzati prima della proclamazione." }],
+      M, 5.65, 6.35, 1.2, { fontSize: 12.5 });
+    await foglio(s, "sciopero-sostituzione", 7.35, 1.55, 5.3, "Accordo 20/11/2026 · art. 5 · pag. 9");
+    await foglio(s, "sciopero-divieti", 7.35, 4.2, 5.3, "Accordo 20/11/2026 · art. 9 · pag. 11");
+    s.addNotes("Accordo integrativo aziendale «Individuazione del personale esonerato dallo sciopero e garanzia dei servizi pubblici essenziali», firmato il 20/11/2026 da Azienda, FP CGIL, CISL FP, UIL FP, Nursing Up e Nursind. Sostituisce la disciplina del CCI del 20 aprile 2000. Art. 2: preavviso non inferiore a 10 giorni; primo sciopero non oltre 24 ore, i successivi non oltre 48; esclusi agosto, 23 dicembre-7 gennaio, dal giovedì prima di Pasqua al martedì dopo. Art. 4: elenco dei comandati sull'intranet entro il quinto giorno precedente; chi è già in turno notturno, festivo o in pronta disponibilità mantiene il diritto di esprimere l'adesione. Art. 5: sostituzione entro 72 ore prima con un collega della stessa unità operativa, su modulo; senza sostituto il comando è obbligatorio. Art. 6: l'assenza ingiustificata del comandato non sostituito è sanzionata. Art. 9: divieti per l'Azienda. I numeri dei contingenti reparto per reparto sono nell'allegato 1 (pagine 13-30 del documento).");
+  }
   {
     const s = pres.addSlide({ masterName: "DIVISORE", sectionTitle: S2 });
     s.addText("Cosa cambia per te", { placeholder: "title" });
@@ -1053,12 +1106,33 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     card(s, 9.4, 1.4, 3.3, 4.6, "0B4D28");
     s.addText([{ text: "+1.000 €", options: { fontSize: 50, bold: true, color: HEX.accent2, breakLine: true } },
       { text: "l'anno a tutti i 106 coordinatori, dal 2027", options: { fontSize: 19, bold: true, color: "FFFFFF", breakLine: true } },
-      { text: "concordato al tavolo del 18/11, in attesa di firma. Ad aprile l'Azienda proponeva 500 € a 45 di loro", options: { fontSize: 13, color: "CFE9D8" } }],
+      { text: "preintesa firmata il 18 novembre 2026. Ad aprile l'Azienda proponeva 500 € a 45 di loro", options: { fontSize: 13, color: "CFE9D8" } }],
       { x: 9.6, y: 1.7, w: 2.9, h: 4, align: "center", valign: "middle", margin: 0, isTextBox: true });
-    s.addNotes("Concordato al tavolo del 18/11/2026 (le organizzazioni presenti si sono dette disponibili a firmare; in attesa della sottoscrizione): +1.000 € annui dal 1/1/2027 per tutti gli incarichi di funzione organizzativa di coordinamento, con una nuova fascia nella graduazione.");
+    s.addNotes("Preintesa firmata il 18/11/2026 da Azienda, CISL FP, Nursing Up e Nursind (efficace con il parere del Collegio sindacale): +1.000 € annui dal 1/1/2027 per tutti gli incarichi di funzione organizzativa di coordinamento, con una nuova fascia nella graduazione.");
   }
   await fotoPiena(S3, "04-coordinatrice", "Responsabilità che finalmente hanno un valore.", "Coordinamenti, incarichi professionali, tutor");
   await videoSlide(S3, "03-incarichi", "Coordinatori e incarichi professionali");
+  await frontespizio("20", S3);
+  {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S3 });
+    kicker(s, "Novità · preintesa firmata il 18 novembre 2026");
+    s.addText("Coordinatori: 1.000 € in più, nero su bianco", { placeholder: "title" });
+    const f = [["Fascia III  →  III-bis", "7.000 €", "8.000 €"], ["Fascia IV  →  IV-bis", "8.000 €", "9.000 €"]];
+    for (let i = 0; i < 2; i++) {
+      const y = 1.55 + i * 1.75;
+      card(s, M, y, 5.6, 1.55, i ? C.background2 : C.accent2);
+      s.addText(f[i][0].toUpperCase(), { x: M + 0.25, y: y + 0.12, w: 5.1, h: 0.35, fontSize: 13, bold: true, color: HEX.dk2, charSpacing: 2, margin: 0, isTextBox: true });
+      s.addText([{ text: f[i][1], options: { fontSize: 26, color: "5B6B62" } }, { text: "   →   ", options: { fontSize: 26, color: HEX.accent1, bold: true } },
+        { text: f[i][2], options: { fontSize: 40, bold: true, color: HEX.dk2 } }, { text: "  l'anno", options: { fontSize: 15, color: HEX.dk1 } }],
+        { x: M + 0.25, y: y + 0.5, w: 5.1, h: 0.95, valign: "middle", margin: 0, isTextBox: true });
+    }
+    testo(s, [{ text: "Dal 1° gennaio 2027 ", options: { bold: true } }, { text: "per tutti gli incarichi di funzione organizzativa di coordinamento.", options: { breakLine: true } },
+      { text: "L'intesa del 10 dicembre 2025 non si applica: ", options: { bold: true } }, { text: "questa la supera." }],
+      M, 5.2, 5.6, 1.4, { fontSize: 15 });
+    await foglio(s, "coord-1000", 6.75, 1.6, 5.9, "Preintesa 18/11/2026 · pag. 2");
+    await foglio(s, "coord-fasce", 6.75, 3.3, 5.9, "Preintesa 18/11/2026 · pag. 3");
+    s.addNotes("Preintesa «Variazione fascia economica nella graduazione degli incarichi organizzativi di coordinamento» (regolamento recepito con DDG n. 1652 del 18/09/2023), firmata il 18/11/2026 da Azienda, CISL FP, Nursing Up e Nursind; va al Collegio sindacale. Fondo per gli incarichi di funzione: 2.200.000 €. Dal 1/1/2027 gli incarichi di coordinamento in fascia III (7.000 €) passano in fascia III-bis (8.000 €) e quelli in fascia IV (8.000 €) in fascia IV-bis (9.000 €). Le due nuove fasce valgono in attesa del nuovo regolamento, che recepirà anche il CCNL 2025-2027.");
+  }
   {
     const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S3 });
     kicker(s, "CCNL 2025-2027 · art. 15 e 17");
@@ -1236,7 +1310,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     const s = pres.addSlide({ masterName: "DIVISORE", sectionTitle: S3 });
     s.addText("Cosa cambia per te", { placeholder: "title" });
     s.addText("Le quattro cose da portarsi a casa dal punto 3", { placeholder: "body" });
-    const cose = ["Coordinatori: +1.000 € l'anno dal 2027, tutti e 106 (da firmare)", "Più 500 € di quota premiale 2026 ai coordinatori", "Tutor didattici: bandi e nel frattempo la quota", "Dal 2027 più soldi per gli incarichi di base"];
+    const cose = ["Coordinatori: +1.000 € l'anno dal 2027, tutti e 106 (preintesa firmata)", "Più 500 € di quota premiale 2026 ai coordinatori", "Tutor didattici: bandi e nel frattempo la quota", "Dal 2027 più soldi per gli incarichi di base"];
     for (let i = 0; i < cose.length; i++) {
       const y = 0.9 + i * 1.4;
       card(s, 8.1, y, 4.65, 1.15, i % 2 ? "FFFFFF" : HEX.accent2);
@@ -1308,7 +1382,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
   }
   {
     const s = pres.addSlide({ masterName: "SCURO", sectionTitle: S4 });
-    kicker(s, "Il buono 2025 · scadenza 30 novembre", HEX.accent2);
+    kicker(s, "Il buono 2025 · scaduto il 30 novembre", HEX.accent2);
     s.addText("I buoni non attivati non vanno persi", { placeholder: "title" });
     card(s, M, 1.6, 4.3, 4.7, "3A0A10", { bordo: "E2001A" });
     s.addText([{ text: "≈ 185.000 €", options: { fontSize: 44, bold: true, color: HEX.accent2, breakLine: true } },
@@ -1324,6 +1398,23 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
       s.addText(r[i][2], { x: 5.45, y: y + 1.0, w: 7.1, h: 1.1, fontSize: 17, color: "FFFFFF", valign: "top", margin: 0, isTextBox: true });
     }
     s.addNotes("Dati comunicati dall'Azienda al tavolo del 18/11/2026: residuo comparto 185.000,03 €; per il sanitario e sociosanitario 157.008,98 € da destinare alle medesime finalità della L.R. 26 (incremento della turnistica notturna e progettualità già individuate); per i PTA 27.408 € verso progettualità PTA. Messaggio: i soldi restano ai lavoratori, ma è meglio usarli. Dal 1° dicembre parte il nuovo buono.");
+  }
+  {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S4 });
+    kicker(s, "Novità · bozza di preintesa arrivata dall'Azienda");
+    s.addText("I buoni non usati diventano premialità", { placeholder: "title" });
+    const r = [["Ruolo sanitario e sociosanitario", "I buoni non utilizzati si sommano ai residui dei progetti della legge 26 e vanno tutti ad aumentare la quota di premialità delle aree assistenziali"],
+      ["Ruoli professionale, tecnico e amministrativo", "I buoni non utilizzati si aggiungono alle risorse dei progetti tecnico-amministrativi dell'anno successivo"]];
+    for (let i = 0; i < 2; i++) {
+      const y = 1.55 + i * 2.1;
+      card(s, M, y, 5.8, 1.9, i ? C.background2 : C.accent2);
+      s.addText(r[i][0].toUpperCase(), { x: M + 0.25, y: y + 0.15, w: 5.3, h: 0.35, fontSize: 12, bold: true, color: HEX.dk2, charSpacing: 2, margin: 0, isTextBox: true });
+      s.addText(r[i][1], { x: M + 0.25, y: y + 0.55, w: 5.3, h: 1.25, fontSize: 16, color: HEX.dk1, valign: "top", margin: 0, isTextBox: true });
+    }
+    testo(s, "Vale per i residui 2025 e 2026, al netto di oneri e IRAP. I soldi restano ai lavoratori dello stesso ruolo.", M, 5.85, 5.8, 0.8, { fontSize: 14, italic: true });
+    await foglio(s, "residui-voucher", 6.9, 1.6, 5.75, "Bozza di preintesa «L.R. 26/2024 · utilizzo delle risorse residue» · pag. 2");
+    timbroBozza(s, 9.75, 5.1);
+    s.addNotes("Bozza di preintesa trasmessa dall'Azienda (data e firme ancora in bianco), a integrazione degli accordi del 09/10/2025 e del 14/07/2026 sulla L.R. 26/2024: ai residui delle progettualità si sommano quelli dei voucher non utilizzati dal personale sanitario e sociosanitario (al netto di oneri e IRAP), e l'importo va interamente a incrementare la quota economica di premialità nelle diverse aree assistenziali; il residuo dei voucher non utilizzati dai ruoli PTA si somma alle risorse per le progettualità tecnico-amministrative dell'anno successivo. Dire in sala che è una bozza.");
   }
   {
     const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S4 });
@@ -1782,6 +1873,32 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     }
     await fotoTavolo(s, "occupazione-assunzioni-cessazioni", 8.45, 5.15, 3.4, TAVOLO, { maxH: 1.45, centra: 10.6 });
     s.addNotes("Tabelle «Assunzioni e cessazioni» gennaio-ottobre 2026. Nota dell'Azienda: non sono considerati i cambi di profilo e i passaggi da tempo determinato a indeterminato. Infermieri per dipartimento (lettura della foto, da verificare): Medicina dei sistemi −9, Chirurgia +5, Salute donna e bambino +4, Servizi in staff −11, Servizi diagnostica integrata −4.");
+  }
+  {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S7 });
+    kicker(s, "Novità · piano triennale dei fabbisogni di personale");
+    s.addText("Il piano dell'Azienda: fino al 2029 nessuno in più", { placeholder: "title" });
+    const t = [["Comparto", "Dotazione organica", "Fabbisogno 2026", "2027 · 2028 · 2029"],
+      ["Infermieri e ostetriche", "3.050", "2.631,6", "uguale"], ["OSS", "1.225", "1.127,2", "uguale"],
+      ["Amministrativi e professionali", "500", "463,1", "uguale"], ["Tecnici sanitari", "420", "381,8", "uguale"],
+      ["Ruolo tecnico e sociosanitario", "210", "188,3", "uguale"], ["Riabilitazione", "90", "77,8", "uguale"],
+      ["Prevenzione", "18", "10,8", "uguale"], ["Totale comparto", "5.513", "4.880,6", "4.880,6"]];
+    s.addTable(t.map((r, i) => r.map((c, j) => ({ text: c, options: { bold: i === 0 || i === 8 || j === 0, fontSize: i === 0 ? 12 : 14,
+      color: i === 0 ? "FFFFFF" : HEX.dk2, fill: { color: i === 0 ? HEX.dk2 : (i === 8 ? "FFF4B8" : (i % 2 ? "FFFFFF" : HEX.lt2)) },
+      align: j > 0 ? "center" : "left", valign: "middle" } }))),
+      { x: M, y: 1.55, w: 7.5, colW: [2.9, 1.6, 1.5, 1.5], rowH: [0.55, 0.46, 0.46, 0.46, 0.46, 0.46, 0.46, 0.46, 0.55], border: { type: "solid", color: "D9EADD", pt: 1 }, margin: 0.08 });
+    testo(s, "Dotazione organica in persone; fabbisogno in unità a tempo pieno (un part time conta per la sua quota): le due colonne non si sottraggono una dall'altra.", M, 6.05, 7.5, 0.6, { fontSize: 11.5, italic: true, color: "5B6B62" });
+    card(s, 8.5, 1.55, 4.2, 2.3, C.accent2);
+    s.addText([{ text: "4.880,6", options: { fontSize: 46, bold: true, color: HEX.dk2, breakLine: true } },
+      { text: "unità a tempo pieno del comparto nel 2026. Lo stesso numero nel 2027, nel 2028 e nel 2029", options: { fontSize: 14, color: HEX.dk1 } }],
+      { x: 8.7, y: 1.6, w: 3.8, h: 2.2, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    card(s, 8.5, 4.05, 4.2, 2.3, C.background2);
+    s.addText([{ text: "da 1,56 milioni a 293.373 €", options: { fontSize: 22, bold: true, color: HEX.accent3, breakLine: true } },
+      { text: "le prestazioni aggiuntive previste per il comparto, dal 2026 al 2027", options: { fontSize: 14, color: HEX.dk1 } }],
+      { x: 8.7, y: 4.1, w: 3.8, h: 2.2, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    s.addText([{ text: "📄  Tabelle A e B del piano dei fabbisogni 2026-2028 e 2027-2029, firmate dal Direttore Generale" }],
+      { x: M, y: 6.6, w: 9, h: 0.3, fontSize: 11, italic: true, color: "5B6B62", margin: 0, isTextBox: true, objectName: "fonte" });
+    s.addNotes("Tabella B (dotazione organica del personale dipendente, uguale nel 2026 e nel 2027): comparto 5.513 unità, di cui infermieri e ostetriche 3.050, tecnici sanitari 420, riabilitazione 90, prevenzione 18, OSS 1.225, altro ruolo tecnico e sociosanitario 210, amministrativo e professionale 500; dirigenza 1.007; totale 6.520. Tabella A (piano dei fabbisogni, FTE annui dei dipendenti): comparto 4.880,6 nel 2026 (scheda 1, PTFP 26/28) e identico nelle schede 2027, 2028 e 2029 (PTFP 27/29); totale con la dirigenza 5.830,7. Costo delle prestazioni aggiuntive del comparto: 1.562.406,66 € nel 2026, 293.373,00 € nel 2027. Costo dei dipendenti del comparto: 214.909.733,77 € nel 2026, 216.143.133,00 € nel 2027. Attenzione: dotazione organica e FTE non sono la stessa unità di misura, quindi non dire «mancano 632 persone». Il messaggio è che il piano non prevede crescita fino al 2029 e taglia le prestazioni aggiuntive: è la base della richiesta di un piano straordinario di assunzioni.");
   }
   {
     const s = pres.addSlide({ masterName: "DIVISORE", sectionTitle: S7 });
@@ -2287,6 +2404,44 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
       s.addText(t[i], { x: 8.85, y, w: 3.8, h: 0.8, fontSize: 16, bold: true, color: i % 2 ? HEX.accent2 : "FFFFFF", valign: "middle", margin: 0, isTextBox: true });
     }
     s.addNotes("Raccogliere le domande su un foglio: chi non ha tempo di parlare può scriverla e lasciarla al tavolo dei delegati.");
+  }
+  {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S10 });
+    kicker(s, "Novità del 2 dicembre · Pronto Soccorso e SUEM");
+    s.addText("Arretrati a tassazione separata: avevamo ragione", { placeholder: "title" });
+    const vol = path.join(QUI, "..", "documenti", "volantini", "tassazione-separata-ps.jpg");
+    const dv = await dimensioni(vol); const hv = 5.35, wv = hv * dv.w / dv.h;
+    s.addImage({ path: vol, x: W - M - wv, y: 1.4, w: wv, h: hv, altText: "Volantino CISL FP: gli arretrati dell'indennità di Pronto Soccorso e SUEM vanno a tassazione separata",
+      shadow: { type: "outer", color: "06381F", opacity: 0.22, blur: 14, offset: 4, angle: 90 } });
+    const t = [["Aprile 2026", "Gli arretrati 2023-2025 dell'indennità arrivano in busta, tassati come stipendio dell'anno"],
+      ["5 giugno", "L'Azienda risponde: «linee guida regionali», questione «squisitamente tecnica»"],
+      ["9 giugno · 2 settembre", "La CISL FP scrive ancora: l'articolo 17 del TUIR prevede la tassazione separata. Chiediamo il ricalcolo"],
+      ["2 dicembre", "L'Azienda comunica: l'Agenzia delle Entrate ha confermato la tassazione separata, su interpello della Regione"]];
+    const lw = W - M - wv - 0.4 - M;
+    for (let i = 0; i < t.length; i++) {
+      const y = 1.5 + i * 1.3;
+      card(s, M, y, lw, 1.12, i === 3 ? C.accent2 : C.background2);
+      s.addText(t[i][0], { x: M + 0.2, y, w: 1.9, h: 1.12, fontSize: 14, bold: true, color: i === 3 ? HEX.dk2 : HEX.accent1, valign: "middle", margin: 0, isTextBox: true });
+      s.addText(t[i][1], { x: M + 2.15, y, w: lw - 2.35, h: 1.12, fontSize: 14, bold: i === 3, color: HEX.dk1, valign: "middle", margin: 0, isTextBox: true });
+    }
+    s.addNotes("Fonti: note CISL FP del 09/06/2026 e del 02/09/2026 (Pagliaro e Vullo), che richiamano la nota aziendale prot. n. 0040812 del 05/06/2026; comunicazione dell'Azienda alle organizzazioni sindacali prot. n. 0086229 del 2/12/2026. Gli arretrati delle annualità 2023, 2024 e 2025 sono stati liquidati con il cedolino di aprile 2026. Art. 17, comma 1, lett. b), del TUIR: tassazione separata per gli emolumenti arretrati riferibili ad anni precedenti percepiti per effetto di contratti collettivi o atti amministrativi sopravvenuti.");
+  }
+  {
+    const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S10 });
+    kicker(s, "Pronto Soccorso e SUEM · cosa succede adesso");
+    s.addText("Il ricalcolo arriva con la busta di dicembre", { placeholder: "title" });
+    const c = [["Il ricalcolo è automatico", "Nel conguaglio fiscale di dicembre 2026: rimborso della tassazione corrente e trattenuta della tassazione separata"],
+      ["Tieni la busta paga di aprile", "E confrontala con quella di dicembre"],
+      ["Qualcosa non torna?", "Portala in sede: la guardiamo insieme"]];
+    for (let i = 0; i < 3; i++) {
+      const y = 1.55 + i * 1.5;
+      await tondo(s, "FaCheck", M, y + 0.12, 0.8, HEX.accent1);
+      s.addText([{ text: c[i][0], options: { bold: true, fontSize: 19, color: HEX.dk2, breakLine: true } }, { text: c[i][1], options: { fontSize: 14, color: HEX.dk1 } }],
+        { x: M + 1.05, y, w: 4.7, h: 1.3, valign: "middle", margin: 0, isTextBox: true });
+    }
+    await foglio(s, "ps-conferma", 6.75, 1.6, 5.9, "Comunicazione dell'Azienda alle organizzazioni sindacali · prot. 86229 del 2/12/2026");
+    await foglio(s, "ps-nota-settembre", 6.75, 4.75, 5.9, "Nota CISL FP del 2 settembre 2026 · pag. 2", { maxH: 1.45 });
+    s.addNotes("Comunicazione prot. n. 0086229 del 2/12/2026 (UOC Risorse Umane): la Regione ha informato le aziende dell'esito positivo dell'interpello presentato per tutte le aziende sanitarie venete; l'Agenzia delle Entrate ha confermato la tassazione separata ex art. 17, c. 1, lett. b), TUIR; la Regione ha attivato la software house GPI; con i cedolini di dicembre 2026, nel conguaglio di fine anno, l'applicativo ricalcola le posizioni. Resta aperta l'altra nostra richiesta, del 27/03/2026: il punto 7 dell'accordo regionale dice che ferie e permessi retribuiti non riducono l'indennità di Pronto Soccorso; chiedere ad Achille a che punto è prima di parlarne in sala.");
   }
   await fotoPiena(S10, "11-mani-alzate", "Alzate la mano. Questa parte è vostra.", "Varie ed eventuali");
 

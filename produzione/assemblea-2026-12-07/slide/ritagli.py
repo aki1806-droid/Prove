@@ -100,6 +100,18 @@ for _f in sorted(os.listdir(os.path.join(DOC, "decentrati"))):
 
 # CCNL Sanità 2025-2027, ipotesi firmata il 29/07/2026
 RITAGLI.update({
+    "gettoni-35mila": ("novita-2-dicembre/bozza-accordo-pacchetti-gettoni-2026.pdf", 2,
+                       ["utilizzare parte dei risparmi stimati di altre progettualità, per integrare le risorse destinate ai",
+                        "di ulteriori € 35.000"], None),
+    "residui-voucher": ("novita-2-dicembre/bozza-accordo-residui-legge-26-2025-2026.pdf", 2,
+                        ["si sommeranno anche quelli derivanti dai voucher non utilizzati",
+                         "interamente destinato ad incrementare la quota economica di premialità nelle diverse aree",
+                         "Il residuo dovuto ai voucher non utilizzati dal personale ruoli PTA verrà sommato alle risorse"], None),
+    "ps-conferma": ("novita-2-dicembre/ps-risposta-azienda-2026-12-01.pdf", 1,
+                    ["ha confermato l'applicabilità del regime di tassazione separata",
+                     "zioni di conguaglio fiscale di fine anno, l'applicativo paghe effettuerà il ricalcolo complessivo delle"], None),
+    "ps-nota-settembre": ("novita-2-dicembre/ps-trattamento-fiscale-arretrati.pdf", 2,
+                          ["procedere senza ulteriore indugio al ricalcolo delle ritenute operate sugli arretrati dell'indennità"], None),
     "front-ccnl": ("ccnl/ipotesi-ccnl-sanita-2025-2027_29-07-26.pdf", 1, ["CISL FP firmato"], (0, 2000)),
     "ccnl-tab1a": ("ccnl/ipotesi-ccnl-sanita-2025-2027_29-07-26.pdf", 82, ["PROFESSIONISTI DELLA SALUTE E DEI FUNZIONARI"], (55, 330)),
     "ccnl-tab2a": ("ccnl/ipotesi-ccnl-sanita-2025-2027_29-07-26.pdf", 83, ["PROFESSIONISTI DELLA SALUTE E DEI FUNZIONARI"], (55, 300)),
