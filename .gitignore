@@ -24,3 +24,7 @@ node_modules
 # i CSS con i caratteri incorporati si rigenerano con fonts_embed.py
 produzione/script/fonts_*.css
 __pycache__/
+
+# documenti originali del 2 dicembre (bozze non firmate, scansioni con firme, corrispondenza):
+# restano fuori dal repository pubblico finché Achille non decide
+produzione/assemblea-2026-12-07/documenti/novita-2-dicembre/
