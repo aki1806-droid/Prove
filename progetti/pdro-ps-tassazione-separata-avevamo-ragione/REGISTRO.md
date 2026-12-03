@@ -48,3 +48,4 @@ provinciali e usa solo la voce di luca ward per tutto il video»)
 - Commento di stile: «Anche a te ad aprile gli arretrati sono arrivati «schiacciati» in una sola busta? ⏪ Raccontaci
   com'è andata e tagga un collega di Pronto Soccorso o del SUEM che deve saperlo.» + invito agli altri social.
 - **YouTube 18260 escluso** (limite di 5 al giorno): nel promemoria del 3/12 alle 8:40 insieme ai due video PS parte 2.
+- 3/12, YouTube recuperato: post **1273187** il 9/12 alle 10:10.

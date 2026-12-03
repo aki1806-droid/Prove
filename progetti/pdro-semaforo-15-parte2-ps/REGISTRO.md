@@ -17,3 +17,5 @@ Link d'archivio: `https://resource2.heygen.ai/video/<asset>/original.mp4`.
 - Testo in `TESTO_POST.md` (scritto da Claude con i soli fatti del parlato), payload completi in `post.json`.
 - Commenti: invito agli altri social + «Tu sei tra chi si era preoccupato per il conguaglio? 🚦 Raccontaci il tuo caso e
   tagga un collega di Pronto Soccorso che deve saperlo.»
+- 3/12, YouTube recuperato (Achille: «8 e 9 dicembre»; l'8 aveva un solo posto, il 9 due): 16:9 post **1273186** l'8/12
+  alle 10:10; Short 9:16 post **1273188** il 12/12 alle 10:10.

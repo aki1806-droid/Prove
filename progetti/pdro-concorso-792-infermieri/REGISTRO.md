@@ -28,3 +28,11 @@ Azienda Zero n. 764 del 1/12/2026 (`brief/dati-verificati.md`). Copione di `brie
 | copertina.png, concorso-792-60s.srt, concorso-792-20s.srt | | |
 La corta tiene le scene 1, 3, 7, 8; per stare vicino ai 20 s nella scena 7 la voce salta «per chi questo concorso lo vuole
 fare davvero». Il QR deve restare almeno 6 s, quindi non scende sotto i 23 s. Non ancora programmato su Robin.
+
+## Robin (3/12, Achille: «Pubblica adesso anche il video del concorso infermieri su tutti i social»)
+- Post **1273189**, 3/12 alle 8:55: versione da 60 s su Sanità Social Club 29022, pagina 18051, Instagram 18045 (reel),
+  TikTok 18053. Media Robin 2509682. Testo Facebook = `testi-pronti.md` n. 3 + delegati di tutti i territori;
+  Instagram/TikTok = n. 6 (link in bio). Commenti: Telegram + altri social, e «Tu per quale azienda concorri? 📍 Scrivilo
+  qui sotto 👇 e tagga il collega che lo stava aspettando.» (adattato dal n. 4).
+- **YouTube**: i giorni fino all'11/12 sono pieni (limite 5 al giorno): post **1273190** il 12/12 alle 18:10.
+- Nota: nel commento n. 8 del kit TikTok è scritto @cislfpaoup; l'account giusto è @cislfpaop.
