@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=block');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:Inter,sans-serif;color:#fff;position:relative}
+.l{position:absolute}
+.P{font-family:Poppins}
+.g{color:#FFD60A}
+#scena,#sub,#ecg,#grana,#lampo{position:absolute;inset:0}
+.foto{position:absolute;inset:-6%;background-size:cover;background-position:center}
+.verde{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 35%,#0f6236 0%,#06381F 58%,#031f10 100%)}
+.trama{position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(135deg,#fff 0 2px,transparent 2px 26px)}
+.logo{background:#fff;border-radius:22px;padding:14px 22px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.logo img{display:block}
+.card{background:#0B4A2A;border-radius:22px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.bianca{background:#fff;color:#10261A;border-radius:28px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.chip{display:inline-block;background:#FFD60A;color:#10261A;font:800 34px Poppins;padding:10px 26px;border-radius:50px}
+.sub{position:absolute;left:70px;right:70px;bottom:300px;text-align:center;font:800 54px/1.18 Poppins;text-shadow:0 4px 0 #000,0 0 18px rgba(0,0,0,.9),0 0 4px #000}
+.fascia{left:0;right:0;bottom:0;height:150px;background:#FFD60A;color:#10261A;display:flex;align-items:center;justify-content:center;font:900 54px Poppins}
+</style>
+<script src="subs.js"></script>
+</head><body>
+<div id="scena"></div><canvas id="grana" width="270" height="480" style="width:1080px;height:1920px;opacity:.07;mix-blend-mode:screen"></canvas>
+<svg id="ecg" width="1080" height="1920"></svg><div id="sub"></div><div id="lampo"></div>
+<script>
+const OFF = 2.2, V = x => x + OFF;          // tempi della voce (take 2) -> tempi del video
+const TOT = 95;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const molla = (t, k = 1) => t <= 0 ? 0 : 1 - Math.exp(-7 * t * k) * Math.cos(11 * t * k);
+const dolce = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const entra = (t, t0, dy = 70) => { const m = molla(t - t0); return `opacity:${cl((t - t0) * 5)};transform:translateY(${(1 - m) * dy}px) scale(${0.9 + 0.1 * m})`; };
+// parola cinetica: scala 120% -> 100% in 6 fotogrammi con leggero rimbalzo
+const cin = (t, t0) => { const x = cl((t - t0) / 0.2); const s = 1.2 - 0.2 * molla(x * 1.4); return `opacity:${cl((t - t0) * 8)};transform:scale(${t < t0 ? 1.2 : s})`; };
+const rnd = s => { let x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const LOGO = '../materiali/logo-cisl-fp-padova-rovigo.png';
+const foto = (n, t, t0, dur, tono) => { const p = cl((t - t0) / dur); return `<div class="foto" style="background-image:url(../materiali/foto/${n}.jpg);transform:scale(${1.06 + 0.04 * p}) translate(${-1.5 + 3 * p}%,${1 - 2 * p}%);filter:${tono || 'brightness(.55) saturate(1.05)'}"></div>
+  <div class="l" style="inset:0;background:radial-gradient(70% 55% at 50% 45%,transparent 30%,rgba(0,0,0,.75) 100%)"></div>`; };
+const testata = (t, t0) => `<div class="l logo" style="left:48px;top:160px;${entra(t, t0, -40)}"><img src="${LOGO}" style="width:230px"></div>`;
+
+// ------------------------------------------------------------ le 11 scene
+const S = [
+ // 1. nero, la linea ECG disegna 792
+ [0, 4.0, t => { const p = cl(t / 2.0); const f = cl((t - 1.9) * 2);
+   return `<div class="l" style="inset:0;background:#000"></div>
+   <svg class="l" style="left:0;top:0" width="1080" height="1920">
+     <path d="M-20 960 L240 960 L270 900 L300 1010 L330 960 L380 960" stroke="#FFD60A" stroke-width="7" fill="none" stroke-dasharray="520" stroke-dashoffset="${520 * (1 - cl(t / 0.7))}" style="filter:drop-shadow(0 0 14px #FFD60A)"/>
+     <text x="560" y="1050" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="330" fill="rgba(255,214,10,${f})" stroke="#FFD60A" stroke-width="7" stroke-dasharray="1600" stroke-dashoffset="${1600 * (1 - cl((t - 0.5) / 1.5))}" style="filter:drop-shadow(0 0 ${20 + 20 * f}px rgba(255,214,10,.7))">792</text>
+     <path d="M840 960 L900 960 L930 900 L960 1010 L990 960 L1100 960" stroke="#FFD60A" stroke-width="7" fill="none" stroke-dasharray="320" stroke-dashoffset="${320 * (1 - cl((t - 1.8) / 0.6))}"/>
+   </svg>
+   <div class="l P" style="left:0;right:0;top:1110px;text-align:center;font-weight:800;font-size:64px;letter-spacing:6px;${cin(t, 3.6)}">POSTI</div>`; }],
+ // 2. corridoio in parallasse: 792 posti, migliaia di candidati
+ [4.0, 6.9, (t, T) => `${foto('corridoio', T, 4.0, 3)}
+   <div class="l P g" style="left:0;right:0;top:640px;text-align:center;font-weight:900;font-size:190px;line-height:1;${cin(T, 4.0)}">792 POSTI</div>
+   <div class="l P" style="left:0;right:0;top:860px;text-align:center;font-weight:900;font-size:96px;line-height:1.05;${cin(T, V(2.8))}">MIGLIAIA DI<br>CANDIDATI</div>`],
+ // 3. barra 0/30 che si blocca a 21, sotto sei fuori
+ [6.9, 13.2, (t, T) => { const k = cl((T - V(4.96)) / (V(6.36) - V(4.96))); const n = Math.round(21 * dolce(k)); const fuori = T > V(8.74);
+   const sc = fuori ? Math.exp(-(T - V(8.74)) * 5) : 0;
+   return `${foto('corridoio', T, 4.0, 9, 'brightness(.35) saturate(.6)')}
+   <div class="l" style="inset:0;transform:translate(${(rnd(T * 60) - .5) * 40 * sc}px,${(rnd(T * 77) - .5) * 40 * sc}px)">
+   <div class="l P" style="left:80px;right:80px;top:520px;font-weight:800;font-size:50px;${entra(T, 6.95, 40)}">PROVA SCRITTA</div>
+   <div class="l P g" style="left:80px;right:80px;top:600px;font-weight:900;font-size:230px;line-height:1">${n}<span style="color:#fff;font-size:120px">/30</span></div>
+   <div class="l" style="left:80px;right:80px;top:880px;height:60px;border-radius:30px;background:rgba(255,255,255,.15);overflow:hidden">
+     <div style="height:100%;width:${n / 30 * 100}%;background:#FFD60A;border-radius:30px"></div></div>
+   <div class="l" style="left:${80 + 920 * 0.7 - 3}px;top:860px;width:6px;height:100px;background:#fff"></div>
+   <div class="l P" style="left:${80 + 920 * 0.7 - 60}px;top:970px;font-weight:800;font-size:36px">min 21</div>
+   ${fuori ? `<div class="l P" style="left:0;right:0;top:1120px;text-align:center;font-weight:900;font-size:120px;line-height:1;${cin(T, V(8.74))}">SOTTO,<br><span class="g">SEI FUORI.</span></div>` : ''}
+   </div><div class="l" style="inset:0;background:rgba(160,20,20,${0.28 * sc})"></div>`; }],
+ // 4. whip pan: esplode il verde, logo, il corso per questo concorso
+ [13.2, 21.0, (t, T) => { const w = cl((T - 13.2) / 0.35);
+   return `<div class="verde"></div><div class="trama"></div>
+   <div class="l" style="inset:0;transform:rotate(${T * 4}deg);opacity:.25;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,214,10,.5) 0 4deg,transparent 4deg 18deg)"></div>
+   <div class="l" style="left:0;right:0;top:470px;display:flex;justify-content:center;${entra(T, 13.5, -60)}"><div class="logo"><img src="${LOGO}" style="width:380px"></div></div>
+   <div class="l P" style="left:60px;right:60px;top:820px;text-align:center;font-weight:900;font-size:92px;line-height:1.05">
+     <div style="${cin(T, V(11.66))}">NON ARRIVERAI</div><div class="g" style="${cin(T, V(12.82))}">IMPREPARATO.</div></div>
+   <div class="l P" style="left:60px;right:60px;top:1110px;text-align:center;font-weight:800;font-size:60px;line-height:1.1;${cin(T, V(16.24))}">IL CORSO PER<br>QUESTO CONCORSO</div>
+   <div class="l" style="inset:0;background:#fff;opacity:${(1 - w) * 0.9};filter:blur(30px)"></div>`; }],
+ // 5. contatore 16 -> 24 con timbro NUOVA EDIZIONE, 195 lezioni con icone video e PDF
+ [21.0, 29.9, (t, T) => { const a = V(21.68); const n = T < a ? 16 : Math.round(16 + 8 * dolce(cl((T - a) / 0.6)));
+   const tb = molla(T - (a + 0.7)); const l = V(23.5); const nl = Math.round(195 * dolce(cl((T - l) / 0.9)));
+   const vol = cl((T - V(25.5)) / 1.4);
+   return `<div class="verde"></div><div class="trama"></div>${testata(T, 21.0)}
+   <div class="l P g" style="left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:320px;line-height:1;text-shadow:0 0 ${T > a + .6 && T < a + 1 ? 60 : 0}px #FFD60A">${n}</div>
+   <div class="l P" style="left:0;right:0;top:650px;text-align:center;font-weight:900;font-size:80px">MODULI</div>
+   ${T > a + 0.7 ? `<div class="l P" style="left:440px;top:290px;padding:14px 28px;border:8px solid #FFD60A;color:#FFD60A;border-radius:18px;font-weight:900;font-size:50px;transform:rotate(-12deg) scale(${2.2 - 1.2 * tb});opacity:${cl((T - a - 0.7) * 6)}">NUOVA EDIZIONE</div>` : ''}
+   <div class="l card" style="left:80px;right:80px;top:820px;height:270px;display:flex;align-items:center;gap:30px;padding:0 50px;${entra(T, l - 0.2)}">
+     <div class="P g" style="font-weight:900;font-size:150px">${nl}</div><div class="P" style="font-weight:800;font-size:64px;line-height:1">LEZIONI</div></div>
+   ${[0, 1].map(i => { const x = i ? 640 : 220; const y0 = 1500; const yy = y0 - 330 * dolce(vol) + i * 20; return `<div class="l bianca" style="left:${x}px;top:${yy}px;width:220px;height:150px;display:flex;align-items:center;justify-content:center;gap:14px;font:900 40px Poppins;color:#0B6B3A;opacity:${cl(vol * 3)};transform:rotate(${(i ? 8 : -8) * (1 - vol)}deg)">${i ? '📄 PDF' : '▶ VIDEO'}</div>`; }).join('')}`; }],
+ // 6. muro dei 24 moduli
+ [29.9, 41.8, (t, T) => {
+   const M = ['Professione e deontologia', 'Processo di assistenza', 'Assistenza di base', 'Infezioni', 'Farmacologia', 'Accessi vascolari', 'Lesioni e stomie', 'Area medica',
+     'Area chirurgica', 'Area critica', 'Fragilità e territorio', 'SSN', 'Veneto e Azienda Zero', 'Anatomia e fisiologia', 'Casi clinici', 'Casi complessi',
+     'Inglese', 'Informatica', 'Prova pratica', 'Dipendente pubblico', 'Strategie d\'esame', 'Materno-infantile', 'Salute mentale', 'Management'];
+   const w1 = V(28.86), w2 = V(34.02), z = V(37.36);
+   const zoom = cl((T - z) / 0.8);
+   let h = '';
+   M.forEach((s, i) => { const c = i % 4, r = Math.floor(i / 4); const nuovo = i >= 16;
+     const t0 = nuovo ? w2 + (i - 16) * 0.12 : w1 + i * 0.16; const on = cl((T - t0) * 4);
+     const pul = i === 12 && T > V(32.5) ? 1 + 0.06 * Math.sin((T - V(32.5)) * 9) : 1;
+     const hl = (i === 16 || i === 17 || i === 18) ? zoom : 0;
+     h += `<div class="l" style="left:${48 + c * 250}px;top:${330 + r * 178}px;width:236px;height:164px;border-radius:18px;padding:14px 16px;
+       background:${nuovo ? (on ? '#FFD60A' : 'rgba(255,255,255,.06)') : (on ? '#0B6B3A' : 'rgba(255,255,255,.06)')};color:${nuovo && on ? '#10261A' : '#fff'};
+       opacity:${(nuovo ? on : 0.35 + 0.65 * on) * (1 - zoom * 0.75 * (hl ? 0 : 1))};transform:scale(${pul * (nuovo ? 0.8 + 0.2 * molla(T - t0) : 1) * (1 + hl * 0.06)});
+       box-shadow:${i === 12 && T > V(32.5) ? '0 0 30px #FFD60A' : 'none'}">
+       <div class="P" style="font-weight:900;font-size:40px;line-height:1">${i + 1}</div>
+       <div style="font:700 23px/1.15 Inter;margin-top:8px">${s}</div>
+       ${nuovo && on ? '<div class="l P" style="right:10px;top:10px;font-size:18px;font-weight:900;background:#10261A;color:#FFD60A;padding:3px 9px;border-radius:12px">NUOVO</div>' : ''}</div>`; });
+   return `<div class="verde"></div><div class="trama"></div>${testata(T, 29.9)}${h}
+   <div class="l P" style="left:40px;right:40px;top:1400px;text-align:center;font-weight:900;font-size:58px;line-height:1.1;opacity:${zoom};transform:scale(${0.9 + 0.1 * molla(T - z)})">INGLESE · INFORMATICA<br><span class="g">PROVA PRATICA</span></div>`; }],
+ // 7. foto reparto, cartelle cliniche 3D
+ [41.8, 50.0, (t, T) => {
+   const C = [['Il paziente che si deteriora di notte', 'dalla polmonite alla sepsi', V(41.58)], ['Dolore toracico', 'dal triage all\'arresto cardiaco', V(44.1)],
+              ['L\'ictus', 'dalla FAST in reparto alla riabilitazione', V(45.4)], ['Il turno della terapia', 'quattro trappole', V(46.1)]];
+   return `${foto('reparto', T, 41.8, 8.2, 'brightness(.42) saturate(.9)')}${testata(T, 41.8)}
+   <div class="l P" style="left:60px;right:60px;top:330px;font-weight:900;font-size:84px;${cin(T, V(39.88))}">I CASI <span class="g">VERI</span></div>
+   <div style="perspective:1600px" class="l" >${C.map(([a, b, t0], i) => { const r = 90 * (1 - molla(T - t0)); return `<div class="l bianca" style="left:${70 + (i % 2) * 30}px;width:${880}px;top:${480 + i * 250}px;height:220px;padding:28px 34px;
+     transform:rotateY(${r}deg) rotate(${i % 2 ? 1.5 : -1.5}deg);transform-origin:left center;opacity:${T > t0 ? 1 : 0};border-left:18px solid ${i < 2 ? '#FFD60A' : '#0B6B3A'}">
+     <div style="font:800 24px Inter;letter-spacing:3px;color:#0B6B3A">CASO CLINICO</div>
+     <div class="P" style="font-weight:900;font-size:${a.length > 26 ? 44 : 52}px;line-height:1.1;margin-top:6px">${a}</div>
+     <div style="font:600 30px Inter;color:#3c5a48;margin-top:6px">${b}</div></div>`; }).join('')}</div>`; }],
+ // 8. 430 -> 12.900, mini-quiz con la spiegazione, barra al 70% con coriandoli
+ [50.0, 57.2, (t, T) => { const a = V(48.08), b = V(50.34);
+   const n1 = Math.round(430 * dolce(cl((T - a) / 0.8))); const n2 = Math.round(12900 * dolce(cl((T - b) / 0.9)));
+   const q = 53.8; const tap = 55.0; const sp = 'art. 29: il segreto si rispetta sempre, anche dopo la morte della persona assistita.';
+   const ch = Math.floor(cl((T - tap - 0.4) / 1.4) * sp.length); const bar = cl((T - 55.9) / 0.4);
+   const big = T < q;
+   let conf = ''; if (T > 56.3) for (let i = 0; i < 70; i++) { const u = T - 56.3; const x = 540 + (rnd(i) - .5) * 900 * u * 1.6; const y = 1250 - 900 * u + 1400 * u * u + rnd(i + 7) * 100;
+     conf += `<div class="l" style="left:${x}px;top:${y}px;width:16px;height:26px;background:${i % 2 ? '#FFD60A' : '#0B6B3A'};transform:rotate(${rnd(i + 3) * 360 + u * 600}deg);opacity:${cl(1.2 - u)}"></div>`; }
+   return `<div class="verde"></div><div class="trama"></div>${testata(T, 50.0)}
+   ${big ? `<div class="l P" style="left:0;right:0;top:360px;text-align:center"><div style="font-weight:900;font-size:150px;line-height:1;${cin(T, a)}">${n1}</div><div style="font-weight:800;font-size:56px;${cin(T, a + .2)}">SIMULAZIONI</div></div>
+     <div class="l P g" style="left:0;right:0;top:760px;text-align:center;font-weight:900;font-size:${210 + 20 * Math.exp(-Math.max(0, T - b - 0.9) * 8) * (T > b + 0.9 ? 1 : 0)}px;line-height:1;${cin(T, b)};text-shadow:0 0 40px rgba(255,214,10,.5)">${n2.toLocaleString('it-IT')}</div>
+     <div class="l P" style="left:0;right:0;top:990px;text-align:center;font-weight:900;font-size:74px;${cin(T, b + .2)}">DOMANDE</div>` :
+   `<div class="l P g" style="left:60px;top:330px;font-weight:900;font-size:76px">12.900 <span style="color:#fff;font-size:44px">domande, ognuna con la spiegazione</span></div>
+    <div class="l bianca" style="left:60px;right:60px;top:500px;padding:34px 38px;${entra(T, q, 60)}">
+     <div style="font:800 24px Inter;letter-spacing:3px;color:#0B6B3A">UNA DOMANDA DEL CORSO</div>
+     <div class="P" style="font-weight:800;font-size:40px;line-height:1.2;margin:10px 0 20px">Secondo il Codice deontologico 2025, quando cessa il dovere del segreto professionale?</div>
+     ${[['A', 'Alla dimissione della persona assistita'], ['B', 'Non cessa: vale anche dopo la morte della persona'], ['C', 'Dopo dieci anni dalla fine dell\'assistenza']].map(([k, s]) => {
+       const ok = k === 'B' && T > tap; return `<div style="display:flex;gap:18px;align-items:center;padding:18px 20px;margin-top:12px;border-radius:16px;border:3px solid ${ok ? '#0B6B3A' : '#dfe9e3'};background:${ok ? '#d9f2e2' : '#fff'};font:600 32px Inter">
+       <b style="font:900 34px Poppins;color:#0B6B3A">${k}</b>${s}${ok ? '<span style="margin-left:auto;font-size:40px;color:#0B6B3A">✓</span>' : ''}</div>`; }).join('')}
+     <div style="margin-top:18px;font:600 30px/1.3 Inter;color:#0B6B3A;min-height:84px"><b>${T > tap + 0.3 ? 'Spiegazione · ' : ''}</b>${sp.slice(0, ch)}</div></div>
+    <div class="l" style="left:${600 - 300 * dolce(cl((T - q - 0.4) / 0.7))}px;top:${1300 - 330 * dolce(cl((T - q - 0.4) / 0.7))}px;font-size:110px;transform:scale(${T > tap && T < tap + .15 ? .85 : 1});opacity:${cl((T - q - .3) * 4) * (T < tap + .8 ? 1 : 0)}">👆</div>
+    <div class="l" style="left:60px;right:60px;top:1330px;opacity:${cl((T - 55.8) * 5)}"><div style="font:800 32px Poppins;margin-bottom:8px">Ogni simulazione si supera con il <span class="g">70%</span></div>
+     <div style="height:40px;border-radius:20px;background:rgba(255,255,255,.15);overflow:hidden"><div style="height:100%;width:${70 * bar}%;background:${bar >= 1 ? '#2ecc71' : '#FFD60A'}"></div></div></div>${conf}`}`; }],
+ // 9. sigillo Codice deontologico 2025, colleghi che si moltiplicano
+ [57.2, 64.8, (t, T) => { const s = molla(T - 57.3); const c = V(57.26);
+   let dots = ''; for (let i = 0; i < 60; i++) { const on = T > c + i * 0.07; dots += `<div style="width:62px;height:80px;opacity:${on ? 1 : .12};transform:scale(${on ? molla(T - c - i * .07) : 1})"><svg viewBox="0 0 24 32" width="62" height="80"><circle cx="12" cy="8" r="6" fill="${i % 7 === 3 ? '#FFD60A' : '#fff'}"/><path d="M2 31 Q2 17 12 17 Q22 17 22 31 Z" fill="${i % 7 === 3 ? '#FFD60A' : '#fff'}"/></svg></div>`; }
+   return `<div class="verde"></div><div class="trama"></div>${testata(T, 57.2)}
+   <div class="l" style="left:190px;top:300px;width:700px;height:700px;border-radius:50%;border:14px solid #FFD60A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+     transform:translateY(${-190 * dolce(cl((T - c + .4) / .6))}px) scale(${(T < 57.3 ? 2 : 2 - s) * (1 - 0.45 * dolce(cl((T - c + .4) / .6)))}) rotate(${-8 + 8 * s}deg);opacity:${cl((T - 57.3) * 6)};box-shadow:0 0 0 14px rgba(255,214,10,.18) inset">
+     <div class="P g" style="font-weight:900;font-size:56px;line-height:1">AGGIORNATO AL</div><div class="P" style="font-weight:900;font-size:62px;line-height:1.05;margin:16px 30px">CODICE DEONTOLOGICO</div><div class="P g" style="font-weight:900;font-size:120px;line-height:1">2025</div></div>
+   ${T > c - .2 ? `<div class="l" style="left:70px;right:70px;top:760px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">${dots}</div>
+   <div class="l P" style="left:50px;right:50px;top:1150px;text-align:center;font-weight:900;font-size:58px;line-height:1.1;${cin(T, c)}">TANTISSIMI COLLEGHI<br>SI SONO GIÀ ISCRITTI.</div>
+   <div class="l P g" style="left:0;right:0;top:1310px;text-align:center;font-weight:900;font-size:66px;${cin(T, V(60.98))}">È STATO UN SUCCESSO.</div>` : ''}`; }],
+ // 10. i due cartelli prezzo
+ [64.8, 74.3, (t, T) => { const a = 65.0, b = V(65.48); const ya = -400 + 820 * molla(T - a), yb = -600 + 1060 * molla(T - b);
+   return `<div class="verde"></div><div class="trama"></div>${testata(T, 64.8)}
+   <div class="l bianca" style="left:40px;width:400px;top:${ya}px;height:300px;padding:30px;text-align:center;transform:rotate(-5deg)">
+     <div class="P" style="font-weight:900;font-size:120px;line-height:1;color:#0B6B3A">70 €</div><div style="font:700 30px Inter;margin-top:10px">non iscritti<br>con delega speciale</div></div>
+   <div class="l" style="left:470px;width:560px;top:${yb}px;height:440px;border-radius:30px;background:#FFD60A;color:#10261A;padding:34px;text-align:center;transform:rotate(4deg);
+     box-shadow:0 0 ${T > b + .4 ? 60 + 30 * Math.sin(T * 5) : 0}px rgba(255,214,10,.8)">
+     <div class="P" style="font-weight:900;font-size:220px;line-height:1">0 €</div><div style="font:800 34px Poppins;margin-top:10px">iscritti CISL FP<br>Padova Rovigo</div></div>
+   <div class="l" style="left:70px;right:70px;top:1000px;text-align:center;${entra(T, V(68.96), 40)}">
+     <div class="P" style="font-weight:800;font-size:46px;line-height:1.25">Delega speciale: <span class="g">una tantum,<br>senza rinnovo</span></div>
+     <div style="font:500 28px/1.35 Inter;margin-top:18px;opacity:.9">Iscritti CISL di altre categorie o territori: compila il modulo, verifichiamo l'iscrizione e ti rispondiamo.</div></div>`; }],
+ // 11. la linea ECG compone il QR, due minuti, arrivaci pronto, contatti, motto
+ [74.3, 95.0, (t, T) => { const q0 = 74.5; const p = cl((T - q0) / 2.0);
+   let cells = ''; const N = 25; for (let i = 0; i < N * N; i++) { const r = rnd(i * 1.7 + 3); if (r > p) cells += `<div style="position:absolute;left:${(i % N) * 24}px;top:${Math.floor(i / N) * 24}px;width:24px;height:24px;background:#fff"></div>`; }
+   const sweep = 40 + 600 * p;
+   return `<div class="verde"></div><div class="trama"></div>
+   <div class="l" style="left:0;right:0;top:160px;display:flex;justify-content:center;${entra(T, 74.4, -40)}"><div class="logo"><img src="${LOGO}" style="width:240px"></div></div>
+   <div class="l bianca" style="left:210px;width:660px;top:350px;height:700px;padding:30px;text-align:center;${entra(T, 74.3, 40)}">
+     <div style="position:relative;width:600px;height:600px"><img src="../materiali/qr-modulo-corso.png" style="width:600px;height:600px;display:block;image-rendering:pixelated">${cells}
+     ${p < 1 ? `<svg style="position:absolute;left:0;top:0" width="600" height="600"><path d="M0 ${sweep} L180 ${sweep} L210 ${sweep - 60} L240 ${sweep + 50} L270 ${sweep} L600 ${sweep}" stroke="#FFD60A" stroke-width="8" fill="none" style="filter:drop-shadow(0 0 10px #FFD60A)"/></svg>` : ''}</div>
+     <div class="P" style="font-weight:900;font-size:38px;color:#0B6B3A;margin-top:10px">Inquadra e richiedi l'accesso</div></div>
+   <div class="l P" style="left:0;right:0;top:1080px;text-align:center;font-weight:900;font-size:78px;line-height:1.05">
+     <div style="${cin(T, V(73.6))}">DUE MINUTI.</div><div class="g" style="${cin(T, V(76.26))}">ARRIVACI PRONTO.</div></div>
+   <div class="l" style="left:50px;right:50px;top:1290px;text-align:center;font:600 25px/1.4 Inter;opacity:${cl((T - 80) * 2)}">
+     <b style="font:800 28px Poppins">CISL FP Padova Rovigo</b> · 391 127 1018 · fp.padova.rovigo@cisl.it<br>
+     AOUP: Achille Pagliaro 391 127 1018 · Giovanna Vullo 389 928 5301 · cisl.fp@aopd.veneto.it<br>
+     ULSS 6: Fabio Turato 335 686 5715 · Brenda Bergo 339 313 5967 · Emiliano Bedon 346 743 0752 · Alessandro Piovan 335 746 9671<br>
+     ULSS 5: Carlo Cogo 335 109 9506 · IOV: Fabio Turato 335 686 5715<br>Delega firmata a corsi.cislfppdro@gmail.com</div>
+   <div class="l fascia" style="${entra(T, V(78.96), 150)}">Poche promesse, molti fatti.</div>`; }],
+];
+
+// ------------------------------------------------------------ linea ECG come barra di avanzamento (in basso, fuori dai margini sicuri)
+function ecg(T) {
+  if (T < 4 || T > 74.3) return '';
+  const w = 1080 * cl((T - 4) / (74.3 - 4)); let d = 'M0 1700'; const y = 1700;
+  for (let x = 0; x < w; x += 120) { d += ` L${x + 60} ${y} L${x + 75} ${y - 34} L${x + 88} ${y + 26} L${x + 100} ${y} L${Math.min(x + 120, w)} ${y}`; }
+  return `<path d="${d}" stroke="#FFD60A" stroke-width="5" fill="none" opacity=".9" style="filter:drop-shadow(0 0 8px #FFD60A)"/><circle cx="${w}" cy="${y}" r="9" fill="#FFD60A"/>`;
+}
+function sottotitolo(T) {
+  const s = (window.SUBS || []).find(x => T >= x.a && T < x.e); if (!s || T >= 83.3) return '';
+  return `<div class="sub">${s.w.map(([w, a, y]) => `<span style="opacity:${T >= a - 0.05 ? 1 : .35};${y ? 'color:#FFD60A' : ''}">${w}</span>`).join(' ')}</div>`;
+}
+const gr = document.getElementById('grana').getContext('2d'); const img = gr.createImageData(270, 480);
+function grana(T) { let s = Math.floor(T * 30) + 1; for (let i = 0; i < img.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s & 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; } gr.putImageData(img, 0, 0); }
+window.disegna = (T, opz = {}) => {
+  const sc = S.find(([a, b]) => T >= a && T < b) || S[S.length - 1];
+  document.getElementById('scena').innerHTML = sc[2](T - sc[0], T);
+  document.getElementById('ecg').innerHTML = opz.ecg === false ? '' : ecg(T);
+  document.getElementById('sub').innerHTML = opz.sub === false ? '' : sottotitolo(T);
+  // lampo e whip pan sui cambi di scena
+  let f = 0; for (const [a] of S) if (a > 0 && T >= a && T < a + 0.12) f = 1 - (T - a) / 0.12;
+  document.getElementById('lampo').style.background = `rgba(255,255,255,${0.35 * f})`;
+  grana(T);
+};
+window.gancio = (k, T) => {   // i tre ganci alternativi dei primi secondi
+  const testi = {A: ['792 posti.', 'Uno può essere il tuo.'], B: ['21 su 30.', 'Sotto, sei fuori.'], C: ['Stanotte, dopo il turno,', 'comincia il tuo concorso.']}[k];
+  const t2 = {A: 3.3, B: 2.5, C: 3.0}[k];
+  document.getElementById('scena').innerHTML = `<div class="l" style="inset:0;background:#000"></div>
+   <svg class="l" width="1080" height="1920"><path d="M-20 700 L300 700 L330 640 L360 760 L390 700 L1100 700" stroke="#FFD60A" stroke-width="7" fill="none" stroke-dasharray="1300" stroke-dashoffset="${1300 * (1 - cl(T / 0.9))}" style="filter:drop-shadow(0 0 14px #FFD60A)"/></svg>
+   <div class="l P" style="left:60px;right:60px;top:820px;text-align:center;font-weight:900;font-size:${k === 'C' ? 92 : 130}px;line-height:1.05">
+     <div class="g" style="${cin(T, 0.3)}">${testi[0]}</div><div style="${cin(T, t2)}">${testi[1]}</div></div>`;
+  document.getElementById('ecg').innerHTML = ''; document.getElementById('sub').innerHTML = ''; grana(T);
+};
+</script></body></html>
