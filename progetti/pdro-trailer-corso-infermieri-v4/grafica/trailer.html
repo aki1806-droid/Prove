@@ -99,7 +99,7 @@ const S = [
      const t0 = nuovo ? w2 + (i - 16) * 0.12 : w1 + i * 0.16; const on = cl((T - t0) * 4);
      const pul = i === 12 && T > V(32.5) ? 1 + 0.06 * Math.sin((T - V(32.5)) * 9) : 1;
      const hl = (i === 16 || i === 17 || i === 18) ? zoom : 0;
-     h += `<div class="l" style="left:${48 + c * 250}px;top:${330 + r * 178}px;width:236px;height:164px;border-radius:18px;padding:14px 16px;
+     h += `<div class="l" style="left:${48 + c * 250}px;top:${320 + r * 160}px;width:236px;height:148px;border-radius:18px;padding:14px 16px;
        background:${nuovo ? (on ? '#FFD60A' : 'rgba(255,255,255,.06)') : (on ? '#0B6B3A' : 'rgba(255,255,255,.06)')};color:${nuovo && on ? '#10261A' : '#fff'};
        opacity:${(nuovo ? on : 0.35 + 0.65 * on) * (1 - zoom * 0.75 * (hl ? 0 : 1))};transform:scale(${pul * (nuovo ? 0.8 + 0.2 * molla(T - t0) : 1) * (1 + hl * 0.06)});
        box-shadow:${i === 12 && T > V(32.5) ? '0 0 30px #FFD60A' : 'none'}">
@@ -107,7 +107,7 @@ const S = [
        <div style="font:700 23px/1.15 Inter;margin-top:8px">${s}</div>
        ${nuovo && on ? '<div class="l P" style="right:10px;top:10px;font-size:18px;font-weight:900;background:#10261A;color:#FFD60A;padding:3px 9px;border-radius:12px">NUOVO</div>' : ''}</div>`; });
    return `<div class="verde"></div><div class="trama"></div>${testata(T, 29.9)}${h}
-   <div class="l P" style="left:40px;right:40px;top:1400px;text-align:center;font-weight:900;font-size:58px;line-height:1.1;opacity:${zoom};transform:scale(${0.9 + 0.1 * molla(T - z)})">INGLESE · INFORMATICA<br><span class="g">PROVA PRATICA</span></div>`; }],
+   <div class="l P" style="left:40px;right:40px;top:1300px;text-align:center;font-weight:900;font-size:54px;line-height:1.1;opacity:${zoom};transform:scale(${0.9 + 0.1 * molla(T - z)})">INGLESE · INFORMATICA<br><span class="g">PROVA PRATICA</span></div>`; }],
  // 7. foto reparto, cartelle cliniche 3D
  [41.8, 50.0, (t, T) => {
    const C = [['Il paziente che si deteriora di notte', 'dalla polmonite alla sepsi', V(41.58)], ['Dolore toracico', 'dal triage all\'arresto cardiaco', V(44.1)],
@@ -144,12 +144,12 @@ const S = [
      <div style="height:40px;border-radius:20px;background:rgba(255,255,255,.15);overflow:hidden"><div style="height:100%;width:${70 * bar}%;background:${bar >= 1 ? '#2ecc71' : '#FFD60A'}"></div></div></div>${conf}`}`; }],
  // 9. sigillo Codice deontologico 2025, colleghi che si moltiplicano
  [57.2, 64.8, (t, T) => { const s = molla(T - 57.3); const c = V(57.26);
-   let dots = ''; for (let i = 0; i < 60; i++) { const on = T > c + i * 0.07; dots += `<div style="width:62px;height:80px;opacity:${on ? 1 : .12};transform:scale(${on ? molla(T - c - i * .07) : 1})"><svg viewBox="0 0 24 32" width="62" height="80"><circle cx="12" cy="8" r="6" fill="${i % 7 === 3 ? '#FFD60A' : '#fff'}"/><path d="M2 31 Q2 17 12 17 Q22 17 22 31 Z" fill="${i % 7 === 3 ? '#FFD60A' : '#fff'}"/></svg></div>`; }
+   let dots = ''; for (let i = 0; i < 36; i++) { const on = T > c + i * 0.07; dots += `<div style="width:56px;height:72px;opacity:${on ? 1 : .12};transform:scale(${on ? molla(T - c - i * .07) : 1})"><svg viewBox="0 0 24 32" width="56" height="72"><circle cx="12" cy="8" r="6" fill="${i % 7 === 3 ? '#FFD60A' : '#fff'}"/><path d="M2 31 Q2 17 12 17 Q22 17 22 31 Z" fill="${i % 7 === 3 ? '#FFD60A' : '#fff'}"/></svg></div>`; }
    return `<div class="verde"></div><div class="trama"></div>${testata(T, 57.2)}
    <div class="l" style="left:190px;top:300px;width:700px;height:700px;border-radius:50%;border:14px solid #FFD60A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
      transform:translateY(${-190 * dolce(cl((T - c + .4) / .6))}px) scale(${(T < 57.3 ? 2 : 2 - s) * (1 - 0.45 * dolce(cl((T - c + .4) / .6)))}) rotate(${-8 + 8 * s}deg);opacity:${cl((T - 57.3) * 6)};box-shadow:0 0 0 14px rgba(255,214,10,.18) inset">
      <div class="P g" style="font-weight:900;font-size:56px;line-height:1">AGGIORNATO AL</div><div class="P" style="font-weight:900;font-size:62px;line-height:1.05;margin:16px 30px">CODICE DEONTOLOGICO</div><div class="P g" style="font-weight:900;font-size:120px;line-height:1">2025</div></div>
-   ${T > c - .2 ? `<div class="l" style="left:70px;right:70px;top:760px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">${dots}</div>
+   ${T > c - .2 ? `<div class="l" style="left:110px;right:110px;top:760px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">${dots}</div>
    <div class="l P" style="left:50px;right:50px;top:1150px;text-align:center;font-weight:900;font-size:58px;line-height:1.1;${cin(T, c)}">TANTISSIMI COLLEGHI<br>SI SONO GIÀ ISCRITTI.</div>
    <div class="l P g" style="left:0;right:0;top:1310px;text-align:center;font-weight:900;font-size:66px;${cin(T, V(60.98))}">È STATO UN SUCCESSO.</div>` : ''}`; }],
  // 10. i due cartelli prezzo

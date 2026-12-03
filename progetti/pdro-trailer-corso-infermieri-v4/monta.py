@@ -14,7 +14,8 @@ def run(*a):
 
 # ---------------------------------------------------------------- 1) video 9:16 muto
 open(f'{M}/parti.txt', 'w').write("file 'v_a.mp4'\nfile 'v_b.mp4'\nfile 'v_c.mp4'\n")
-run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{M}/parti.txt', '-c', 'copy', f'{M}/video_9x16.mp4')
+if not os.path.exists(f'{M}/video_9x16.mp4'):   # già corretto a tratti (fix scene 6 e 9): non rifarlo
+    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{M}/parti.txt', '-c', 'copy', f'{M}/video_9x16.mp4')
 
 # ---------------------------------------------------------------- 2) voce separata
 run('ffmpeg', '-v', 'error', '-y', '-i', 'audio/voce_take2.mp3', '-af', f'adelay={int(OFF * 1000)}|{int(OFF * 1000)},apad,atrim=0:{TOT}',
@@ -54,7 +55,8 @@ run('ffmpeg', '-v', 'error', '-y', '-i', f'{O}/trailer-corso-9x16.mp4', '-filter
 
 # ---------------------------------------------------------------- 5) ganci A, B, C (primi secondi alternativi)
 for k, d in (('A', 6.0), ('B', 5.2), ('C', 5.6)):
-    run('node', 'grafica/rendi.js', f'{M}/g_{k}.mp4', '0', str(d), k)
+    if not os.path.exists(f'{M}/g_{k}.mp4'):
+        run('node', 'grafica/rendi.js', f'{M}/g_{k}.mp4', '0', str(d), k)
     run('ffmpeg', '-v', 'error', '-y', '-i', f'{M}/g_{k}.mp4', '-i', f'audio/gancio_{k}.mp3', '-i', 'suoni/battito.mp3', '-i', 'suoni/battito.mp3', '-i', 'suoni/musica.mp3',
         '-filter_complex', '[1:a]adelay=300|300,aresample=48000[v];[2:a]volume=0.9[b1];[3:a]adelay=2600|2600,volume=0.9[b2];'
         f'[4:a]atrim=start=4.8,asetpts=PTS-STARTPTS,volume=0.35,afade=t=out:st={d - 1}:d=1[m];'
