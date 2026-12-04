@@ -34,3 +34,12 @@ Kit di Achille del 3/12/2026 (`PROMPT-PER-CLAUDE-CODE.md`, `brief/`, `materiali/
 - Corretti dopo il primo rendering: muro dei moduli più basso (la scritta finale finiva sotto i sottotitoli), sagome dei
   colleghi ridotte (coprivano la scritta), «Poi» minuscolo nel sottotitolo. Rifatti solo i tratti 29,9–41,8 e 57,2–64,8 s.
 - Disco pieno durante il montaggio: cancellati gli intermedi già usati del concorso 792 e di «Riavvolgiamo il nastro».
+
+## Robin (4/12, Achille: «programma tutto adesso e alle 18» → trailer adesso, storie alle 18)
+- Post **1281214**, 4/12 alle 15:40: trailer 9:16 su Sanità Social Club 29022, pagina 18051, Instagram 18045 (reel),
+  TikTok 18053. Testo `TESTO_POST.md` (Instagram e TikTok più corti, «link in bio»). Commenti: modulo + altri social,
+  e «Tu a che punto sei con la preparazione? 📚 Scrivilo qui sotto e tagga il collega con cui studierai.»
+- Storie Instagram 18045 + Facebook 29022 e 18051 alle 18:00, 18:01, 18:02, 18:03: post **1281215** (i numeri),
+  **1281216** (8 nuovi moduli), **1281217** (casi clinici), **1281218** (quanto costa). Asset account 1 delle storie:
+  36740d862b3b4c2c80ff33e5b6325530, 77bf140318f74b91a57ae5a25f4badd3, 6e1bfd77b5ed4dc4a2237102d474ef74, 582a8a76cf7e404ead2d906cd8dc3395.
+- YouTube: pieno fino al 12/12 compreso → post **1281220** il 13/12 alle 10:10.
