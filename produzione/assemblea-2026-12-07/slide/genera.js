@@ -1278,7 +1278,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
       { x: M + 0.25, y: 1.8, w: 3.4, h: 2.9, align: "center", valign: "middle", margin: 0, isTextBox: true });
     s.addImage({ data: await icona("FaArrowRight", HEX.accent2), x: M + 4.05, y: 2.95, w: 0.6, h: 0.6, altText: "freccia" });
     card(s, M + 4.8, 1.65, 3.9, 3.2, HEX.accent2, { ombra: true });
-    s.addText([{ text: "18/11 · CONCORDATO, IN ATTESA DI FIRMA", options: { fontSize: 11, bold: true, color: HEX.dk2, charSpacing: 1, breakLine: true } },
+    s.addText([{ text: "18/11 · PREINTESA FIRMATA", options: { fontSize: 11, bold: true, color: HEX.dk2, charSpacing: 1, breakLine: true } },
       { text: "+1.000 €", options: { fontSize: 54, bold: true, color: HEX.dk2, breakLine: true } },
       { text: "a tutti i 106 coordinatori", options: { fontSize: 16, color: HEX.dk2, breakLine: true } },
       { text: "106.000 € in tutto", options: { fontSize: 16, bold: true, color: HEX.dk2 } }],
