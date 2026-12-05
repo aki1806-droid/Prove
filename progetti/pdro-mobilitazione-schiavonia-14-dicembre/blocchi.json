@@ -1,0 +1,150 @@
+{
+ "titolo": "IL TURNO CHE NON FINISCE – Mobilitazione ULSS 6 Euganea, 14 dicembre",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Hook – Il turno che non finisce",
+   "tipo": "CLIP + FOTO",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[tired] Timbri l'entrata. [short pause] Timbri l'uscita. [short pause] Poi il telefono suona di nuovo: [ironic] «Domani riesci a rientrare?». [serious] Per chi lavora all'ULSS sei Euganea non è più un'eccezione. È diventata la REGOLA.",
+   "testo_sottotitoli": "Timbri l'entrata. Timbri l'uscita. Poi il telefono suona di nuovo: «Domani riesci a rientrare?». Per chi lavora all'ULSS sei Euganea non è più un'eccezione. È diventata la regola.",
+   "parole": 28,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": "img/corsia_notte.jpg",
+   "regia": "Apri con `clip_animate/C1_cartellino.mp4`: il badge timbra (suono \"bip\"), gli orari del cartellino scorrono, il timbro rosso RICHIAMATO cade sul giorno di riposo. Poi la foto della corsia di notte animata (push-in lento) con il titolo."
+  },
+  {
+   "scena": 2,
+   "titolo": "Il telefono che suona",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[serious] Ferie rinviate. Richiami in servizio durante i riposi. Spostamenti da un reparto all'altro. Prestazioni aggiuntive e reperibilità usate per tappare i buchi. [ironic] Ormai il riposo è solo una casella sul turno.",
+   "testo_sottotitoli": "Ferie rinviate. Richiami in servizio durante i riposi. Spostamenti da un reparto all'altro. Prestazioni aggiuntive e reperibilità usate per tappare i buchi. Ormai il riposo è solo una casella sul turno.",
+   "parole": 31,
+   "frame": [
+    "S02A",
+    "S02B"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C2_telefono.mp4`: le notifiche arrivano una alla volta sullo smartphone (suono di notifica, vibrazione). Poi S02B: le quattro etichette entrano una per riga, a tempo con la voce."
+  },
+  {
+   "scena": 3,
+   "titolo": "300 posti persi",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[serious] I numeri parlano chiaro. [short pause] Negli ultimi quattro anni sono andati persi TRECENTO posti di lavoro.",
+   "testo_sottotitoli": "I numeri parlano chiaro. Negli ultimi quattro anni sono andati persi trecento posti di lavoro.",
+   "parole": 15,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C3_trecento.mp4`: la griglia di 300 pallini verdi si spegne pallino dopo pallino fino a restare vuota, mentre il contatore sale a 300. Silenzio di mezzo secondo dopo \"trecento\"."
+  },
+  {
+   "scena": 4,
+   "titolo": "Mancano infermieri e OSS",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[serious] Oggi mancano almeno CENTOCINQUANTA infermieri e CENTO operatori socio sanitari. [short pause] E poi medici, tecnici, amministrativi e tante altre figure indispensabili.",
+   "testo_sottotitoli": "Oggi mancano almeno centocinquanta infermieri e cento operatori socio sanitari. E poi medici, tecnici, amministrativi e tante altre figure indispensabili.",
+   "parole": 20,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le figure stilizzate compaiono a ondate (prima i 150 infermieri, poi i 100 OSS), con un leggero \"pop\" sonoro. Nel parlato si dice sempre \"operatori socio sanitari\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Tutta l'azienda",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[determined] E non è un reparto in difficoltà. Terapie intensive, sale operatorie, pronto soccorso, aree mediche e chirurgiche, farmacie, distretti, salute mentale, riabilitazione, servizi tecnici e amministrativi. [short pause] È TUTTA l'azienda.",
+   "testo_sottotitoli": "E non è un reparto in difficoltà. Terapie intensive, sale operatorie, pronto soccorso, aree mediche e chirurgiche, farmacie, distretti, salute mentale, riabilitazione, servizi tecnici e amministrativi. È tutta l'azienda.",
+   "parole": 29,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C4_servizi.mp4`: le etichette dei servizi entrano una alla volta a ritmo con la voce, fino a riempire lo schermo."
+  },
+  {
+   "scena": 6,
+   "titolo": "Eroi… da richiamare",
+   "tipo": "FOTO + GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[ironic] Durante l'emergenza ci chiamavano eroi. [short pause] Oggi ci chiamano… per rientrare dal riposo. [warm] Se i cittadini ricevono ancora cure di qualità, è grazie a chi lavora. [firm] Ma la disponibilità del personale non può essere la soluzione.",
+   "testo_sottotitoli": "Durante l'emergenza ci chiamavano eroi. Oggi ci chiamano… per rientrare dal riposo. Se i cittadini ricevono ancora cure di qualità, è grazie a chi lavora. Ma la disponibilità del personale non può essere la soluzione.",
+   "parole": 35,
+   "frame": [
+    "S06A",
+    "S06B"
+   ],
+   "foto_da_animare": "img/corsia_notte.jpg",
+   "regia": "Foto dell'infermiera stanca animata (respiro, luce che sfarfalla). Lo sticker ironico entra con un pop dopo \"Oggi ci chiamano…\" (pausa comica). Poi S06B su verde."
+  },
+  {
+   "scena": 7,
+   "titolo": "Cosa chiediamo",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[determined] Per questo chiediamo un piano straordinario di assunzioni, organici adeguati ai carichi reali, basta prestazioni aggiuntive per coprire le carenze, il rispetto di ferie, riposi e diritti contrattuali, la tutela della salute e della sicurezza, la conciliazione tra vita e lavoro, e impegni con tempi certi.",
+   "testo_sottotitoli": "Per questo chiediamo un piano straordinario di assunzioni, organici adeguati ai carichi reali, basta prestazioni aggiuntive per coprire le carenze, il rispetto di ferie, riposi e diritti contrattuali, la tutela della salute e della sicurezza, la conciliazione tra vita e lavoro, e impegni con tempi certi.",
+   "parole": 46,
+   "frame": [
+    "S07A",
+    "S07B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le sette richieste: spunte che si disegnano una alla volta (4 nel primo frame, 3 nel secondo), a tempo con la voce."
+  },
+  {
+   "scena": 8,
+   "titolo": "Riguarda tutti",
+   "tipo": "FOTO + GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warm] Questa mobilitazione riguarda TUTTI: lavoratori e cittadini. Perché difendere chi cura significa difendere la sicurezza delle cure e il diritto alla salute di tutta la comunità.",
+   "testo_sottotitoli": "Questa mobilitazione riguarda tutti: lavoratori e cittadini. Perché difendere chi cura significa difendere la sicurezza delle cure e il diritto alla salute di tutta la comunità.",
+   "parole": 26,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": "img/presidio.jpg",
+   "regia": "Foto del presidio animata (bandiere che si muovono, push-in lento)."
+  },
+  {
+   "scena": 9,
+   "titolo": "L'appuntamento",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[energetic] Appuntamento lunedì quattordici dicembre, davanti all'ospedale di Schiavonia, dalle dodici e trenta alle quattordici e trenta. [short pause] Medici, infermieri, ostetriche, operatori socio sanitari, tecnici, amministrativi: ci siamo TUTTI.",
+   "testo_sottotitoli": "Appuntamento lunedì quattordici dicembre, davanti all'ospedale di Schiavonia, dalle dodici e trenta alle quattordici e trenta. Medici, infermieri, ostetriche, operatori socio sanitari, tecnici, amministrativi: ci siamo tutti.",
+   "parole": 27,
+   "frame": [
+    "S09A"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C5_appuntamento.mp4`: il calendario si sfoglia fino a LUNEDÌ 14 DICEMBRE, il segnaposto cade su \"Ospedale di Schiavonia\", l'orario compare. Tenere il frame finale almeno 3 secondi: è l'informazione da ricordare."
+  },
+  {
+   "scena": 10,
+   "titolo": "Chiusura",
+   "tipo": "GRAFICA FINALE",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[determined] Basta promesse. [short pause] Servono risposte. Difendiamo il lavoro, difendiamo la sanità pubblica. [short pause] Quattordici dicembre, ospedale di Schiavonia. [proud] Partecipiamo tutti.",
+   "testo_sottotitoli": "Basta promesse. Servono risposte. Difendiamo il lavoro, difendiamo la sanità pubblica. Quattordici dicembre, ospedale di Schiavonia. Partecipiamo tutti.",
+   "parole": 18,
+   "frame": [
+    "S10A"
+   ],
+   "foto_da_animare": "img/presidio.jpg",
+   "regia": "Nessun avatar: chiude la voce narrante. Scritte che entrano una riga alla volta, poi la scheda contatti e il pulsante rosso. Ultimi 2 secondi in silenzio con la musica che sale."
+  }
+ ]
+}
