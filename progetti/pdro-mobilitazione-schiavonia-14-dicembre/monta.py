@@ -1,13 +1,13 @@
 """Montaggio «Il turno che non finisce» · presidio ULSS 6 Euganea, 14 dicembre 2026, Schiavonia (9:16, 1080x1920, 30 fps).
     python3 crea_contatti.py && python3 monta.py   ->  PDRO_Mobilitazione_Schiavonia_14_dicembre_ULSS6.mp4
-Voce: «CISL FP – Voce calda 40 v4» (pacchetto), take migliore per scena in audio/scena_NN.wav (scegli_take.py),
-portata ad atempo 1,07 per stare vicino ai ~115 s del pacchetto; mezzo secondo di silenzio dopo «trecento».
+Voce: take migliore per scena in audio/scena_NN.wav (scegli_take.py),
+voce «Luca Ward» (tVdVcJPudubxmTmAw4tE), atempo 1,04; mezzo secondo di silenzio dopo «trecento».
 Foto animate Heygen 2 in clip_ai/ (corsia, presidio). Chiusura con i delegati ULSS 6 (grafiche/S10A_ulss6.jpg).
 Tagli secchi, flash bianco di tre fotogrammi sul bip del badge. Nessun avatar."""
 import difflib, json, os, re, subprocess, unicodedata
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 M = 'montaggio'; os.makedirs(M, exist_ok=True)
-FPS = 30; AT = 1.07; GAP3 = (4.90, 0.5)          # scena 3: pausa dopo «trecento» (istante nella take, durata)
+FPS = 30; AT = 1.04; GAP3 = (4.66, 0.5)          # scena 3: pausa dopo «trecento» (istante nella take, durata)
 P = json.load(open('audio/parole.json')); SC = sorted(P)
 ENC = ['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
 
@@ -23,7 +23,7 @@ def dur(p):
 
 def sc(n, x):
     """istante della take originale -> secondi dall'inizio della voce elaborata"""
-    return x / AT + (GAP3[1] if n == '03' and x >= GAP3[0] else 0)
+    return x / AT + (GAP3[1] if n == "03" and x >= GAP3[0] - 0.03 else 0)
 
 
 # ---------------------------------------------------------------- 0) voci elaborate
