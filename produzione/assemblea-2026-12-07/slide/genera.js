@@ -849,7 +849,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     testo(s, [
       { text: "1.040.000 € ", options: { bold: true } }, { text: "dai residui 2025", options: { breakLine: true } },
       { text: "+ 300.000 € ", options: { bold: true } }, { text: "«fondino» direzionale", options: { breakLine: true } },
-      { text: "+ 432.674 € ", options: { bold: true } }, { text: "integrazione di luglio", options: {} },
+      { text: "+ 257.677 € ", options: { bold: true } }, { text: "residui dei progetti 2025", options: {} },
     ], 9.25, 4.2, 3.45, 2.2, { fontSize: 15 });
     s.addNotes("Somma delle voci: 1.165.000 € (15/04) + 400.000 € (14/07) + 20.000 € dialisi 2025. Fonti: allegato 2 degli accordi del 15/04/2026 e del 14/07/2026.");
   }
