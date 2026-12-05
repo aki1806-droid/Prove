@@ -40,8 +40,8 @@ for n in SC:
     else:
         run('ffmpeg', '-v', 'error', '-y', '-i', f'audio/scena_{n}.wav', '-af', f'aresample=48000,atempo={AT}', '-ac', '1', out)
 VOCE = {n: dur(f'{M}/voce_{n}.wav') for n in SC}
-LEAD = {n: 0.25 for n in SC}; LEAD['01'] = 0.5
-TAIL = {n: 0.35 for n in SC}; TAIL['10'] = 2.6
+LEAD = {n: 0.25 for n in SC}; LEAD['01'] = 0.5; LEAD['00'] = 0.35
+TAIL = {n: 0.35 for n in SC}; TAIL['10'] = 2.6; TAIL['00'] = 0.25
 L = {n: LEAD[n] + VOCE[n] + TAIL[n] for n in SC}
 T0 = {}; t = 0
 for n in SC:
@@ -107,6 +107,7 @@ REV7B = [(60, y0, 960, y1 - y0, bg('S07B', y0), w('07', p) - T7B) for (y0, y1), 
 WAVE4 = [(150, 852, 790, 312, '0x222327', w('04', '150')), (274, 1412, 534, 312, '0x242529', w('04', '100'))]   # tendine
 
 REG = {
+    '00': [(0, 'apertura', '', {})],   # apertura chiesta da Achille il 5/12 (apertura.py)
     '01': [(0, 'clip', 'C1_cartellino', {}), (w('01', 'Poi'), 'foto', 'corsia', dict(ss=0.0)),
            (w('01', 'Per'), *img('S01A', 1.0, 1.06))],
     '02': [(0, *img('S02B', 1.0, 1.04, rev=REV2)), (w('02', 'usate'), 'clip', 'C2_telefono', {})],
@@ -131,7 +132,9 @@ if not os.path.exists(LOGO):
 
 
 def segmento(out, d, tipo, src, o):
-    if tipo == 'clip':
+    if tipo == 'apertura':
+        run('python3', 'apertura.py', f'{d:.3f}', *[f'{w("00", x):.3f}' for x in ('14', 'personale', 'scende', 'Ecco')], out)
+    elif tipo == 'clip':
         k = o.get('lento', 1.0)
         run('ffmpeg', '-v', 'error', '-y', '-i', f'allegati/clip_animate/{src}.mp4', '-vf',
             f'setpts=PTS*{k},fps={FPS},tpad=stop_mode=clone:stop_duration=20,trim=0:{d:.3f},setpts=PTS-STARTPTS,setsar=1', *ENC, out)
@@ -196,17 +199,22 @@ for n in SC:
 open(f'{M}/sub.ass', 'w').write('\n'.join(ass) + '\n')
 
 # ---------------------------------------------------------------- 3) video intero: tagli secchi, flash sul badge, sottotitoli
-FLASH = 0.2
+FLASH = T0['01'] + 0.2
 cin = sum([['-i', f'{M}/scena_{n}.mp4'] for n in SC], [])
+cin += ['-loop', '1', '-i', f'{M}/presidio_on.png', '-loop', '1', '-i', f'{M}/presidio_off.png']; P0 = T0['01']; k0 = len(SC)
 cf = (';'.join(f'[{i}:v]setsar=1,format=yuv420p,setrange=tv[c{i}]' for i in range(len(SC))) + ';'
       + ''.join(f'[c{i}]' for i in range(len(SC))) + f'concat=n={len(SC)}:v=1:a=0[v];'
-      f"[v]drawbox=x=0:y=0:w=iw:h=ih:color=white:t=fill:enable='between(t,{FLASH},{FLASH + 0.09})',"
+      f"[{k0}:v]format=rgba[pon];[{k0 + 1}:v]format=rgba[poff];"   # etichetta fissa «● PRESIDIO · 14/12», pallino che lampeggia
+      f"[v][pon]overlay=48:212:shortest=1:enable='gte(t,{P0:.3f})*lt(mod(t,1),0.6)'[v1];"
+      f"[v1][poff]overlay=48:212:shortest=1:enable='gte(t,{P0:.3f})*gte(mod(t,1),0.6)'[v2];"
+      f"[v2]drawbox=x=0:y=0:w=iw:h=ih:color=white:t=fill:enable='between(t,{FLASH},{FLASH + 0.09})',"
       f'subtitles={M}/sub.ass:fontsdir={M}/font[o]')
 run('ffmpeg', '-v', 'error', '-y', *cin, '-filter_complex', cf, '-map', '[o]', *ENC, f'{M}/video.mp4')
 
 # ---------------------------------------------------------------- 4) audio: voce, musica a -20 dB, effetti
 T = lambda n, x: T0[n] + x
-ev = [('badge', FLASH - 0.05, 0.9), ('timbro', T('01', 2.75), 0.7), ('hit', T('01', w('01', 'diventata') - 0.18), 0.35)]
+ev = [('apertura_2', max(0, T0['01'] - 5.0), 0.85)] + [('hit', T('00', w('00', x)), 0.5) for x in ('14', 'personale', 'scende', 'Ecco')]
+ev += [('badge', FLASH - 0.05, 0.9), ('timbro', T('01', 2.75), 0.7), ('hit', T('01', w('01', 'diventata') - 0.18), 0.35)]
 c2 = T('02', w('02', 'usate'))
 ev += [('pop', T('02', r[5]) - 0.03, 0.45) for r in REV2]
 ev += [('notifica', c2 + x, 0.6) for x in (0.75, 1.55, 2.35)] + [('pop', c2 + 3.15, 0.5)]
@@ -217,14 +225,17 @@ ev += [('whoosh', T('09', 0) - 0.15, 0.35), ('timbro', T('09', 1.3), 0.5), ('who
 ins = []; fil = []; nomi = []
 for j, n in enumerate(SC):
     ins += ['-i', f'{M}/voce_{n}.wav']; d = int((T0[n] + LEAD[n]) * 1000)
-    fil.append(f'[{j}:a]aresample=48000,adelay={d}|{d},pan=stereo|c0=c0|c1=c0[v{j}]'); nomi.append(f'v{j}')
+    fil.append(f'[{j}:a]aresample=48000,adelay={d}|{d},pan=stereo|c0=c0|c1=c0[v{j}]')
+fil.append(''.join(f'[v{j}]' for j in range(len(SC))) + f'amix=inputs={len(SC)}:normalize=0:duration=longest,asplit=2[vo][vk]'); nomi.append('vo')
 k = len(SC); ins += ['-i', 'suoni/musica.mp3']
 # la musica si apre nel tema corale verso 1:05: lo si fa cadere sull'inizio della scena 7
-mt = max(0.5, min(1.0, 65.0 / T0['07']))
+mt = max(0.9, min(1.0, 65.0 / T0['07']))
 fine_voce = T0['10'] + LEAD['10'] + VOCE['10']
 fil.append(f"[{k}:a]aresample=48000,atempo={mt:.4f},atrim=0:{TOT:.2f},"
-           f"volume='if(lt(t,{LEAD['01']}),0.4,if(lt(t,{fine_voce:.2f}),0.1,0.1+0.4*min(1,(t-{fine_voce:.2f})/1.6)))':eval=frame,"
-           f"afade=t=out:st={TOT - 0.7:.2f}:d=0.7[m]"); nomi.append('m')
+           f"volume='if(lt(t,{fine_voce:.2f}),0.26,0.26+0.3*min(1,(t-{fine_voce:.2f})/1.6))':eval=frame,"
+           f"afade=t=out:st={TOT - 0.7:.2f}:d=0.7[m0];"
+           # più presente nelle pause, sotto la voce scende da sola (circa -20 dB)
+           "[m0][vk]sidechaincompress=threshold=0.012:ratio=6:attack=15:release=350[m]"); nomi.append('m')
 for i, (s, x, v) in enumerate(ev):
     ins += ['-i', f'suoni/{s}.mp3']; d = int(max(x, 0) * 1000)
     fil.append(f'[{k + 1 + i}:a]aresample=48000,volume={v},adelay={d}|{d}[e{i}]'); nomi.append(f'e{i}')

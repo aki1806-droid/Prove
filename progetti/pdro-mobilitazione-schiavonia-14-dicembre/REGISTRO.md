@@ -21,10 +21,20 @@
   sottotitoli in fascia bassa sopra il nastro giallo. In scena 2 il telefono (C2) va alla fine, dove la voce dice
   «il riposo è solo una casella sul turno», che è lo sticker della clip.
 
+- **Versione 3 (5/12, richiesta di Achille: «più chiaro dall'inizio che è una mobilitazione, tensione sin da subito»)**:
+  - scena 00 nuova, 6,5 s: voce Luca Ward «Quattordici dicembre. Il personale dell'ULSS sei scende in piazza. Ecco
+    perché.» (frase scritta da Claude, scelta da Achille); a schermo, a tempo con le parole, «14 DICEMBRE · LA CISL FP ·
+    SCENDE IN PIAZZA · OSPEDALE DI SCHIAVONIA» su fondo scuro con alone rosso pulsante e nastri gialli (apertura.py);
+    colpi sonori su ogni scritta e un effetto d'allarme ElevenLabs in sottofondo;
+  - etichetta fissa rossa «● PRESIDIO · 14/12» (pallino lampeggiante) sotto il logo per tutto il resto del video;
+  - musica più presente nelle pause: sale a 0,26 e si abbassa da sola sotto la voce (sidechain); atempo 0,9;
+  - testi parlati delle scene 01–10 invariati. Durata 130,8 s, −15,6 LUFS.
+
 ## File
 - PDRO_Mobilitazione_Schiavonia_14_dicembre_ULSS6.mp4 · _invio.mp4 (sotto i 30 MB)
-- Archivio account 1: https://resource2.heygen.ai/video/c39f05e652cb42979458bf86f7faec15/original.mp4 (versione Luca Ward;
-  la prima, con Voce calda: 5f143a9416d047638619fe8a01d657a4)
+- Archivio account 1: https://resource2.heygen.ai/video/c3846c91793e4187b6131ca84135a2e6/original.mp4 (versione 3, con
+  l'apertura di mobilitazione; la 2, Luca Ward senza apertura: c39f05e652cb42979458bf86f7faec15; la prima, Voce calda:
+  5f143a9416d047638619fe8a01d657a4)
 - TESTO_POST_ULSS6.md: testo del pacchetto con i contatti ULSS 6 e i due commenti (da approvare)
 
 ## Robin

@@ -7,7 +7,7 @@ m = WhisperModel('medium', device='cpu', compute_type='int8')
 norm = lambda s: re.sub('[^a-z0-9 ]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
 out = {}
 FORZA = {'09': 1}   # voce Luca Ward, 5/12: la take 2 della 09 dice «Appuntamento il lunedì»
-for n in [f'{i:02d}' for i in range(1, 11)]:
+for n in [f'{i:02d}' for i in range(0, 11)]:
     testo = open(f'sottotitoli_senza_tag/{n}.txt').read().strip()
     best = None
     for t in (1, 2):
