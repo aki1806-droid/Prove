@@ -38,6 +38,32 @@ pres.author = "CISL FP Padova Rovigo";
 pres.company = "CISL FP Padova Rovigo";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
+
+// Note del relatore: il discorso sta in discorso/discorso.json (numero di slide -> testo).
+// Ogni slide tiene da parte la nota tecnica scritta qui sotto con addNotes (fonti e
+// avvertenze); in fondo le due cose vengono unite: prima il discorso, poi gli appunti.
+const DISCORSO_FILE = path.join(QUI, "discorso", "discorso.json");
+const DISCORSO = fs.existsSync(DISCORSO_FILE) ? JSON.parse(fs.readFileSync(DISCORSO_FILE, "utf8")) : {};
+const TUTTE = [];
+const _addSlide = pres.addSlide.bind(pres);
+pres.addSlide = function (opz) {
+  const s = _addSlide(opz);
+  const _addNotes = s.addNotes.bind(s);
+  s._appunti = "";
+  s.addNotes = function (t) { s._appunti += (s._appunti ? "\n" : "") + t; return s; };
+  s._scriviNote = _addNotes;
+  TUTTE.push(s);
+  return s;
+};
+function chiudiNote() {
+  TUTTE.forEach((s, i) => {
+    const d = DISCORSO[String(i + 1)];
+    const parti = [];
+    if (d) parti.push(d);
+    if (s._appunti) parti.push((d ? "— APPUNTI E FONTI (non leggere) —\n" : "") + s._appunti);
+    if (parti.length) s._scriviNote(parti.join("\n\n"));
+  });
+}
 const W = 13.333, H = 7.5, M = 0.6;
 
 // ---------------------------------------------------------------- icone
@@ -2481,6 +2507,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     s.addNotes("Proiettare il video di chiusura dopo questa slide.");
   }
 
+  chiudiNote();
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("scritto", OUT);
