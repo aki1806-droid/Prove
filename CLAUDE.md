@@ -136,3 +136,9 @@ Su Facebook vanno in `platform_options.facebook.comments` (due voci). Instagram 
 Le storie non hanno commenti. Canali AOUP: YouTube https://www.youtube.com/@CISLFPAOUP, Instagram
 https://www.instagram.com/cislaop, TikTok https://www.tiktok.com/@cislfpaop, Facebook https://www.facebook.com/sanitasocialclub,
 WhatsApp https://whatsapp.com/channel/0029Vb3QaUS1HsppE8X4ow0R.
+
+## I figli di Achille: due bambini maschi
+
+Dal 6 dicembre 2026 (Achille): nei video e nelle immagini sui suoi figli (Eredità Invisibili e simili) sono **sempre due
+bambini maschi**, fratelli, «il grande» e «il piccolo»: capelli corti da maschietto, mai chignon, trecce o vestitini.
+L'adulto con loro è il papà. Ogni immagine si controlla per questo prima di animarla.
