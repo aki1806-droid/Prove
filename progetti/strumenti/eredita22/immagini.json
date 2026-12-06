@@ -1,0 +1,183 @@
+{
+ "stile": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle.",
+ "jobs": [
+  {
+   "out": "ei-p1-l-invito/immagini/01_tasca.png"
+  },
+  {
+   "out": "ei-p1-l-invito/immagini/02_finestra.png"
+  },
+  {
+   "out": "ei-p1-l-invito/immagini/03_mani.png"
+  },
+  {
+   "out": "ei-p1-l-invito/immagini/05_cerchio.png"
+  },
+  {
+   "out": "ei-p1-l-invito/immagini/08_sedie.png"
+  },
+  {
+   "out": "ei-p2-il-sasso-in-tasca/immagini/01_giacca.png"
+  },
+  {
+   "out": "ei-p2-il-sasso-in-tasca/immagini/02_risacca.png"
+  },
+  {
+   "out": "ei-p2-il-sasso-in-tasca/immagini/03_dono.png"
+  },
+  {
+   "out": "ei-p2-il-sasso-in-tasca/immagini/04_pugno.png"
+  },
+  {
+   "out": "ei-p2-il-sasso-in-tasca/immagini/05_piedi.png"
+  },
+  {
+   "out": "ei-p2-il-sasso-in-tasca/immagini/06_telo.png"
+  },
+  {
+   "out": "ei-p3-domani/immagini/03a_piano.png"
+  },
+  {
+   "out": "ei-p3-domani/immagini/03b_leggio.png"
+  },
+  {
+   "out": "ei-p3-domani/immagini/03c_sedie.png"
+  },
+  {
+   "out": "ei-p3-domani/immagini/04_sala.png"
+  },
+  {
+   "out": "ei-p1-l-invito/immagini/06_tavolo.png"
+  }
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Primo piano di una mano adulta maschile che stringe un piccolo sasso bianco e liscio, accanto alla tasca aperta di una giacca di lana blu scuro; luce del mattino da una finestra."
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Dall'interno di una cucina, all'alba di primavera: tazza di caffè fumante in primo piano sul davanzale, fuori dalla finestra un giardino verde con due piccole sagome di bambini di spalle accovacciate sul prato, sfocate."
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Primissimo piano dal basso: piccole mani di bambino che dispongono sassi bianchi, rametti e foglie sull'erba umida di rugiada, luce del mattino, nessun volto."
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Un cerchio di sassi bianchi completo sull'erba di primavera visto dall'alto in diagonale, una piccola mano di bambino che posa l'ultimo sasso, luce calda del mattino che sale."
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Una sala con file di sedie di legno vuote in penombra, luce bassa e calda da un lato; su una sedia in primo piano è appoggiato un piccolo sasso bianco e liscio."
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Sera, interno di casa: una giacca di lana blu scuro appesa a un attaccapanni, una mano adulta entra nella tasca destra e ne tira fuori un sasso bianco e liscio; luce calda di lampada."
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Risacca trasparente e cristallina su sabbia chiara in Sardegna, piena luce d'estate, acqua turchese bassissima, inquadratura ravvicinata sulla battigia."
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Primo piano: una piccola mano di bambino bagnata di mare che posa un sasso bianco e liscio nel palmo aperto di una mano adulta, sfondo di mare estivo sfocato."
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Primissimo piano di una mano adulta che si chiude piano su un sasso bianco e liscio, gocce d'acqua sulla pelle, luce estiva calda, sfondo sfocato di mare."
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Piccoli piedi di bambino nella risacca bassa, dita che spostano conchiglie sulla sabbia bagnata, inquadratura bassa e ravvicinata, nessun volto, luce estiva."
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Un telo da mare vuoto sulla sabbia con sopra uno smartphone a schermo acceso, in primo piano a fuoco; sullo sfondo, molto sfocata, la piccola sagoma di un bambino di spalle nella risacca, luce d'estate."
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Primo piano di mani adulte sui tasti di un pianoforte a coda in una sala buia, un fascio di luce calda dall'alto, nessun volto."
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Un libro aperto appoggiato su un leggìo di legno in una sala in penombra, luce calda radente sulle pagine."
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Due sedie di legno una di fronte all'altra su un piccolo palco in penombra, una lampada calda tra le due, sala vuota."
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. File di sedie di legno vuote in una sala parrocchiale in penombra, prospettiva centrale, luce calda che entra da finestre laterali."
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "auto",
+    "aspect_ratio": "9:16",
+    "prompt": "Fotografia cinematografica realistica, formato verticale, luce naturale morbida, palette fredda blu notte #091521, blu ardesia #1A2836 e argento #98A2A5 con un solo punto di calore ambrato dorato; grana fine da pellicola 35 mm, profondità di campo ridotta, intimità, silenzio, poesia. Nessun testo, nessuna scritta, nessun logo. Mai un volto: dei bambini solo mani, piedi, schiene, sagome in controluce; dell'adulto solo mani e spalle. Un tavolo di legno antico visto dall'alto in diagonale, luce radente calda da una finestra, superficie vuota al centro per appoggiare un libro, polvere sospesa nella luce."
+   }
+  }
+ ]
+}
