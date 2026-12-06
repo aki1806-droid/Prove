@@ -31,3 +31,13 @@ V1 scena 4: buio a metà della dissolvenza, poi la stessa clip più calda. V2: i
 Libro: la copertina vera appoggiata sul tavolo (nessuna copertina inventata). Chiusura: copertina su blu notte,
 zoom 100→106%, titolo, autore, «Prenota il tuo posto: link nel post». Musica ≥18 dB sotto la voce, sale solo negli
 ultimi 2 s. Livello finale −14 LUFS (due passate). Metadati: solo titolo e autore.
+
+## Consegna (6/12)
+| video | durata | LUFS / picco | asset d'archivio (account 1) |
+|---|---|---|---|
+| V1 «L'invito» | 40,0 s | −13,9 / −1,9 dB | a192a041a8104e12a3b93652446d60c9 |
+| V2 «Il sasso in tasca» | 42,5 s | −14,0 / −1,8 dB | 0a810d50ec944220a1fc0c6f9a3da57f |
+| V3 «Domani» | 20,3 s | −13,9 / −1,6 dB | ef1450a48e78426ea0d1ff675edab64a |
+
+Link: `https://resource2.heygen.ai/video/<asset_id>/original.mp4`. 1080×1920, 30 fps, H.264 + AAC.
+Copie d'invio `_invio.mp4` sotto i 30 MB. Robin: nulla programmato, in attesa dell'OK di Achille.
