@@ -1,0 +1,8 @@
+lavoro/
+output/
+*.mp4
+*.wav
+*.mp3
+pacchetto/materiali/Eredita_Invisibili_testo.txt
+pacchetto/materiali/*.png
+pacchetto/materiali/riferimenti_stile/

@@ -1,0 +1,46 @@
+# ID — Eredità Invisibili 22/12 · trailer e video di sala
+
+Generati il 6/12/2026 sera nella sessione «GENERATORE DI VIDEO AVANZATI», che si è fermata per il disco pieno prima di
+salvarli. Recuperati il 6/12 (notte) senza rigenerare nulla.
+
+## Voce trailer 1 «Il tirannosauro»
+ElevenLabs diretto, `eleven_v4`, voce «Achille nuovo 1» `KerPEYZvLEWNATg4AARX`, testo identico a `voce.txt`.
+Flow `RLwu4V9EnTCdnFHcMh8G`, nodo `7g5xCnO0yfOBJg7VsorP`, due prese:
+- `dox55gAAR0m032glO2Si` (sessione vXAmEIAmjOlbgfsLKDLD)
+- `Ez9bStVr7ZwAMQvn0nQ2` (sessione UT1MzSISmPLEK0pMmxzg)
+
+## Clip (HeyGen connettore, account 1)
+Trailer 1 (9:16), in ordine di creazione:
+
+| id | durata | inizio del prompt |
+|---|---|---|
+| adad89f037c644f2ae619f7e04cdf7b5 | 10 | Slow cinematic push-in at toy height. The small hand slowly open… |
+| 0030a3860bfa477fa1cfdd106882ddf1 | 5 | Handheld documentary feel at toy height. The bigger child's hand… |
+| e2dc6e68dc2e45dbbc2054c87c1aeef0 | 10 | Shaky war-documentary camera at toy height… |
+| e8de3f0bf5ec4643b7cef295e9648fc5 | 6 | Low angle on the floor. The small sneakers stomp… |
+| 5e79a9d23c2c49f1a74c95528b7a3539 | 6 | Static camera, very slow push-in. The little boy sits on the floor… |
+| a32ae849b3c44142aa06234968c58c01 | 8 | Slow rack focus from the green dinosaur toy… |
+| ddfd710b18394132a08b680768dfe458 | 10 | Quiet, almost still. The child's arms hug the green dinosaur… |
+| efc3037b82b74e46b0488147ac3e77ab | 10 | Gentle slow movement. The four small hands share the green dinosaur… |
+| 30be2860b31e4a7e94ac5afcc1e31dc0 | 8 | Tracking shot along the sofa edge at toy height… |
+| ac29977a9d0e46e0bc02d6a19f529179 | 8 | Very slow lateral dolly along the dusty shelf… |
+| dd6fbe4cd2784084a0914253871624f7 | 6 | Almost still, peaceful evening. The blanket rises and falls… |
+| aa1ec74f7c854656b5a8acb7c184b19e | 10 | Very slow push-in on the sofa in evening lamp light, the green dinosaur… |
+
+Sala 02 «La mattina» e 14 «In entrambe le direzioni» (16:9):
+
+| id | durata | inizio del prompt |
+|---|---|---|
+| d57ba90a26174823b634b5660f431395 | 10 | Locked-off camera… The last t(hread of steam)… |
+| 77300dd4b2a74ee1a4419fcf45be3287 | 10 | Extremely slow, continuous dolly-in across the quiet kitchen… |
+| 83b514081b7745188a6c2d1cb57111c9 | 10 | Very slow overhead drift across the dark table, the crumbs… |
+| 28cb56e2d5194b9b80ee8235b0f815ac | 10 | Slow rack focus: from the dew droplets (vetro → giardino)… |
+| c99970ed738149f79025bd155d280c1c | 10 | Very slow dolly toward the two little brothers crouched… |
+| 12a7d1c7bc4c4ec897e280f5dc90934c | 10 | Close-up… The small hands carefully place one… |
+| bd664b1df2c742d7a8500ad4af05e08e | 10 | Locked-off camera, imperceptible slow push-in toward the empty c… |
+| 5c0de9a441b9468fbee901646d8fdb3a | 10 | Very slow continuous dolly into the empty autumn garden… |
+| 1f0fafe69b3849269c709690f06fb336 | 10 | Very slow dolly toward the two brothers crouched in the autumn garden… |
+| 5d52f91481a5411e89b720a77a79e149 | 10 | Very slow push-in from behind on the father kneeling between his (sons)… |
+| cad6f37dc7e54fc0b5282b98f3cb5861 | 10 | Close-up… The two small hands gently place the smooth (stone)… |
+| b72fc60f8f634ee4a45abbaf1ce36080 | 10 | Night. Very slow continuous dolly along the wooden table… |
+| 8c47f4f95b68468282e5daf1308d0538 | 15 | Locked-off overhead shot, almost completely still (cerchio, ciclo)… |
