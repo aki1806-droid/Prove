@@ -1,0 +1,410 @@
+[
+ {
+  "id": "s01",
+  "testo": "Un anno al tavolo. Dodici firme in undici mesi, all'Azienda Ospedale Università di Padova. A ogni tavolo c'era la Cisl effe pi, con la sua firma. Ecco cosa abbiamo portato a casa. Uno per uno.",
+  "scena": {
+   "tipo": "copertina",
+   "foto": "immagini/03-trattativa.jpg",
+   "titolo": "Un anno|al tavolo",
+   "sotto": "Gli accordi del comparto · Azienda Ospedale-Università Padova · 2026",
+   "firma": "CISL FP PADOVA ROVIGO"
+  }
+ },
+ {
+  "id": "s02",
+  "testo": "Da gennaio a novembre: progettualità, risorse regionali, carriera, part time, ferie solidali, lavoro agile, coordinatori, e le regole dello sciopero. Tutti con la firma della Cisl effe pi.",
+  "scena": {
+   "tipo": "tabellone",
+   "kicker": "GENNAIO – NOVEMBRE 2026",
+   "titolo": "Dodici firme in undici mesi",
+   "caselle": [
+    [
+     "27 GEN",
+     "Progettualità 2025"
+    ],
+    [
+     "10 FEB",
+     "Nuova Pediatria"
+    ],
+    [
+     "15 APR",
+     "Progettualità 2026"
+    ],
+    [
+     "14 LUG",
+     "Risorse L.R. 26"
+    ],
+    [
+     "14 LUG",
+     "Integrazione progetti"
+    ],
+    [
+     "14 LUG",
+     "Progressioni tra aree"
+    ],
+    [
+     "8 SET",
+     "Part time"
+    ],
+    [
+     "8 SET",
+     "Ferie solidali"
+    ],
+    [
+     "25 SET",
+     "Lavoro agile"
+    ],
+    [
+     "25 SET",
+     "DEP 2026"
+    ],
+    [
+     "18 NOV",
+     "Coordinatori"
+    ],
+    [
+     "20 NOV",
+     "Sciopero"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s03",
+  "testo": "In tutto, quasi sei milioni di euro destinati a progetti, welfare e differenziali economici. E altri quattro milioni e duecentottantaseimila euro per il premio di produttività del duemilaventicinque.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "IN TUTTO",
+   "numero": "≈ 6 milioni €",
+   "etichetta": "per progetti, welfare e differenziali economici",
+   "nota": "più 4.286.894 € di premio di produttività 2025",
+   "foto": "immagini/27-salvadanaio.jpg"
+  }
+ },
+ {
+  "id": "s04",
+  "testo": "Primo capitolo: i soldi in busta.",
+  "scena": {
+   "tipo": "capitolo",
+   "n": "1",
+   "kicker": "CAPITOLO UNO",
+   "titolo": "I soldi in busta",
+   "sotto": "Progetti, notti, reperibilità, quote e welfare",
+   "foto": "immagini/25-cedolino.jpg"
+  }
+ },
+ {
+  "id": "s05",
+  "testo": "Ventisette gennaio: l'integrazione delle progettualità duemilaventicinque. Trecentocinquemila euro recuperati dai residui dei fondi.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 1,
+   "giorno": "27",
+   "mese": "GENNAIO",
+   "anno": "2026",
+   "titolo": "Integrazione progettualità 2025",
+   "etichetta": "Preintesa",
+   "sotto": "305.000 € recuperati dai residui dei fondi 2024",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s06",
+  "testo": "Trecento euro ai tecnici di radiologia, per la carenza di organico. Cento euro all'area ambulatoriale. Ottanta euro per ogni uscita del trasporto neonatale. Una quota ai tutor didattici, e un riconoscimento a chi ha cambiato sede.",
+  "scena": {
+   "tipo": "barre",
+   "kicker": "27 GENNAIO · 305.000 €",
+   "titolo": "Dove vanno i residui",
+   "barre": [
+    {
+     "etichetta": "Area ambulatoriale",
+     "valore": 95,
+     "testo": "95.000 €"
+    },
+    {
+     "etichetta": "Trasferimenti di sede",
+     "valore": 60,
+     "testo": "60.000 €"
+    },
+    {
+     "etichetta": "Progetti tecnico-amministrativi",
+     "valore": 50,
+     "testo": "50.000 €"
+    },
+    {
+     "etichetta": "Tecnici di radiologia",
+     "valore": 35,
+     "testo": "35.000 €"
+    },
+    {
+     "etichetta": "Tutor didattici",
+     "valore": 30,
+     "testo": "30.000 €"
+    },
+    {
+     "etichetta": "Trasporto neonatale",
+     "valore": 20,
+     "testo": "20.000 €"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s07",
+  "testo": "Quindici aprile: le progettualità duemilaventisei. Un milione e centosessantacinquemila euro.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 2,
+   "giorno": "15",
+   "mese": "APRILE",
+   "anno": "2026",
+   "titolo": "Progettualità specifiche 2026",
+   "etichetta": "Preintesa",
+   "sotto": "1.165.000 € di progetti e il conguaglio della produttività 2025",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s08",
+  "testo": "Cinquecentomila euro per i reparti hub. Quattro euro per ogni giorno di presenza nelle aree ad alta complessità. Due euro e cinquanta nelle degenze vicine alle semintensive.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "PROGETTUALITÀ 2026 · REPARTI HUB",
+   "titolo": "Chi lavora dove è più dura",
+   "schede": [
+    [
+     "500.000 €",
+     "per i reparti hub"
+    ],
+    [
+     "4 €",
+     "al giorno nelle aree ad alta complessità"
+    ],
+    [
+     "2,50 €",
+     "al giorno nelle degenze vicine alle semintensive"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s09",
+  "testo": "Gettoni per i rientri improvvisi: settanta euro per infermieri e professionisti sanitari, sessanta per gli operatori socio sanitari. E d'estate, i pacchetti di turni aggiuntivi: fino a centoventi euro per una notte.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "PROGETTUALITÀ 2026 · 265.000 €",
+   "titolo": "Gettoni e pacchetti estivi",
+   "foto": "immagini/24-cambio-turno.jpg",
+   "schede": [
+    [
+     "70 €",
+     "gettone · infermieri e professionisti sanitari"
+    ],
+    [
+     "60 €",
+     "gettone · operatori socio sanitari"
+    ],
+    [
+     "120 €",
+     "pacchetto estivo · una notte"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s10",
+  "testo": "I gettoni sono stati usati più del previsto. Così è arrivata una bozza che aggiunge altri trentacinquemila euro. Attenzione: è una bozza, ancora da firmare.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "BOZZA DI PREINTESA · DA FIRMARE",
+   "numero": "+35.000 €",
+   "etichetta": "ai gettoni emergenza: da 265.000 a 300.000 €",
+   "nota": "bozza trasmessa dall'Azienda, non ancora firmata",
+   "timbro": "BOZZA"
+  }
+ },
+ {
+  "id": "s11",
+  "testo": "E poi: trenta euro l'ora per l'assistenza continuativa. Tre euro al giorno ad ausiliari e operatori tecnici nei servizi disagiati. Trecentocinquantamila euro per i progetti del personale tecnico e amministrativo. E il car pooling aziendale.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "PROGETTUALITÀ 2026",
+   "titolo": "E ancora",
+   "voci": [
+    "30 € l'ora · assistenza continuativa H24",
+    "3 € al giorno · ausiliari e OTAA nei servizi disagiati",
+    "350.000 € · progetti del personale tecnico e amministrativo",
+    "Car pooling aziendale"
+   ]
+  }
+ },
+ {
+  "id": "s12",
+  "testo": "Nello stesso accordo, il conguaglio della produttività duemilaventicinque: quattro milioni e duecentottantaseimila euro. Pagati, in un'unica soluzione.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "CONGUAGLIO PRODUTTIVITÀ 2025",
+   "numero": "4.286.894 €",
+   "etichetta": "pagati in un'unica soluzione",
+   "nota": "accordo del 15 aprile 2026",
+   "timbro": "PAGATO",
+   "foto": "immagini/27-salvadanaio.jpg"
+  }
+ },
+ {
+  "id": "s13",
+  "testo": "E un impegno sul tempo: tre settimane di ferie d'estate, di cui almeno due consecutive. Anche per chi lavora su sei giorni.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "FERIE D'ESTATE · IMPEGNO DELL'AZIENDA",
+   "numero": "3 settimane",
+   "etichetta": "garantite, di cui almeno due consecutive",
+   "nota": "anche con l'orario su sei giorni",
+   "foto": "immagini/26-calendario-ferie.jpg"
+  }
+ },
+ {
+  "id": "s14",
+  "testo": "Quattordici luglio: le risorse regionali della legge ventisei. Oltre tre milioni di euro di riferimento per il duemilaventisei.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 3,
+   "giorno": "14",
+   "mese": "LUGLIO",
+   "anno": "2026",
+   "titolo": "Legge regionale 26 · risorse 2026",
+   "etichetta": "Preintesa",
+   "sotto": "oltre 3 milioni di euro di riferimento per il 2026",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s15",
+  "testo": "Notti e reperibilità valgono cinquanta centesimi in più l'ora. Così un turno di reperibilità di dodici ore passa da ventuno euro e sessanta a ventisette euro e sessanta.",
+  "scena": {
+   "tipo": "confronto",
+   "kicker": "NOTTI E PRONTA DISPONIBILITÀ · +0,50 € L'ORA",
+   "titolo": "Dodici ore di reperibilità",
+   "foto": "immagini/23-oss-notte.jpg",
+   "sinistra": {
+    "etichetta": "Prima",
+    "valore": "21,60 €",
+    "nota": "1,80 € l'ora"
+   },
+   "destra": {
+    "etichetta": "Adesso",
+    "valore": "27,60 €",
+    "nota": "1,80 € + 0,50 € l'ora"
+   }
+  }
+ },
+ {
+  "id": "s16",
+  "testo": "Nelle degenze arriva una quota fino a seicentocinquanta euro l'anno. Fino a quattrocento nelle terapie intensive, in piastra ostetrica, e dove c'è già un'altra indennità.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "L.R. 26 · QUOTE PER LE AREE PIÙ COMPLESSE",
+   "titolo": "Una quota ogni anno",
+   "schede": [
+    [
+     "650 €",
+     "fino a, l'anno · degenze mediche, chirurgiche e pediatriche"
+    ],
+    [
+     "400 €",
+     "fino a, l'anno · terapie intensive, piastra ostetrica, degenze con altra indennità"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s17",
+  "testo": "E trecentocinquanta euro di welfare. Per sanitari e sociosanitari li prevede la Regione. Al tavolo li abbiamo ottenuti anche per il personale tecnico, amministrativo e professionale: duecentotrentamila euro in più. E il buono duemilaventisei arriva su una nuova piattaforma: DoubleYou.",
+  "scena": {
+   "tipo": "confronto",
+   "kicker": "WELFARE IN BUONI ACQUISTO",
+   "titolo": "350 € a testa",
+   "foto": "immagini/05-spesa.jpg",
+   "sinistra": {
+    "etichetta": "La Regione",
+    "valore": "350 €",
+    "nota": "a sanitari e sociosanitari"
+   },
+   "destra": {
+    "etichetta": "Ottenuto al tavolo",
+    "valore": "350 € anche ai PTA",
+    "nota": "230.000 € in più · buono 2026 su DoubleYou"
+   },
+   "neutro": true
+  }
+ },
+ {
+  "id": "s18",
+  "testo": "Lo stesso giorno, l'integrazione delle progettualità: altri quattrocentomila euro.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 4,
+   "giorno": "14",
+   "mese": "LUGLIO",
+   "anno": "2026",
+   "titolo": "Progettualità 2026 · integrazione",
+   "etichetta": "Preintesa",
+   "sotto": "altri 400.000 € di progetti",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s19",
+  "testo": "Cinquecento euro ai coordinatori. Trecento ai tecnici sanitari. Cinquanta centesimi in più l'ora su notti e reperibilità anche per il ruolo tecnico. E la quota della radiologia in pronto soccorso sale da quattro a sette euro al giorno.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "14 LUGLIO · INTEGRAZIONE",
+   "titolo": "Chi ci guadagna",
+   "schede": [
+    [
+     "500 €",
+     "ai coordinatori, per il 2026"
+    ],
+    [
+     "300 €",
+     "ai tecnici sanitari, per il 2026"
+    ],
+    [
+     "+0,50 €",
+     "l'ora su notti e reperibilità anche al ruolo tecnico"
+    ],
+    [
+     "4 → 7 €",
+     "al giorno · Radiologia in Pronto Soccorso"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s20",
+  "testo": "Chi è stato trasferito nella nuova Pediatria riceve quattrocento euro se è coordinatore, trecento o duecento tutti gli altri. E duecento euro vanno anche alla dialisi.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "14 LUGLIO · INTEGRAZIONE",
+   "titolo": "Chi ha cambiato sede",
+   "schede": [
+    [
+     "400 €",
+     "coordinatori trasferiti"
+    ],
+    [
+     "300 · 200 €",
+     "tutti gli altri"
+    ],
+    [
+     "200 €",
+     "dialisi"
+    ]
+   ]
+  }
+ }
+]

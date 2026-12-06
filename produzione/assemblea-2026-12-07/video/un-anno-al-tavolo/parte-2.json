@@ -1,0 +1,247 @@
+[
+ {
+  "id": "s21",
+  "testo": "Secondo capitolo: la carriera.",
+  "scena": {
+   "tipo": "capitolo",
+   "n": "2",
+   "kicker": "CAPITOLO DUE",
+   "titolo": "La carriera",
+   "sotto": "Differenziali economici, progressioni, coordinatori",
+   "foto": "immagini/04-coordinatrice.jpg"
+  }
+ },
+ {
+  "id": "s22",
+  "testo": "Venticinque settembre: i differenziali economici duemilaventisei. Seicentoventimila euro, con decorrenza dal primo gennaio.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 5,
+   "giorno": "25",
+   "mese": "SETTEMBRE",
+   "anno": "2026",
+   "titolo": "Differenziali economici (DEP) 2026",
+   "etichetta": "Preintesa",
+   "sotto": "620.000 € · decorrenza 1° gennaio 2026",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s23",
+  "testo": "Con i seicentoventimila euro del duemilaventisei e gli ottocentoventimila del duemilaventicinque, la Cisl ha portato ai differenziali economici oltre un milione e quattrocentomila euro in due anni.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "DIFFERENZIALI ECONOMICI · DUE ANNI",
+   "numero": "1.440.000 €",
+   "etichetta": "ai DEP, grazie alla firma della CISL",
+   "nota": "DEP 2025: 820.000 € + DEP 2026: 620.000 €"
+  }
+ },
+ {
+  "id": "s24",
+  "testo": "Partecipi d'ufficio, senza domanda, se hai almeno tre anni di anzianità e nessuna progressione dal duemilaventitré. La valutazione vale sessanta punti, l'esperienza quaranta. E il dieci per cento delle risorse va prima a chi aspetta da almeno dieci anni senza nessuna progressione.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "DEP 2026 · COME SI CONQUISTA",
+   "titolo": "D'ufficio, senza domanda",
+   "schede": [
+    [
+     "60",
+     "punti · valutazione 2023-2025"
+    ],
+    [
+     "40",
+     "punti · esperienza professionale"
+    ],
+    [
+     "10%",
+     "riservato a chi aspetta da almeno 10 anni"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s25",
+  "testo": "Quattordici luglio: il nuovo regolamento per passare all'area superiore. Venti posti nei profili tecnici e amministrativi, dieci per i collaboratori amministrativi. Con una selezione interna.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 6,
+   "giorno": "14",
+   "mese": "LUGLIO",
+   "anno": "2026",
+   "titolo": "Progressioni tra aree",
+   "etichetta": "Regolamento",
+   "sotto": "20 posti nei profili tecnici e amministrativi · selezione interna",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s26",
+  "testo": "E diciotto novembre: i coordinatori. Ad aprile l'Azienda proponeva cinquecento euro a quarantacinque di loro. Abbiamo firmato mille euro in più all'anno, per tutti e centosei.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 7,
+   "giorno": "18",
+   "mese": "NOVEMBRE",
+   "anno": "2026",
+   "titolo": "Coordinatori · nuova fascia economica",
+   "etichetta": "Preintesa",
+   "sotto": "+1.000 € l'anno a tutti gli incarichi di coordinamento, dal 2027",
+   "chip": [
+    "NOVITÀ"
+   ],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s27",
+  "testo": "Dal primo gennaio duemilaventisette, la fascia tre passa da settemila a ottomila euro. La fascia quattro, da ottomila a novemila. Da ventiduemila e cinquecento euro, a centoseimila. Diventa efficace con il parere del Collegio sindacale.",
+  "scena": {
+   "tipo": "confronto",
+   "kicker": "COORDINATORI · DA APRILE A NOVEMBRE",
+   "titolo": "Da 22.500 € a 106.000 €",
+   "foto": "immagini/04-coordinatrice.jpg",
+   "sinistra": {
+    "etichetta": "Aprile · proposta dell'Azienda",
+    "valore": "500 €",
+    "nota": "solo a 45 coordinatori"
+   },
+   "destra": {
+    "etichetta": "18 novembre · firmato",
+    "valore": "+1.000 €",
+    "nota": "a tutti e 106 · 7.000 → 8.000 e 8.000 → 9.000"
+   }
+  }
+ },
+ {
+  "id": "s28",
+  "testo": "Terzo capitolo: il tempo e la famiglia.",
+  "scena": {
+   "tipo": "capitolo",
+   "n": "3",
+   "kicker": "CAPITOLO TRE",
+   "titolo": "Il tempo e la famiglia",
+   "sotto": "Part time, ferie solidali, lavoro agile",
+   "foto": "immagini/26-calendario-ferie.jpg"
+  }
+ },
+ {
+  "id": "s29",
+  "testo": "Otto settembre: il part time. Centotrentacinque posti a bando per quattro anni: settantasei per gli infermieri, diciannove per gli operatori socio sanitari. E l'impegno ad aggiungerne circa venti ogni anno. Bando entro la fine dell'anno, graduatorie entro marzo duemilaventisette.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 8,
+   "giorno": "8",
+   "mese": "SETTEMBRE",
+   "anno": "2026",
+   "titolo": "Part time · 135 posti",
+   "etichetta": "Accordo",
+   "sotto": "per 4 anni · 76 infermieri, 19 operatori socio sanitari · circa 20 in più ogni anno",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s30",
+  "testo": "Lo stesso giorno, le ferie solidali. Puoi donarle a un collega che assiste un figlio minore, e ora anche un genitore, un figlio maggiorenne o il coniuge. Fino a trenta giorni per ogni richiesta, nel totale anonimato.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 9,
+   "giorno": "8",
+   "mese": "SETTEMBRE",
+   "anno": "2026",
+   "titolo": "Ferie e riposi solidali",
+   "etichetta": "Accordo",
+   "sotto": "estese a genitori, figli maggiorenni e coniuge · fino a 30 giorni, in anonimato",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s31",
+  "testo": "Venticinque settembre: il nuovo regolamento del lavoro agile. Fino a otto giornate al mese, con la precedenza a chi ha figli fino a dodici anni, a chi ha una disabilità grave e a chi assiste un familiare. E il diritto alla disconnessione, dalle venti alle otto.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 10,
+   "giorno": "25",
+   "mese": "SETTEMBRE",
+   "anno": "2026",
+   "titolo": "Regolamento lavoro agile",
+   "etichetta": "Regolamento",
+   "sotto": "fino a 8 giornate al mese · priorità a chi assiste · disconnessione dalle 20 alle 8",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s32",
+  "testo": "E per la nuova Pediatria, una dichiarazione congiunta: le richieste di trasferimento non accolte saranno riviste con priorità.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 11,
+   "giorno": "10",
+   "mese": "FEBBRAIO",
+   "anno": "2026",
+   "titolo": "Nuova Pediatria",
+   "etichetta": "Dichiarazione congiunta",
+   "sotto": "le richieste di trasferimento non accolte saranno riviste con priorità",
+   "chip": [],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s33",
+  "testo": "Quarto capitolo: le regole.",
+  "scena": {
+   "tipo": "capitolo",
+   "n": "4",
+   "kicker": "CAPITOLO QUATTRO",
+   "titolo": "Le regole",
+   "sotto": "Sciopero e servizi essenziali",
+   "foto": "immagini/01-assemblea.jpg"
+  }
+ },
+ {
+  "id": "s34",
+  "testo": "Venti novembre: l'accordo sui servizi minimi in caso di sciopero. Le regole di prima erano del duemila. Ventisei anni fa.",
+  "scena": {
+   "tipo": "accordo",
+   "passo": 12,
+   "giorno": "20",
+   "mese": "NOVEMBRE",
+   "anno": "2026",
+   "titolo": "Sciopero e servizi essenziali",
+   "etichetta": "Accordo integrativo",
+   "sotto": "sostituisce le regole aziendali del 20 aprile 2000",
+   "chip": [
+    "NOVITÀ"
+   ],
+   "timbro": "FIRMATO"
+  }
+ },
+ {
+  "id": "s35",
+  "testo": "Adesso chi è comandato lo sa almeno cinque giorni prima. Può farsi sostituire da un collega, fino a settantadue ore prima. E l'Azienda non può sostituire chi sciopera, né cambiare i carichi di lavoro per svuotare lo sciopero.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "20 NOVEMBRE · LE REGOLE NUOVE",
+   "titolo": "Il diritto di sciopero, scritto bene",
+   "schede": [
+    [
+     "5 giorni",
+     "prima: chi è comandato lo sa"
+    ],
+    [
+     "72 ore",
+     "prima: puoi farti sostituire da un collega"
+    ],
+    [
+     "2 divieti",
+     "per l'Azienda: niente sostituti, niente carichi cambiati"
+    ]
+   ]
+  }
+ }
+]

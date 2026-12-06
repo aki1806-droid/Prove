@@ -1,0 +1,256 @@
+[
+ {
+  "id": "s36",
+  "testo": "Quinto capitolo: oltre gli accordi aziendali. Le vertenze, e le campagne.",
+  "scena": {
+   "tipo": "capitolo",
+   "n": "5",
+   "kicker": "CAPITOLO CINQUE",
+   "titolo": "Oltre gli accordi",
+   "sotto": "Pronto Soccorso, sentenze, vertenze e campagne",
+   "foto": "immagini/06-tribunale.jpg"
+  }
+ },
+ {
+  "id": "s37",
+  "testo": "In Regione, al tavolo sull'indennità di pronto soccorso, c'erano solo i sindacati che hanno firmato il contratto nazionale. La Cisl effe pi ha firmato. Oltre quarantaquattro milioni di euro, dal duemilaventitré al duemilaventisei, per tutto il personale dei pronto soccorso del Veneto.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "INDENNITÀ DI PRONTO SOCCORSO · VENETO",
+   "numero": "44 milioni €",
+   "etichetta": "oltre, dal 2023 al 2026, per i Pronto Soccorso del Veneto",
+   "nota": "al tavolo regionale: solo chi ha firmato il contratto nazionale"
+  }
+ },
+ {
+  "id": "s38",
+  "testo": "Un acconto ogni mese: trecentoquaranta euro per il ruolo sanitario, duecentocinquanta per il ruolo tecnico e gli operatori socio sanitari, centoquaranta per gli amministrativi.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "INDENNITÀ DI PRONTO SOCCORSO",
+   "titolo": "L'acconto ogni mese",
+   "schede": [
+    [
+     "340 €",
+     "ruolo sanitario"
+    ],
+    [
+     "250 €",
+     "ruolo tecnico e operatori socio sanitari"
+    ],
+    [
+     "140 €",
+     "personale amministrativo"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s39",
+  "testo": "Ma sugli arretrati le trattenute erano troppo alte. Lo abbiamo contestato. Il nove giugno abbiamo chiesto la tassazione separata. Il due settembre, il ricalcolo e la restituzione.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "ARRETRATI DI PRONTO SOCCORSO · LA TASSAZIONE",
+   "titolo": "Le trattenute vanno ricalcolate",
+   "voci": [
+    "Aprile 2026 · arretrati tassati come stipendio dell'anno",
+    "9 giugno · chiesta la tassazione separata",
+    "2 settembre · chiesti ricalcolo e restituzione"
+   ]
+  }
+ },
+ {
+  "id": "s40",
+  "testo": "E il due dicembre è arrivata la risposta: l'Agenzia delle Entrate conferma la tassazione separata. Il ricalcolo arriva con la busta di dicembre. Te l'avevamo detto.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "2 DICEMBRE 2026 · COMUNICAZIONE DELL'AZIENDA",
+   "numero": "Tassazione separata",
+   "etichetta": "confermata dall'Agenzia delle Entrate",
+   "nota": "ricalcolo automatico nel conguaglio di dicembre 2026",
+   "timbro": "CONFERMATO",
+   "piccolo": true
+  }
+ },
+ {
+  "id": "s41",
+  "testo": "Festivi infrasettimanali. Il quattordici maggio il Tribunale di Padova ci ha dato ragione. Riconosciuto il compenso per trentaquattro giornate, con gli arretrati e gli interessi legali: oltre tremila euro.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "TRIBUNALE DI PADOVA · SENTENZA DEL 14 MAGGIO 2026",
+   "numero": "34",
+   "etichetta": "giornate festive infrasettimanali riconosciute",
+   "nota": "arretrati e interessi legali: oltre 3.000 €",
+   "timbro": "VINTA",
+   "foto": "immagini/06-tribunale.jpg"
+  }
+ },
+ {
+  "id": "s42",
+  "testo": "Ora la vertenza è collettiva. Chi ha lavorato nei festivi infrasettimanali può verificare la sua posizione e chiedere gli arretrati degli ultimi cinque anni. Ogni mese che passa può essere un pezzo di diritto perso.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Ogni mese che passa può essere un pezzo di diritto perso.",
+   "fonte": "Festivi infrasettimanali · ora la vertenza è collettiva"
+  }
+ },
+ {
+  "id": "s43",
+  "testo": "E sui turni, due nuove battaglie. L'indennità di turno anche durante le ferie: dopo una sentenza della Cassazione, la causa è partita in Azienda. E il buono pasto ai turnisti, quando il turno supera le sei ore e la pausa non si può fare davvero.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "CHI LAVORA SU TURNI",
+   "titolo": "Due nuove battaglie",
+   "foto": "immagini/21-pasto-corridoio.jpg",
+   "schede": [
+    [
+     "Turno in ferie",
+     "indennità anche durante le ferie · Cassazione 25528/2025 · in causa"
+    ],
+    [
+     "Buono pasto",
+     "oltre le sei ore, senza mensa · sentenza attesa"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s44",
+  "testo": "Chi cura conta: la campagna di ascolto in Azienda, con il questionario, i banchetti e le assemblee nei reparti. E basta violenza: aggressioni, minacce e insulti contro chi cura sono inaccettabili, anche quando colpiscono il personale amministrativo.",
+  "scena": {
+   "tipo": "schede",
+   "kicker": "LE CAMPAGNE",
+   "titolo": "Ascolto e rispetto",
+   "foto": "immagini/12-corridoio-insieme.jpg",
+   "schede": [
+    [
+     "Chi cura, conta",
+     "questionario, banchetti, assemblee nei reparti"
+    ],
+    [
+     "Basta violenza",
+     "aggressioni, minacce e insulti sono inaccettabili"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s45",
+  "testo": "E non solo vertenze. Giornate di formazione contro la violenza e per la valorizzazione delle donne. E il ventiquattro novembre, al Patronato dell'Arcella, Sentirsi per sentire: l'ascolto di sé come antidoto alla violenza.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "NON SOLO VERTENZE",
+   "titolo": "Formazione e valore delle donne",
+   "voci": [
+    "Oltre il silenzio",
+    "Non solo oggi, ma ogni giorno",
+    "Sentirsi per sentire · 24 novembre 2026"
+   ]
+  }
+ },
+ {
+  "id": "s46",
+  "testo": "Sesto capitolo: la partita ancora aperta. Quattro tavoli che non lasciamo cadere.",
+  "scena": {
+   "tipo": "capitolo",
+   "n": "6",
+   "kicker": "CAPITOLO SEI",
+   "titolo": "La partita aperta",
+   "sotto": "Quattro tavoli che non lasciamo cadere",
+   "foto": "immagini/08-postazione-vuota.jpg"
+  }
+ },
+ {
+  "id": "s47",
+  "testo": "Primo: il regolamento degli incentivi per le funzioni tecniche. Lo chiediamo da gennaio duemilaventicinque. A luglio abbiamo consegnato una proposta completa: incarichi formalizzati prima, criteri oggettivi, pagamenti in tempi certi. Così com'è, la bozza dell'Azienda non la firmiamo.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "PARTITA APERTA 1 · FUNZIONI TECNICHE",
+   "titolo": "Il regolamento degli incentivi",
+   "timbro": "NON FIRMIAMO",
+   "voci": [
+    "Incarichi formalizzati prima",
+    "Criteri oggettivi",
+    "Pagamenti in tempi certi"
+   ]
+  }
+ },
+ {
+  "id": "s48",
+  "testo": "Secondo: il personale. Il piano dei fabbisogni dell'Azienda è identico fino al duemilaventinove: per il comparto, nessuna crescita. E le prestazioni aggiuntive scendono. Noi chiediamo un piano straordinario di assunzioni.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "PARTITA APERTA 2 · IL PERSONALE",
+   "numero": "2029",
+   "etichetta": "fino ad allora il piano dei fabbisogni del comparto non cresce",
+   "nota": "4.880,6 unità a tempo pieno nel 2026, 2027, 2028 e 2029",
+   "foto": "immagini/08-postazione-vuota.jpg"
+  }
+ },
+ {
+  "id": "s49",
+  "testo": "Terzo: l'Oncoematologia pediatrica. Per il personale, il secondo trasferimento in pochi mesi, senza alcuna responsabilità. Abbiamo chiesto supporto, turni e riposi rispettati, e un riconoscimento economico. La disponibilità di chi lavora non è una risorsa gratuita e illimitata.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "La disponibilità di chi lavora non è una risorsa gratuita e illimitata.",
+   "fonte": "Partita aperta 3 · Oncoematologia pediatrica"
+  }
+ },
+ {
+  "id": "s50",
+  "testo": "Quarto: gli incarichi professionali. I bandi per i tutor erano promessi entro novembre: li stiamo seguendo. E serve un impegno scritto per il duemilaventisette, per riconoscere le competenze avanzate di chi lavora in Azienda.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "PARTITA APERTA 4 · INCARICHI PROFESSIONALI",
+   "titolo": "Un impegno per il 2027",
+   "voci": [
+    "Bandi dei tutor: promessi entro novembre",
+    "La quota tutor non sostituisce l'incarico",
+    "Nuovi incarichi per le competenze avanzate"
+   ]
+  }
+ },
+ {
+  "id": "s51",
+  "testo": "E restano da chiudere: il contratto nazionale, firmato come ipotesi e in attesa della firma definitiva. Il regolamento unico del part time. Le risorse regionali del duemilaventisette. La banca delle ferie solidali.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "DA FAR RISPETTARE",
+   "titolo": "E ancora da chiudere",
+   "voci": [
+    "Contratto nazionale: firma definitiva",
+    "Regolamento unico del part time",
+    "Risorse regionali L.R. 26 per il 2027",
+    "Banca aziendale delle ferie solidali"
+   ]
+  }
+ },
+ {
+  "id": "s52",
+  "testo": "Una cosa va detta chiaramente. Chi non ha firmato il contratto nazionale non era seduto al tavolo delle risorse. Nessuno degli accordi economici che hai visto porta la sua firma. Adesso qualcuno vorrebbe pontificare.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Chi non ha firmato il contratto nazionale non era seduto al tavolo delle risorse.",
+   "foto": "immagini/03-trattativa.jpg"
+  }
+ },
+ {
+  "id": "s53",
+  "testo": "Noi portiamo fatti. Ogni cifra che hai visto è scritta in un accordo firmato dalla Cisl, o in una sentenza che abbiamo vinto. Loro?",
+  "scena": {
+   "tipo": "finale",
+   "frase": "Noi portiamo fatti.|Loro?",
+   "sotto": "Ogni cifra è scritta in un accordo firmato dalla CISL o in una sentenza.",
+   "foto": "immagini/03-trattativa.jpg"
+  }
+ },
+ {
+  "id": "s54",
+  "testo": "Cisl effe pi Padova Rovigo. Per qualsiasi dubbio sul tuo caso, contatta il tuo delegato. Più siamo, più contiamo.",
+  "scena": {
+   "tipo": "chiusura",
+   "frase": "Più siamo, più contiamo.",
+   "azione": "CISL FP Padova Rovigo · Azienda Ospedale-Università Padova"
+  }
+ }
+]
