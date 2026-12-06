@@ -24,3 +24,12 @@ altri film di sala serve di nuovo lo zip.**
 - Immagini 16:9, stesso giardino (s14 generate con s02_5 come riferimento), clip HeyGen 10-15 s rallentate 1,4× con
   interpolazione a 25 fps. Tema di pianoforte 8db4d341b47c48dfaa7377d98d119191 (58 s) per entrambi.
 - Montaggio `strumenti/sala.py 02 14`: cartelli EB Garamond, maiuscole 59-61 px, lettura 4 s + 0,4 s a parola.
+
+### Consegna trailer 1 (6/12 sera)
+- `output/trailer/trailer_1_9x16.mp4` e `_16x9.mp4`: 119,4 s, -14,0 LUFS, picco -1,1 dBFS; copertina jpg, `trailer_1.srt` (48 sottotitoli).
+- Archivio HeyGen account 1: 9:16 `2b22bf6aa10b4743a54da0054e1506ec`, 16:9 `d829c1f039aa42429ca8ea63296c1f23`
+  (https://resource2.heygen.ai/video/<asset_id>/original.mp4).
+- Scene (s): gancio 0 · 2,4 · 12,78 · 16,22 · 26,28 · 38,52 · 44,98 · 55,84 (frase del piccolo, entra il piano) · 61,5 · 70,88 ·
+  77,06 · 85,34 · 90,04 · 100,86 (cartello) · 111,56 (chiusura) · 119,38.
+- 16:9 reimpaginato: clip a destra su fondo sfocato e velato di blu notte, testi nella colonna sinistra.
+- Rumori di stanza: l'audio generato con le clip (controllato con Whisper: nessuna voce), -19 dB, fino alla frase del piccolo.
