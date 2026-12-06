@@ -41,3 +41,15 @@ ultimi 2 s. Livello finale −14 LUFS (due passate). Metadati: solo titolo e aut
 
 Link: `https://resource2.heygen.ai/video/<asset_id>/original.mp4`. 1080×1920, 30 fps, H.264 + AAC.
 Copie d'invio `_invio.mp4` sotto i 30 MB. Robin: nulla programmato, in attesa dell'OK di Achille.
+
+## Robin (6/12, dopo l'OK di Achille)
+Pagina autore = Facebook «Achille Pagliaro» (12322) + Instagram cartografidellanima (18047), come gli altri post della
+presentazione; Shorts su YouTube «Achille Pagliaro» (18261). Reel, testi da post.md, due commenti (scritti da Claude).
+| post | quando (Roma) | dove |
+|---|---|---|
+| 1287767 | 9/12 21:00 | V1 FB + IG |
+| 1287768 | 10/12 21:00 | V1 YouTube Shorts |
+| 1287769 | 14/12 21:00 | V2 FB + IG |
+| 1287770 | 15/12 21:00 | V2 YouTube Shorts |
+| 1287771 | 21/12 12:30 | V3 FB + IG |
+| 1287772 | 21/12 18:00 | V3 YouTube Shorts (lo stesso giorno: il 22 «Domani» sarebbe sbagliato) |
