@@ -1,0 +1,9 @@
+# Nuove serie (proposta del 6/12)
+
+Dopo le «Leggende di corsia», Achille ha chiesto idee ancora più creative. Dieci idee proposte; Achille ha scartato la 2
+(Ex voto) e la 5 (Tarocchi) e ha chiesto di sviluppare le altre otto.
+
+- serie.json: per ogni serie look, voci, formato, dieci puntate, copione del pilota, chiusura di Achille (testi di Claude).
+- img/: copertine di prova Higgsfield gpt_image_2_6, 16:9 (8 x 0,75 crediti).
+- pagina.py → index.html, pubblicata: https://claude.ai/artifact/9dcUrsNGj9q5AuvvbGXSBH
+- In attesa delle scelte di Achille: quali serie produrre, voce, account HeyGen, destinatari, date.

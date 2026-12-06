@@ -1,0 +1,246 @@
+{
+ "bordi": [
+  7.96,
+  17.78,
+  25.6,
+  31.86,
+  40.1
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 7.96,
+   "fino": 11.47,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Domande, allegati,",
+     "p",
+     7.96
+    ],
+    [
+     "protocolli,",
+     "p",
+     9.48
+    ],
+    [
+     "scadenze.",
+     "a",
+     10.44
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.78,
+   "fino": 20.49,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "E in fondo",
+     "p",
+     17.78
+    ],
+    [
+     "al labirinto,",
+     "p",
+     18.14
+    ],
+    [
+     "qualcosa respirava.",
+     "a",
+     18.76
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 25.6,
+   "fino": 28.21,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Molti",
+     "p",
+     25.6
+    ],
+    [
+     "si arrendevano",
+     "p",
+     26.46
+    ],
+    [
+     "prima di arrivare.",
+     "a",
+     27.08
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 37.66,
+   "fino": 39.85,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E uscì, al primo",
+     "p",
+     37.66
+    ],
+    [
+     "tentativo.",
+     "a",
+     39.16
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   41.4,
+   43.86,
+   45.3,
+   46.9,
+   48.3,
+   49.6
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Prima di entrare",
+    "p"
+   ],
+   [
+    "nel labirinto,",
+    "p"
+   ],
+   [
+    "chiedi a noi.",
+    "a"
+   ]
+  ],
+  "sotto": "Il filo ce l'abbiamo noi."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   7.56,
+   0.4
+  ],
+  [
+   "whoosh",
+   17.38,
+   0.4
+  ],
+  [
+   "whoosh",
+   25.2,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.46,
+   0.4
+  ],
+  [
+   "drone",
+   25.3,
+   0.5
+  ],
+  [
+   "vento",
+   25.6,
+   0.26
+  ],
+  [
+   "boom",
+   31.66,
+   0.45
+  ],
+  [
+   "scintilla",
+   7.88,
+   0.32
+  ],
+  [
+   "pagina",
+   17.7,
+   0.32
+  ],
+  [
+   "scintilla",
+   25.52,
+   0.32
+  ],
+  [
+   "pagina",
+   37.58,
+   0.32
+  ],
+  [
+   "colpo",
+   41.4,
+   0.33
+  ],
+  [
+   "colpo",
+   43.86,
+   0.33
+  ],
+  [
+   "colpo",
+   45.3,
+   0.33
+  ],
+  [
+   "colpo",
+   46.9,
+   0.33
+  ],
+  [
+   "colpo",
+   48.3,
+   0.33
+  ],
+  [
+   "colpo",
+   49.6,
+   0.33
+  ],
+  [
+   "boom",
+   50.88,
+   0.55
+  ]
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "titolo": "FESTE 08 – \"Il lievito madre\"",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Hook – il segreto",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[curious] Sai qual è il segreto di un panettone vero? [short pause] Non è la farina. Non è il burro. [warmly] È il lievito madre.",
+   "testo_sottotitoli": "Sai qual è il segreto di un panettone vero? Non è la farina. Non è il burro. È il lievito madre.",
+   "parole": 21,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": "img/x_lievito.jpg",
+   "regia": "`img/x_lievito.jpg` animata: mani che impastano, farina che vola, bolle nel barattolo. S01B: la penna rossa cerchia LIEVITO MADRE."
+  },
+  {
+   "scena": 2,
+   "titolo": "Il lievito è vivo",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Il lievito madre è vivo. Va nutrito ogni giorno. [short pause] E non si compra: [warmly] te lo passa qualcuno che lo ha custodito prima di te.",
+   "testo_sottotitoli": "Il lievito madre è vivo. Va nutrito ogni giorno. E non si compra: te lo passa qualcuno che lo ha custodito prima di te.",
+   "parole": 24,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il barattolo \"respira\" (scala 100→103% in loop), bolle che salgono. Suono di bolle."
+  },
+  {
+   "scena": 3,
+   "titolo": "Il tempo",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[matter-of-fact] Per far crescere un panettone servono tante ore. Nessuna scorciatoia. [chuckles] Chi ha fretta... sforna un mattone.",
+   "testo_sottotitoli": "Per far crescere un panettone servono tante ore. Nessuna scorciatoia. Chi ha fretta, sforna un mattone.",
+   "parole": 16,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le lancette girano veloci (time-lapse), ticchettio. Su \"mattone\" un \"tonk\" comico."
+  },
+  {
+   "scena": 4,
+   "titolo": "Come i diritti",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[thoughtful] I diritti sul lavoro funzionano allo stesso modo. [short pause] Ferie, riposi, tutele: sono cresciuti lentamente, generazione dopo generazione, [warmly] grazie a chi li ha nutriti.",
+   "testo_sottotitoli": "I diritti sul lavoro funzionano allo stesso modo. Ferie, riposi, tutele: sono cresciuti lentamente, generazione dopo generazione, grazie a chi li ha nutriti.",
+   "parole": 23,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Le quattro etichette lievitano (crescono dal basso) una dopo l'altra."
+  },
+  {
+   "scena": 5,
+   "titolo": "Se smetti di nutrirlo",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[slowly] Se smetti di nutrirli, non spariscono subito. Si afflosciano, piano piano. [short pause] [softly] E un giorno ti accorgi che l'impasto non cresce più.",
+   "testo_sottotitoli": "Se smetti di nutrirli, non spariscono subito. Si afflosciano, piano piano. E un giorno ti accorgi che l'impasto non cresce più.",
+   "parole": 21,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il panettone di destra si sgonfia lentamente (squash), suono di palloncino che perde aria."
+  },
+  {
+   "scena": 6,
+   "titolo": "Iscriversi è nutrire",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Iscriversi è un gesto semplice: è dare da mangiare al lievito. [short pause] Perché cresca per te, e per chi arriverà dopo.",
+   "testo_sottotitoli": "Iscriversi è un gesto semplice: è dare da mangiare al lievito. Perché cresca per te, e per chi arriverà dopo.",
+   "parole": 20,
+   "frame": [
+    "S06A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Il barattolo si riempie fino all'orlo, bolle allegre. Musica che si apre."
+  },
+  {
+   "scena": 7,
+   "titolo": "La morale",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] A Natale tutti tagliano il panettone. [short pause] Pochi pensano a chi ha custodito il lievito.",
+   "testo_sottotitoli": "A Natale tutti tagliano il panettone. Pochi pensano a chi ha custodito il lievito.",
+   "parole": 14,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": "img/x_lievito.jpg",
+   "regia": "Push-in sui panettoni (destra di `img/x_lievito.jpg`), luce calda."
+  },
+  {
+   "scena": 8,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni diritto che trovi nel tuo contratto è stato custodito da qualcuno prima di te. Adesso tocca a noi. Iscriviti a CISL FP: nutriamo il lievito insieme, così il panettone cresce anche per chi verrà dopo. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni diritto che trovi nel tuo contratto è stato custodito da qualcuno prima di te. Adesso tocca a noi. Iscriviti a CISL FP: nutriamo il lievito insieme, così il panettone cresce anche per chi verrà dopo. Ci trovi qui.",
+   "parole": 46,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra."
+  }
+ ]
+}

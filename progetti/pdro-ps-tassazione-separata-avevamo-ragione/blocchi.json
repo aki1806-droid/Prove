@@ -1,0 +1,138 @@
+{
+ "titolo": "RIAVVOLGIAMO IL NASTRO – Arretrati PS/SUEM: avevamo ragione",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Hook – AVEVAMO RAGIONE",
+   "tipo": "CLIP GRAFICA + FOTO",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[confident] Ve lo avevamo detto. [short pause] E adesso è NERO SU BIANCO: gli arretrati dell'indennità di Pronto Soccorso andavano tassati a parte. [short pause] [playful] Riavvolgiamo il nastro.",
+   "testo_sottotitoli": "Ve lo avevamo detto. E adesso è nero su bianco: gli arretrati dell'indennità di Pronto Soccorso andavano tassati a parte. Riavvolgiamo il nastro.",
+   "parole": 23,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": "img/ps_notte.jpg",
+   "regia": "Apri con `allegati/clip_animate/C1_avevamo_ragione.mp4` (testo cinetico che sbatte sullo schermo + glitch VHS). Poi frame S01B con il timbro CONFERMATO che cade (vedi C4). Primi 2 secondi senza logo animato: impatto immediato."
+  },
+  {
+   "scena": 2,
+   "titolo": "Rewind – Aprile 2026",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Aprile duemilaventisei. In busta paga arrivano gli arretrati dell'indennità di Pronto Soccorso e del SUEM: [short pause] tre anni, dal duemilaventitré al duemilaventicinque, pagati tutti insieme.",
+   "testo_sottotitoli": "Aprile duemilaventisei. In busta paga arrivano gli arretrati dell'indennità di Pronto Soccorso e del SUEM: tre anni, dal duemilaventitré al duemilaventicinque, pagati tutti insieme.",
+   "parole": 24,
+   "frame": [
+    "S02A",
+    "S02B"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C2_rewind.mp4`: effetto riavvolgimento VHS, il contatore scorre all'indietro da DIC a APR 2026. Poi il cedolino di aprile (S02B) entra dal basso, la riga degli arretrati si evidenzia in giallo. SFX: fruscio nastro + \"clunk\" di pausa."
+  },
+  {
+   "scena": 3,
+   "titolo": "Tre anni schiacciati",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[ironic] Il problema? [short pause] Tre anni SCHIACCIATI in un solo mese, e tassati come se fossero lo stipendio di aprile. [serious] Con la tassazione ordinaria l'aliquota sale e, di regola, si pagano più tasse del dovuto.",
+   "testo_sottotitoli": "Il problema? Tre anni schiacciati in un solo mese, e tassati come se fossero lo stipendio di aprile. Con la tassazione ordinaria l'aliquota sale e, di regola, si pagano più tasse del dovuto.",
+   "parole": 33,
+   "frame": [
+    "S03A",
+    "S03B"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C3_schiacciati.mp4`: tre blocchi 2023-2024-2025 cadono nella scatola APRILE e vengono compressi. Sticker ironico con pop. Poi S03B: le due barre crescono da sinistra (rossa ERRATA, verde GIUSTA)."
+  },
+  {
+   "scena": 4,
+   "titolo": "La CISL FP lo diceva",
+   "tipo": "GRAFICA + FOTO",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[determined] La CISL FP lo ha detto fin dal primo giorno: sono arretrati di anni passati, e vanno a tassazione SEPARATA. [short pause] Lo abbiamo ripetuto ai tavoli, nelle assemblee, in ogni reparto. Senza mollare mai.",
+   "testo_sottotitoli": "La CISL FP lo ha detto fin dal primo giorno: sono arretrati di anni passati, e vanno a tassazione separata. Lo abbiamo ripetuto ai tavoli, nelle assemblee, in ogni reparto. Senza mollare mai.",
+   "parole": 33,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": "img/e_uff.jpg",
+   "regia": "Fast-forward VHS (▶▶ FF) tra i mesi: il foglio con la citazione entra con fruscio di carta; poi la timeline della vertenza si disegna dall'alto, l'ultimo nodo (giallo) si accende con un \"tic\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Interpello – CONFERMATO",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[excited] E adesso arriva la conferma. [short pause] La Regione Veneto ha presentato un interpello all'Agenzia delle Entrate, e la risposta è POSITIVA: si applica la tassazione separata prevista dal testo unico delle imposte. Vale per tutte le aziende sanitarie del Veneto.",
+   "testo_sottotitoli": "E adesso arriva la conferma. La Regione Veneto ha presentato un interpello all'Agenzia delle Entrate, e la risposta è positiva: si applica la tassazione separata prevista dal testo unico delle imposte. Vale per tutte le aziende sanitarie del Veneto.",
+   "parole": 39,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C4_timbro_confermato.mp4`: il documento dell'interpello, poi il timbro rosso CONFERMATO cade con scala 160%→100% e scossa dello schermo. SFX: \"thump\" del timbro. Poi S05B su verde, righe che entrano una alla volta."
+  },
+  {
+   "scena": 6,
+   "titolo": "Dicembre – conguaglio",
+   "tipo": "CLIP GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[calm] Cosa succede adesso? Con il conguaglio fiscale di dicembre le posizioni interessate vengono ricalcolate: [short pause] si restituisce la tassazione ordinaria e si trattiene quella separata. Il ricalcolo è automatico. Quanto cambia, dipende dalla situazione di ciascuno.",
+   "testo_sottotitoli": "Cosa succede adesso? Con il conguaglio fiscale di dicembre le posizioni interessate vengono ricalcolate: si restituisce la tassazione ordinaria e si trattiene quella separata. Il ricalcolo è automatico. Quanto cambia, dipende dalla situazione di ciascuno.",
+   "parole": 35,
+   "frame": [
+    "S06A",
+    "S06B"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C5_conguaglio.mp4`: il cedolino di dicembre si compila riga per riga (↺ restituzione, % separata, ✓ IRPEF riallineata). Poi S06B con lo sticker ironico."
+  },
+  {
+   "scena": 7,
+   "titolo": "Cosa devi fare",
+   "tipo": "GRAFICA + FOTO",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warm] Tu cosa devi fare? [short pause] Tieni la busta paga di aprile. Controlla quella di dicembre, alla voce conguaglio. E se qualcosa non ti torna, portala da noi: la guardiamo INSIEME.",
+   "testo_sottotitoli": "Tu cosa devi fare? Tieni la busta paga di aprile. Controlla quella di dicembre, alla voce conguaglio. E se qualcosa non ti torna, portala da noi: la guardiamo insieme.",
+   "parole": 29,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": "img/n_consegne.jpg",
+   "regia": "Le tre spunte entrano una alla volta, sincronizzate con la voce (pop + check che si disegna)."
+  },
+  {
+   "scena": 8,
+   "titolo": "Il messaggio",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[proud] Quando una cosa è giusta, [short pause] non si molla. [short pause] Oggi lo dice anche l'Agenzia delle Entrate.",
+   "testo_sottotitoli": "Quando una cosa è giusta, non si molla. Oggi lo dice anche l'Agenzia delle Entrate.",
+   "parole": 15,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Frase chiave in grande, una riga alla volta; mezzo secondo di silenzio prima di \"MOLLA.\". OSD \"● REC\" che lampeggia."
+  },
+  {
+   "scena": 9,
+   "titolo": "Chiusura – Achille",
+   "tipo": "AVATAR",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Su questa vicenda non abbiamo mai cambiato idea, e oggi arriva la conferma. È una vittoria di chi lavora in Pronto Soccorso e nel SUEM, giorno e notte. Se vuoi un sindacato che non molla, iscriviti a CISL FP. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Su questa vicenda non abbiamo mai cambiato idea, e oggi arriva la conferma. È una vittoria di chi lavora in Pronto Soccorso e nel SUEM, giorno e notte. Se vuoi un sindacato che non molla, iscriviti a CISL FP. Ci trovi qui.",
+   "parole": 49,
+   "frame": [
+    "S09A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra. Tono fiero ma sobrio, nessun trionfalismo contro nessuno."
+  }
+ ]
+}

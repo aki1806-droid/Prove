@@ -15,6 +15,17 @@ In due righe: avatar mai scontornato e mai coperto da grafiche, e molte slide
 a piena inquadratura — una per ogni concetto e per ogni elenco, non solo per
 le frasi chiave.
 
+## Dove stanno le regole (ricostruite il 6/12/2026)
+
+Questo ramo unisce due storie: `produzione/` (canale La Parola Giusta, corsi LNV e SFL) e `metodo/` + `progetti/`
+(reel CISL FP, libri, serie). **Per qualunque video fuori dal canale, il documento unico è `metodo/REGOLE-VIDEO.md`**,
+con i dettagli in `metodo/HEYGEN-2.md`, `metodo/REEL-CISL-PDRO.md`, `metodo/REFERENTI-CISL-FP.md`,
+`metodo/MASTER-PORTATILE.md` e `metodo/MASTER-SHORT.md`. I `REGISTRO.md` dei progetti sono i modelli da copiare.
+
+Modalità di lavoro in breve: prima di generare qualunque cosa, **una sola domanda a scelte multiple** con voce, per chi è
+(provinciale o solo AOUP), accesso HeyGen, data su Robin; testi approvati intoccabili; registro, commit e **push alla fine
+di ogni passo** (un container che si ferma perde tutto quello che non è pushato).
+
 ## La voce non ha più una risposta sola: si chiede
 
 **Ogni volta che si propone o si comincia un video, PRIMA di generare
@@ -64,3 +75,83 @@ il costo è stabile a 30–31 crediti a lezione. I numeri sono in
 `produzione/registri/lnv-modulo-7.md`. **La scelta della strada da tenere è
 di Achille**: finché non la fa, i video nuovi restano su ElevenLabs diretto,
 e la domanda sullo strumento si fa comunque ogni volta.
+
+## Per chi è il video: si chiede sempre anche questo
+
+**Dal 21 ottobre 2026, ogni volta che Achille propone un video, insieme alla domanda sulla voce va chiesto se è per il
+provinciale** (CISL FP Padova Rovigo, quindi tutti i territori: AOUP Padova, ULSS 6 Euganea, ULSS 5 Polesana) **o solo
+per l'Azienda Ospedale-Università di Padova.** Da questo dipendono testi, didascalie, canali WhatsApp e contatti: per il
+provinciale si citano tutti e tre i territori e i delegati di ciascuno (`metodo/REFERENTI-CISL-FP.md`); per l'AOUP solo
+quelli dell'AOUP.
+
+## HeyGen: connettore prima, poi la chiave API
+
+Dal 27 ottobre 2026: quando i crediti del connettore HeyGen finiscono, si usa la chiave API dello **stesso account**
+(aki.pagliaro@gmail.com), che ha un portafoglio a parte. Lo strumento è `progetti/strumenti/heygen_api.py` (voci
+eleven_v4, asset, avatar anche webm, effetti sonori dal catalogo HeyGen). La chiave non va mai nel repository (è pubblico):
+sta negli ambienti come segreto di rete di tipo **Bearer** per `api.heygen.com`, che il proxy aggiunge da
+solo; in alternativa `HEYGEN_API_KEY` o `/root/.config/heygen/api_key`.
+
+## HeyGen: tre strade, si chiede sempre quale
+
+La regola completa, in forma portatile per qualunque progetto, è in **`metodo/HEYGEN-2.md`**.
+
+Dal 15 novembre 2026 (Achille) c'è un terzo accesso a HeyGen, il connettore **«Heygen 2»** (strumenti `mcp__Heygen_2__*`),
+oltre al connettore HeyGen (`mcp__Heygen__*`) e alla chiave API. **Prima di ogni video si chiede ad Achille quale dei tre
+usare**, insieme alle domande su voce e destinatari. Heygen 2 è un **account diverso**: verificato il 15/11, piano Pro con
+2.000 crediti premium (rinnovo al 30/11) più 335 aggiuntivi. **Non ha l'avatar «Aki with a lapel microphone»**
+(e6d73d660d354b94b0a50c9692b7c34e, «avatar look not found»): ha i suoi avatar privati («Achille Digital», «AKI 2»,
+«Sindacalista CISL FP» e altri). Asset, video e voci di un account non si vedono dall'altro.
+
+**Avatar da usare su Heygen 2** (indicati da Achille il 15/11, verificati: pronti, stesso gruppo 077af0c52e344e008baf027e8100f676):
+
+| look ID | com'è | formato |
+|---|---|---|
+| `29605ba211d24a55bccc96c39cb2d8b4` | maglione color crema, sfondo chiaro neutro | verticale 608×1080 |
+| `d9da868060f946c7a5b04dd81fc99938` | giacca e cravatta blu, alla scrivania, grattacieli dietro | orizzontale 1920×1080 |
+| `ded19f7e23e74c14b6cd70a483ea9943` | cardigan beige su maglietta bianca, mani giunte | verticale 608×1080 |
+| `690f805f4f5b4963af6b680cc3f71bc9` | maglione nero, alla scrivania, finestre della città dietro | verticale 1536×2752 |
+| `c5076ef10dd44a2b8ef08a90392e9f9d` | cardigan beige al microfono da podcast, libreria e lampada | orizzontale 2752×1536 |
+
+Sono **avatar foto** (photo_avatar), ma secondo Achille (15/11) si usano **esattamente come sull'altro account**, compreso
+il webm senza sfondo: stesse impostazioni di «Aki with a lapel microphone» (create_video_from_avatar, audio come asset
+dello stesso account, webm, 1080p). Alla prima prova si controllano trasparenza e labiale.
+
+## «OSS» a voce: sempre «operatori socio sanitari»
+
+Dal 3 novembre 2026 (Achille): nei testi parlati, **OSS si dice sempre per esteso**, «operatori socio sanitari» (al
+singolare «operatore socio sanitario»), anche se il pacchetto scrive la sigla. Nelle grafiche e nei testi dei post la
+sigla OSS può restare. Prima di generare le voci si controllano i `voce_testi/` con `grep -n OSS`.
+
+## Mail di contatto per l'AOUP: cisl.fp@aopd.veneto.it
+
+Dal 18 novembre 2026 (Achille): in tutti i materiali **per l'AOUP** (video, volantini, mail, post) la mail di contatto è
+sempre **cisl.fp@aopd.veneto.it**, insieme ad Achille 391 127 1018 e Giovanna Vullo 389 928 5301.
+`fp.padova.rovigo@cisl.it` resta la mail della struttura provinciale (materiali provinciali, piè di pagina con le sedi).
+
+## Facebook AOUP: sempre tutte e due le pagine
+
+Dal 29 novembre 2026 (Achille): nei caricamenti per l'AOUP su Robin si mettono **entrambe** le pagine Facebook,
+**Sanità Social Club** (profilo 29022, collegata il 29/11) e **CISL FP - Sanità AOUP Social Club** (18051, bloccata da Facebook
+dal 18/11 con OAuthException 368, ma va lasciata nei post). Quindi i canali AOUP sono: YouTube 18260, TikTok 18053,
+Instagram 18045, Facebook 29022 e 18051.
+
+## Ogni post ha due commenti
+
+Dal 30 novembre 2026 (Achille): **ogni post** pubblicato sui social ha sempre due commenti:
+1. un commento che **invita agli altri social** (YouTube, Instagram, TikTok, Facebook, canale WhatsApp);
+2. un commento **con lo stesso stile comunicativo del post** (una domanda, un invito a raccontare o a taggare un collega,
+   nel tono della serie).
+Su Facebook vanno in `platform_options.facebook.comments` (due voci). Instagram e YouTube accettano un solo primo commento
+(`instagram.comment`, `youtube.comment`): lì i due testi vanno insieme nello stesso commento. TikTok non ha commenti da API.
+Le storie non hanno commenti. Canali AOUP: YouTube https://www.youtube.com/@CISLFPAOUP, Instagram
+https://www.instagram.com/cislaop, TikTok https://www.tiktok.com/@cislfpaop, Facebook https://www.facebook.com/sanitasocialclub,
+WhatsApp https://whatsapp.com/channel/0029Vb3QaUS1HsppE8X4ow0R.
+
+## I figli di Achille: due bambini maschi
+
+Dal 6 dicembre 2026 (Achille): **Achille ha due bambini maschi.** In ogni immagine, clip, testo o voce che rappresenta la
+sua famiglia (libri «Eredità Invisibili», «Mappe Silenziose», video personali) i figli sono **due fratelli maschi**, a
+capelli corti, e l'adulto con loro è **il papà**. Mai una bambina, mai un bambino con lo chignon o i capelli lunghi
+raccolti: un'immagine così si rifà prima di montarla. Nei prompt delle immagini si scrive esplicitamente «two young
+brothers, short hair» e si controlla ogni fotogramma.

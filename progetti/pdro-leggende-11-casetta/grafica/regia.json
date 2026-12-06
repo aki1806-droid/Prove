@@ -1,0 +1,289 @@
+{
+ "bordi": [
+  10.58,
+  20.08,
+  26.9,
+  32.34,
+  42.56
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 8.72,
+   "fino": 10.33,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E brillava",
+     "p",
+     8.72
+    ],
+    [
+     "nella notte.",
+     "a",
+     9.48
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 15.6,
+   "fino": 17.83,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Una disponibilità",
+     "p",
+     15.6
+    ],
+    [
+     "che diventa",
+     "p",
+     16.44
+    ],
+    [
+     "abitudine.",
+     "a",
+     16.9
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 23.18,
+   "fino": 24.73,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Era tutto",
+     "p",
+     23.18
+    ],
+    [
+     "così buono.",
+     "a",
+     23.66
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 25.9,
+   "fino": 26.65,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Così conveniente.",
+     "a",
+     25.9
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 35.04,
+   "fino": 37.71,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Lungo il sentiero",
+     "p",
+     35.04
+    ],
+    [
+     "avevano lasciato",
+     "p",
+     35.86
+    ],
+    [
+     "delle molliche.",
+     "a",
+     36.7
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 39.78,
+   "fino": 42.31,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "E seguendo quelli,",
+     "p",
+     39.78
+    ],
+    [
+     "ritrovarono",
+     "p",
+     41.04
+    ],
+    [
+     "la strada.",
+     "a",
+     41.7
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   43.8,
+   45.88,
+   47.94,
+   49.56,
+   51.44,
+   52.74
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Se qualcosa",
+    "p"
+   ],
+   [
+    "è troppo dolce,",
+    "p"
+   ],
+   [
+    "portalo a noi.",
+    "a"
+   ]
+  ],
+  "sotto": "Cedolini e documenti sono le tue molliche."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   10.18,
+   0.4
+  ],
+  [
+   "whoosh",
+   19.68,
+   0.4
+  ],
+  [
+   "whoosh",
+   26.5,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.94,
+   0.4
+  ],
+  [
+   "drone",
+   26.6,
+   0.5
+  ],
+  [
+   "vento",
+   26.9,
+   0.26
+  ],
+  [
+   "boom",
+   32.14,
+   0.45
+  ],
+  [
+   "scintilla",
+   8.64,
+   0.32
+  ],
+  [
+   "pagina",
+   15.52,
+   0.32
+  ],
+  [
+   "scintilla",
+   23.1,
+   0.32
+  ],
+  [
+   "pagina",
+   25.82,
+   0.32
+  ],
+  [
+   "scintilla",
+   34.96,
+   0.32
+  ],
+  [
+   "pagina",
+   39.7,
+   0.32
+  ],
+  [
+   "colpo",
+   43.8,
+   0.33
+  ],
+  [
+   "colpo",
+   45.88,
+   0.33
+  ],
+  [
+   "colpo",
+   47.94,
+   0.33
+  ],
+  [
+   "colpo",
+   49.56,
+   0.33
+  ],
+  [
+   "colpo",
+   51.44,
+   0.33
+  ],
+  [
+   "colpo",
+   52.74,
+   0.33
+  ],
+  [
+   "boom",
+   54.18,
+   0.55
+  ]
+ ]
+}

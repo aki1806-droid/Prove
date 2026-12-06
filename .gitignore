@@ -24,3 +24,46 @@ node_modules
 # i CSS con i caratteri incorporati si rigenerano con fonts_embed.py
 produzione/script/fonts_*.css
 __pycache__/
+
+progetti/strumenti/convenzioni/node_modules
+progetti/strumenti/rsu/node_modules
+progetti/strumenti/venti/node_modules
+
+# Mai nel repository: video e audio non compressi (si caricano su HeyGen)
+*.mp4
+*.webm
+*.wav
+*.mov
+*.m4a
+
+# copie dei suoni comuni nelle puntate (gli originali stanno in strumenti/avvento/suoni)
+progetti/pdro-avvento-*/suoni/*.mp3
+progetti/pdro-feste-*/suoni/*.mp3
+progetti/pdro-leggende-*/img/*.png
+progetti/pdro-leggende-*/audio/*.mp3
+progetti/strumenti/leggende/suoni/
+progetti/pdro-leggende-*/montaggio/
+progetti/pdro-leggende-*/audio/vecchie/
+progetti/pdro-ps-tassazione-separata-avevamo-ragione/audio/take*/
+progetti/pdro-ps-tassazione-separata-avevamo-ragione/audio/*.mp3
+progetti/pdro-ps-tassazione-separata-avevamo-ragione/clip_ai/
+progetti/pdro-ps-tassazione-separata-avevamo-ragione/montaggio/
+progetti/pdro-ps-tassazione-separata-avevamo-ragione/suoni/
+progetti/pdro-concorso-792-infermieri/clip_ai/*.mp4
+progetti/pdro-concorso-792-infermieri/audio/*.mp3
+progetti/pdro-concorso-792-infermieri/audio/*.wav
+progetti/pdro-concorso-792-infermieri/suoni/
+progetti/pdro-concorso-792-infermieri/montaggio/
+progetti/pdro-concorso-792-infermieri/output/*.mp4
+progetti/pdro-trailer-corso-infermieri-v4/audio/*.mp3
+progetti/pdro-trailer-corso-infermieri-v4/suoni/
+progetti/pdro-trailer-corso-infermieri-v4/montaggio/
+progetti/pdro-trailer-corso-infermieri-v4/output/*.mp4
+progetti/pdro-trailer-corso-infermieri-v4/output/*.wav
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/*.mp4
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/audio/
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/clip_ai/
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/montaggio/
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/suoni/
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/allegati/clip_animate/
+progetti/pdro-mobilitazione-schiavonia-14-dicembre/allegati/*.pdf

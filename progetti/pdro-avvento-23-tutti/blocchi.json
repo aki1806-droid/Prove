@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 23 (23 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 23 si apre",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Ventitreesima finestra. È l'antivigilia, e in ospedale succede una cosa mai vista.",
+   "testo_sottotitoli": "Ventitreesima finestra. È l'antivigilia, e in ospedale succede una cosa mai vista.",
+   "parole": 12,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Tutti passano la luce",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Ivo porta la luce in radiologia. Chiara in spogliatoio. Gianni in magazzino. Nadia in sala parto. Rita al centralino. Franco al pronto soccorso. Bruno in laboratorio. Giulia in ogni stanza del suo reparto.",
+   "testo_sottotitoli": "Ivo porta la luce in radiologia. Chiara in spogliatoio. Gianni in magazzino. Nadia in sala parto. Rita al centralino. Franco al pronto soccorso. Bruno in laboratorio. Giulia in ogni stanza del suo reparto.",
+   "parole": 33,
+   "frame": [
+    "S02A",
+    "S02B"
+   ],
+   "foto_da_animare": "img/e_catena.jpg",
+   "regia": "`img/e_catena.jpg` animata: le lanterne passano di mano in mano. Poi la lista completa dei personaggi, tutti accesi."
+  },
+  {
+   "scena": 3,
+   "titolo": "Le finestre buie si contano sulle dita",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Ognuno ne accende una per un collega che ancora non conosceva la storia. E quel collega ne accende un'altra. Le finestre buie, ormai, si contano sulle dita.",
+   "testo_sottotitoli": "Ognuno ne accende una per un collega che ancora non conosceva la storia. E quel collega ne accende un'altra. Le finestre buie, ormai, si contano sulle dita.",
+   "parole": 27,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Resta spenta una sola finestra: la ventiquattro."
+  },
+  {
+   "scena": 4,
+   "titolo": "Manca una persona",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Domani è la vigilia. E all'appello manca una sola persona: tu. [short pause] [brightly] Domani, ventiquattresima finestra.",
+   "testo_sottotitoli": "Domani è la vigilia. E all'appello manca una sola persona: tu. Domani, ventiquattresima finestra.",
+   "parole": 14,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Silenzio, poi un colpo di timpano su \"tu\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Domani è la vigilia: porta un collega dalla tua parte. Raccontagli questa storia, e parlagli della CISL FP. Domani, l'ultima finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Domani è la vigilia: porta un collega dalla tua parte. Raccontagli questa storia, e parlagli della CISL FP. Domani, l'ultima finestra.",
+   "parole": 28,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

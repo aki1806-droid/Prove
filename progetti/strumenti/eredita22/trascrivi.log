@@ -1,0 +1,6 @@
+ei-p1-l-invito 1 0.913 ['+ c', "- c'è", "+ 'è", '- ventidue', '- sedici', '- e', '- trenta', '+ dell', "- dell'arcella", "+ 'arcella", '+ l', "- l'ingresso"]
+ei-p1-l-invito 2 0.913 ['+ c', "- c'è", "+ 'è", '- ventidue', '- sedici', '- e', '- trenta', '+ dell', "- dell'arcella", "+ 'arcella", '+ l', "- l'ingresso"]
+ei-p2-il-sasso-in-tasca 1 0.933 ['+ c', "- c'è", "+ 'è", '+ un', "- un'estate", "+ 'estate", '+ l', "- l'ho", "+ 'ho", '- ventidue', '- sedici', '- e']
+ei-p2-il-sasso-in-tasca 2 0.933 ['+ c', "- c'è", "+ 'è", '+ un', "- un'estate", "+ 'estate", '+ l', "- l'ho", "+ 'ho", '- ventidue', '- sedici', '- e']
+ei-p3-domani 1 0.868 ['- sedici', '- e', '- trenta', '+ dell', "- dell'arcella", "+ 'arcella", '- eredità', '+ eridità', '- pianoforte', '+ piano', '+ forte', '+ l']
+ei-p3-domani 2 0.887 ['- sedici', '- e', '- trenta', '+ dell', "- dell'arcella", "+ 'arcella", '- pianoforte', '+ piano', '+ forte', '+ l', "- l'hai", "+ 'hai"]

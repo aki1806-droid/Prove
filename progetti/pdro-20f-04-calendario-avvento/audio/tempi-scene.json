@@ -1,0 +1,152 @@
+[
+ {
+  "id": "S01",
+  "tipo": "narratore",
+  "inizio": 0.0,
+  "durata": 9.412
+ },
+ {
+  "id": "S02",
+  "tipo": "narratore",
+  "inizio": 9.412,
+  "durata": 12.145
+ },
+ {
+  "id": "S03",
+  "tipo": "narratore",
+  "inizio": 21.557,
+  "durata": 9.945
+ },
+ {
+  "id": "S04",
+  "tipo": "narratore",
+  "inizio": 31.502,
+  "durata": 9.705
+ },
+ {
+  "id": "S05",
+  "tipo": "narratore",
+  "inizio": 41.207,
+  "durata": 9.903
+ },
+ {
+  "id": "S06",
+  "tipo": "narratore",
+  "inizio": 51.11,
+  "durata": 10.31
+ },
+ {
+  "id": "S07",
+  "tipo": "narratore",
+  "inizio": 61.42,
+  "durata": 10.059
+ },
+ {
+  "id": "S08",
+  "tipo": "narratore",
+  "inizio": 71.479,
+  "durata": 10.5667
+ },
+ {
+  "id": "S09",
+  "tipo": "narratore",
+  "inizio": 82.0458,
+  "durata": 11.819
+ },
+ {
+  "id": "S10",
+  "tipo": "narratore",
+  "inizio": 93.8648,
+  "durata": 11.518
+ },
+ {
+  "id": "S11",
+  "tipo": "narratore",
+  "inizio": 105.3828,
+  "durata": 11.314
+ },
+ {
+  "id": "S12",
+  "tipo": "narratore",
+  "inizio": 116.6968,
+  "durata": 9.517
+ },
+ {
+  "id": "S13",
+  "tipo": "narratore",
+  "inizio": 126.2138,
+  "durata": 11.063
+ },
+ {
+  "id": "S14",
+  "tipo": "narratore",
+  "inizio": 137.2768,
+  "durata": 9.914
+ },
+ {
+  "id": "S15",
+  "tipo": "narratore",
+  "inizio": 147.1907,
+  "durata": 9.546
+ },
+ {
+  "id": "S16",
+  "tipo": "narratore",
+  "inizio": 156.7368,
+  "durata": 8.8783
+ },
+ {
+  "id": "S17",
+  "tipo": "narratore",
+  "inizio": 165.6151,
+  "durata": 10.408
+ },
+ {
+  "id": "S18",
+  "tipo": "narratore",
+  "inizio": 176.0231,
+  "durata": 10.9
+ },
+ {
+  "id": "S19",
+  "tipo": "narratore",
+  "inizio": 186.9231,
+  "durata": 11.107
+ },
+ {
+  "id": "S20",
+  "tipo": "narratore",
+  "inizio": 198.0301,
+  "durata": 11.363
+ },
+ {
+  "id": "S21",
+  "tipo": "narratore",
+  "inizio": 209.3931,
+  "durata": 10.002
+ },
+ {
+  "id": "S22",
+  "tipo": "narratore",
+  "inizio": 219.3951,
+  "durata": 11.355
+ },
+ {
+  "id": "S23",
+  "tipo": "narratore",
+  "inizio": 230.7501,
+  "durata": 10.403
+ },
+ {
+  "id": "S24",
+  "tipo": "narratore",
+  "inizio": 241.1531,
+  "durata": 10.4113
+ },
+ {
+  "id": "S25",
+  "tipo": "achille",
+  "inizio": 251.5644,
+  "durata": 10.2185
+ }
+]

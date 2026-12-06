@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 5 (5 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 5 si apre",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Quinta finestra. Nadia è ostetrica. Ha appena aiutato a nascere il terzo bambino della notte.",
+   "testo_sottotitoli": "Quinta finestra. Nadia è ostetrica. Ha appena aiutato a nascere il terzo bambino della notte.",
+   "parole": 15,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Nadia – il problema",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Le hanno chiesto di fare un corso obbligatorio. Nel suo giorno libero, e senza sapere se quelle ore le verranno riconosciute.",
+   "testo_sottotitoli": "Le hanno chiesto di fare un corso obbligatorio. Nel suo giorno libero, e senza sapere se quelle ore le verranno riconosciute.",
+   "parole": 21,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e_ost.jpg",
+   "regia": "`img/e_ost.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack guarda il neonato e sussurra: l'aggiornamento è un dovere, ma anche un diritto. Le ore di formazione hanno delle regole. Chiedi come funzionano, prima di regalarle.",
+   "testo_sottotitoli": "Jack guarda il neonato e sussurra: l'aggiornamento è un dovere, ma anche un diritto. Le ore di formazione hanno delle regole. Chiedi come funzionano, prima di regalarle.",
+   "parole": 27,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Nadia porta la luce a Teo, il fisioterapista, che le chiede un caffè e un consiglio. [short pause] [brightly] Domani, sesta finestra.",
+   "testo_sottotitoli": "Nadia porta la luce a Teo, il fisioterapista, che le chiede un caffè e un consiglio. Domani, sesta finestra.",
+   "parole": 19,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Formazione e aggiornamento obbligatorio: informati su come vengono conteggiate le ore. Noi ti aiutiamo a capirlo. Iscriviti e passa la luce. Domani, la sesta finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Formazione e aggiornamento obbligatorio: informati su come vengono conteggiate le ore. Noi ti aiutiamo a capirlo. Iscriviti e passa la luce. Domani, la sesta finestra.",
+   "parole": 32,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

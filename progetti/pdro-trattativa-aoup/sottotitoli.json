@@ -1,0 +1,440 @@
+[
+ {
+  "scena": "S01",
+  "inizio": 0.0,
+  "fine": 2.891,
+  "testo": "Ultimo confronto con la Direzione dell'Azienda Ospedale"
+ },
+ {
+  "scena": "S01",
+  "inizio": 2.931,
+  "fine": 4.256,
+  "testo": "Università di Padova."
+ },
+ {
+  "scena": "S01",
+  "inizio": 4.296,
+  "fine": 7.875,
+  "testo": "Sul tavolo 6 questioni che riguardano da vicino chi lavora:"
+ },
+ {
+  "scena": "S01",
+  "inizio": 7.915,
+  "fine": 9.759,
+  "testo": "incentivi per le funzioni tecniche,"
+ },
+ {
+  "scena": "S01",
+  "inizio": 9.799,
+  "fine": 12.062,
+  "testo": "dialisi, operatori socio sanitari di notte,"
+ },
+ {
+  "scena": "S01",
+  "inizio": 12.102,
+  "fine": 14.958,
+  "testo": "assunzioni, incarichi e Oncoematologia pediatrica."
+ },
+ {
+  "scena": "S01",
+  "inizio": 14.998,
+  "fine": 18.779,
+  "testo": "Ecco cosa abbiamo detto, cosa abbiamo ottenuto e su cosa non arretriamo."
+ },
+ {
+  "scena": "S02",
+  "inizio": 19.236,
+  "fine": 22.119,
+  "testo": "Partiamo dagli incentivi per le funzioni tecniche."
+ },
+ {
+  "scena": "S02",
+  "inizio": 22.159,
+  "fine": 24.991,
+  "testo": "L'Azienda ha presentato una nuova bozza di regolamento,"
+ },
+ {
+  "scena": "S02",
+  "inizio": 25.031,
+  "fine": 27.555,
+  "testo": "mentre i ritardi si trascinano dalle attività del"
+ },
+ {
+  "scena": "S02",
+  "inizio": 27.595,
+  "fine": 31.691,
+  "testo": "2024 e chi ha lavorato aspetta ancora di essere pagato."
+ },
+ {
+  "scena": "S02",
+  "inizio": 31.731,
+  "fine": 33.56,
+  "testo": "La nostra risposta è netta:"
+ },
+ {
+  "scena": "S02",
+  "inizio": 33.6,
+  "fine": 35.932,
+  "testo": "così com'è, quella bozza non la firmiamo."
+ },
+ {
+  "scena": "S03",
+  "inizio": 36.4,
+  "fine": 39.438,
+  "testo": "Abbiamo portato proposte precise, discusse nei tavoli tecnici."
+ },
+ {
+  "scena": "S03",
+  "inizio": 39.478,
+  "fine": 41.645,
+  "testo": "Nella bozza non le abbiamo ritrovate:"
+ },
+ {
+  "scena": "S03",
+  "inizio": 41.685,
+  "fine": 43.038,
+  "testo": "non sono state accolte."
+ },
+ {
+  "scena": "S03",
+  "inizio": 43.078,
+  "fine": 45.792,
+  "testo": "Per questo abbiamo preteso un nuovo tavolo tecnico."
+ },
+ {
+  "scena": "S03",
+  "inizio": 45.832,
+  "fine": 48.014,
+  "testo": "Nessuno vuole rallentare i pagamenti,"
+ },
+ {
+  "scena": "S03",
+  "inizio": 48.054,
+  "fine": 50.789,
+  "testo": "perché sono i lavoratori a pagare ogni ritardo."
+ },
+ {
+  "scena": "S03",
+  "inizio": 50.829,
+  "fine": 53.524,
+  "testo": "Ma l'urgenza dell'Amministrazione non può diventare una"
+ },
+ {
+  "scena": "S03",
+  "inizio": 53.564,
+  "fine": 55.27,
+  "testo": "scorciatoia sulle loro spalle."
+ },
+ {
+  "scena": "S03",
+  "inizio": 55.31,
+  "fine": 58.201,
+  "testo": "Un regolamento scritto male oggi è un'ingiustizia per anni."
+ },
+ {
+  "scena": "S03",
+  "inizio": 58.241,
+  "fine": 60.543,
+  "testo": "Prima si corregge, poi si firma."
+ },
+ {
+  "scena": "S04",
+  "inizio": 61.06,
+  "fine": 61.483,
+  "testo": "Dialisi."
+ },
+ {
+  "scena": "S04",
+  "inizio": 61.523,
+  "fine": 66.079,
+  "testo": "Le attività di via Giustiniani si concentrano all'Ospedale Sant'Antonio."
+ },
+ {
+  "scena": "S04",
+  "inizio": 66.119,
+  "fine": 69.212,
+  "testo": "I posti letto restano 50, l'impianto di osmosi è"
+ },
+ {
+  "scena": "S04",
+  "inizio": 69.252,
+  "fine": 72.493,
+  "testo": "stato rinnovato e la turnistica ordinaria non cambia."
+ },
+ {
+  "scena": "S04",
+  "inizio": 72.533,
+  "fine": 74.755,
+  "testo": "Sono arrivati 2 operatori socio sanitari,"
+ },
+ {
+  "scena": "S04",
+  "inizio": 74.795,
+  "fine": 76.95,
+  "testo": "ma mancano ancora 2 infermieri."
+ },
+ {
+  "scena": "S04",
+  "inizio": 76.99,
+  "fine": 80.373,
+  "testo": "E l'informativa al sindacato è arrivata a cose quasi fatte:"
+ },
+ {
+  "scena": "S04",
+  "inizio": 80.413,
+  "fine": 83.194,
+  "testo": "i cambiamenti si discutono prima, non dopo."
+ },
+ {
+  "scena": "S04",
+  "inizio": 83.234,
+  "fine": 86.382,
+  "testo": "Seguiremo da vicino organici, formazione e carichi di lavoro."
+ },
+ {
+  "scena": "S05",
+  "inizio": 86.865,
+  "fine": 89.146,
+  "testo": "Operatori socio sanitari nei turni di notte,"
+ },
+ {
+  "scena": "S05",
+  "inizio": 89.186,
+  "fine": 90.641,
+  "testo": "soprattutto nelle chirurgie."
+ },
+ {
+  "scena": "S05",
+  "inizio": 90.681,
+  "fine": 92.669,
+  "testo": "Non è una richiesta nuova:"
+ },
+ {
+  "scena": "S05",
+  "inizio": 92.709,
+  "fine": 96.416,
+  "testo": "era già in una dichiarazione congiunta con la precedente Direzione."
+ },
+ {
+  "scena": "S05",
+  "inizio": 96.456,
+  "fine": 99.022,
+  "testo": "I pazienti sono più complessi e più anziani,"
+ },
+ {
+  "scena": "S05",
+  "inizio": 99.062,
+  "fine": 101.336,
+  "testo": "e la notte non si regge senza supporto."
+ },
+ {
+  "scena": "S05",
+  "inizio": 101.376,
+  "fine": 104.018,
+  "testo": "Abbiamo chiesto dati sugli operatori socio sanitari"
+ },
+ {
+  "scena": "S05",
+  "inizio": 104.058,
+  "fine": 106.391,
+  "testo": "assunti, una valutazione dei fabbisogni e una"
+ },
+ {
+  "scena": "S05",
+  "inizio": 106.431,
+  "fine": 108.557,
+  "testo": "sperimentazione in un reparto chirurgico,"
+ },
+ {
+  "scena": "S05",
+  "inizio": 108.597,
+  "fine": 110.522,
+  "testo": "anche in Chirurgia d'Urgenza."
+ },
+ {
+  "scena": "S05",
+  "inizio": 110.562,
+  "fine": 113.726,
+  "testo": "La Direzione apre, ma un impegno concreto ancora non c'è."
+ },
+ {
+  "scena": "S06",
+  "inizio": 114.239,
+  "fine": 115.245,
+  "testo": "Assumere non basta:"
+ },
+ {
+  "scena": "S06",
+  "inizio": 115.285,
+  "fine": 117.195,
+  "testo": "bisogna far restare le persone."
+ },
+ {
+  "scena": "S06",
+  "inizio": 117.235,
+  "fine": 120.616,
+  "testo": "Carichi di lavoro pesanti e risorse distribuite in modo"
+ },
+ {
+  "scena": "S06",
+  "inizio": 120.656,
+  "fine": 123.911,
+  "testo": "non sempre equilibrato spingono i professionisti ad andarsene."
+ },
+ {
+  "scena": "S06",
+  "inizio": 123.951,
+  "fine": 126.886,
+  "testo": "Abbiamo chiesto dati aggiornati sulle assunzioni,"
+ },
+ {
+  "scena": "S06",
+  "inizio": 126.926,
+  "fine": 130.47,
+  "testo": "divisi per area, e la Direzione si è impegnata a presentarli."
+ },
+ {
+  "scena": "S06",
+  "inizio": 130.51,
+  "fine": 133.504,
+  "testo": "Per noi fidelizzare significa organizzazioni sostenibili,"
+ },
+ {
+  "scena": "S06",
+  "inizio": 133.544,
+  "fine": 136.304,
+  "testo": "percorsi di carriera e competenze riconosciute."
+ },
+ {
+  "scena": "S07",
+  "inizio": 136.76,
+  "fine": 138.741,
+  "testo": "Coordinatori e incarichi professionali."
+ },
+ {
+  "scena": "S07",
+  "inizio": 138.781,
+  "fine": 142.102,
+  "testo": "Il confronto sugli incarichi di coordinamento deve andare"
+ },
+ {
+  "scena": "S07",
+  "inizio": 142.142,
+  "fine": 145.033,
+  "testo": "avanti, e va aperto quello sugli incarichi professionali,"
+ },
+ {
+  "scena": "S07",
+  "inizio": 145.073,
+  "fine": 149.073,
+  "testo": "anche con le risorse e le opportunità del nuovo contratto nazionale."
+ },
+ {
+  "scena": "S07",
+  "inizio": 149.113,
+  "fine": 151.649,
+  "testo": "Valorizzare competenze e responsabilità non si può"
+ },
+ {
+  "scena": "S07",
+  "inizio": 151.689,
+  "fine": 152.811,
+  "testo": "rinviare all'infinito."
+ },
+ {
+  "scena": "S08",
+  "inizio": 153.29,
+  "fine": 154.675,
+  "testo": "Oncoematologia pediatrica."
+ },
+ {
+  "scena": "S08",
+  "inizio": 154.715,
+  "fine": 157.441,
+  "testo": "Avevamo già chiesto formalmente chiarimenti,"
+ },
+ {
+  "scena": "S08",
+  "inizio": 157.481,
+  "fine": 159.184,
+  "testo": "e lo abbiamo ripetuto al tavolo:"
+ },
+ {
+  "scena": "S08",
+  "inizio": 159.224,
+  "fine": 162.299,
+  "testo": "chi rappresenta i lavoratori non può ricostruire il futuro"
+ },
+ {
+  "scena": "S08",
+  "inizio": 162.339,
+  "fine": 164.403,
+  "testo": "di un reparto leggendo i giornali."
+ },
+ {
+  "scena": "S08",
+  "inizio": 164.443,
+  "fine": 167.36,
+  "testo": "La Direzione dice di voler comunicare solo informazioni"
+ },
+ {
+  "scena": "S08",
+  "inizio": 167.4,
+  "fine": 171.066,
+  "testo": "certe, con al primo posto la sicurezza di pazienti e operatori."
+ },
+ {
+  "scena": "S08",
+  "inizio": 171.106,
+  "fine": 173.443,
+  "testo": "Noi chiediamo trasparenza, tempi rapidi e il"
+ },
+ {
+  "scena": "S08",
+  "inizio": 173.483,
+  "fine": 175.027,
+  "testo": "coinvolgimento del personale."
+ },
+ {
+  "scena": "S09",
+  "inizio": 175.515,
+  "fine": 177.851,
+  "testo": "Non ci accontentiamo delle intenzioni."
+ },
+ {
+  "scena": "S09",
+  "inizio": 177.891,
+  "fine": 181.93,
+  "testo": "Vogliamo risultati verificabili, tempi certi e risposte concrete."
+ },
+ {
+  "scena": "S09",
+  "inizio": 181.97,
+  "fine": 185.626,
+  "testo": "Hai osservazioni sul tuo reparto, sulla dialisi o sulle notti?"
+ },
+ {
+  "scena": "S09",
+  "inizio": 185.666,
+  "fine": 189.564,
+  "testo": "Scrivici o vieni in sede, al 3° piano della Palazzina dei Servizi:"
+ },
+ {
+  "scena": "S09",
+  "inizio": 189.604,
+  "fine": 191.666,
+  "testo": "le porteremo al prossimo tavolo."
+ },
+ {
+  "scena": "S09",
+  "inizio": 191.706,
+  "fine": 193.204,
+  "testo": "CISL FP Padova Rovigo."
+ },
+ {
+  "scena": "S09",
+  "inizio": 193.244,
+  "fine": 194.212,
+  "testo": "Uniti siamo forti."
+ }
+]

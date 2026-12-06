@@ -1,0 +1,295 @@
+{
+ "bordi": [
+  9.76,
+  20.0,
+  26.4,
+  33.12,
+  39.0
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 7.5,
+   "fino": 9.51,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E non beveva",
+     "p",
+     7.5
+    ],
+    [
+     "sangue.",
+     "a",
+     8.84
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 11.16,
+   "fino": 13.49,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Dieci prima",
+     "p",
+     11.16
+    ],
+    [
+     "del turno,",
+     "p",
+     11.68
+    ],
+    [
+     "venti dopo.",
+     "a",
+     12.52
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.04,
+   "fino": 19.75,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Sorso dopo",
+     "p",
+     17.04
+    ],
+    [
+     "sorso, nessuno",
+     "p",
+     17.58
+    ],
+    [
+     "se ne accorgeva.",
+     "a",
+     18.8
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 26.4,
+   "fino": 28.37,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Qualcuno provò",
+     "p",
+     26.4
+    ],
+    [
+     "con l'aglio.",
+     "a",
+     27.1
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 30.62,
+   "fino": 32.87,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Il Conte rideva,",
+     "p",
+     30.62
+    ],
+    [
+     "e continuava",
+     "p",
+     31.48
+    ],
+    [
+     "a bere.",
+     "a",
+     32.3
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 35.82,
+   "fino": 38.75,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Prese un quaderno,",
+     "p",
+     35.82
+    ],
+    [
+     "e cominciò",
+     "p",
+     37.2
+    ],
+    [
+     "a contare.",
+     "a",
+     37.94
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   40.28,
+   42.38,
+   44.28,
+   45.64,
+   47.86,
+   49.16
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Ogni minuto in più",
+    "p"
+   ],
+   [
+    "è lavoro.",
+    "a"
+   ]
+  ],
+  "sotto": "Il Conte ha paura di chi conta."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.36,
+   0.4
+  ],
+  [
+   "whoosh",
+   19.6,
+   0.4
+  ],
+  [
+   "whoosh",
+   26.0,
+   0.4
+  ],
+  [
+   "whoosh",
+   32.72,
+   0.4
+  ],
+  [
+   "drone",
+   26.1,
+   0.5
+  ],
+  [
+   "vento",
+   26.4,
+   0.26
+  ],
+  [
+   "boom",
+   32.92,
+   0.45
+  ],
+  [
+   "scintilla",
+   7.42,
+   0.32
+  ],
+  [
+   "pagina",
+   11.08,
+   0.32
+  ],
+  [
+   "scintilla",
+   16.96,
+   0.32
+  ],
+  [
+   "pagina",
+   26.32,
+   0.32
+  ],
+  [
+   "scintilla",
+   30.54,
+   0.32
+  ],
+  [
+   "pagina",
+   35.74,
+   0.32
+  ],
+  [
+   "colpo",
+   40.28,
+   0.33
+  ],
+  [
+   "colpo",
+   42.38,
+   0.33
+  ],
+  [
+   "colpo",
+   44.28,
+   0.33
+  ],
+  [
+   "colpo",
+   45.64,
+   0.33
+  ],
+  [
+   "colpo",
+   47.86,
+   0.33
+  ],
+  [
+   "colpo",
+   49.16,
+   0.33
+  ],
+  [
+   "boom",
+   49.74,
+   0.55
+  ]
+ ]
+}

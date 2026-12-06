@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 15 (15 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 15 si apre",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Quindicesima finestra. Anna è infermiera, e a casa la aspettano tre figli e una lista di spese infinita.",
+   "testo_sottotitoli": "Quindicesima finestra. Anna è infermiera, e a casa la aspettano tre figli e una lista di spese infinita.",
+   "parole": 18,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Anna – il problema",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Una collega le ha parlato di welfare, di contributi, di scadenze. Ma lei non ha tempo di cercare, e ha paura di perdere l'occasione.",
+   "testo_sottotitoli": "Una collega le ha parlato di welfare, di contributi, di scadenze. Ma lei non ha tempo di cercare, e ha paura di perdere l'occasione.",
+   "parole": 24,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/x_notte.jpg",
+   "regia": "`img/x_notte.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack le lascia la luce accanto al telefono. Il welfare esiste, [short pause] dice. Le scadenze anche. Scopri cosa puoi chiedere, prima che il tempo scada.",
+   "testo_sottotitoli": "Jack le lascia la luce accanto al telefono. Il welfare esiste, dice. Le scadenze anche. Scopri cosa puoi chiedere, prima che il tempo scada.",
+   "parole": 24,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Anna porta la luce a Pietro, operatore sociosanitario, che da mesi assiste il padre malato. [short pause] [brightly] Domani, sedicesima finestra.",
+   "testo_sottotitoli": "Anna porta la luce a Pietro, operatore sociosanitario, che da mesi assiste il padre malato. Domani, sedicesima finestra.",
+   "parole": 18,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Welfare e contributi per i lavoratori della sanità: ti aiutiamo a capire cosa puoi chiedere e come. Iscriviti e passa la luce. Domani, la sedicesima finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Welfare e contributi per i lavoratori della sanità: ti aiutiamo a capire cosa puoi chiedere e come. Iscriviti e passa la luce. Domani, la sedicesima finestra.",
+   "parole": 33,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

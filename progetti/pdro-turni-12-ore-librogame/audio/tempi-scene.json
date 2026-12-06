@@ -1,0 +1,50 @@
+[
+ {
+  "id": "S01",
+  "tipo": "narratore",
+  "inizio": 0.0,
+  "durata": 13.197
+ },
+ {
+  "id": "S02",
+  "tipo": "narratore",
+  "inizio": 13.197,
+  "durata": 14.201
+ },
+ {
+  "id": "S03",
+  "tipo": "narratore",
+  "inizio": 27.398,
+  "durata": 19.604
+ },
+ {
+  "id": "S04",
+  "tipo": "narratore",
+  "inizio": 47.002,
+  "durata": 15.2591
+ },
+ {
+  "id": "S05",
+  "tipo": "narratore",
+  "inizio": 62.2611,
+  "durata": 18.15
+ },
+ {
+  "id": "S06",
+  "tipo": "narratore",
+  "inizio": 80.4111,
+  "durata": 15.827
+ },
+ {
+  "id": "S07",
+  "tipo": "narratore",
+  "inizio": 96.2381,
+  "durata": 7.105
+ },
+ {
+  "id": "S08",
+  "tipo": "achille",
+  "inizio": 103.3431,
+  "durata": 17.1547
+ }
+]

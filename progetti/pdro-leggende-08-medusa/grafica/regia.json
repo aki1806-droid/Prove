@@ -1,0 +1,280 @@
+{
+ "bordi": [
+  8.42,
+  17.72,
+  26.62,
+  33.14,
+  41.98
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 8.42,
+   "fino": 10.11,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Bastava un suo",
+     "p",
+     8.42
+    ],
+    [
+     "sguardo.",
+     "a",
+     9.24
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 15.32,
+   "fino": 16.61,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Con la mano alzata.",
+     "a",
+     15.32
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.72,
+   "fino": 20.07,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Così il corridoio",
+     "p",
+     17.72
+    ],
+    [
+     "si riempì",
+     "p",
+     18.7
+    ],
+    [
+     "di statue.",
+     "a",
+     19.22
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 22.22,
+   "fino": 24.53,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Statue",
+     "p",
+     22.22
+    ],
+    [
+     "che non avevano",
+     "p",
+     22.56
+    ],
+    [
+     "capito il cedolino.",
+     "a",
+     23.28
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 26.62,
+   "fino": 29.21,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Nessuno sapeva",
+     "p",
+     26.62
+    ],
+    [
+     "come sconfiggerla.",
+     "a",
+     27.98
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 36.9,
+   "fino": 38.85,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E dietro di lei,",
+     "p",
+     36.9
+    ],
+    [
+     "i colleghi.",
+     "a",
+     37.58
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   43.28,
+   44.86,
+   46.44,
+   48.1,
+   49.5,
+   50.8
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Chiedere un diritto",
+    "p"
+   ],
+   [
+    "non è disturbare.",
+    "a"
+   ]
+  ],
+  "sotto": "Non resti mai da solo davanti a Medusa."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   8.02,
+   0.4
+  ],
+  [
+   "whoosh",
+   17.32,
+   0.4
+  ],
+  [
+   "whoosh",
+   26.22,
+   0.4
+  ],
+  [
+   "whoosh",
+   32.74,
+   0.4
+  ],
+  [
+   "drone",
+   26.32,
+   0.5
+  ],
+  [
+   "vento",
+   26.62,
+   0.26
+  ],
+  [
+   "boom",
+   32.94,
+   0.45
+  ],
+  [
+   "scintilla",
+   8.34,
+   0.32
+  ],
+  [
+   "pagina",
+   15.24,
+   0.32
+  ],
+  [
+   "scintilla",
+   17.64,
+   0.32
+  ],
+  [
+   "pagina",
+   22.14,
+   0.32
+  ],
+  [
+   "scintilla",
+   26.54,
+   0.32
+  ],
+  [
+   "pagina",
+   36.82,
+   0.32
+  ],
+  [
+   "colpo",
+   43.28,
+   0.33
+  ],
+  [
+   "colpo",
+   44.86,
+   0.33
+  ],
+  [
+   "colpo",
+   46.44,
+   0.33
+  ],
+  [
+   "colpo",
+   48.1,
+   0.33
+  ],
+  [
+   "colpo",
+   49.5,
+   0.33
+  ],
+  [
+   "colpo",
+   50.8,
+   0.33
+  ],
+  [
+   "boom",
+   51.96,
+   0.55
+  ]
+ ]
+}

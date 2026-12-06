@@ -1,0 +1,14 @@
+TRAILER «CORSO DI PREPARAZIONE AL CONCORSO INFERMIERI – AZIENDA ZERO» · CISL FP Padova Rovigo · dicembre 2026
+
+Voce narrante: «Roberto - Deep Italian Male Narrator», voce professionale della Voice Library di ElevenLabs
+  (modello eleven_v4), uso commerciale consentito dal piano ElevenLabs dell'account. Voce sintetica: non è la voce
+  di Luca Ward né una sua imitazione. Il file voce.wav è separato e allineato al video: si può sostituire con la
+  registrazione di uno speaker senza rifare il montaggio.
+Musica: brano strumentale originale generato con ElevenLabs Music (eleven_music_v2_5), uso commerciale consentito
+  dal piano ElevenLabs dell'account.
+Effetti sonori: generati con ElevenLabs Sound Effects (battito, tick, hit, ding, carta, whoosh, coriandoli, bip ECG,
+  timbro), uso commerciale consentito dal piano ElevenLabs dell'account.
+Foto: kit CISL FP Padova Rovigo (materiali/foto, generate con Higgsfield).
+Grafiche animate, tipografia e montaggio: HTML/CSS renderizzato con Playwright e ffmpeg.
+Caratteri: Poppins e Inter (Google Fonts, SIL Open Font License).
+Dati: brief/dati-verificati.md (aggiornati al 3 dicembre 2026).

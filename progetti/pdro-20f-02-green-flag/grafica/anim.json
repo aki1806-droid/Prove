@@ -1,0 +1,213 @@
+{
+"S01": {
+"tipo": "overlay",
+"fondi": [
+[
+"fondo",
+0
+]
+],
+"strati": [
+{
+"p": "titolo",
+"in": [
+"slam",
+0.05,
+0.3
+],
+"fx": [
+[
+"trema",
+0.35,
+0.8,
+5
+]
+]
+},
+{
+"p": "f1",
+"in": [
+"slideL",
+"green",
+0.35
+],
+"out": [
+"fade",
+"bluered-0.25",
+0.2
+],
+"fx": [
+[
+"trema",
+"green+0.35",
+"green+0.75",
+2
+]
+]
+},
+{
+"p": "f2",
+"in": [
+"slideL",
+"bluered",
+0.35
+],
+"out": [
+"fade",
+"green#2-0.25",
+0.2
+],
+"fx": [
+[
+"trema",
+"bluered+0.35",
+"bluered+0.75",
+4
+]
+]
+},
+{
+"p": "f3",
+"in": [
+"slideL",
+"green#2",
+0.35
+],
+"fx": [
+[
+"trema",
+"green#2+0.35",
+"green#2+0.75",
+2
+]
+]
+}
+]
+},
+"S02": {
+"tipo": "overlay",
+"fondi": [
+[
+"fondo",
+0
+]
+],
+"strati": [
+{
+"p": "f1",
+"in": [
+"slideL",
+"bluered",
+0.35
+],
+"out": [
+"fade",
+"green-0.25",
+0.2
+],
+"fx": [
+[
+"trema",
+"bluered+0.35",
+"bluered+0.75",
+4
+]
+]
+},
+{
+"p": "f2",
+"in": [
+"slideL",
+"green",
+0.35
+],
+"out": [
+"fade",
+"bluered#2-0.25",
+0.2
+],
+"fx": [
+[
+"trema",
+"green+0.35",
+"green+0.75",
+2
+]
+]
+},
+{
+"p": "f3",
+"in": [
+"slideL",
+"bluered#2",
+0.35
+],
+"fx": [
+[
+"trema",
+"bluered#2+0.35",
+"bluered#2+0.75",
+4
+]
+]
+}
+]
+},
+"S03": {
+"tipo": "pieno",
+"fondi": [
+[
+"fondo",
+0
+]
+],
+"strati": [
+{
+"p": "t1",
+"in": [
+"slam",
+0.1,
+0.3
+]
+},
+{
+"p": "t2",
+"in": [
+"slam",
+0.3,
+0.3
+]
+},
+{
+"p": "s1",
+"in": [
+"wipe",
+0.5,
+0.6
+]
+},
+{
+"p": "box",
+"in": [
+"pop",
+0.7,
+0.35
+]
+}
+],
+"camera": [
+[
+0,
+1.0,
+540,
+960
+],
+[
+10,
+1.04,
+540,
+900
+]
+]
+}
+}

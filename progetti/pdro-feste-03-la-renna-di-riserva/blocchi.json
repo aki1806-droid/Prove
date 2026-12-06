@@ -1,0 +1,121 @@
+{
+ "titolo": "FESTE 03 – \"La renna di riserva\"",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Hook – Brina",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Tutti conoscono le renne della slitta di Babbo Natale. [short pause] Nessuno conosce Brina. [softly] Brina era la renna di riserva.",
+   "testo_sottotitoli": "Tutti conoscono le renne della slitta di Babbo Natale. Nessuno conosce Brina. Brina era la renna di riserva.",
+   "parole": 18,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": "img/x_renna.jpg",
+   "regia": "`img/x_renna.jpg` animata: Brina avanza a fatica, fiato che si condensa, neve che cade. S01B bianco pulito, il nome BRINA cade dall'alto con un \"tonfo\" nella neve."
+  },
+  {
+   "scena": 2,
+   "titolo": "I turni scoperti",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[matter-of-fact] Copriva i turni scoperti. Tirava la slitta di notte, da sola, quando le altre erano in ferie. [sarcastic] E tutti dicevano: tanto Brina c'è sempre.",
+   "testo_sottotitoli": "Copriva i turni scoperti. Tirava la slitta di notte, da sola, quando le altre erano in ferie. E tutti dicevano: tanto Brina c'è sempre.",
+   "parole": 24,
+   "frame": [
+    "S02A",
+    "S02B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La riga di BRINA si riempie di N rosse una casella alla volta, mentre le altre righe si riempiono di FERIE. Effetto comico, ritmo da metronomo."
+  },
+  {
+   "scena": 3,
+   "titolo": "Brina si ferma",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[slowly] Una notte la slitta era più pesante del solito. [short pause] E Brina, per la prima volta, si fermò nella neve. [whispers] Stanca. Sola.",
+   "testo_sottotitoli": "Una notte la slitta era più pesante del solito. E Brina, per la prima volta, si fermò nella neve. Stanca. Sola.",
+   "parole": 21,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": "img/x_renna.jpg",
+   "regia": "Ralenti, zoom lento sul muso di Brina. Musica sospesa, solo vento."
+  },
+  {
+   "scena": 4,
+   "titolo": "Il vento",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Pensò: se mi fermo io... chi se ne accorge? [long pause] [whispers] Nessuno, rispose il vento.",
+   "testo_sottotitoli": "Pensò: se mi fermo io, chi se ne accorge? Nessuno, rispose il vento.",
+   "parole": 13,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Molto spazio bianco, tipografia piccola che \"trema\". La parola Nessuno si dissolve come neve soffiata."
+  },
+  {
+   "scena": 5,
+   "titolo": "Le altre renne",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[hopeful] Ma all'orizzonte c'era una luce. Erano altre renne. [short pause] Non quelle famose: quelle come lei. [warmly] Le riserve, i turni di notte, quelle che tirano senza che nessuno le veda.",
+   "testo_sottotitoli": "Ma all'orizzonte c'era una luce. Erano altre renne. Non quelle famose: quelle come lei. Le riserve, i turni di notte, quelle che tirano senza che nessuno le veda.",
+   "parole": 28,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": "img/x_renna.jpg",
+   "regia": "Pan lento verso destra sull'orizzonte luminoso (stessa immagine). S05B: le renne compaiono una alla volta con un piccolo campanello ciascuna."
+  },
+  {
+   "scena": 6,
+   "titolo": "La domanda",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Perché tiri da sola?, le chiesero. [short pause] Una slitta così si tira in tanti. [warmly] E quando si tira in tanti... si sceglie anche la strada.",
+   "testo_sottotitoli": "Perché tiri da sola?, le chiesero. Una slitta così si tira in tanti. E quando si tira in tanti, si sceglie anche la strada.",
+   "parole": 24,
+   "frame": [
+    "S06A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La frase si compone a blocchi. Su \"la strada\" leggero zoom."
+  },
+  {
+   "scena": 7,
+   "titolo": "Non più da sola",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[happy] Da quella notte Brina non tira più da sola. [short pause] [warmly] E la strada, adesso, la sceglie anche lei.",
+   "testo_sottotitoli": "Da quella notte Brina non tira più da sola. E la strada, adesso, la sceglie anche lei.",
+   "parole": 17,
+   "frame": [
+    "S07A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La slitta scorre da sinistra a destra (parallasse con la neve). Musica piena, sonagli."
+  },
+  {
+   "scena": 8,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. In ogni reparto c'è una Brina: quella che copre i buchi, che c'è sempre, che nessuno vede. Se ti ci riconosci, non tirare da sola. Iscriviti a CISL FP: la slitta si tira in tanti, e la strada la scegliamo insieme. Ci trovi qui.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. In ogni reparto c'è una Brina: quella che copre i buchi, che c'è sempre, che nessuno vede. Se ti ci riconosci, non tirare da sola. Iscriviti a CISL FP: la slitta si tira in tanti, e la strada la scegliamo insieme. Ci trovi qui.",
+   "parole": 51,
+   "frame": [
+    "S08A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra."
+  }
+ ]
+}

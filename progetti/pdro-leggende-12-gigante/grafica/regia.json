@@ -1,0 +1,227 @@
+{
+ "bordi": [
+  9.48,
+  17.3,
+  24.36,
+  31.9,
+  41.6
+ ],
+ "coda_racconto": 3.28,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 9.48,
+   "fino": 11.37,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "In ospedale",
+     "p",
+     9.48
+    ],
+    [
+     "lo adoravano.",
+     "a",
+     10.12
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 12.98,
+   "fino": 14.77,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Restava oltre",
+     "p",
+     12.98
+    ],
+    [
+     "l'orario.",
+     "a",
+     13.62
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.3,
+   "fino": 18.51,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Non chiedeva",
+     "p",
+     17.3
+    ],
+    [
+     "il riposo.",
+     "a",
+     17.72
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 19.64,
+   "fino": 21.37,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Non chiedeva cosa",
+     "p",
+     19.64
+    ],
+    [
+     "gli spettasse.",
+     "a",
+     20.3
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   42.92,
+   44.92,
+   47.1,
+   48.54,
+   49.84,
+   51.14
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Scopri i tuoi diritti,",
+    "p"
+   ],
+   [
+    "uno per uno.",
+    "a"
+   ]
+  ],
+  "sotto": "Lavorare senza sapere cosa ti spetta è un rischio."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.08,
+   0.4
+  ],
+  [
+   "whoosh",
+   16.9,
+   0.4
+  ],
+  [
+   "whoosh",
+   23.96,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.5,
+   0.4
+  ],
+  [
+   "drone",
+   24.06,
+   0.5
+  ],
+  [
+   "vento",
+   24.36,
+   0.26
+  ],
+  [
+   "boom",
+   31.7,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.4,
+   0.32
+  ],
+  [
+   "pagina",
+   12.9,
+   0.32
+  ],
+  [
+   "scintilla",
+   17.22,
+   0.32
+  ],
+  [
+   "pagina",
+   19.56,
+   0.32
+  ],
+  [
+   "colpo",
+   42.92,
+   0.33
+  ],
+  [
+   "colpo",
+   44.92,
+   0.33
+  ],
+  [
+   "colpo",
+   47.1,
+   0.33
+  ],
+  [
+   "colpo",
+   48.54,
+   0.33
+  ],
+  [
+   "colpo",
+   49.84,
+   0.33
+  ],
+  [
+   "colpo",
+   51.14,
+   0.33
+  ],
+  [
+   "boom",
+   49.66,
+   0.55
+  ]
+ ]
+}

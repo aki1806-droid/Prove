@@ -1,0 +1,42 @@
+[
+ {
+  "id": "S1",
+  "inizio": 0.0,
+  "durata": 6.917
+ },
+ {
+  "id": "S2",
+  "inizio": 6.917,
+  "durata": 6.131
+ },
+ {
+  "id": "S3",
+  "inizio": 13.048,
+  "durata": 5.801
+ },
+ {
+  "id": "S4",
+  "inizio": 18.849,
+  "durata": 9.923
+ },
+ {
+  "id": "S5",
+  "inizio": 28.772,
+  "durata": 7.502
+ },
+ {
+  "id": "S6",
+  "inizio": 36.274,
+  "durata": 3.038
+ },
+ {
+  "id": "S7",
+  "inizio": 39.312,
+  "durata": 10.578
+ },
+ {
+  "id": "S8",
+  "inizio": 49.889,
+  "durata": 5.3
+ }
+]

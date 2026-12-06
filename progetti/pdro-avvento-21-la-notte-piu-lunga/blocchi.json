@@ -1,0 +1,77 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 21 (21 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 21 si apre",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[slowly] Ventunesima finestra. È il solstizio d'inverno, la notte più lunga dell'anno.",
+   "testo_sottotitoli": "Ventunesima finestra. È il solstizio d'inverno, la notte più lunga dell'anno.",
+   "parole": 11,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "L'attesa",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[cautiously] Alle undici di sera tutti aspettano la luce in fondo al corridoio. A mezzanotte, ancora niente. All'una, Marta scende in portineria.",
+   "testo_sottotitoli": "Alle undici di sera tutti aspettano la luce in fondo al corridoio. A mezzanotte, ancora niente. All'una, Marta scende in portineria.",
+   "parole": 21,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Corridoio quasi al buio, orologio che ticchetta, nessuna musica."
+  },
+  {
+   "scena": 3,
+   "titolo": "La portineria vuota",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[whispers] La sedia di Jack è vuota. La lanterna è sul bancone. Spenta. Accanto c'è un biglietto piegato in due, che nessuno ha il coraggio di aprire.",
+   "testo_sottotitoli": "La sedia di Jack è vuota. La lanterna è sul bancone. Spenta. Accanto c'è un biglietto piegato in due, che nessuno ha il coraggio di aprire.",
+   "parole": 26,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": "img/e_port.jpg",
+   "regia": "`img/e_port.jpg` animata: luce di luna, polvere che fluttua. Un respiro di vento."
+  },
+  {
+   "scena": 4,
+   "titolo": "Il buio",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[slowly] Per la prima volta, nei corridoi, c'è solo buio. E qualcuno comincia ad avere paura. [short pause] [brightly] Domani, ventiduesima finestra.",
+   "testo_sottotitoli": "Per la prima volta, nei corridoi, c'è solo buio. E qualcuno comincia ad avere paura. Domani, ventiduesima finestra.",
+   "parole": 18,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Tutte le finestre si spengono una alla volta, dalla ventesima alla prima."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Anche la notte più lunga finisce: da domani la luce ricomincia a crescere. Ma deve accenderla qualcuno. Domani, la ventiduesima finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Anche la notte più lunga finisce: da domani la luce ricomincia a crescere. Ma deve accenderla qualcuno. Domani, la ventiduesima finestra.",
+   "parole": 28,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

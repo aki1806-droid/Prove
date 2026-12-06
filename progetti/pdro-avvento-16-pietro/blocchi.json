@@ -1,0 +1,78 @@
+{
+ "titolo": "LA LANTERNA DI JACK – Puntata 16 (16 dicembre)",
+ "formato": "9:16",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "La finestra 16 si apre",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[storytelling] Sedicesima finestra. Pietro è operatore sociosanitario. Dopo il turno, il suo secondo lavoro comincia a casa: assiste il padre malato.",
+   "testo_sottotitoli": "Sedicesima finestra. Pietro è operatore sociosanitario. Dopo il turno, il suo secondo lavoro comincia a casa: assiste il padre malato.",
+   "parole": 20,
+   "frame": [
+    "S01A",
+    "S01B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La porticina con il numero del giorno trema e si apre (legno + campanellino); dentro, la lanterna. Le lucine in alto segnano i giorni già passati."
+  },
+  {
+   "scena": 2,
+   "titolo": "Pietro – il problema",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[softly] Ha sentito parlare di permessi per chi assiste un familiare, ma ha paura che chiederli lo metta in cattiva luce con i colleghi.",
+   "testo_sottotitoli": "Ha sentito parlare di permessi per chi assiste un familiare, ma ha paura che chiederli lo metta in cattiva luce con i colleghi.",
+   "parole": 23,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e_spog.jpg",
+   "regia": "`img/e_spog.jpg` animata (push-in lento, luci che tremolano). Il cartellino con il nome entra da sinistra."
+  },
+  {
+   "scena": 3,
+   "titolo": "La luce di Jack",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[warmly] Jack gli posa una mano sulla spalla. I permessi per assistere chi ami sono un diritto, [short pause] dice. Chiederli non è un torto a nessuno. E i colleghi, spesso, capiscono più di quanto pensi.",
+   "testo_sottotitoli": "Jack gli posa una mano sulla spalla. I permessi per assistere chi ami sono un diritto, dice. Chiederli non è un torto a nessuno. E i colleghi, spesso, capiscono più di quanto pensi.",
+   "parole": 33,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lanterna si accende con un piccolo \"whoosh\" di fiamma; la frase compare riga per riga."
+  },
+  {
+   "scena": 4,
+   "titolo": "La luce passa di mano",
+   "tipo": "CLIP",
+   "voce": "ElevenLabs · \"CISL FP – Voce calda 40 v4\" (voice ID JKBPFityf4CgC86y2ep8), modello eleven_v4 con tag – voce fuori campo",
+   "testo_voce": "[gently] Pietro passa la luce a Giulia, la delegata del suo reparto, che sta preparando un incontro con i colleghi. [short pause] [brightly] Domani, diciassettesima finestra.",
+   "testo_sottotitoli": "Pietro passa la luce a Giulia, la delegata del suo reparto, che sta preparando un incontro con i colleghi. Domani, diciassettesima finestra.",
+   "parole": 22,
+   "frame": [
+    "S04A",
+    "S04B"
+   ],
+   "foto_da_animare": null,
+   "regia": "La lista dei nomi si allunga di un nome al giorno (l'ultimo si accende ora). Poi il palazzo: la finestra del giorno si illumina, e compare il \"DOMANI\"."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura – Achille",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · \"Achille nuovo 1 v4\" (atempo 1.12) + avatar HeyGen \"Aki with a lapel microphone\" in basso a destra",
+   "testo_voce": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Permessi e congedi per assistere un familiare: ti spieghiamo requisiti e procedure, passo per passo. Iscriviti e passa la luce. Domani, la diciassettesima finestra.",
+   "testo_sottotitoli": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Permessi e congedi per assistere un familiare: ti spieghiamo requisiti e procedure, passo per passo. Iscriviti e passa la luce. Domani, la diciassettesima finestra.",
+   "parole": 31,
+   "frame": [
+    "S05A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Avatar in basso a destra, scheda contatti a sinistra."
+  }
+ ]
+}

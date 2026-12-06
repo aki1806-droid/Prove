@@ -1,0 +1,255 @@
+{
+ "bordi": [
+  9.96,
+  20.22,
+  25.4,
+  31.08,
+  41.58
+ ],
+ "coda_racconto": 2.72,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 8.1,
+   "fino": 9.71,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E oggi lavora",
+     "p",
+     8.1
+    ],
+    [
+     "in reparto.",
+     "a",
+     8.96
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 12.96,
+   "fino": 15.41,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Sopra c'è scritto:",
+     "p",
+     12.96
+    ],
+    [
+     "turni scoperti.",
+     "a",
+     13.86
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.68,
+   "fino": 19.97,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "E lui copre,",
+     "p",
+     17.68
+    ],
+    [
+     "copre, copre.",
+     "a",
+     18.78
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 25.4,
+   "fino": 27.37,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Gli dèi avevano",
+     "p",
+     25.4
+    ],
+    [
+     "pensato a tutto.",
+     "a",
+     26.22
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 31.08,
+   "fino": 33.57,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Su una cosa, però,",
+     "p",
+     31.08
+    ],
+    [
+     "si erano sbagliati.",
+     "a",
+     32.04
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   42.56,
+   44.62,
+   46.76,
+   48.98,
+   50.28,
+   51.58
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "I turni scoperti",
+    "p"
+   ],
+   [
+    "si risolvono",
+    "p"
+   ],
+   [
+    "insieme.",
+    "a"
+   ]
+  ],
+  "sotto": "Non un masso da spingere da soli."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.56,
+   0.4
+  ],
+  [
+   "whoosh",
+   19.82,
+   0.4
+  ],
+  [
+   "whoosh",
+   25.0,
+   0.4
+  ],
+  [
+   "whoosh",
+   30.68,
+   0.4
+  ],
+  [
+   "drone",
+   25.1,
+   0.5
+  ],
+  [
+   "vento",
+   25.4,
+   0.26
+  ],
+  [
+   "boom",
+   30.88,
+   0.45
+  ],
+  [
+   "scintilla",
+   8.02,
+   0.32
+  ],
+  [
+   "pagina",
+   12.88,
+   0.32
+  ],
+  [
+   "scintilla",
+   17.6,
+   0.32
+  ],
+  [
+   "pagina",
+   25.32,
+   0.32
+  ],
+  [
+   "scintilla",
+   31.0,
+   0.32
+  ],
+  [
+   "colpo",
+   42.56,
+   0.33
+  ],
+  [
+   "colpo",
+   44.62,
+   0.33
+  ],
+  [
+   "colpo",
+   46.76,
+   0.33
+  ],
+  [
+   "colpo",
+   48.98,
+   0.33
+  ],
+  [
+   "colpo",
+   50.28,
+   0.33
+  ],
+  [
+   "colpo",
+   51.58,
+   0.33
+  ],
+  [
+   "boom",
+   50.58,
+   0.55
+  ]
+ ]
+}

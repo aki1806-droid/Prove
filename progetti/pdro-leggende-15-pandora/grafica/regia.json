@@ -1,0 +1,245 @@
+{
+ "bordi": [
+  10.06,
+  15.76,
+  25.38,
+  31.72,
+  42.62
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 10.06,
+   "fino": 12.03,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Ma era il giorno",
+     "p",
+     10.06
+    ],
+    [
+     "dello stipendio.",
+     "a",
+     10.78
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 15.76,
+   "fino": 16.95,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Pandora lo aprì.",
+     "a",
+     15.76
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 18.64,
+   "fino": 20.13,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Le voci",
+     "p",
+     18.64
+    ],
+    [
+     "incomprensibili.",
+     "a",
+     18.96
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 31.72,
+   "fino": 33.65,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Poi guardò",
+     "p",
+     31.72
+    ],
+    [
+     "in fondo al vaso.",
+     "a",
+     32.38
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 36.8,
+   "fino": 37.87,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "La speranza.",
+     "a",
+     36.8
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   43.56,
+   45.34,
+   46.7,
+   48.82,
+   49.72,
+   51.02
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Il tuo cedolino",
+    "p"
+   ],
+   [
+    "non deve essere",
+    "p"
+   ],
+   [
+    "un mistero.",
+    "a"
+   ]
+  ],
+  "sotto": "Lo leggiamo insieme, voce per voce."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.66,
+   0.4
+  ],
+  [
+   "whoosh",
+   15.36,
+   0.4
+  ],
+  [
+   "whoosh",
+   24.98,
+   0.4
+  ],
+  [
+   "whoosh",
+   31.32,
+   0.4
+  ],
+  [
+   "drone",
+   25.08,
+   0.5
+  ],
+  [
+   "vento",
+   25.38,
+   0.26
+  ],
+  [
+   "boom",
+   31.52,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.98,
+   0.32
+  ],
+  [
+   "pagina",
+   15.68,
+   0.32
+  ],
+  [
+   "scintilla",
+   18.56,
+   0.32
+  ],
+  [
+   "pagina",
+   31.64,
+   0.32
+  ],
+  [
+   "scintilla",
+   36.72,
+   0.32
+  ],
+  [
+   "colpo",
+   43.56,
+   0.33
+  ],
+  [
+   "colpo",
+   45.34,
+   0.33
+  ],
+  [
+   "colpo",
+   46.7,
+   0.33
+  ],
+  [
+   "colpo",
+   48.82,
+   0.33
+  ],
+  [
+   "colpo",
+   49.72,
+   0.33
+  ],
+  [
+   "colpo",
+   51.02,
+   0.33
+  ],
+  [
+   "boom",
+   52.44,
+   0.55
+  ]
+ ]
+}
