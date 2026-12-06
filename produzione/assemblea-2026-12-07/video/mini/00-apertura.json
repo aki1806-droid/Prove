@@ -1,0 +1,153 @@
+[
+ {
+  "id": "s01",
+  "testo": "Buongiorno a tutte e a tutti. Prima di cominciare, una cosa sola: grazie. Perché essere qui stamattina, tra un turno e l'altro, con la stanchezza che ci portiamo dietro, non è scontato.",
+  "scena": {
+   "tipo": "titolo",
+   "kicker": "7 DICEMBRE 2026 · AULA MAGNA",
+   "titolo": "Assemblea generale del comparto",
+   "sotto": "Come stanno davvero le cose"
+  }
+ },
+ {
+  "id": "s02",
+  "testo": "Ogni giorno, in questo ospedale, c'è qualcuno che copre un turno scoperto. Qualcuno che rinuncia a un giorno di ferie. Qualcuno che resta mezz'ora in più, perché il paziente viene prima.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Chi tiene in piedi questo ospedale?"
+  }
+ },
+ {
+  "id": "s03",
+  "testo": "Siete voi. Infermieri, operatori socio sanitari, tecnici, amministrativi, ostetriche, fisioterapisti. Il servizio sanitario si regge sul vostro buon senso.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "",
+   "titolo": "Il servizio sanitario si regge su di voi",
+   "voci": [
+    "Infermieri e ostetriche",
+    "Operatori socio sanitari",
+    "Tecnici e fisioterapisti",
+    "Amministrativi"
+   ]
+  }
+ },
+ {
+  "id": "s04",
+  "testo": "Lo abbiamo detto anche in televisione: non siamo missionari. Siamo professionisti.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Non siamo missionari. Siamo professionisti."
+  }
+ },
+ {
+  "id": "s05",
+  "testo": "E i professionisti hanno diritto a tre cose: a essere pagati il giusto, a lavorare in sicurezza, e a sapere come stanno davvero le cose.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "TRE DIRITTI",
+   "titolo": "I professionisti hanno diritto a tre cose",
+   "voci": [
+    "Essere pagati il giusto",
+    "Lavorare in sicurezza",
+    "Sapere come stanno davvero le cose"
+   ]
+  }
+ },
+ {
+  "id": "s06",
+  "testo": "Oggi siamo qui per la terza. Per dirvi come stanno le cose. Senza proclami, senza sfere di cristallo. Solo fatti.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Senza proclami. Senza sfere di cristallo. Solo fatti."
+  }
+ },
+ {
+  "id": "s07",
+  "testo": "Parleremo del nuovo contratto nazionale. Degli accordi firmati qui, in Azienda, per il duemilaventisei. Del sistema degli incarichi. Del welfare della Regione. Delle nostre vertenze in tribunale. Degli incentivi tecnici. Di quante persone entrano e quante escono da questo ospedale. Di come trattenere chi c'è e farlo stare bene. E di pensioni.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "",
+   "titolo": "Oggi parliamo di",
+   "voci": [
+    "Contratto nazionale e accordi aziendali",
+    "Incarichi, welfare e vertenze",
+    "Incentivi tecnici e personale",
+    "Benessere e pensioni"
+   ]
+  }
+ },
+ {
+  "id": "s08",
+  "testo": "Dieci punti, cinque ore e mezza. Un solo obiettivo: che usciate di qui sapendo esattamente cosa vi spetta e come ottenerlo.",
+  "scena": {
+   "tipo": "numero",
+   "kicker": "UN SOLO OBIETTIVO",
+   "numero": "10 punti",
+   "etichetta": "cinque ore e mezza insieme",
+   "nota": "Sapere cosa ti spetta e come ottenerlo"
+  }
+ },
+ {
+  "id": "s09",
+  "testo": "In questi mesi qualche risultato lo abbiamo portato a casa. Il conguaglio della produttività è stato pagato. Per i coordinatori c'è una preintesa firmata: mille euro in più all'anno dal duemilaventisette. La vertenza sul festivo infrasettimanale l'abbiamo vinta in tribunale. E sugli arretrati del pronto soccorso l'Agenzia delle Entrate ha confermato quello che chiedevamo: tassazione separata.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "",
+   "titolo": "Qualcosa lo abbiamo portato a casa",
+   "voci": [
+    "Produttività: conguaglio pagato",
+    "Coordinatori: +1.000 € l'anno dal 2027",
+    "Festivo infrasettimanale: vinta in tribunale",
+    "Pronto Soccorso e SUEM: tassazione separata"
+   ]
+  }
+ },
+ {
+  "id": "s10",
+  "testo": "Ma non basta. Mancano persone. I turni sono sempre più pesanti. E al pronto soccorso c'è ancora chi alza le mani su chi lo sta curando.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Ma non basta."
+  }
+ },
+ {
+  "id": "s11",
+  "testo": "Curare non può voler dire rischiare.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Curare non può voler dire rischiare."
+  }
+ },
+ {
+  "id": "s12",
+  "testo": "Per questo oggi non sarà una lezione. Parleremo noi, sì. Ma soprattutto ascolteremo voi. Ogni domanda che farete stamattina diventa una richiesta che portiamo al tavolo con l'Azienda.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Oggi parliamo noi. Ma soprattutto ascoltiamo voi."
+  }
+ },
+ {
+  "id": "s13",
+  "testo": "Se dovete andare via prima della fine, nessun problema: fermateci in corridoio, scriveteci, chiamateci. I numeri sono sullo schermo. Noi ci siamo.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "I TUOI DELEGATI",
+   "titolo": "Noi ci siamo",
+   "voci": [
+    "Achille · 391 127 1018",
+    "Giovanna · 389 928 5301",
+    "Canale WhatsApp CISL FP AOUP"
+   ]
+  }
+ },
+ {
+  "id": "s14",
+  "testo": "Meno attese, più diritti. Cominciamo dal primo punto: il nuovo contratto nazionale.",
+  "scena": {
+   "tipo": "chiusura",
+   "frase": "Meno attese. Più diritti.",
+   "azione": "Punto 1 · Il nuovo contratto nazionale 2025-2027"
+  }
+ }
+]

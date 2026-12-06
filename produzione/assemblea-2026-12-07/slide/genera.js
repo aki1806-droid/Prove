@@ -413,8 +413,9 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     s.addText([{ text: "10", options: { fontSize: 54, bold: true, breakLine: true } },
       { text: "punti all'ordine del giorno", options: { fontSize: 14, bold: true } }],
       { x: 10.3, y: 4.8, w: 2.3, h: 1.5, color: C.text2, align: "center", valign: "middle", margin: 0, isTextBox: true });
-    s.addNotes("Accoglienza. Proiettare il video di introduzione prima di questa slide.");
+    s.addNotes("Accoglienza. Il video di apertura è nella slide successiva.");
   }
+  await videoSlide("Apertura", "00-apertura", "Video di apertura");
   await fotoPiena("Apertura", "01-assemblea", "Oggi parliamo noi. Ma soprattutto ascoltiamo voi.", "Ogni domanda di stamattina diventa una richiesta al prossimo tavolo con l'Azienda");
   {
     const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Apertura" });
@@ -2504,9 +2505,10 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
       { text: "Giovanna · 389 928 5301", options: { fontSize: 16, bold: true, color: HEX.dk2, breakLine: true } },
       { text: "cisl.fp@aopd.veneto.it", options: { fontSize: 14, color: HEX.accent1 } }],
       { x: 9.4, y: 0.6, w: 3.15, h: 2.4, valign: "middle", margin: 0, isTextBox: true, paraSpaceAfter: 6 });
-    s.addNotes("Proiettare il video di chiusura dopo questa slide.");
+    s.addNotes("Il video di chiusura è nella slide successiva.");
   }
 
+  await videoSlide(SC, "13-chiusura", "Video di chiusura");
   chiudiNote();
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

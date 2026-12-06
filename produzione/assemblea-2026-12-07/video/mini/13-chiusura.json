@@ -1,0 +1,88 @@
+[
+ {
+  "id": "s01",
+  "testo": "Siamo arrivati alla fine. Cinque ore e mezza insieme, e lo sappiamo: per tanti di voi erano le ore prima o dopo un turno.",
+  "scena": {
+   "tipo": "titolo",
+   "kicker": "7 DICEMBRE 2026 · ORE 13",
+   "titolo": "Siamo arrivati alla fine",
+   "sotto": "Cinque ore e mezza insieme"
+  }
+ },
+ {
+  "id": "s02",
+  "testo": "Abbiamo parlato di contratto, di accordi, di incarichi, di welfare, di vertenze, di incentivi, di personale, di benessere e di pensioni. Tanti numeri. Tante carte. Ma una cosa conta più di tutte.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "",
+   "titolo": "Di cosa abbiamo parlato",
+   "voci": [
+    "Contratto nazionale e accordi aziendali",
+    "Incarichi, welfare e vertenze",
+    "Incentivi tecnici e personale",
+    "Benessere e pensioni"
+   ]
+  }
+ },
+ {
+  "id": "s03",
+  "testo": "Che oggi eravate qui. Ogni risultato che abbiamo raccontato stamattina, dal festivo infrasettimanale ai mille euro dei coordinatori, è nato così: da persone che si sono fatte sentire, che hanno firmato un modulo, che hanno chiesto: e a me, cosa spetta?",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Una cosa conta più di tutte: oggi eravate qui."
+  }
+ },
+ {
+  "id": "s04",
+  "testo": "Una vertenza pesa quanto le persone che la sostengono. Un tavolo di trattativa pesa quanto la sala che c'è dietro. Più siamo, più contiamo.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Più siamo, più contiamo."
+  }
+ },
+ {
+  "id": "s05",
+  "testo": "Allora vi lasciamo tre cose da fare, da oggi. Se una delle vertenze vi riguarda, aderite: ci vogliono due minuti. Seguite il canale WhatsApp, perché gli aggiornamenti arrivano prima lì. E la prossima volta portate un collega che oggi non c'era.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "DA OGGI",
+   "titolo": "Tre cose da fare",
+   "voci": [
+    "Aderisci alle vertenze",
+    "Segui il canale WhatsApp",
+    "Porta un collega"
+   ]
+  }
+ },
+ {
+  "id": "s06",
+  "testo": "E se avete un dubbio sulla busta paga, sui turni, sulle ferie, su una pensione che si avvicina: non tenetevelo. Chiamateci. Siamo qui per questo.",
+  "scena": {
+   "tipo": "elenco",
+   "kicker": "I TUOI DELEGATI",
+   "titolo": "Un dubbio? Chiamateci",
+   "voci": [
+    "Achille · 391 127 1018",
+    "Giovanna · 389 928 5301",
+    "cisl.fp@aopd.veneto.it"
+   ]
+  }
+ },
+ {
+  "id": "s07",
+  "testo": "Grazie, davvero. Per il lavoro che fate ogni giorno, e per il tempo che ci avete dato oggi.",
+  "scena": {
+   "tipo": "frase",
+   "frase": "Grazie. Per il lavoro di ogni giorno e per il tempo di oggi."
+  }
+ },
+ {
+  "id": "s08",
+  "testo": "Ci vediamo in reparto. E al prossimo tavolo, a difendere quello che ci spetta.",
+  "scena": {
+   "tipo": "chiusura",
+   "frase": "Ci vediamo in reparto.",
+   "azione": "CISL FP Padova Rovigo"
+  }
+ }
+]
