@@ -860,7 +860,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     s.addText("Quando arrivano i soldi", { placeholder: "title" });
     const r = [["Specificità Hub", "ogni mese · chiusura a marzo 2027", "risorse insufficienti", HEX.accent3],
       ["Pacchetti estivi", "ogni mese", "", HEX.accent1],
-      ["Gettoni emergenza", "ogni tre mesi · chiusura a maggio 2027", "residuo stimato 32.000 €", HEX.accent1],
+      ["Gettoni emergenza", "ogni tre mesi · chiusura a maggio 2027", "ancora da pagare: circa 32.000 €", HEX.accent1],
       ["H24, tecnici e amministrativi, Pediatria, coordinatori, tecnici sanitari, PS, turni tecnici, tutor, neonatale", "primi mesi del 2027", "", HEX.dk2],
       ["Dialisi (quota 2025)", "ottobre 2026", "pagata", HEX.accent6]];
     for (let i = 0; i < r.length; i++) {
@@ -875,7 +875,7 @@ async function ricostruzione(sez, nome, kick, titolo, testo, nota) {
     card(s, 7.85, 5.4, 4.95, 1.15, C.accent2);
     s.addText("Sulla quota Hub l'Azienda stessa prevede che i 500.000 € non bastino: chiediamo l'integrazione.",
       { x: 8.05, y: 5.43, w: 4.55, h: 1.1, fontSize: 15, bold: true, color: C.text2, valign: "middle", margin: 0, isTextBox: true });
-    s.addNotes("Dalla slide «Risorse disponibili» dell'Azienda: importo destinato a progettualità 2026 1.597.676,60 €. Stime di residuo: gettoni 32.000 €, altre voci 10.000 € e 5.612,69 € (la foto non permette di attribuirle con certezza: verificare). La frase sull'integrazione della quota Hub è una proposta: confermarla con Achille.");
+    s.addNotes("Dalla slide «Risorse disponibili» dell'Azienda: importo destinato a progettualità 2026 1.597.676,60 €. I 32.000 € accanto ai gettoni sono somme ancora da pagare, non fondi rimasti a disposizione (precisazione di Achille, 6/12/2026): è coerente con la bozza che aggiunge 35.000 € ai gettoni. Altre voci nella foto: 10.000 € e 5.612,69 € (la foto non permette di attribuirle con certezza: verificare). La frase sull'integrazione della quota Hub è una proposta: confermarla con Achille.");
   }
   {
     const s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: S2 });
