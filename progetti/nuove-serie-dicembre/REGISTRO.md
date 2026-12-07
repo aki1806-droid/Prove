@@ -99,3 +99,17 @@ Cartella `piloti/mani/` (suoni.py monta i suoni, monta.py il video; font Instrum
   Musica solo sull'ultima inquadratura: pianoforte HeyGen 692f75d19ba1459592f1c5fc60d7aa79.
 - Livelli: è quasi muto, quindi prima del loudnorm un limitatore sui picchi (`audio()` in monta.py); ambiente fra −22 e −29 LUFS, voce e piano a −10.
 - Video finito: 34,0 s, −14,9 LUFS, picco −1,2; archivio asset 63b044914afa45f7bc3171c7c2ef3c8d, inviato ad Achille.
+
+## Pilota 8 · Opera buffa «La Traviata del turno di notte» (7/12)
+Cartella `piloti/opera/` (voci.py monta la traccia, monta.py il video; font Cinzel, Cormorant Garamond). Flow ElevenLabs ZmEfIkvVb9HCVa1Dqe1r.
+- Prova di canto fatta come chiedeva la serie: ElevenLabs Music eleven_music_v2_5 canta in italiano il libretto dato nel prompt.
+  Aria di Violetta loBjANMpjoRoEVh0gWT9 (30 s, 900 crediti; la trascrizione sente «giorno» al posto di «turno» nel primo verso),
+  coro e finale odaxYj4G9FYEDM1USWje (30 s, 900 crediti, parola per parola). Trascrizioni di verifica: 165 + 165 crediti.
+- Recitativo Dade M crp9JXf4ooIgqN7mGOp9 oBAlO9jyXG5nCnajm2oh (104 crediti), velocità naturale.
+- Chiusura Achille OqyHneRSJnCtxlu7Difq (162 crediti), atempo 1,12 (+3 dB nel mix); audio asset b8f6870df2e44cebb497bb6dd76e303e,
+  webm c267c5691f3dddf6a6101402f9ced2ce.
+- Clip: 22b3dd9fee504e7e8826c60743f93713, 0f1a4a7fc2fe46b4a187809533dbcdd5, 8afe8853058d4f5cbca691fd89bc4fe1,
+  a302d7677d194550830f7f6d1c7ef5e7, da6d9c86ecd54368b725e978f358e8c9, 27bae8dd00a245c383d6853a8c203d80, ef6a6129b2224fa8b2bb084088a91af0 (scena 7, coro).
+- Musica HeyGen: preludio pizzicato 451765a484b349b8addfda6fbe47cca8 sotto il recitativo, archi 008897bb97e148ad801cf0c7f413ae11 sotto Achille;
+  applausi 0a051ee00d11c49e dopo l'aria e dopo il finale.
+- Video finito: 80,0 s, −14,1 LUFS, picco −1,1; archivio asset 23908fe36bee47a4af181b6f1bc1b54f, inviato ad Achille.
