@@ -67,3 +67,13 @@ Cartella `piloti/radio/` (voci.py monta la traccia del radiodramma, monta.py il 
   fdf2e61f3bb914d2, fruscio a2f560c12861f5a8 (anche agli stacchi), passo 19bd1766de8cc714, drone f36cf186798d8d4c;
   sintonia della manopola generata con ffmpeg.
 - Sottotitoli con il nome di chi parla e didascalie dei rumori: si capisce anche senza audio.
+- Video finito: 59,7 s, −13,9 LUFS, picco −1,3; archivio asset eb91f30cf65f420194fb60daa150d6c9, inviato ad Achille.
+
+## Pilota 5 · Il Libro pop-up «Il cedolino» (7/12)
+Cartella `piloti/popup/` (monta.py; font Bricolage Grotesque, Lora, Nothing You Could Do). Cartoncini colorati che saltano su con un «pop».
+- Maestra Lea V4hbKpM9VBIJ9lKaWBjM, flow gSpHYUz51t7SbKNmIIa3, presa khtdklOouL3iQtEHpqva (42,9 s → 38,3 con atempo 1,12), 612 crediti.
+- Chiusura Achille pwTsohsF0Byp3ZIW2dyR (148 crediti), atempo 1,12; audio asset 1d0a6b5e9af44ead88d491ea9b348ee3, webm a7d226db32e757b020310d80fdaab79e.
+- Clip: b05b0a5a440c4c1b9660d6b5cdb2337d, b77cb262a75f4d098dc6abc6f2a9c3e0, fc85dffa64864facbd1df732b3fb12a1,
+  bdf01e636d2a4bb794beacc3fba1e3e1, cdec2e3d98454fd9b79a9ad0dc88a700, ff06f120fb8944ce840a6f91e602fa31.
+- Musica HeyGen 6453a0aba8804c9993de56e51f8e6c90 (glockenspiel e chitarra), voltapagina 9b77ef762e4f45f2, pop 13175e257d71f2fa.
+- Volutamente generale: nessun codice o importo, come chiedono le note della serie.
