@@ -87,3 +87,7 @@ sa11a 027d199aafd94a708c874161126e349c · sa11b bb29ef5a812f469aa6993b76bec0208c
 
 Rifatte il 7/12 (scartate: 07c scarpe da bambina, 07d scarpe vuote, 08a volti, 10a volto, 13c gonna): sa07c d6589c5ab4cd49c280e4a63b7999c64c · sa07d d876b523d51e4a50b425fe42ef826e91 · sa08a 2589bdb0eb954978963582c9fe9e1cf9 · sa10a 138f30cb9b204acd83f4719a2bfba1ec · sa13c 179d3668b5a54326b763209be6824d9f
 sa08a seconda volta scartata (volti capovolti, capelli lunghi) → sa08a 5a8bd87695db4b9ba211cec0ee5b581a (sagome nere controluce)
+
+Film 11, clip sa11b rifatta il 7/12 (la prima aveva un bambino con lo chignon nel volo; due prese scartate: 6115a296… coda di
+cavallo e volto del padre di profilo, d1af9de2… nessun salto vero): **sa11b_s 0100eeb0f3cc45f7b52387ce636bbe08** (berretti, padre
+di spalle, salto e abbraccio). Usata 0–9 s per il volo e 9–15 s per l'abbraccio; sa11c non più usata.

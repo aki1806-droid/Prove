@@ -71,7 +71,7 @@ FILM = {
         tempi=[34, 44, 55, 66],
         piano=[('sala_10.wav', 0.5, 72, 0, 3, 4)]),
     '11': dict(durata=90,
-        clip=[('sa11a', 0, 10, 22), ('sa11b', 0, 15, 44), ('sa11c', 0, 6.5, 22)],   # 11c: dopo 6,5 s le sagome sono troppo vicine
+        clip=[('sa11a', 0, 10, 22), ('sa11b_s', 0, 9, 44), ('sa11b_s', 9, 15, 22)],   # 11b rifatta: berretti, padre di spalle; salto 0–9, abbraccio 9–15
         tempi=[4, 21, 36, 63, 73], corsivo=[2],
         piano=[('sala_11.wav', 10, 75, 0, 3, 2)]),        # la scala sale e arriva sull'abbraccio
     '12': dict(durata=70, nero=5.0,
