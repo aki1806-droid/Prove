@@ -435,6 +435,7 @@ class Scena:
         for e in self.extra:
             l2 = self._lab('e'); self.fc.append(f"[{cur}]{e}[{l2}]"); cur = l2
         for j, (im, a, b, fd, fo) in enumerate(self.ov):
+            a = max(0.0, a)
             p = L + f't{self.tr.n}/tmp_{self.fmt}_{self.k}_ov{j}.png'
             im.save(p)
             self.ins.extend(['-loop', '1', '-framerate', str(FPS), '-t', str(D + 1), '-i', p]); ii = self.ins.count('-i') - 1

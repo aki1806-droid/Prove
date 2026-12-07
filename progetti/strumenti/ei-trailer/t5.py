@@ -22,8 +22,13 @@ def _(s):
     # schermo diviso: a sinistra il ramo fermo, a destra le mani che lo trasformano
     a = s.clip('t5_01a')
     b = s.clip('t5_01b')
-    s.fc.append(f"[{a}]crop=538:1920:300:0[sx];[{b}]crop=538:1920:240:0[dx];"
-                f"[sx]pad=542:1920:0:0:color=0x091521[sx2];[sx2][dx]hstack,setsar=1[split]")
+    if s.fmt == '9x16':
+        s.fc.append(f"[{a}]crop=538:1920:300:0[sx];[{b}]crop=538:1920:240:0[dx];"
+                    f"[sx]pad=542:1920:0:0:color=0x091521[sx2];[sx2][dx]hstack,setsar=1[split]")
+    else:
+        # in 16:9 la clip sta a destra (608 px da x=1182): metà sinistra dal ramo, metà destra dalle mani
+        s.fc.append(f"[{b}]crop=302:1080:1488:0[dx];[{a}]drawbox=x=1484:y=0:w=4:h=1080:color=0x091521:t=fill[sx];"
+                    f"[sx][dx]overlay=1488:0,setsar=1[split]")
     s.base('split')
     s.testo(['Infinite possibilità.'], s.w('possibilità') - 0.4, y=560, corpo=64)
     s.testo(['Una sola funzione.'], s.w('funzione') - 0.4, y=1380, corpo=64)
@@ -89,7 +94,7 @@ def _(s):
 
 @tr.scena(10)
 def _(s):
-    s.base(s.clip('t5_10'))
+    s.base(s.clip('t5_10', a=4.0))  # 1–3 s: una ciocca di capelli lunghi a destra, esclusa
     s.testo(['Giocare è il contrario di avere paura.'], dopo(s, 'paura', 13) - 1.4, y=600)
 
 

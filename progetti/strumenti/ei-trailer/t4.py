@@ -82,7 +82,7 @@ def _(s):
 def _(s):
     lib = libro_png(L + 't4/libro.png', x=450, y=660, h=460, rot=0, buio=0.3, caldo=0.25)
     s.base(s.clip('t4_11', sopra=lib))
-    s.testo(['Eredità Invisibili · su Amazon e in libreria'], s.w('Eredità') - 0.3, y=1400, corpo=54)
+    s.testo(['Eredità Invisibili · su Amazon e in libreria'], s.w('eredità') - 0.3, y=1400, corpo=54)
 
 
 @tr.scena(12)
