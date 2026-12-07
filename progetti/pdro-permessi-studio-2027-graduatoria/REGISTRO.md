@@ -52,4 +52,6 @@ https://resource2.heygen.ai/video/fcbdcf78523142ba9b4851a8ead32d2d/original.mp4
 ## Da fare (Achille)
 - Approvare il testo della voce e i due commenti (scritti da Claude) e la riga della mail aggiunta al post.
 - Nel video si dice «il sette dicembre»: la data della delibera non l'ho vista, va confermata.
-- Robin: non programmato, come chiesto.
+- Robin: pubblicato subito su richiesta di Achille (post 1293255, 7/12 15:18). Esito: YouTube https://www.youtube.com/watch?v=ADhXdqNHhMs,
+  TikTok, Instagram https://www.instagram.com/reel/Dgpu_iqoqkP/ e Facebook Sanità Social Club pubblicati; Facebook 18051 rifiutato
+  («flagged by Facebook»), come tutti i post da quando la pagina è bloccata (18/11).
