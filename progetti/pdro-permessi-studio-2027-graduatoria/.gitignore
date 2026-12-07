@@ -1,0 +1,10 @@
+materiali/Eredita_Invisibili_testo.txt
+materiali/*.png
+materiali/riferimenti_stile/
+lavoro/
+output/
+*.mp4
+*.mov
+*.wav
+*.mp3
+__pycache__/
