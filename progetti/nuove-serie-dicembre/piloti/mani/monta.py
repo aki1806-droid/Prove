@@ -29,7 +29,7 @@ SC = [(0, 4.4, '1'), (4.4, 9.2, '2'), (9.2, 13.9, '3'), (13.9, 18.4, '4'), (18.4
 def scritta(s, f, col=BIANCO): return testo(s, f, col, alone=(0, 0, 0))
 
 
-rv = Reel(R, SC, DUR, T_ACH, 'Le_mani_01_Le_quattro_del_mattino_9x16.mp4', musica_db=-17, sfx_db=-60, flash=(0, 0, 0))
+rv = Reel(R, SC, DUR, T_ACH, 'Le_mani_01_Le_quattro_del_mattino_9x16.mp4', musica_db=-7, sfx_db=-60, flash=(0, 0, 0))
 el = rv.el
 
 # l'ora, piccola, come un orologio di reparto: è l'unica scritta prima della frase
@@ -50,9 +50,9 @@ def firma():
     for n, t in CONTATTI: righe.append(testo(f'{n}  ·  {t}', JOST(40, 400), CREMA))
     righe.append(testo(MAIL, JOST(40, 500), ALBA))
     return pila(righe, gap=6)
-el(logo_su_carta(170, fondo=(250, 246, 238), bordo=None), 540, 1380, T_ACH + 5.0, ing='fade')
-el(firma(), 540, 1620, T_ACH + 5.4, ing='fade')
-el(scritta(MOTTO, SER_I(44), CREMA), 540, 1800, T_ACH + 5.8, ing='fade')
+el(logo_su_carta(210, fondo=(250, 246, 238), bordo=None), 540, 1290, T_ACH + 5.0, ing='fade')
+el(firma(), 540, 1590, T_ACH + 5.4, ing='fade')
+el(scritta(MOTTO, SER_I(46), CREMA), 540, 1830, T_ACH + 5.8, ing='fade')
 
 
 def fondo_fine():
@@ -64,10 +64,24 @@ def fondo_fine():
 rv.fondo_fine = fondo_fine
 
 
+def audio(**kw_audio):
+    """il mix del motore, ma con i picchi (bip, clic) contenuti prima del loudnorm: è un pezzo quasi muto e senza
+    limitatore resterebbe a -18 LUFS"""
+    rv.audio(**kw_audio); M = rv.M
+    run('ffmpeg', '-v', 'error', '-y', '-i', M + 'audio_grezzo.wav', '-af', 'alimiter=limit=0.25:attack=2:release=60:level=false', M + 'audio_lim.wav')
+    s = subprocess.run(['ffmpeg', '-i', M + 'audio_lim.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    g = {k: re.search(k + r':\s+(-?[\d.]+)', s).group(1) for k in ('Input Integrated', 'Input True Peak', 'Input LRA', 'Input Threshold')}
+    run('ffmpeg', '-v', 'error', '-y', '-i', M + 'audio_lim.wav', '-af',
+        f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={g['Input Integrated']}:measured_TP={g['Input True Peak']}:measured_LRA={g['Input LRA']}:measured_thresh={g['Input Threshold']}:linear=true",
+        '-ar', 48000, M + 'audio.wav')
+    return M + 'audio.wav'
+
+
 def finale(**kw_audio):
     """come quello del motore, ma senza avatar: solo mani"""
     nome = R + 'output/' + rv.nome
-    run('ffmpeg', '-v', 'error', '-y', '-i', rv.fondo(colore='eq=contrast=1.02:saturation=0.92'), '-i', rv.grafica(), '-i', rv.audio(**kw_audio),
+    run('ffmpeg', '-v', 'error', '-y', '-i', rv.fondo(colore='eq=contrast=1.02:saturation=0.92'), '-i', rv.grafica(), '-i', audio(**kw_audio),
         '-filter_complex', '[0:v][1:v]overlay=0:0,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-t', DUR, '-c:v', 'libx264', '-crf', 18,
         '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', FPS, '-c:a', 'aac', '-b:a', '192k', '-map_metadata', -1, '-movflags', '+faststart', nome)
     print(nome)

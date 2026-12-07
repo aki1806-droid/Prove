@@ -97,3 +97,5 @@ Cartella `piloti/mani/` (suoni.py monta i suoni, monta.py il video; font Instrum
   eeae1035324a4ee6b2ccbb726e61dc32, f2f2b9c6ca7d45068fb3808da9df350b.
 - Suoni: ronzio e acqua generati con ffmpeg; bip fdf2e61f3bb914d2, clic 09a80f87b76086e4, uccelli all'alba 527e4d439314ac50.
   Musica solo sull'ultima inquadratura: pianoforte HeyGen 692f75d19ba1459592f1c5fc60d7aa79.
+- Livelli: è quasi muto, quindi prima del loudnorm un limitatore sui picchi (`audio()` in monta.py); ambiente fra −22 e −29 LUFS, voce e piano a −10.
+- Video finito: 34,0 s, −14,9 LUFS, picco −1,2; archivio asset 63b044914afa45f7bc3171c7c2ef3c8d, inviato ad Achille.

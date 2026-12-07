@@ -18,7 +18,7 @@ def genera():
     run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anoisesrc=color=white:d=5.2:a=0.6', '-f', 'lavfi', '-i',
         'anoisesrc=color=pink:d=5.2:a=0.5', '-filter_complex',
         '[0:a]bandpass=f=2600:w=3000,tremolo=f=11:d=0.35[a];[1:a]bandpass=f=700:w=700,tremolo=f=6.5:d=0.4[b];'
-        '[a][b]amix=inputs=2:normalize=0,aecho=0.7:0.5:23:0.3,afade=in:d=0.5,afade=out:st=4.4:d=0.8,aformat=channel_layouts=mono',
+        '[a][b]amix=inputs=2:normalize=0,aecho=0.7:0.5:23:0.3,volume=34dB,afade=in:d=0.5,afade=out:st=4.4:d=0.8,aformat=channel_layouts=mono',
         '-ar', 48000, L + 'acqua.wav')
     run('ffmpeg', '-v', 'error', '-y', '-i', L + 'beep.mp3', '-af', 'atrim=0:0.45,afade=out:st=0.3:d=0.15,aformat=channel_layouts=mono',
         '-ar', 48000, L + 'bip.wav')
@@ -26,12 +26,12 @@ def genera():
 
 # (file, istante, dB)
 SUONI = [
-    ('ronzio.wav', 0.0, -14),
+    ('ronzio.wav', 0.0, -10),
     ('bip.wav', 1.2, -30), ('bip.wav', 3.4, -32),
     ('acqua.wav', 4.4, -12),
-    ('click.mp3', 11.3, -16),
+    ('click.mp3', 11.3, -20),
     ('bip.wav', 12.6, -34),
-    ('uccelli.mp3', 18.4, -30),
+    ('uccelli.mp3', 18.4, -20),
 ]
 
 
@@ -56,7 +56,7 @@ def musica():
 
 def voce():
     """presa unica di Achille, a velocità naturale: la frase va detta piano"""
-    run('ffmpeg', '-v', 'error', '-y', '-i', L + 'achille_A.mp3', '-af', 'atrim=0.06,asetpts=PTS-STARTPTS,afade=out:st=5.3:d=0.1',
+    run('ffmpeg', '-v', 'error', '-y', '-i', L + 'achille_A.mp3', '-af', 'atrim=0.06,asetpts=PTS-STARTPTS,afade=out:st=5.3:d=0.1,acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=4',
         '-ar', 48000, '-ac', 1, L + 'chiusura.wav')
 
 
