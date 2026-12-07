@@ -453,7 +453,11 @@ class Scena:
                                f"apad,atrim=duration={d},volume={vol},afade=in:d=0.15,afade=out:st={max(0, d - 0.3)}:d=0.3,"
                                f"adelay={int(at * 1000)}|{int(at * 1000)}[x{j}]")
                 al.append(f'[x{j}]')
-            self.fc.append(''.join(al) + f"amix=inputs={len(al)}:normalize=0,apad,atrim=duration={D},afade=in:d=0.3,afade=out:st={D - 0.3}:d=0.3[aout]")
+            # base di silenzio lunga esattamente D: con un solo suono che parte tardi (adelay) amix chiudeva prima della scena
+            self.ins.extend(['-f', 'lavfi', '-t', str(D), '-i', 'anullsrc=r=48000:cl=stereo']); iz = self.ins.count('-i') - 1
+            self.fc.append(f"[{iz}:a]asetpts=PTS-STARTPTS[zz]")
+            self.fc.append('[zz]' + ''.join(al) + f"amix=inputs={len(al) + 1}:duration=first:normalize=0,atrim=duration={D},"
+                           f"afade=in:d=0.3,afade=out:st={D - 0.3}:d=0.3[aout]")
         else:
             self.ins.extend(['-f', 'lavfi', '-t', str(D), '-i', 'anullsrc=r=48000:cl=stereo']); ia = self.ins.count('-i') - 1
             self.fc.append(f"[{ia}:a]atrim=duration={D}[aout]")
