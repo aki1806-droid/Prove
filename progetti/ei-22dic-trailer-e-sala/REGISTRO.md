@@ -81,10 +81,23 @@ tardi la traccia usciva corta e tutto il resto scivolava: era sparita la risata 
 
 Copie d'invio 20–23 MB in `output/invio/` (`strumenti/ei-trailer/compressa.py`), sottotitoli e copertine in `output/trailer/`.
 
-## Pubblicazione
-Niente su Robin finché Achille non approva.
+## Pubblicazione (Robin, programmata il 7/12 su «Programma tutti» di Achille)
+Tutto alle 21:00 Europe/Rome, etichette «Eredità Invisibili» e «Trailer 22/12». Post principale 9:16 su FB Achille
+Pagliaro (12322) e La Rotta Giusta (12323) come reels, IG cartografidellanima (18047) reels, TikTok Cartografi dell'Anima
+(24681); il giorno dopo YouTube Achille Pagliaro (18261) in 16:9, pubblico, con notifica. Testo = post.md parola per
+parola. Commenti: FB tre voci (evento, invito agli altri social, domanda nello stile del trailer); IG e YouTube un solo
+commento con i tre testi insieme; TikTok senza commenti.
+
+| trailer | principale | data | YouTube | data |
+|---|---|---|---|---|
+| 1 Il tirannosauro | 1292728 | mar 8/12 | 1292729 | mer 9/12 |
+| 2 Poi passa | 1292730 | gio 10/12 | 1292735 | ven 11/12 |
+| 3 Stringi il pugno | 1292731 | sab 12/12 | 1292736 | dom 13/12 |
+| 4 Ti voglio bene, papà | 1292732 | mar 15/12 | 1292737 | mer 16/12 |
+| 5 Domani ne facciamo uno più bello | 1292733 | gio 17/12 | 1292738 | ven 18/12 |
+| 6 Sarò felice quando | 1292734 | sab 19/12 | 1292739 | dom 20/12 |
 
 ## Da fare
-- [ ] OK di Achille su trailer 1 e film 02/14
-- [x] trailer 2–6 (in attesa dell'OK di Achille)
+- [x] OK di Achille su trailer 1 e film 02/14 (implicito in «Programma tutti e poi passa agli altri video», 7/12)
+- [x] trailer 2–6, programmati su Robin
 - [ ] film di sala 01, 03–13 e `sala_tutti_muto`
