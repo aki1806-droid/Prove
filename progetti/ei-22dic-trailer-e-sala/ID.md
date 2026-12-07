@@ -77,3 +77,4 @@ t6_04 432c56e539fd4a63bbcd14b7f01725ee · t6_06 4fee73287b6544a5b7f7345bb5d976a8
 
 ## Clip rifatte (7/12)
 t4_06c2 93e2bdf798b849afbd34236388f44b56 (mano sul lenzuolo, al posto del profilo) · t4_072 19ba09c3721047df90e458f091a48011 (piedi piccoli) · t4_102 9c3bba1e538746c4b92bf31e043b7020 (corsa in controluce, bambino capelli corti) · t6_072 c15f8d1bc0244f5eb54cfe5058e8972d (mano piccola col cucchiaio) · t6_09b2 099844c7f2bd450186f179b0bebada4b (gambe piccole)
+t4_073 00a4c774170c47d6924d6df4a40aab86 (piedi piccoli, secondo tentativo)
