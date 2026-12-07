@@ -25,6 +25,22 @@ Ordine del pacchetto: prima il trailer 1 e i film 02 e 14, poi **OK di Achille**
 - Uscite per film: `_alta` (alto bitrate per proiezione), `_muto`, `_piano`; per il 14 anche `_ciclo` (circa 2 min,
   senza testo, per l'attesa finale). `sala_tutti_muto` si fa solo quando ci sono tutti e 14.
 
+## Asset HeyGen (account 1, link diretti `https://resource2.heygen.ai/video/<id>/original.mp4`, verificati 206)
+| file | asset |
+|---|---|
+| trailer_1_9x16 | 9ee604e8aac14b3d8087fd8b4fd54907 |
+| trailer_1_16x9 | 981b43780eb94b24b3a681543322f5bc |
+| sala_02 muto | 96d4ba714f624d8bb886b454591d4f51 |
+| sala_02 piano | 79707d10dd874f649affeb012b776f14 |
+| sala_02 alta (ricompressa a 181 MB, ~14,5 Mbit/s) | 3cb51273cb764dc3903a876c1a558e1d |
+| sala_14 muto | 30e34e5277ab46dda3853add5a0ce006 |
+| sala_14 piano (190 MB) | e34a2627c8cf490093b09da565fd9890 |
+| sala_14 alta (188 MB, ~10 Mbit/s) | 41555ee6907c4736b0ba9301c8434ece |
+| sala_14 ciclo (189 MB, ~13 Mbit/s) | a7aab04937fb4105ab586f5a8f2214c0 |
+
+Copie d'invio < 30 MB in `output/invio/` (passata singola con tetto di bitrate: il doppio passaggio di libx264 qui si rompe
+sul file delle statistiche MB-tree). Gli `_alta` originali (271 e 571 MB) restano solo nel container.
+
 ## Pubblicazione
 Niente su Robin finché Achille non approva.
 
