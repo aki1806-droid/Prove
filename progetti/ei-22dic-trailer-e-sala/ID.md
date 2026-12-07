@@ -44,3 +44,14 @@ Sala 02 «La mattina» e 14 «In entrambe le direzioni» (16:9):
 | cad6f37dc7e54fc0b5282b98f3cb5861 | 10 | Close-up… The two small hands gently place the smooth (stone)… |
 | b72fc60f8f634ee4a45abbaf1ce36080 | 10 | Night. Very slow continuous dolly along the wooden table… |
 | 8c47f4f95b68468282e5daf1308d0538 | 15 | Locked-off overhead shot, almost completely still (cerchio, ciclo)… |
+
+## Voci trailer 2–6 (7/12, ElevenLabs diretto, eleven_v4, «Achille nuovo 1», una presa ciascuno, testo = voce.txt)
+Stesso flow `RLwu4V9EnTCdnFHcMh8G`.
+
+| trailer | nodo | sessione | crediti |
+|---|---|---|---|
+| 2 Poi passa | Q4ODLVOcBGawjGxnFeu4 | PMh7xlpeUFLcIxDuU2Wb | 1661 |
+| 3 Stringi il pugno | 76h6Z4splLGSgn6me0Sr | NQ8hYMRR8RRQcmYCV6W3 | 1563 |
+| 4 Ti voglio bene, papà | IOv9MnqdifeFUg25TPZ8 | LCvlTI47b01PQW2oo7CC | 1538 |
+| 5 Domani ne facciamo uno più bello | NwDrTsxR2Gt5P3H1x8ZG | inF3mkHt4mPb1saxTBxI | 1574 |
+| 6 Sarò felice quando | 7I1cjKzwrMZeiRaWPPnz | wuSVF3MOVF6aohSKSGIH | 1619 |

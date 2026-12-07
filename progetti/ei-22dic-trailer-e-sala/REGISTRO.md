@@ -41,6 +41,10 @@ Ordine del pacchetto: prima il trailer 1 e i film 02 e 14, poi **OK di Achille**
 Copie d'invio < 30 MB in `output/invio/` (passata singola con tetto di bitrate: il doppio passaggio di libx264 qui si rompe
 sul file delle statistiche MB-tree). Gli `_alta` originali (271 e 571 MB) restano solo nel container.
 
+## Scelte di Achille (7/12)
+OK al trailer 1; trailer 2–6 con voce **ElevenLabs diretto** (eleven_v4) e clip dal **connettore HeyGen** (account 1);
+trailer 1 **non** ancora su Robin; clip t1_11 (pantofole rosa) lasciata così.
+
 ## Pubblicazione
 Niente su Robin finché Achille non approva.
 
