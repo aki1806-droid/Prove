@@ -150,3 +150,37 @@ Copioni in `puntate/atlante/copioni.json`; stile comune in `puntate/atlante/stil
 - Avatar: audio asset 44485ff50e7c44a2aa4c04a175f222fd, webm 603ba2267195bf7c62a8eb70bb9e6c9a.
 - Clip: c214fcdd1a594faf9efa705d93ab1f03, aea0429775534036b37088f0b8d58fc5, 5c7cfb6a436f410399b887e43d1fedf8,
   82ce8496ea3c4cf5bacf66b299254eb6, 7c86303ac7714b74b91c37b429f68f05, 03271bb16af749f3a12505673ff47aea.
+- Video finito: 48,1 s, −14,8 LUFS; archivio asset cfa69fa1716e48c0b3f8974f4adcc465, inviato ad Achille.
+
+### Tavola VI · Il Porto delle Ferie (7/12)
+- Narratore flow nBdR5J0fr11DkYQJSevk (641 crediti); Achille flow hOJp94q2wsTt7iSfw4JS (140 crediti).
+- Avatar: audio asset 87fa84e632694512b36d2ea5253edb7a, webm b46c64228a3db0baa3409a8c858748d8.
+- Clip: 7d9a812b60464ddba69d74254022bf37, 6c9662e9df6c47239fee492d37d8316a, 22e2705027e04c4e9e63345c5a768aab,
+  8f4a8a45ecd84dd794268a84bf593a7e, ea47e5682adb4af59a53d825585a7fff, 25a66ead27604865ad6ed3d18b28957d.
+- Video finito: 44,7 s, −14,8 LUFS; archivio asset 97bdff6922fb4ce28230f873aaffce9f, inviato ad Achille.
+
+### Tavola VII · Lo Stretto dei Permessi (7/12)
+- Narratore flow jqKayWeg9H7fFPs82Kj3 (633 crediti); Achille flow bbSSs2kFC1NnuUO0Pl6g (165 crediti).
+- Avatar: audio asset f4d3a7a605ec439abc8d335ec73f47dc, webm fb2458d3d2358ea8c14f65ffd9329f2e.
+- Clip: 8db63d8a1f144c4ab7cb80d93a09af6d, a444e764947a466f8e002ea3377478ce, 7c73aa8023ea492fa02e8d556d407169,
+  ce91bdc28bb0407ba17fb1d2801bf63e, 09a39b5b79ee401eaab40c0e13f2c747, 8412ecb01b3842ed889227341f7c9ccb.
+- Video finito: 46,9 s, −14,6 LUFS; archivio asset 81e7c73c54a34809957dea47e162cd6a, inviato ad Achille.
+
+### Tavola VIII · La Foresta dei Moduli (7/12)
+- Narratore flow dXaU7lOF5ES8hUBOABud (633 crediti); Achille flow L5L3bWwT9KaFvl1ebqnb (143 crediti).
+- Avatar: audio asset 1ee0e7d93e3a4498b11247d4807f75ff, webm e6e5bf064e5b7fafb8a48a6939592026.
+- Clip: eafece0681f54f0c96ed570390f12c1c, 787e984abab2483b93b8cd7d4aab49cd, 88695109609e4ed0906c3dc53cb52a0c,
+  8dede78238fa4300b4fd8c14e91703b7, 0b4d810a1d6e4e619dd98b044bbb1aed, 9ab9dbdea81b40db8ee907c244658436.
+- Video finito: 46,0 s, −14,8 LUFS, picco −1,5; archivio asset 9696b333d2254029ad4292d354e4c611, inviato ad Achille.
+
+### Tavola IX · L'Arcipelago della Formazione (7/12)
+- Narratore flow SeE3NubXqP3QJfWhn095 (624 crediti, 37,7 s); Achille flow gY054Nh2tiaOXGMl3dq2 (154 crediti).
+- Avatar: audio asset d022256421974d178eb7120d24ec503c, webm 99a8e06ef5efb295708b35e055388543.
+- Clip: d59c3680c4db4c9090f3683ce8b7fbe6, fc8c94914b0b43e58822593fc381c569, 08eda9b1183b4bc294a03807b3ff40be,
+  4463327e1b1047ea9bf8774159caddc1, 0f02bfdf44e04a799f6c6753f1224c3e, 8426904dc0c8401397dd74b52a2c6b9f.
+
+### Tavola X · La Terra di Noi, finale (7/12)
+- Narratore flow BRl46b5IQueazEAvxi0c (572 crediti, 36,2 s); Achille flow aybvcXiDeSnukjGK44VQ (142 crediti).
+- Avatar: audio asset 6ab2859732324696a624dd74891b60af, webm 51cbba41132ebaeb06458c877f32b39d.
+- Clip: f48835c5653144889ac79ffce033b1d6, 21cfb3004f284282bc170bc477ea3650, fd257571cb5d4ddf9a14698fd00a0be9,
+  3da8fefc25ea4c8dbfaab08bad2f962b, 1843fd2bfd634af9928b60cea463b964, ae58790acb4a4f4faf1e41d90fb1d5a2.
