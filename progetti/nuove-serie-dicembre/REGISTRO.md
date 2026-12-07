@@ -178,9 +178,39 @@ Copioni in `puntate/atlante/copioni.json`; stile comune in `puntate/atlante/stil
 - Avatar: audio asset d022256421974d178eb7120d24ec503c, webm 99a8e06ef5efb295708b35e055388543.
 - Clip: d59c3680c4db4c9090f3683ce8b7fbe6, fc8c94914b0b43e58822593fc381c569, 08eda9b1183b4bc294a03807b3ff40be,
   4463327e1b1047ea9bf8774159caddc1, 0f02bfdf44e04a799f6c6753f1224c3e, 8426904dc0c8401397dd74b52a2c6b9f.
+- Video finito: 44,6 s, −14,8 LUFS; archivio asset c2cb8655c73546178b17cefa5815f37b, inviato ad Achille.
 
 ### Tavola X · La Terra di Noi, finale (7/12)
 - Narratore flow BRl46b5IQueazEAvxi0c (572 crediti, 36,2 s); Achille flow aybvcXiDeSnukjGK44VQ (142 crediti).
 - Avatar: audio asset 6ab2859732324696a624dd74891b60af, webm 51cbba41132ebaeb06458c877f32b39d.
 - Clip: f48835c5653144889ac79ffce033b1d6, 21cfb3004f284282bc170bc477ea3650, fd257571cb5d4ddf9a14698fd00a0be9,
   3da8fefc25ea4c8dbfaab08bad2f962b, 1843fd2bfd634af9928b60cea463b964, ae58790acb4a4f4faf1e41d90fb1d5a2.
+- Video finito: 42,8 s, −14,6 LUFS; archivio asset de790f19ca8b44958deb7f01f745d738, inviato ad Achille.
+  Con la Tavola X la serie Atlante è completa.
+
+## Teatro d'ombre (puntate 2-10)
+
+Copioni in `puntate/ombre/copioni.json`, **scritti da Claude, da approvare**. Narratrice Serena PS6wM7QnnPTUDE3t4bbl
+(atempo 1,06), chiusura Achille nuovo 1 (atempo 1,12), avatar e6d73d660d354b94b0a50c9692b7c34e su connettore HeyGen,
+immagini HeyGen gpt-image-2.6 e clip heygen-video-1 8 s 1080p. Grafica comune in `puntate/ombre/stile.py`.
+Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una modifica alle scritte va cancellato.
+
+### 2 · Il guardiano delle chiavi (7/12)
+- Narratrice flow wPeVleGPijaoVB9qnTK1 (574 crediti, 36,1 s); Achille nVhrE8tA5VIWGObPhvGa (172 crediti).
+- Avatar: audio asset c1725953a7c0461cb4252fba99473c0e, webm a775815275cde0c9ff13bd6db81f101a.
+- Prima versione con cartiglio e morale fuori dal bordo: corretto `chiusura()` in stile.py e rifatto il render.
+- Video finito: 46,2 s, −13,6 LUFS, picco −1,4; archivio asset d534955a70d54913bb25f8b38d23a739, inviato.
+
+### 3 · Il filo (7/12)
+- Narratrice flow QBnI1XNxKk0BspXtKuOC (596 crediti, 37,9 s); Achille WnCX26VRtASKf5Xh6R80 (149 crediti).
+- Avatar: audio asset ca094832640c4660a75d8ea79834528d, webm 63f8b7e97336d73f539d0be3d2554dce.
+- Video finito: 46,2 s, −13,6 LUFS, picco −1,3; archivio asset 49946568436a4c19908d18fd2510222b, inviato.
+
+### 4 · Il pozzo delle ore (7/12)
+- Narratrice flow D3ilaK9nZgqwgVGtJMeq (596 crediti, 37,3 s); Achille EJfEopNenuSoYFM4B6k7 (142 crediti).
+- Avatar: audio asset 445da4ecbfa349ae8e973432a1e314c1, webm 98f8446fcad68795a3b1c1cc31fc60b2.
+- Video finito: 45,6 s, −13,5 LUFS, picco −1,4; archivio asset 28a749fcf9944deaa42fbd5795b43825, inviato.
+
+### 5 · La scala senza gradini (7/12)
+- Narratrice flow 8EN44MTFL4cJ1WccwJcu (592 crediti, 36,6 s); Achille y6pI99Fjxwegf4Rqob3E (161 crediti).
+- Avatar: audio asset 42e83d6402a1446489df34502deb6d52, video 9afb87b8253c39141addf472780f7db6.
