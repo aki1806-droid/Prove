@@ -49,7 +49,7 @@ G = lambda t: t + GANCIO   # tempo di voce → tempo del video
 TOT = G(FIN[14])
 
 # ---------- testi ----------
-def cartello(righe, fmt, y=None, corpo=None, corsivo=False, colori=None, ombra=True):
+def cartello(righe, fmt, y=None, corpo=None, corsivo=False, colori=None, ombra=True, centro=False):
     """PNG trasparente a pieno formato con il testo centrato (max 3 righe)."""
     Wd, Hd = (1080, 1920) if fmt == '9x16' else (1920, 1080)
     im = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
@@ -68,7 +68,7 @@ def cartello(righe, fmt, y=None, corpo=None, corsivo=False, colori=None, ombra=T
     assert len(out) <= 3, out
     lh = int(corpo * 1.32)
     if y is None: y = (1180 if fmt == '9x16' else 540)
-    cx = Wd // 2 if fmt == '9x16' else 560
+    cx = Wd // 2 if (fmt == '9x16' or centro) else 560
     y0 = y - lh * len(out) // 2
     if fmt == '9x16': assert y0 >= 250 and y0 + lh * len(out) <= 1500, (y0, out)
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); d = ImageDraw.Draw(im)
@@ -182,7 +182,7 @@ def scena_video(k, fmt):
         i, g, v = clip('t1_01', dur=D - GANCIO)
         fc.append(f"[{ib}:v]format=yuv420p,setsar=1[g0]"); fc.append(g + '[c1]')
         fc.append("[g0][c1]concat=n=2:v=1:a=0[base]")
-        ov.append((png(cartello(['Il litigio è scoppiato per un dinosauro di plastica verde.'], fmt, y=960 if fmt == '9x16' else 540, corsivo=True), f'{fmt}_gancio'), 0.3, GANCIO - 0.15, 0.5))
+        ov.append((png(cartello(['Il litigio è scoppiato per un dinosauro di plastica verde.'], fmt, y=960 if fmt == '9x16' else 540, corsivo=True, centro=True), f'{fmt}_gancio'), 0.3, GANCIO - 0.15, 0.5))
         ov.append((png(cartello(['Il tirannosauro.'], fmt, corpo=84 if fmt == '9x16' else 72), f'{fmt}_s1'), rel(parola('tirannosauro')), D - 0.2, 0.6))
         stanza = 0.22
         aud = [('t1_01', 0, GANCIO, D)]
@@ -216,7 +216,7 @@ def scena_video(k, fmt):
         bg = png(fondo_blu(fmt), f'{fmt}_blu')
         ins.extend(['-loop', '1', '-framerate', str(FPS), '-t', str(D), '-i', bg]); ib = ins.count('-i') - 1
         fc.append(f"[{ib}:v]format=yuv420p,setsar=1[base]")
-        ov.append((png(cartello(['Facciamo che il dinosauro è di tutti e due e va a caccia?'], fmt, y=960 if fmt == '9x16' else 540, corsivo=True, corpo=72 if fmt == '9x16' else 62), f'{fmt}_s7'), 0.5, D + 0.5, 0.8))
+        ov.append((png(cartello(['Facciamo che il dinosauro è di tutti e due e va a caccia?'], fmt, y=960 if fmt == '9x16' else 540, corsivo=True, corpo=72 if fmt == '9x16' else 62, centro=True), f'{fmt}_s7'), 0.5, D + 0.5, 0.8))
         aud = []
     elif k == 8:
         i, g, v = clip('t1_08'); fc.append(g + '[base]'); stanza = 0.12
