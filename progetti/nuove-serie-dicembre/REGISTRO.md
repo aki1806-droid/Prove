@@ -113,3 +113,20 @@ Cartella `piloti/opera/` (voci.py monta la traccia, monta.py il video; font Cinz
 - Musica HeyGen: preludio pizzicato 451765a484b349b8addfda6fbe47cca8 sotto il recitativo, archi 008897bb97e148ad801cf0c7f413ae11 sotto Achille;
   applausi 0a051ee00d11c49e dopo l'aria e dopo il finale.
 - Video finito: 80,0 s, −14,1 LUFS, picco −1,1; archivio asset 23908fe36bee47a4af181b6f1bc1b54f, inviato ad Achille.
+
+# Le puntate (dal 7/12)
+Achille (7/12): «porta avanti tutte tranne il bestiario e al suo posto vai avanti con le favole gotiche» = nove nuove Leggende
+di corsia. Una serie alla volta: atlante, ombre, radio, popup, noir, mani, opera, poi le Leggende. Immagini con HeyGen
+`create_image` (account 1, gpt-image-2.6, 9:16: **2 crediti l'una**), clip image_to_video 8 s 1080p sullo stesso account.
+Cartelle in `puntate/<serie>/NN-slug/` (monta.py nel repository; lavoro/ e output/ no). Testi scritti da Claude, da segnalare.
+
+## Atlante delle terre di corsia
+Copioni in `puntate/atlante/copioni.json`; stile comune in `puntate/atlante/stile.py` (font, carte, legenda, chiusura),
+`scarica_clip.py` scarica le sei clip e fa il foglio di controllo. Musica e voltapagina quelli del pilota.
+
+### Tavola I · Il Mare delle Notti (7/12)
+- Narratore flow D6Mf68pmHQEnEyVH4ogO (632 crediti, 38,7 s → 34,6 s); Achille flow rivPzmS5yYAHB3u1MMsf (153 crediti).
+- Avatar: audio asset 0c0826bc4eed43b6bcc4638f4f65b29d (accelerato), webm 3895eea5667d4fa53c7f4e6c48af29dd.
+- Clip: 9b573ffcd3b54892844371839e9d101c, 0502d547c7f04b9dbb48247dfdb5d58d, b9b7a4bb1247453ea2f75894ef02e8d1,
+  7ae4edcf60004475be4a47ffc302008a, 635421ecc5fd4f51b1c43d88ce4ab8df, b9d0869d78784bd280e964c91df3ba73.
+- Video finito: 46,4 s, −15,0 LUFS; archivio asset 434ab754951a40bea596dfac07c345d1, inviato ad Achille.
