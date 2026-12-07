@@ -22,7 +22,7 @@ FILM = {
              (32, 'Le briciole della colazione\ndisegnavano una costellazione sul tavolo.', 0),
              (47, 'Li guardavo.', 0),
              (75, 'Mentre credevo di crescerli,\nmi stavano ricrescendo.', 0)],
-   piano=dict(da_cartello=1, fine_prima_di=4, volte=1)),
+   piano=dict(da_cartello=1, fine_prima_di=1, volte=1)),
  '14': dict(nome='in_entrambe_le_direzioni', durata=150,
    clip=[('s14_1', 0, 15), ('s14_2', 13, 30), ('s14_3', 28, 48), ('s14_4', 46, 62), ('s14_5', 60, 76), ('s14_6', 74, 144)],
    cartelli=[(3, 'Torno al giardino.', 0),
@@ -90,10 +90,10 @@ def main(NN):
         f = f'{C}lento_{c}.mp4'; d = b - a; dl = durata(f)
         if c == V.get('ciclo'):
             # avanti e indietro: si ripete senza stacco
-            fc += f'[{j}:v]split[p{j}][q{j}];[q{j}]reverse[r{j}];[p{j}][r{j}]concat=n=2:v=1,loop=loop=-1:size={int(dl * 2 * FPS)},trim=0:{d:.2f},setpts=PTS-STARTPTS[c{j}];'
+            fc += f'[{j}:v]split[p{j}][q{j}];[q{j}]reverse[r{j}];[p{j}][r{j}]concat=n=2:v=1,loop=loop=-1:size={int(dl * 2 * FPS)},trim=0:{d:.2f},setpts=PTS-STARTPTS,fps={FPS},settb=AVTB,format=yuv420p[c{j}];'
         else:
             k = max(1.0, d / dl)
-            fc += f'[{j}:v]setpts={k:.4f}*PTS,fps={FPS},trim=0:{d:.2f},setpts=PTS-STARTPTS[c{j}];'
+            fc += f'[{j}:v]setpts={k:.4f}*PTS,fps={FPS},trim=0:{d:.2f},setpts=PTS-STARTPTS,settb=AVTB,format=yuv420p[c{j}];'
         ins += ['-i', f]
     prev = '[c0]'
     for j in range(1, len(V['clip'])):
