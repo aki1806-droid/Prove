@@ -1,0 +1,8 @@
+lavoro/
+output/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.webm
+__pycache__/
