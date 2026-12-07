@@ -7,3 +7,9 @@ Dopo le «Leggende di corsia», Achille ha chiesto idee ancora più creative. Di
 - img/: copertine di prova Higgsfield gpt_image_2_6, 16:9 (8 x 0,75 crediti).
 - pagina.py → index.html, pubblicata: https://claude.ai/artifact/9dcUrsNGj9q5AuvvbGXSBH
 - In attesa delle scelte di Achille: quali serie produrre, voce, account HeyGen, destinatari, date.
+
+## Scelte di Achille (7/12)
+- Tutte e otto le serie. Voce: ElevenLabs diretto, eleven_v4 (narratori dalla libreria, Achille nuovo 1 in chiusura).
+- HeyGen: connettore (account 1), avatar «Aki with a lapel microphone» scontornato nella chiusura.
+- Solo AOUP. Prima gli otto piloti, mandati ad Achille; poi le altre nove puntate delle serie approvate. Niente Robin per ora.
+- Si parte finito il video «Permessi studio 2027: è uscita la graduatoria».
