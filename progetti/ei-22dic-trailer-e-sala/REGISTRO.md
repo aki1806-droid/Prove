@@ -25,6 +25,24 @@ Ordine del pacchetto: prima il trailer 1 e i film 02 e 14, poi **OK di Achille**
 - Uscite per film: `_alta` (alto bitrate per proiezione), `_muto`, `_piano`; per il 14 anche `_ciclo` (circa 2 min,
   senza testo, per l'attesa finale). `sala_tutti_muto` si fa solo quando ci sono tutti e 14.
 
+## Film di sala 01, 03–13 e `sala_tutti_muto` (7/12)
+- **Clip**: 47 clip HeyGen connettore (account 1), 16:9 1080p, ID in `ID.md`; rallentate con minterpolate a fusione.
+- **Montaggio**: `strumenti/ei-trailer/sala2.py` (stesso stile di `sala.py`: 2 s di nero in testa, dissolvenza e 4 s di nero
+  in coda, cartelli EB Garamond letti da `regia.md` parola per parola, corsivo per le frasi dei bambini, 4 s + 0,4 s a parola,
+  almeno 3 s di sola immagine tra un cartello e l'altro). `python3 sala2.py prova` controlla tempi e distanze di tutti i film.
+- **Pianoforte**: un brano diverso per film dal catalogo HeyGen (`lavoro/musica/`), versione `_piano` a −18,5/−20,4 LUFS,
+  picco ≤ −1,9 dB (02 e 14 erano −18,8 e −19,0). Film 01: una nota sola ogni 20 s; film 12 in silenzio fino alla mano sul
+  ginocchio; film 13 il tema si interrompe sul vento e riprende quando il film torna indietro.
+- **Film 01** anche in versione `_ciclo` (231 s, chiusura senza stacco verificata sul primo e ultimo fotogramma).
+- **Clip scartate per le regole** (in `lavoro/clip/scartate/`): 07c scarpe da bambina, 07d scarpe vuote, 08a volti (due
+  prese; la terza con sagome nere), 10a volto di bambino, 13c gonna, **11b chignon** del bambino in volo (due prese ancora
+  scartate: coda di cavallo e profilo del padre; poi una senza salto). L'11 usa la quarta presa (berretti, padre di spalle)
+  per volo e abbraccio, e non usa più la sa11c.
+- **Usate con limiti**: 10d fino a 11 s (dopo la testa si gira), cerchi di sassi dell'01 un po' diversi tra le clip, 08a
+  sagome nere distese tutte simili, scarpe «piccole» della 07c che sembrano grandi.
+- **Uscite** (fuori da git, `output/sala/`): `_alta`, `_muto`, `_piano` per ogni film, `sala_01_…_ciclo`,
+  `sala_tutti_muto.mp4` (i 14 `_muto` in ordine con 5 s di nero tra uno e l'altro, `strumenti/ei-trailer/sala_tutti.py`).
+
 ## Asset HeyGen (account 1, link diretti `https://resource2.heygen.ai/video/<id>/original.mp4`, verificati 206)
 | file | asset |
 |---|---|
