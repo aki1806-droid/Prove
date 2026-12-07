@@ -51,3 +51,19 @@ Cartella `piloti/ombre/` (monta.py, font IM Fell). Cartigli di carta nera a fest
   3204d0be3ea44ebc8af969a3ab4e1d37, 5b909f77c6bb470d98135c6d2bf23a29, 70bb64517507482684665d6cea8d39de.
 - Avatar: audio asset ae6cc111348d4993b7e096ab439ccd6d (accelerato), webm 11e104c132f8d2f8a3e1d94a19fabb49.
 - Musica HeyGen db40ee75415c40218439e80f6ae31070 (carillon e archi), whoosh 00caa739b2b0a74c agli stacchi.
+- Video finito: 54,3 s, −13,9 LUFS, picco −1,2; archivio asset 427f27eadaeb4c0bb6206d97525c1375, inviato ad Achille.
+
+## Pilota 4 · Radio Notte «Sintonia» (7/12)
+Cartella `piloti/radio/` (voci.py monta la traccia del radiodramma, monta.py il video; font Tektur, Instrument Serif, Work Sans).
+- Voci eleven_v4, flow MXabXHchXNGEIoTijmjR, una presa per voce a velocità naturale, battute ritagliate coi tempi delle parole:
+  speaker Andy M DLMxnwJE0a28JQLTMJPJ (presa m67QMDtYfuIXORtbDPaP, filtro «radio»), Elsa Rossana MuTiG4dbrEGYEy3XP4iP
+  (reipBSkmN29zoOOCfQN1), Dario Leonardo 0LVgsGv7iIw8nIYdxLEw, accento veneto (3lPCXFEcvXZYiKxw54lx);
+  Achille NLXlLpVxZmrSQBE5CoRF, atempo 1,12. Costo: 270 + 348 + 211 + 172 crediti.
+- Immagini Higgsfield gpt_image_2_6 (personaggi sempre di spalle o solo mani); clip image_to_video
+  5a14b779084048d588d021d3d007351f, 14d6c22bb11240b9b52707b2eacfb6f6, 4549878e57f842048b4d47d86cb19eb7,
+  b7a26d33996147cc98725796ca412dc7, 2e6e7a8a329847f1a301e34f66c252d9, 9e4c787948764ea6a84815377feb730a.
+- Avatar: audio asset 7936a5dcaef94159aedf9f977b5d1441 (accelerato), webm f3aa1346e35a2f658896629b581a26f3.
+- Musica HeyGen 840e359d8fe743bbbbe5d6c5dfa25845 (lo-fi jazz notturno, 30 s, tre giri incrociati); rumori HeyGen: bip
+  fdf2e61f3bb914d2, fruscio a2f560c12861f5a8 (anche agli stacchi), passo 19bd1766de8cc714, drone f36cf186798d8d4c;
+  sintonia della manopola generata con ffmpeg.
+- Sottotitoli con il nome di chi parla e didascalie dei rumori: si capisce anche senza audio.
