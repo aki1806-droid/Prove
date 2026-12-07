@@ -1,8 +1,8 @@
 # Dopo l'assemblea del 7 dicembre 2026 — messaggi da far girare
 
 Tutti i testi rimandano alla pagina interattiva (`sito/index.html`).
-Dove trovi `LINK` va messo l'indirizzo definitivo della pagina, una volta pubblicata.
-Ogni argomento ha il suo indirizzo: `LINK#contratto`, `LINK#accordi` e così via.
+La pagina è pubblicata su https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/ (repository `calendario-cisl`, cartella `assemblea-2026`).
+Ogni argomento ha il suo indirizzo: `https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#contratto`, `https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#accordi` e così via.
 
 Le cifre sono quelle della presentazione dell'assemblea. Le bozze non firmate
 sono indicate come bozze.
@@ -17,7 +17,7 @@ Circa *190 colleghe e colleghi* all'assemblea generale del comparto di oggi, in 
 
 Abbiamo messo tutto quello che ci siamo detti in una pagina sola, da rileggere con calma e da girare a chi non c'era:
 
-👉 LINK
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/
 
 Dentro trovi, punto per punto:
 1️⃣ il nuovo contratto nazionale: aumenti, arretrati, nuovi diritti
@@ -51,7 +51,7 @@ grazie. All'assemblea generale del comparto di lunedì 7 dicembre eravate circa 
 
 Avevamo promesso una cosa sola: dirvi come stanno davvero le cose. Perché resti, abbiamo raccolto tutto in una pagina che si legge dal telefono:
 
-**[Rivedi l'assemblea, punto per punto](LINK)**
+**[Rivedi l'assemblea, punto per punto](https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/)**
 
 Che cosa trovate:
 
@@ -89,40 +89,40 @@ Da pubblicare uno al giorno, o da mandare a chi ha chiesto di un punto preciso.
 
 **1 · Contratto**
 📄 Nuovo contratto nazionale: l'indennità degli infermieri passa da 87,79 a 181,14 € al mese, quella degli OSS da 43,51 a 102,01 €. Scegli il tuo profilo e guarda quanto cambia per te, con gli arretrati stimati e i nuovi diritti.
-👉 LINK#contratto
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#contratto
 
 **2 · Accordi**
 ✍️ Un anno al tavolo, foglio per foglio: tutte le intese firmate in Azienda, ciascuna con il documento originale. E un piccolo calcolo: quanto valgono per te notti e reperibilità.
-👉 LINK#accordi
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#accordi
 
 **3 · Incarichi**
 🧭 Coordinatori: ad aprile la proposta era di 500 € a 45 persone. Il 18 novembre abbiamo firmato 1.000 € l'anno per tutti e 106, dal 2027.
-👉 LINK#incarichi
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#incarichi
 
 **4 · Welfare**
 🎁 350 € a testa, per tutto il comparto: anche amministrativi, tecnici e professionali. Come ci siamo arrivati e cosa succede ai buoni non usati.
-👉 LINK#welfare
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#welfare
 
 **5 · Vertenze**
 ⚖️ Tre vertenze, una già vinta. Per festivo e indennità in ferie i crediti si prescrivono in 5 anni: ogni mese che passa, il più vecchio esce dal conto. I moduli sono qui, due minuti dal telefono.
-👉 LINK#vertenze
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#vertenze
 
 **6 · Incentivi tecnici**
 🛠️ Lo stesso appalto, due calcoli: con la proposta dell'Azienda una fornitura da 2,1 milioni prende meno di una da 215.000 €. Prova tu, con quattro importi.
-👉 LINK#incentivi
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#incentivi
 
 **7 · Personale**
 👥 Dal 2020 a oggi: +219 OSS, +117 medici, −103 infermieri. I numeri presentati dall'Azienda, profilo per profilo, e cosa chiediamo.
-👉 LINK#personale
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#personale
 
 **8 · Turni e benessere**
 🌙 L'OSS di notte c'è in 31 aree di degenza su 49. E sulla notte di 12 ore: tre modelli a confronto e le nostre dodici condizioni. Nessun cambiamento al buio.
-👉 LINK#turni
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#turni
 
 **9 · Pensione**
 🐷 Se non ti iscrivi a Perseo Sirio, che fine fa l'1% che l'Azienda verserebbe per te? Tre quiz per capirlo, e quattro cose da sapere prima di firmare.
-👉 LINK#pensione
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#pensione
 
 **10 · Pronto Soccorso e SUEM**
 🚑 Arretrati dell'indennità: l'Agenzia delle Entrate ha confermato la tassazione separata. Il ricalcolo arriva con la busta di dicembre: tieni quella di aprile e confrontale.
-👉 LINK#voce
+👉 https://aki1806-droid.github.io/calendario-cisl/assemblea-2026/#voce
