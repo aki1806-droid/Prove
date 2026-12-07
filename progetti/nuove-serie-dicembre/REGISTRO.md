@@ -77,3 +77,13 @@ Cartella `piloti/popup/` (monta.py; font Bricolage Grotesque, Lora, Nothing You 
   bdf01e636d2a4bb794beacc3fba1e3e1, cdec2e3d98454fd9b79a9ad0dc88a700, ff06f120fb8944ce840a6f91e602fa31.
 - Musica HeyGen 6453a0aba8804c9993de56e51f8e6c90 (glockenspiel e chitarra), voltapagina 9b77ef762e4f45f2, pop 13175e257d71f2fa.
 - Volutamente generale: nessun codice o importo, come chiedono le note della serie.
+- Video finito: 48,8 s, −14,7 LUFS; archivio asset 6d17b8019f93457ba910f5e95de8f58f, inviato ad Achille.
+
+## Pilota 6 · Noir di corsia «La donna che non prese le ferie» (7/12)
+Cartella `piloti/noir/` (monta.py; font Gloock, IBM Plex Mono, IBM Plex Serif Italic). Bianco e nero, l'unico colore è il rosso dei timbri.
+- Narratore Roberto 32vqZVYOe7sQVGys0soJ, flow qpzJzeJQovrxZFJGqu5P, presa Ke7cFWBnIpro01OOjBR8 (→ 38,6 s con atempo 1,12), 749 crediti.
+- Chiusura Achille pyUIy3iRjqC4NNu0FN7j (163 crediti), atempo 1,12; audio asset 8c02206e18d146d4a470bcdb32dbe316, webm d07ebfbebd5769414f551056a9d240bc.
+- Immagini 4 e 5 rigenerate senza sigarette. Clip: 19a70b0bb8a94c45b8180e1565786dc0, 9ab8c294f8f740c3a53f909e0ce09142,
+  767c77b30da048c29dd7d1413a183292, 778abf19039a4dada0fb35640cd58e44, 4375ba38df94457ca50eb1d7c816365e, 90aefe8f5fa1436aa34b26e91b96b95a.
+- Musica HeyGen 189c6f06c39947ab921183b43c7252b0 (jazz noir con tromba), tasto di macchina da scrivere fa6fa6ac02aa27fe agli stacchi,
+  pioggia generata con ffmpeg sotto tutto il racconto.
