@@ -1,9 +1,11 @@
-"""Voce dei trailer EI 22/12: python3 voce.py <cartella_trailer> <presa.mp3> <presa_parole.json> <uscita_dir>
+"""Voce dei trailer EI 22/12: python3 voce.py <cartella_trailer> <presa.mp3> <presa_parole.json> <uscita_dir> ['{"Inizio capoverso": pausa}']
 Nessuna accelerazione. Pause fra capoversi portate ad almeno 0,6 s, 1,2 s prima delle frasi dei bambini
 (capoversi o frasi che cominciano con il minuscolo / dopo «ha detto:»). loudnorm I=-16 TP=-1.5.
 Scrive voce.wav, parole.json (tempi nuovi) e capoversi.json (inizio/fine di ogni capoverso)."""
 import sys, json, re, subprocess, difflib
 D, MP3, PJ, OUT = sys.argv[1:5]
+# facoltativo: json {inizio del capoverso: pausa minima prima di quel capoverso} per i silenzi chiesti dalle scene
+EXTRA = json.loads(sys.argv[5]) if len(sys.argv) > 5 else {}
 testo = open(D + '/voce.txt').read().strip()
 caps = [c.strip() for c in re.split(r'\n\s*\n', testo)]
 norm = lambda s: re.sub(r"[^a-zàèéìòù0-9 ]", ' ', s.lower().replace("'", ' ').replace('’', ' ')).split()
@@ -28,7 +30,10 @@ fine = [W[bordo(k, False)][2] for k in range(len(caps))]
 # pause volute: 0,6 s fra capoversi, 1,2 s prima delle frasi dei bambini (capoverso minuscolo, o dopo «ha detto:»)
 voluti = []  # (tempo indicativo nel grezzo, pausa minima)
 for k in range(1, len(caps)):
-    voluti.append(((fine[k - 1] + inizio[k]) / 2, 1.2 if caps[k][0].islower() else 0.6))
+    p = 1.2 if caps[k][0].islower() else 0.6
+    for pre, v in EXTRA.items():
+        if caps[k].startswith(pre): p = max(p, v)
+    voluti.append(((fine[k - 1] + inizio[k]) / 2, p))
 for k, c in enumerate(caps):
     m = re.search(r'ha detto: (\w+)', c)
     if m and m.end() < len(c):
