@@ -13,3 +13,14 @@ Dopo le «Leggende di corsia», Achille ha chiesto idee ancora più creative. Di
 - HeyGen: connettore (account 1), avatar «Aki with a lapel microphone» scontornato nella chiusura.
 - Solo AOUP. Prima gli otto piloti, mandati ad Achille; poi le altre nove puntate delle serie approvate. Niente Robin per ora.
 - Si parte finito il video «Permessi studio 2027: è uscita la graduatoria».
+
+## Piloti: piano di produzione (7/12)
+Ordine: bestiario, atlante, ombre, radio, popup, noir, mani, opera. Testi: `pilota`, `scene` e `achille` di serie.json
+(scritti da Claude, approvati come proposta il 6/12; si segnalano di nuovo alla consegna).
+Narratori dalla libreria ElevenLabs (italiano), da confermare all'ascolto della prima presa:
+- bestiario (grave, da amanuense): Dade M «Mysterious Suspense Narrator» crp9JXf4ooIgqN7mGOp9
+- atlante (caldo, diario di viaggio): Tommaso Eramo l8vQQC0zE2DCDPdibD4n
+- noir (roco, ironico): Roberto «Deep Italian Male Narrator» 32vqZVYOe7sQVGys0soJ
+- le altre (narratrice dolce, maestra, radio a tre voci, recitativo): da scegliere al loro turno.
+Chiusura sempre Achille nuovo 1 (KerPEYZvLEWNATg4AARX) e avatar «Aki with a lapel microphone» webm scontornato, contatti AOUP.
+Stesso motore del reel «Permessi studio 2027» (progetti/pdro-permessi-studio-2027-graduatoria/monta.py), adattato al look di ogni serie.
