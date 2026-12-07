@@ -59,6 +59,50 @@ Ordine del pacchetto: prima il trailer 1 e i film 02 e 14, poi **OK di Achille**
 Copie d'invio < 30 MB in `output/invio/` (passata singola con tetto di bitrate: il doppio passaggio di libx264 qui si rompe
 sul file delle statistiche MB-tree). Gli `_alta` originali (271 e 571 MB) restano solo nel container.
 
+### Asset HeyGen film di sala 01, 03–13 e tutti (account 1, verificati 206)
+| file | asset |
+|---|---|
+| 01_prima_che_cominci_alta (copia ricompressa ≤190 MB) | 8b05283f2e284edd915f2a5a1ebe68fc |
+| 01_prima_che_cominci_ciclo (copia ricompressa ≤190 MB) | 3d5cc96e6ef3457f91e08e8ff469483d |
+| 01_prima_che_cominci_muto | 86bc5352789c4955869ca7824c26bf47 |
+| 01_prima_che_cominci_piano | ffac12bd033542b48a8f9393afd35e4a |
+| 03_quanto_manca_alta (copia ricompressa ≤190 MB) | 96d711f839954992998ab42f812a8405 |
+| 03_quanto_manca_muto | f57412b2dbf8467fac04d78667b7e6f1 |
+| 03_quanto_manca_piano | 311fa5dbc4e6413da1ac63ebd38976a2 |
+| 04_venti_minuti_alta | 5f7f5f78a465457ab7b0775794ba5593 |
+| 04_venti_minuti_muto | f79fd69fc767487cae462f976501b513 |
+| 04_venti_minuti_piano | e9b0ea20ed084af1a875923ee4404299 |
+| 05_il_sasso_alta | 98eba7f17999480292f77bd17212d591 |
+| 05_il_sasso_muto | 5b919195efba47798048c45c7f306c85 |
+| 05_il_sasso_piano | 690c0a85d1b34bdb8159491d0da130d8 |
+| 06_acqua_alta (copia ricompressa ≤190 MB) | c0a04f7f86004786923a1d78f25cffa9 |
+| 06_acqua_muto | 145e0ff422c347aa9e95def01127c012 |
+| 06_acqua_piano | 31c6079d74df4f739048d556cf5f4206 |
+| 07_stelle_sul_marciapiede_alta | 38f80302421447ea8a9bbc7b02686059 |
+| 07_stelle_sul_marciapiede_muto | ec054e6892b34c1ca4bc1134e3273172 |
+| 07_stelle_sul_marciapiede_piano | c75dd0923b93414899347e5ea940b914 |
+| 08_nel_vuoto_si_galleggia_alta | c283a8dfd6024c3aba08a0dc838e03c2 |
+| 08_nel_vuoto_si_galleggia_muto | b05462240bd6419e82290eb56831bf25 |
+| 08_nel_vuoto_si_galleggia_piano | 13088e045ee74a53bc8256cf3d2254da |
+| 09_cadere_mille_volte_alta (copia ricompressa ≤190 MB) | 8e8ee75dc10f4876be0f8b289cddfe51 |
+| 09_cadere_mille_volte_muto | a776d63a6f864aa48d4510334d471d42 |
+| 09_cadere_mille_volte_piano | 53000d3c7edb490ab498e701589ea606 |
+| 10_sono_qui_alta | 4b29074dd9e44fb99ddb5c8b378e1b21 |
+| 10_sono_qui_muto | 4b556a83f0ea4fd895514812b9bb86de |
+| 10_sono_qui_piano | be2d69c6e43b4f2b8a06abfe06a78e24 |
+| 11_prendimi_alta | 2536e2292d424fe6b906e9e6c6c2c826 |
+| 11_prendimi_muto | 4a24db61e66a4f09a810f83465f73881 |
+| 11_prendimi_piano | 935489ac52264634a20ab2c84f00349d |
+| 12_ti_voglio_bene_papa_alta | a64305e5d1f6400e92e1824ee1b28ad0 |
+| 12_ti_voglio_bene_papa_muto | 607e7f85771f4538a383fddd97cd909d |
+| 12_ti_voglio_bene_papa_piano | 96e09cc512c2483da5ebe58fdbf97412 |
+| 13_domani_alta (copia ricompressa ≤190 MB) | 055a8fa512304178a357e3dab87b24c1 |
+| 13_domani_muto | 707c029e428d4efa8c21e8bcf93b47d5 |
+| 13_domani_piano | db89d299403b4400b8b445e83ac28ab9 |
+| tutti_muto (copia ricompressa ≤190 MB) | a5a11e3844504e749cf026c3f96418be |
+
+Copie d'invio 21–25 MB in `output/invio/` (versioni `_piano` più il ciclo dell'01). `sala_tutti_muto.mp4` 24:55, 882 MB.
+
 ## Scelte di Achille (7/12)
 OK al trailer 1; trailer 2–6 con voce **ElevenLabs diretto** (eleven_v4) e clip dal **connettore HeyGen** (account 1);
 trailer 1 **non** ancora su Robin; clip t1_11 (pantofole rosa) lasciata così.
@@ -118,4 +162,4 @@ commento con i tre testi insieme; TikTok senza commenti.
 ## Da fare
 - [x] OK di Achille su trailer 1 e film 02/14 (implicito in «Programma tutti e poi passa agli altri video», 7/12)
 - [x] trailer 2–6, programmati su Robin
-- [ ] film di sala 01, 03–13 e `sala_tutti_muto`
+- [x] film di sala 01, 03–13 e `sala_tutti_muto` (7/12)
