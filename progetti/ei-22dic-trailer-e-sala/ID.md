@@ -55,3 +55,10 @@ Stesso flow `RLwu4V9EnTCdnFHcMh8G`.
 | 4 Ti voglio bene, papà | IOv9MnqdifeFUg25TPZ8 | LCvlTI47b01PQW2oo7CC | 1538 |
 | 5 Domani ne facciamo uno più bello | NwDrTsxR2Gt5P3H1x8ZG | inF3mkHt4mPb1saxTBxI | 1574 |
 | 6 Sarò felice quando | 7I1cjKzwrMZeiRaWPPnz | wuSVF3MOVF6aohSKSGIH | 1619 |
+
+## Clip trailer 2 (HeyGen connettore, text_to_video 9:16 1080p, 7/12)
+t2_01 6219863443be4a73a77671121f24fb95 (carrello in coda) · t2_02 d8a2ef42c0804fda84be81dd1123880a (gambe che dondolano) ·
+t2_03 a2a9389a7d6e440fa616138ca78c2ae0 (uomo di spalle) · t2_05 6ad5b5be7f0d4009818e96d34b4ce3f3 (spalla che ruota) ·
+t2_06 3f5b87a8b4954a67a10589caa240360c (mano sulla barra) · t2_07 bf3164e0502d4e0184e7ca69c1a5ccca (sorriso da dietro) ·
+t2_09 8c1a9e77686c4a3fa51fc4c40ff8f4c9 (gambe ferme) · t2_10 a37cb1f04a244116baef8971ba2f7046 (uomo esce) ·
+t2_11 da8d00ae1f63402f8ccf8cd6650f21dc (nastro riparte) · t2_12 5d6ed6fbc50c4ae4b68174f3860a754d (nastro per il libro)
