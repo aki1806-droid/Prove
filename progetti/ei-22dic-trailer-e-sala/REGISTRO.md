@@ -33,3 +33,15 @@ altri film di sala serve di nuovo lo zip.**
   77,06 · 85,34 · 90,04 · 100,86 (cartello) · 111,56 (chiusura) · 119,38.
 - 16:9 reimpaginato: clip a destra su fondo sfocato e velato di blu notte, testi nella colonna sinistra.
 - Rumori di stanza: l'audio generato con le clip (controllato con Whisper: nessuna voce), -19 dB, fino alla frase del piccolo.
+
+## Film di sala 02 e 14 consegnati (7/12)
+
+- **02 «La mattina»**: 94 s; pianoforte da 21 a 76 s (finisce 1 s prima dell'ultimo cartello). Archivio `_piano`: `2502225b551840e69438538eb3953dbf`.
+- **14 «In entrambe le direzioni»**: 150 s; il tema, incrociato di 3 s, suona tre volte da 5 a 146 s. Archivio `_piano`:
+  `2656b277a11041b797ad430f3de0c9e4`; `_ciclo` (41,9 s, il cerchio di sassi avanti e indietro con l'ultimo cartello):
+  `1f61e32dde11491e82461f5db02560f7`.
+- In `output/sala/` per ciascuno anche `_muto` (crf 17) e `_alta` (40 Mbit/s, per il proiettore), non archiviati.
+- Fotogrammi controllati: due bambini maschi, capelli corti, il papà; cartelli dentro i margini.
+- Corretto `sala.py`: il numero di passaggi del tema ora si calcola dalla durata (con «volte=2» il 14 restava senza musica
+  dopo i 118 s e ffmpeg girava a vuoto); la musica si prepara in un wav e poi si unisce al video.
+- Link: `https://resource2.heygen.ai/video/<asset_id>/original.mp4`.

@@ -2,7 +2,7 @@
 1920×1080, 25 fps, 2 s di nero in testa, dissolvenza al nero e 4 s di nero in coda, nessuna voce.
 Cartelli esattamente da regia.md, EB Garamond (maiuscole ≥54 px), lettura 4 s + 0,4 s a parola, dissolvenze di 1 s.
 Uscite in output/sala/: _muto.mp4, _piano.mp4, _alta.mp4 (muto ad alto bitrate per il proiettore); per il 14 anche _ciclo.mp4."""
-import json, os, re, subprocess, sys
+import json, math, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 R = '/home/user/Prove/progetti/ei-22dic-trailer-e-sala/'
@@ -22,7 +22,7 @@ FILM = {
              (32, 'Le briciole della colazione\ndisegnavano una costellazione sul tavolo.', 0),
              (47, 'Li guardavo.', 0),
              (75, 'Mentre credevo di crescerli,\nmi stavano ricrescendo.', 0)],
-   piano=dict(da_cartello=1, fine_prima_di=1, volte=1)),
+   piano=dict(da_cartello=1, fine_prima_di=1)),
  '14': dict(nome='in_entrambe_le_direzioni', durata=150,
    clip=[('s14_1', 0, 15), ('s14_2', 13, 30), ('s14_3', 28, 48), ('s14_4', 46, 62), ('s14_5', 60, 76), ('s14_6', 74, 144)],
    cartelli=[(3, 'Torno al giardino.', 0),
@@ -31,7 +31,7 @@ FILM = {
              (51, 'E io, ancora, sto imparando a tenerle.', 0),
              (80, 'Adesso tocca a te. Porta il tuo sasso.', 0)],
    resta_ultimo=True, ciclo='s14_6',
-   piano=dict(da_cartello=0, volte=2)),
+   piano=dict(da_cartello=0)),
 }
 
 
@@ -121,19 +121,28 @@ def main(NN):
     # pianoforte solo: il tema, livello moderato (-20 LUFS), dissolvenze morbide
     p = V['piano']; t0 = TESTA + cart[p['da_cartello']][0]
     t1 = TESTA + cart[-1][0] - p['fine_prima_di'] if p.get('fine_prima_di') else V['durata'] - CODA_NERO
-    tm = durata(TEMA); volte = p['volte']
+    tm = durata(TEMA)
     pm = subprocess.run(['ffmpeg', '-nostdin', '-i', TEMA, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     g = -20 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', pm)[-1])
-    if volte == 2:
-        fa = (f'[1:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit[m1][m2];[m2]adelay={int((tm - 3) * 1000)}|{int((tm - 3) * 1000)}[m2d];'
-              f'[m1]afade=out:st={tm - 3:.2f}:d=3[m1f];[m2d]afade=in:st={tm - 3:.2f}:d=3[m2f];[m1f][m2f]amix=inputs=2:normalize=0,')
-    else:
-        fa = '[1:a]aformat=sample_rates=48000:channel_layouts=stereo,'
     dd = t1 - t0
+    # quante volte serve il tema (incrociato di 3 s) per coprire dd: calcolato, non a mano
+    # (il 7/12 «volte=2» sul 14 lasciava il filtro in attesa di audio che non c'era e ffmpeg girava a vuoto)
+    st = tm - 3; volte = max(1, math.ceil((dd - 3) / st))
+    tot = volte * st + 3
+    rami = ''.join(f'[m{i}]' for i in range(volte))
+    fa = f'[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit={volte}{rami};' if volte > 1 else '[0:a]aformat=sample_rates=48000:channel_layouts=stereo[m0];'
+    for i in range(volte):
+        f_in = 'afade=in:st=0:d=3,' if i else ''
+        f_out = f'afade=out:st={st:.2f}:d=3,' if i < volte - 1 else ''
+        dl = f'adelay={int(i * st * 1000)}|{int(i * st * 1000)},' if i else ''
+        fa += f'[m{i}]{f_in}{f_out}{dl}apad=whole_dur={tot:.2f}[a{i}];'
+    fa += ''.join(f'[a{i}]' for i in range(volte)) + f'amix=inputs={volte}:normalize=0:duration=shortest,' if volte > 1 else '[a0]'
     fa += (f'volume={g:.2f}dB,atrim=0:{dd:.2f},afade=in:st=0:d=2,afade=out:st={max(0, dd - 4):.2f}:d=4,'
-           f'adelay={int(t0 * 1000)}|{int(t0 * 1000)},apad,atrim=0:{V["durata"]}[a]')
-    run('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', base + '_muto.mp4', '-i', TEMA, '-filter_complex', fa, '-map', '0:v', '-map', '[a]',
-        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', 48000, *meta, base + '_piano.mp4')
+           f'adelay={int(t0 * 1000)}|{int(t0 * 1000)}[a]')
+    w = M + 'piano.wav'
+    run('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', TEMA, '-filter_complex', fa, '-map', '[a]', '-t', V['durata'], '-ar', 48000, w)
+    run('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', base + '_muto.mp4', '-i', w, '-filter_complex', '[1:a]apad[a]', '-map', '0:v',
+        '-map', '[a]', '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', *meta, base + '_piano.mp4')
     print(f'piano {t0:.1f}–{t1:.1f} s')
     if V.get('ciclo'):
         # coda in ciclo: il cerchio avanti e indietro con l'ultimo cartello, si ripete senza stacco
