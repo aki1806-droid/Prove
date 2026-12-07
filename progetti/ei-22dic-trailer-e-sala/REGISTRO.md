@@ -45,10 +45,46 @@ sul file delle statistiche MB-tree). Gli `_alta` originali (271 e 571 MB) restan
 OK al trailer 1; trailer 2–6 con voce **ElevenLabs diretto** (eleven_v4) e clip dal **connettore HeyGen** (account 1);
 trailer 1 **non** ancora su Robin; clip t1_11 (pantofole rosa) lasciata così.
 
+## Trailer 2–6 (7/12)
+Voce ElevenLabs diretto (eleven_v4, «Achille nuovo 1»), una presa per trailer, pause rifatte con `voce.py` più i silenzi
+chiesti dalle scene (argomento 5, json). Clip dal connettore HeyGen (account 1), ID in `ID.md`. Montaggio con il motore
+comune `strumenti/ei-trailer/motore.py` e uno script per trailer (`t2.py` … `t6.py`): gancio 2,5 s, scheda evento ≥3 s,
+chiusura con copertina 100→106%, mix −14 LUFS, pianoforte dal catalogo HeyGen (tema diverso per trailer, mai dall'inizio).
+
+| trailer | durata | forma | note |
+|---|---|---|---|
+| 2 «Poi passa» | 2:07 | fila alla cassa, bip, frasi su blu nel silenzio, piano sul sorriso | scena 7: l'uomo di tre quarti da dietro (orecchio, guancia, punta del naso) come chiede la scena |
+| 3 «Stringi il pugno» | 1:56 | solo mani su blu, cronometro 0:00→1:02 fermo su «Adesso apri», drone | segni delle unghie rossi nel palmo (1:12): da far valutare |
+| 4 «Ti voglio bene, papà» | 1:52 | 18 s di nero, le tre condizioni che restano, luce sulla frase del bambino | libro sul comodino su fermo immagine con spinta (la camera della clip si muoveva) |
+| 5 «Domani ne facciamo uno più bello» | 1:55 | schermo diviso, timelapse, vento (piano fermo), vento al contrario, parole una alla volta | t5_10 usata da 4 s: prima c'è una ciocca di capelli lunghi |
+| 6 «Sarò felice quando» | 2:01 | elenco dei «quando», agenda, calendario che scorre, nero, cucchiaio, risata, piano dopo | risata dall'audio di t6_09a; niente musica negli ultimi 2 s |
+
+Clip scartate per le regole: t2_09 (volto), t4_06c, t4_07, t4_072, t4_10, parti di t2_05/t2_07 dopo i primi secondi (volti),
+t5_10 1–3 s (capelli lunghi). Due fratelli maschi a capelli corti, adulto sempre di spalle.
+
+Correzioni al motore del 7/12: audio di scena su base di silenzio lunga quanto la scena (con un solo suono che partiva
+tardi la traccia usciva corta e tutto il resto scivolava: era sparita la risata del t6); tempi di sovrimpressione mai negativi.
+
+### Asset HeyGen trailer 2–6 (account 1, verificati 206)
+| file | asset |
+|---|---|
+| trailer_2_9x16 (copia 158 MB) | df215dda6f134193b6418bf0071231d0 |
+| trailer_2_16x9 | 5ebd58f937834890965665d6882c0dcd |
+| trailer_3_9x16 (copia 150 MB) | 41341eabcad341118c27916c62707101 |
+| trailer_3_16x9 | 278d55129faf4ad7ad071ae7e180cf93 |
+| trailer_4_9x16 (copia 147 MB) | 6eb47bf74efb4b78aa8b16657cba3882 |
+| trailer_4_16x9 | 8d42b4e9883d43648f5c98464bd00c1c |
+| trailer_5_9x16 (copia 147 MB) | 3167d6cff49343ccbdb3e1d2b7bfec62 |
+| trailer_5_16x9 | 0c3107f23166408da1ac0a5b460dccee |
+| trailer_6_9x16 (copia 149 MB) | 7234993dbbb842fdba4b5cdd49fb3f29 |
+| trailer_6_16x9 | 8c619b711a094793a9bb30030b80daaf |
+
+Copie d'invio 20–23 MB in `output/invio/` (`strumenti/ei-trailer/compressa.py`), sottotitoli e copertine in `output/trailer/`.
+
 ## Pubblicazione
 Niente su Robin finché Achille non approva.
 
 ## Da fare
 - [ ] OK di Achille su trailer 1 e film 02/14
-- [ ] trailer 2–6
+- [x] trailer 2–6 (in attesa dell'OK di Achille)
 - [ ] film di sala 01, 03–13 e `sala_tutti_muto`
