@@ -130,3 +130,23 @@ Copioni in `puntate/atlante/copioni.json`; stile comune in `puntate/atlante/stil
 - Clip: 9b573ffcd3b54892844371839e9d101c, 0502d547c7f04b9dbb48247dfdb5d58d, b9b7a4bb1247453ea2f75894ef02e8d1,
   7ae4edcf60004475be4a47ffc302008a, 635421ecc5fd4f51b1c43d88ce4ab8df, b9d0869d78784bd280e964c91df3ba73.
 - Video finito: 46,4 s, −15,0 LUFS; archivio asset 434ab754951a40bea596dfac07c345d1, inviato ad Achille.
+
+### Tavola II · I Monti del Turno Doppio (7/12)
+- Narratore flow Y751ADk5AUzxus3h1DXF (615 crediti); Achille flow GhyuJxKHb8FqJxsoIfRI (154 crediti).
+- Avatar: audio asset da1991039ad1440ba409d3cf9a499e5a, webm 9e90921874b1c9cc5cd09b1fa9a093f8.
+- Clip: 13b33ef1b9a4422883ca8aa885e26968, 79330bfceec04135946b3bbf36799c37, 6df849aaac3f4251a38ac2cf5fa8b124,
+  0223ea035faf4c72b32207e28e1ecb08, 30ce829d925649c29fa7c25d05697ae2, d1eca59a63544e81a83908aea4bc01b7.
+- Video finito: 46,3 s, −14,8 LUFS, picco −1,4; archivio asset e291323d047c40bfa4282e7fe7958895, inviato ad Achille.
+
+### Tavola IV · La Palude delle Graduatorie (7/12)
+- Narratore flow rdYks7e6ltP5W4pE9hTr (658 crediti); Achille flow kN2GwrH7I4zP93Q5V2bs (171 crediti).
+- Avatar: audio asset ca22bd7026134213929f9482503ed0f2, webm 71bcd77785fe3586bf0687ae7a888875.
+- Clip: 8752d778403a474cbf2ce7c8b45b81bb, a799d57766de4b4db2d4ccda2479cf28, d263d1b0a01a44a190f3feb0bc282586,
+  7d49da8700034f4289e144748f887f6c, 8c3081df0e254936a4a2a8dcb3623ac5, 40e8d1c0e0d144fba4df81301976539b.
+- Video finito: 48,3 s, −14,9 LUFS, picco −1,5; archivio asset 6b7111d0a138484786650f8245b05483, inviato ad Achille.
+
+### Tavola V · Il Deserto dell'Organico (7/12)
+- Narratore flow LifyznGGcAEuUAHPVa0t (653 crediti, 40,8 s); Achille flow uG7cqkgAIieDdJPCO590 (150 crediti).
+- Avatar: audio asset 44485ff50e7c44a2aa4c04a175f222fd, webm 603ba2267195bf7c62a8eb70bb9e6c9a.
+- Clip: c214fcdd1a594faf9efa705d93ab1f03, aea0429775534036b37088f0b8d58fc5, 5c7cfb6a436f410399b887e43d1fedf8,
+  82ce8496ea3c4cf5bacf66b299254eb6, 7c86303ac7714b74b91c37b429f68f05, 03271bb16af749f3a12505673ff47aea.
