@@ -207,7 +207,7 @@ def _(s):
 def _(s):
     lib = libro_png(L + 't6/libro.png', x=343, y=820, h=560, rot=8, buio=0.3, caldo=0.25)
     s.base(s.clip('t6_12', sopra=lib))
-    s.testo(['Eredità Invisibili · su Amazon e in libreria'], s.w('eredità') - 0.3, y=470, corpo=54)
+    s.testo(['Eredità Invisibili · su Amazon e in libreria'], s.w('heredità') - 0.3, y=470, corpo=54)  # whisper: «Heredità»
 
 
 @tr.scena(13)

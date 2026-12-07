@@ -81,7 +81,13 @@ def _(s):
 @tr.scena(11)
 def _(s):
     lib = libro_png(L + 't4/libro.png', x=450, y=660, h=460, rot=0, buio=0.3, caldo=0.25)
-    s.base(s.clip('t4_11', sopra=lib))
+    # fotogramma fermo (quello su cui è calibrato il libro) e spinta lenta su tutto, libro compreso
+    c = s.clip('t4_11', a=3.0, dur=0.2, vel=1.0, sopra=lib)
+    f = s.fermo(c, s.L)
+    Wd, Hd = (1080, 1920) if s.fmt == '9x16' else (1920, 1080)
+    z = f"(1+0.06*t/{s.L})"
+    s.fc.append(f"[{f}]scale=w='trunc({Wd}*{z}/2)*2':h='trunc({Hd}*{z}/2)*2':eval=frame,crop={Wd}:{Hd},noise=alls=5:allf=t,setsar=1,format=yuv420p[spinta]")
+    s.base('spinta')
     s.testo(['Eredità Invisibili · su Amazon e in libreria'], s.w('eredità') - 0.3, y=1400, corpo=54)
 
 
