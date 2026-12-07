@@ -87,3 +87,13 @@ Cartella `piloti/noir/` (monta.py; font Gloock, IBM Plex Mono, IBM Plex Serif It
   767c77b30da048c29dd7d1413a183292, 778abf19039a4dada0fb35640cd58e44, 4375ba38df94457ca50eb1d7c816365e, 90aefe8f5fa1436aa34b26e91b96b95a.
 - Musica HeyGen 189c6f06c39947ab921183b43c7252b0 (jazz noir con tromba), tasto di macchina da scrivere fa6fa6ac02aa27fe agli stacchi,
   pioggia generata con ffmpeg sotto tutto il racconto.
+- Video finito: 49,3 s, −14,3 LUFS, picco −1,4; archivio asset 5a778b1399724c7a87e071eef7d69e38, inviato ad Achille.
+
+## Pilota 7 · Le mani «Le quattro del mattino» (7/12)
+Cartella `piloti/mani/` (suoni.py monta i suoni, monta.py il video; font Instrument Serif, Jost). Solo mani, nessun narratore.
+- Frase di Achille fuori campo, Achille nuovo 1, flow 2ax2ACHZhyPvL0mw4z4U, presa SUflCTOKlkrvw8Hst3ax (5,4 s, velocità naturale), 88 crediti.
+  Come vuole la serie l'avatar non compare: nessun credito HeyGen per l'avatar.
+- Clip image_to_video: d8835fd3869f44b5b8e400d6a50bae4c, 95bf4deccc794fa19764823f6f74faed, 1a4e57ebbd6f44b4bf96cad17d476bd3,
+  eeae1035324a4ee6b2ccbb726e61dc32, f2f2b9c6ca7d45068fb3808da9df350b.
+- Suoni: ronzio e acqua generati con ffmpeg; bip fdf2e61f3bb914d2, clic 09a80f87b76086e4, uccelli all'alba 527e4d439314ac50.
+  Musica solo sull'ultima inquadratura: pianoforte HeyGen 692f75d19ba1459592f1c5fc60d7aa79.
