@@ -325,3 +325,4 @@ avatar e clip con la chiave API (account 1), immagini dal connettore HeyGen.
 | ep | titolo | durata | asset d'archivio |
 |---|---|---|---|
 | 2 | Il permesso | 52,3 s | 693d499cc0a84629b7ed735887aff24b |
+| 3 | La graduatoria | 50,4 s | ee7435a33f7245f69388ed2283661b8c |
