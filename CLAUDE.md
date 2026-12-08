@@ -64,3 +64,22 @@ il costo è stabile a 30–31 crediti a lezione. I numeri sono in
 `produzione/registri/lnv-modulo-7.md`. **La scelta della strada da tenere è
 di Achille**: finché non la fa, i video nuovi restano su ElevenLabs diretto,
 e la domanda sullo strumento si fa comunque ogni volta.
+
+## Anche lo strumento per le immagini si chiede
+
+**Ogni volta che serve generare un'immagine, PRIMA di generarla va chiesto ad
+Achille con quale strumento farla.** Le scelte sono quattro, e vanno proposte
+tutte:
+
+| | come |
+|---|---|
+| **Higgsfield** | connettore Higgsfield, `generate_image` |
+| **ElevenLabs** | connettore ElevenLabs, `creative_generate_image` |
+| **HeyGen** | connettore HeyGen, `create_image` |
+| **ChatGPT (OpenAI)** | `generate_image.py` nella radice del repo: `client.images.generate`, modello `gpt-image-2.6-flare` |
+
+Per ChatGPT la chiave non si chiede e non si legge da nessun file: è salvata
+nell'ambiente cloud come segreto di rete per `api.openai.com` e la aggiunge il
+proxy. Lo script si lancia senza `--key-file`
+(`python3 generate_image.py --prompt-file brief.txt`), fa **una sola
+richiesta** e non riprova: se fallisce ci si ferma e si spiega l'errore.

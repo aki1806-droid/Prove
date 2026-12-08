@@ -5,6 +5,9 @@ Uso (Windows):
     py generate_image.py --key-file "C:\\percorso\\chiave.txt" --prompt-file brief.txt
     py generate_image.py --prompt-file brief.txt --dry-run
 
+Uso (sessione cloud di Claude, dove il proxy dell'ambiente aggiunge la chiave):
+    python3 generate_image.py --prompt-file brief.txt
+
 La chiave viene letta dal file solo al momento della chiamata: non viene mai
 stampata, né copiata nel progetto, né messa in variabili d'ambiente.
 Una sola richiesta, nessun tentativo automatico.
@@ -23,6 +26,9 @@ QUALITY = "medium"
 OUTPUT_FORMAT = "png"
 N = 1
 TIMEOUT_S = 300
+# Senza --key-file si manda questo segnaposto: negli ambienti cloud il proxy lo
+# sostituisce con la chiave salvata per api.openai.com. Altrove dà errore 401.
+PLACEHOLDER_KEY = "proxy-injected"
 
 PROJECT_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = PROJECT_DIR / "output"
@@ -75,7 +81,8 @@ def free_output_path() -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Genera una immagine PNG con l'API OpenAI.")
     ap.add_argument("--key-file", type=Path,
-                    help="percorso del file .txt che contiene SOLO la chiave API (fuori dal progetto)")
+                    help="percorso del file .txt che contiene SOLO la chiave API (fuori dal progetto); "
+                         "si omette dove la chiave la aggiunge il proxy dell'ambiente")
     ap.add_argument("--prompt-file", type=Path, required=True,
                     help="file di testo con il brief dell'immagine")
     ap.add_argument("--dry-run", action="store_true",
@@ -95,15 +102,17 @@ def main() -> None:
         print("DRY-RUN: file della chiave non aperto, nessuna richiesta a OpenAI.")
         return
 
-    if args.key_file is None:
-        fail("manca --key-file (serve per la chiamata vera; usa --dry-run per la sola verifica)", 2)
-
     try:
         from openai import APIConnectionError, APIStatusError, OpenAI
     except ImportError:
         fail("SDK OpenAI non installato. Esegui:  py -m pip install --upgrade openai")
 
-    key = read_key(args.key_file)
+    if args.key_file is None:
+        key = PLACEHOLDER_KEY
+        print("chiave:    nessun file, la aggiunge il proxy dell'ambiente")
+    else:
+        key = read_key(args.key_file)
+        print("chiave:    letta dal file locale")
     client = OpenAI(api_key=key, max_retries=0, timeout=TIMEOUT_S)
 
     print("richiesta: una sola chiamata a client.images.generate ...")
@@ -124,6 +133,9 @@ def main() -> None:
             if isinstance(err, dict) and err.get(field):
                 print(f"  {field}: {scrub(str(err[field]), key)}", file=sys.stderr)
         print(f"  messaggio: {scrub(str(getattr(e, 'message', e)), key)}", file=sys.stderr)
+        if e.status_code == 401 and args.key_file is None:
+            print("  Senza --key-file la chiave deve aggiungerla il proxy dell'ambiente: "
+                  "qui non c'è, passa --key-file.", file=sys.stderr)
         print("Nessun nuovo tentativo è stato fatto.", file=sys.stderr)
         sys.exit(1)
     except APIConnectionError as e:

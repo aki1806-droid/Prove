@@ -26,7 +26,16 @@ py generate_image.py --key-file "C:\percorso\fuori\dal\progetto\chiave.txt" --pr
 Il PNG finisce in `output\prova-AAAAMMGG-HHMMSS.png`; un file esistente non
 viene mai sovrascritto.
 
-## La chiave
+## Nelle sessioni cloud di Claude
+
+```bash
+python3 generate_image.py --prompt-file brief.txt
+```
+
+Senza `--key-file`: la chiave è salvata nell'ambiente come segreto di rete per
+`api.openai.com` e la aggiunge il proxy. Su Windows questa forma dà errore 401.
+
+## La chiave (su Windows)
 
 - Sta in un file `.txt` **fuori** da questa cartella, con la sola chiave su una riga.
 - Lo script la legge al momento della chiamata e non la stampa mai; se il file
