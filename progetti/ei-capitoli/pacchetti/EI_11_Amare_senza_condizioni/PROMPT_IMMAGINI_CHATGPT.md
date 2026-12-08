@@ -1,11 +1,11 @@
 # Prompt immagini – EI_11 «Amare senza condizioni» (capitolo XVI)
 
-## Come usarli
+## Come sono state fatte
 
-1. Apri una chat nuova di ChatGPT e incolla per primo il blocco STILE, scrivendo: «Usa questo stile per tutte le immagini che ti chiederò».
-2. Poi incolla un prompt alla volta. Formato: **orizzontale 3:2 (1536×1024)**; il ritaglio a 1920×1080 lo faccio io.
-3. Controlla ogni immagine prima di salvarla: **due fratelli maschi a capelli corti**, l'adulto è il papà, nessun volto visibile, nessuna scritta.
-4. Salva con il nome indicato e caricale qui in chat: le animo io su Heygen 2.
+Generate l'8/12/2026 con l'**API di OpenAI** (Achille: «voglio che usi la API di openai»), modello `gpt-image-2`,
+1536×1024, quality high, prompt = blocco STILE + prompt della scena; script `../../../strumenti/ei-capitoli/openai_img.py`.
+Ritaglio a 1920×1080 (scala 1920×1280, taglio 100 px sopra e sotto). Controllate: due fratelli maschi a capelli corti,
+nessun volto, papà solo di spalle o dal busto in giù, nessuna scritta.
 
 ## STILE (incollare una volta)
 

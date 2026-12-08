@@ -60,5 +60,7 @@ Achille (8/12): vanno bene così, nessun allungamento. Robin: nulla programmato.
   copione scritto da Claude dal libro; voce Luca Ward su ElevenLabs diretto e animazioni su Heygen 2, come EI_01–10;
   **immagini fatte con ChatGPT** (Achille, 8/12).
 - Copione in `pacchetti/EI_11_Amare_senza_condizioni/SCRIPT.md` (207 parole, ~1:50), in attesa di approvazione.
-- Prompt immagini in `PROMPT_IMMAGINI_CHATGPT.md` (e11a ingresso, e11b mani, e11c tavolo la sera).
+- Immagini: Achille ha precisato «voglio che usi la API di openai». Generate con l API OpenAI (gpt-image-2, 1536×1024 high;
+  la chiave la aggiunge il proxy, non è nel repository), tre su tre buone al primo colpo: e11a ingresso, e11b mani, e11c tavolo.
+  Script `strumenti/ei-capitoli/openai_img.py`, prompt in `PROMPT_IMMAGINI_CHATGPT.md`.
 - Citazione per C2: «Il loro amore non ha un termometro.»
