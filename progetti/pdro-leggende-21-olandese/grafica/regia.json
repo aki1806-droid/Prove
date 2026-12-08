@@ -1,0 +1,251 @@
+{
+ "bordi": [
+  10.22,
+  20.2,
+  27.78,
+  35.7,
+  42.72
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 14.48,
+   "fino": 16.49,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Ognuno",
+     "p",
+     14.48
+    ],
+    [
+     "con un contratto",
+     "p",
+     14.9
+    ],
+    [
+     "in tasca.",
+     "a",
+     15.66
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.4,
+   "fino": 18.47,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Poi altri sei.",
+     "a",
+     17.4
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 20.2,
+   "fino": 22.19,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Ogni volta la costa",
+     "p",
+     20.2
+    ],
+    [
+     "sembrava vicina.",
+     "a",
+     21.06
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 26.08,
+   "fino": 27.53,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Senza sapere",
+     "p",
+     26.08
+    ],
+    [
+     "fino a quando.",
+     "a",
+     26.72
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 29.86,
+   "fino": 32.55,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Un mutuo, una casa,",
+     "p",
+     29.86
+    ],
+    [
+     "una famiglia.",
+     "a",
+     31.64
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   43.68,
+   45.44,
+   46.76,
+   48.6,
+   50.14,
+   51.7
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Non navigare",
+    "p"
+   ],
+   [
+    "da solo.",
+    "a"
+   ]
+  ],
+  "sotto": "Ti aiutiamo a capire scadenze e graduatorie."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.82,
+   0.4
+  ],
+  [
+   "whoosh",
+   19.8,
+   0.4
+  ],
+  [
+   "whoosh",
+   27.38,
+   0.4
+  ],
+  [
+   "whoosh",
+   35.3,
+   0.4
+  ],
+  [
+   "drone",
+   27.48,
+   0.5
+  ],
+  [
+   "vento",
+   27.78,
+   0.26
+  ],
+  [
+   "boom",
+   35.5,
+   0.45
+  ],
+  [
+   "scintilla",
+   14.4,
+   0.32
+  ],
+  [
+   "pagina",
+   17.32,
+   0.32
+  ],
+  [
+   "scintilla",
+   20.12,
+   0.32
+  ],
+  [
+   "pagina",
+   26.0,
+   0.32
+  ],
+  [
+   "scintilla",
+   29.78,
+   0.32
+  ],
+  [
+   "colpo",
+   43.68,
+   0.33
+  ],
+  [
+   "colpo",
+   45.44,
+   0.33
+  ],
+  [
+   "colpo",
+   46.76,
+   0.33
+  ],
+  [
+   "colpo",
+   48.6,
+   0.33
+  ],
+  [
+   "colpo",
+   50.14,
+   0.33
+  ],
+  [
+   "colpo",
+   51.7,
+   0.33
+  ],
+  [
+   "boom",
+   52.82,
+   0.55
+  ]
+ ]
+}

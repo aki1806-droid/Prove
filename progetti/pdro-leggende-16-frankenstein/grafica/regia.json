@@ -1,0 +1,245 @@
+{
+ "bordi": [
+  9.9,
+  18.9,
+  27.4,
+  37.6,
+  44.74
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 8.5,
+   "fino": 9.65,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Aveva solo pezzi.",
+     "a",
+     8.5
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 12.6,
+   "fino": 14.55,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Un turno strappato",
+     "p",
+     12.6
+    ],
+    [
+     "alla medicina.",
+     "a",
+     13.56
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.3,
+   "fino": 18.65,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Ago e filo, e via.",
+     "a",
+     17.3
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 21.86,
+   "fino": 22.97,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Camminava, sì.",
+     "a",
+     21.86
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 27.4,
+   "fino": 29.61,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "I pezzi",
+     "p",
+     27.4
+    ],
+    [
+     "cominciarono a",
+     "p",
+     27.8
+    ],
+    [
+     "tirare le cuciture.",
+     "a",
+     28.44
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   46.08,
+   47.76,
+   49.46,
+   51.38,
+   53.3,
+   54.82
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Non sei",
+    "p"
+   ],
+   [
+    "un pezzo",
+    "p"
+   ],
+   [
+    "di ricambio.",
+    "a"
+   ]
+  ],
+  "sotto": "Verifichiamo insieme cosa prevedono gli accordi."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.5,
+   0.4
+  ],
+  [
+   "whoosh",
+   18.5,
+   0.4
+  ],
+  [
+   "whoosh",
+   27.0,
+   0.4
+  ],
+  [
+   "whoosh",
+   37.2,
+   0.4
+  ],
+  [
+   "drone",
+   27.1,
+   0.5
+  ],
+  [
+   "vento",
+   27.4,
+   0.26
+  ],
+  [
+   "boom",
+   37.4,
+   0.45
+  ],
+  [
+   "scintilla",
+   8.42,
+   0.32
+  ],
+  [
+   "pagina",
+   12.52,
+   0.32
+  ],
+  [
+   "scintilla",
+   17.22,
+   0.32
+  ],
+  [
+   "pagina",
+   21.78,
+   0.32
+  ],
+  [
+   "scintilla",
+   27.32,
+   0.32
+  ],
+  [
+   "colpo",
+   46.08,
+   0.33
+  ],
+  [
+   "colpo",
+   47.76,
+   0.33
+  ],
+  [
+   "colpo",
+   49.46,
+   0.33
+  ],
+  [
+   "colpo",
+   51.38,
+   0.33
+  ],
+  [
+   "colpo",
+   53.3,
+   0.33
+  ],
+  [
+   "colpo",
+   54.82,
+   0.33
+  ],
+  [
+   "boom",
+   55.82,
+   0.55
+  ]
+ ]
+}

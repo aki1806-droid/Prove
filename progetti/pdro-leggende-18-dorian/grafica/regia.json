@@ -1,0 +1,260 @@
+{
+ "bordi": [
+  9.86,
+  18.54,
+  26.56,
+  37.56,
+  43.94
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 7.24,
+   "fino": 9.61,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Sempre sorridente,",
+     "p",
+     7.24
+    ],
+    [
+     "sempre in ordine.",
+     "a",
+     8.4
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 18.54,
+   "fino": 21.19,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Nel ritratto,",
+     "p",
+     18.54
+    ],
+    [
+     "le occhiaie",
+     "p",
+     19.26
+    ],
+    [
+     "si facevano scure.",
+     "a",
+     19.92
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 22.72,
+   "fino": 24.03,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Le mani tremavano.",
+     "a",
+     22.72
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 30.38,
+   "fino": 33.99,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Era stanca,",
+     "p",
+     30.38
+    ],
+    [
+     "spenta, invecchiata",
+     "p",
+     31.54
+    ],
+    [
+     "di dieci anni.",
+     "a",
+     32.86
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 37.56,
+   "fino": 39.35,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Perché la fatica",
+     "p",
+     37.56
+    ],
+    [
+     "non sparisce.",
+     "a",
+     38.26
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   44.9,
+   46.94,
+   48.46,
+   50.3,
+   51.7,
+   53.44
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Il riposo",
+    "p"
+   ],
+   [
+    "è un diritto,",
+    "p"
+   ],
+   [
+    "non un favore.",
+    "a"
+   ]
+  ],
+  "sotto": "Non tenerlo chiuso nell'armadietto: parlane con noi."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.46,
+   0.4
+  ],
+  [
+   "whoosh",
+   18.14,
+   0.4
+  ],
+  [
+   "whoosh",
+   26.16,
+   0.4
+  ],
+  [
+   "whoosh",
+   37.16,
+   0.4
+  ],
+  [
+   "drone",
+   26.26,
+   0.5
+  ],
+  [
+   "vento",
+   26.56,
+   0.26
+  ],
+  [
+   "boom",
+   37.36,
+   0.45
+  ],
+  [
+   "scintilla",
+   7.16,
+   0.32
+  ],
+  [
+   "pagina",
+   18.46,
+   0.32
+  ],
+  [
+   "scintilla",
+   22.64,
+   0.32
+  ],
+  [
+   "pagina",
+   30.3,
+   0.32
+  ],
+  [
+   "scintilla",
+   37.48,
+   0.32
+  ],
+  [
+   "colpo",
+   44.9,
+   0.33
+  ],
+  [
+   "colpo",
+   46.94,
+   0.33
+  ],
+  [
+   "colpo",
+   48.46,
+   0.33
+  ],
+  [
+   "colpo",
+   50.3,
+   0.33
+  ],
+  [
+   "colpo",
+   51.7,
+   0.33
+  ],
+  [
+   "colpo",
+   53.44,
+   0.33
+  ],
+  [
+   "boom",
+   54.02,
+   0.55
+  ]
+ ]
+}

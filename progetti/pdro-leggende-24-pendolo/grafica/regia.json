@@ -1,0 +1,313 @@
+{
+ "bordi": [
+  9.78,
+  19.62,
+  27.0,
+  35.0,
+  39.74
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 8.48,
+   "fino": 9.53,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Senza rumore.",
+     "a",
+     8.48
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 12.78,
+   "fino": 14.29,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "La domanda",
+     "p",
+     12.78
+    ],
+    [
+     "per il part time.",
+     "a",
+     13.18
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 16.16,
+   "fino": 17.89,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "La richiesta",
+     "p",
+     16.16
+    ],
+    [
+     "dei permessi",
+     "p",
+     16.58
+    ],
+    [
+     "studio.",
+     "a",
+     17.18
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 19.62,
+   "fino": 21.57,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Ma il prigioniero",
+     "p",
+     19.62
+    ],
+    [
+     "non guardava",
+     "p",
+     20.22
+    ],
+    [
+     "in alto.",
+     "a",
+     20.84
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 23.24,
+   "fino": 24.79,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Lo faccio",
+     "p",
+     23.24
+    ],
+    [
+     "la settimana",
+     "p",
+     23.56
+    ],
+    [
+     "prossima.",
+     "a",
+     23.94
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 31.02,
+   "fino": 32.75,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "La scadenza",
+     "p",
+     31.02
+    ],
+    [
+     "era passata ieri.",
+     "a",
+     31.58
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 35.0,
+   "fino": 37.23,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Perché le scadenze",
+     "p",
+     35.0
+    ],
+    [
+     "non fanno rumore.",
+     "a",
+     35.98
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   41.0,
+   42.9,
+   44.06,
+   46.26,
+   47.36,
+   49.02
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Le date",
+    "p"
+   ],
+   [
+    "te le diciamo",
+    "p"
+   ],
+   [
+    "prima.",
+    "a"
+   ]
+  ],
+  "sotto": "Bandi, domande e permessi hanno sempre una scadenza."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.38,
+   0.4
+  ],
+  [
+   "whoosh",
+   19.22,
+   0.4
+  ],
+  [
+   "whoosh",
+   26.6,
+   0.4
+  ],
+  [
+   "whoosh",
+   34.6,
+   0.4
+  ],
+  [
+   "drone",
+   26.7,
+   0.5
+  ],
+  [
+   "vento",
+   27.0,
+   0.26
+  ],
+  [
+   "boom",
+   34.8,
+   0.45
+  ],
+  [
+   "scintilla",
+   8.4,
+   0.32
+  ],
+  [
+   "pagina",
+   12.7,
+   0.32
+  ],
+  [
+   "scintilla",
+   16.08,
+   0.32
+  ],
+  [
+   "pagina",
+   19.54,
+   0.32
+  ],
+  [
+   "scintilla",
+   23.16,
+   0.32
+  ],
+  [
+   "pagina",
+   30.94,
+   0.32
+  ],
+  [
+   "scintilla",
+   34.92,
+   0.32
+  ],
+  [
+   "colpo",
+   41.0,
+   0.33
+  ],
+  [
+   "colpo",
+   42.9,
+   0.33
+  ],
+  [
+   "colpo",
+   44.06,
+   0.33
+  ],
+  [
+   "colpo",
+   46.26,
+   0.33
+  ],
+  [
+   "colpo",
+   47.36,
+   0.33
+  ],
+  [
+   "colpo",
+   49.02,
+   0.33
+  ],
+  [
+   "boom",
+   49.84,
+   0.55
+  ]
+ ]
+}

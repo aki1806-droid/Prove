@@ -1,0 +1,243 @@
+{
+ "bordi": [
+  7.66,
+  17.3,
+  25.84,
+  33.16,
+  39.8
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 7.66,
+   "fino": 9.71,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Era il cavaliere",
+     "p",
+     7.66
+    ],
+    [
+     "senza testa.",
+     "a",
+     8.52
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 11.96,
+   "fino": 13.39,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Portava",
+     "p",
+     11.96
+    ],
+    [
+     "solo ordini.",
+     "a",
+     12.28
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 17.3,
+   "fino": 18.55,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Chi aveva deciso?",
+     "a",
+     17.3
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 23.34,
+   "fino": 24.67,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Senza una firma.",
+     "a",
+     23.34
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 38.48,
+   "fino": 39.55,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Tranne",
+     "p",
+     38.48
+    ],
+    [
+     "chi lo esegue.",
+     "a",
+     38.78
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   41.14,
+   43.66,
+   45.26,
+   46.64,
+   48.46,
+   50.32
+  ],
+  "finale": "Noi restiamo.",
+  "finale_t": 50.32
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Chiedilo",
+    "p"
+   ],
+   [
+    "per iscritto.",
+    "a"
+   ]
+  ],
+  "sotto": "Un nome e una firma."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   7.26,
+   0.4
+  ],
+  [
+   "whoosh",
+   16.9,
+   0.4
+  ],
+  [
+   "whoosh",
+   25.44,
+   0.4
+  ],
+  [
+   "whoosh",
+   32.76,
+   0.4
+  ],
+  [
+   "drone",
+   25.54,
+   0.5
+  ],
+  [
+   "vento",
+   25.84,
+   0.26
+  ],
+  [
+   "boom",
+   32.96,
+   0.45
+  ],
+  [
+   "scintilla",
+   7.58,
+   0.32
+  ],
+  [
+   "pagina",
+   11.88,
+   0.32
+  ],
+  [
+   "scintilla",
+   17.22,
+   0.32
+  ],
+  [
+   "pagina",
+   23.26,
+   0.32
+  ],
+  [
+   "scintilla",
+   38.4,
+   0.32
+  ],
+  [
+   "colpo",
+   41.14,
+   0.33
+  ],
+  [
+   "colpo",
+   43.66,
+   0.33
+  ],
+  [
+   "colpo",
+   45.26,
+   0.33
+  ],
+  [
+   "colpo",
+   46.64,
+   0.33
+  ],
+  [
+   "colpo",
+   48.46,
+   0.33
+  ],
+  [
+   "colpo",
+   50.32,
+   0.33
+  ],
+  [
+   "boom",
+   50.32,
+   0.55
+  ]
+ ]
+}

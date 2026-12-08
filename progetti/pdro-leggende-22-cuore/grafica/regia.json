@@ -1,0 +1,232 @@
+{
+ "bordi": [
+  9.24,
+  16.44,
+  25.24,
+  32.64,
+  39.88
+ ],
+ "coda_racconto": 2.52,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 9.24,
+   "fino": 11.89,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Pensava: se non ne",
+     "p",
+     9.24
+    ],
+    [
+     "parlo, sparisce.",
+     "a",
+     10.46
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 21.62,
+   "fino": 23.15,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Veniva da sotto",
+     "p",
+     21.62
+    ],
+    [
+     "il pavimento.",
+     "a",
+     22.26
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 25.24,
+   "fino": 27.35,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Ogni giorno",
+     "p",
+     25.24
+    ],
+    [
+     "il battito",
+     "p",
+     25.76
+    ],
+    [
+     "era più forte.",
+     "a",
+     26.34
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 35.78,
+   "fino": 37.27,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Ha dei tempi",
+     "p",
+     35.78
+    ],
+    [
+     "precisi.",
+     "a",
+     36.3
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   40.82,
+   42.3,
+   43.58,
+   45.0,
+   46.36,
+   47.9
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Portacela",
+    "p"
+   ],
+   [
+    "subito.",
+    "a"
+   ]
+  ],
+  "sotto": "I tempi contano, e la leggiamo insieme."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   8.84,
+   0.4
+  ],
+  [
+   "whoosh",
+   16.04,
+   0.4
+  ],
+  [
+   "whoosh",
+   24.84,
+   0.4
+  ],
+  [
+   "whoosh",
+   32.24,
+   0.4
+  ],
+  [
+   "drone",
+   24.94,
+   0.5
+  ],
+  [
+   "vento",
+   25.24,
+   0.26
+  ],
+  [
+   "boom",
+   32.44,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.16,
+   0.32
+  ],
+  [
+   "pagina",
+   21.54,
+   0.32
+  ],
+  [
+   "scintilla",
+   25.16,
+   0.32
+  ],
+  [
+   "pagina",
+   35.7,
+   0.32
+  ],
+  [
+   "colpo",
+   40.82,
+   0.33
+  ],
+  [
+   "colpo",
+   42.3,
+   0.33
+  ],
+  [
+   "colpo",
+   43.58,
+   0.33
+  ],
+  [
+   "colpo",
+   45.0,
+   0.33
+  ],
+  [
+   "colpo",
+   46.36,
+   0.33
+  ],
+  [
+   "colpo",
+   47.9,
+   0.33
+  ],
+  [
+   "boom",
+   48.44,
+   0.55
+  ]
+ ]
+}

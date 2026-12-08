@@ -3,3 +3,8 @@
 03 Il mistero dei minuti di vestizione	52.1	64d0cabfbf16483a81f17355075f6e6f
 04 Delitto al cambio turno	46.5	e1aa4d3a31484680863faa5d38d9d354
 05 Il testimone silenzioso	50.9	3f3a9dc8a65545c29ee38ceaf87df93d
+06 Il tredicesimo armadietto	52.4	f224aa360277483489d803a30b2409e0
+07 Il bando che nessuno lesse	44.0	e10690a060c04093b0fb6681c9efea3c
+08 Un fascicolo di troppo	46.0	a67ad1903d9e440c9a84e366c576ea12
+09 Ombre sulla graduatoria	43.5	46c96aff5ab647f7833f1cba17cb2fa2
+10 Caso chiuso	48.9	53b7592138a245e694d2efe855e6c5b7

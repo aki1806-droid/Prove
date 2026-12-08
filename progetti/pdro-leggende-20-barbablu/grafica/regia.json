@@ -1,0 +1,226 @@
+{
+ "bordi": [
+  11.62,
+  22.9,
+  31.24,
+  40.7,
+  47.02
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 18.72,
+   "fino": 20.39,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Le sue valutazioni.",
+     "a",
+     18.72
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 21.56,
+   "fino": 22.65,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "I suoi documenti.",
+     "a",
+     21.56
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 34.06,
+   "fino": 35.43,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Non c'era",
+     "p",
+     34.06
+    ],
+    [
+     "nessun mostro.",
+     "a",
+     34.4
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 40.7,
+   "fino": 43.21,
+   "size": 80,
+   "y": 1440,
+   "righe": [
+    [
+     "Perché nella fiaba",
+     "p",
+     40.7
+    ],
+    [
+     "la stanza",
+     "p",
+     41.94
+    ],
+    [
+     "è proibita.",
+     "a",
+     42.24
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   47.94,
+   50.0,
+   51.38,
+   53.42,
+   55.18,
+   56.4
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Il tuo fascicolo",
+    "p"
+   ],
+   [
+    "non è una stanza",
+    "p"
+   ],
+   [
+    "proibita.",
+    "a"
+   ]
+  ],
+  "sotto": "Ti aiutiamo a fare la richiesta."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   11.22,
+   0.4
+  ],
+  [
+   "whoosh",
+   22.5,
+   0.4
+  ],
+  [
+   "whoosh",
+   30.84,
+   0.4
+  ],
+  [
+   "whoosh",
+   40.3,
+   0.4
+  ],
+  [
+   "drone",
+   30.94,
+   0.5
+  ],
+  [
+   "vento",
+   31.24,
+   0.26
+  ],
+  [
+   "boom",
+   40.5,
+   0.45
+  ],
+  [
+   "scintilla",
+   18.64,
+   0.32
+  ],
+  [
+   "pagina",
+   21.48,
+   0.32
+  ],
+  [
+   "scintilla",
+   33.98,
+   0.32
+  ],
+  [
+   "pagina",
+   40.62,
+   0.32
+  ],
+  [
+   "colpo",
+   47.94,
+   0.33
+  ],
+  [
+   "colpo",
+   50.0,
+   0.33
+  ],
+  [
+   "colpo",
+   51.38,
+   0.33
+  ],
+  [
+   "colpo",
+   53.42,
+   0.33
+  ],
+  [
+   "colpo",
+   55.18,
+   0.33
+  ],
+  [
+   "colpo",
+   56.4,
+   0.33
+  ],
+  [
+   "boom",
+   57.18,
+   0.55
+  ]
+ ]
+}

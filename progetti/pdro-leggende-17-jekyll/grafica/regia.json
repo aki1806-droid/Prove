@@ -1,0 +1,207 @@
+{
+ "bordi": [
+  10.04,
+  21.0,
+  30.16,
+  37.9,
+  42.92
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 10.04,
+   "fino": 12.37,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Ma la sera beveva",
+     "p",
+     10.04
+    ],
+    [
+     "una pozione.",
+     "a",
+     11.3
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 13.58,
+   "fino": 15.77,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Mister",
+     "p",
+     13.58
+    ],
+    [
+     "Straordinario.",
+     "a",
+     14.82
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 23.16,
+   "fino": 25.31,
+   "size": 80,
+   "y": 1500,
+   "righe": [
+    [
+     "Nessuna era scritta",
+     "p",
+     23.16
+    ],
+    [
+     "da nessuna parte.",
+     "a",
+     24.18
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   44.26,
+   45.54,
+   47.52,
+   48.86,
+   50.5,
+   51.86
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "Ogni ora",
+    "p"
+   ],
+   [
+    "che lavori",
+    "p"
+   ],
+   [
+    "deve risultare.",
+    "a"
+   ]
+  ],
+  "sotto": "Portaci il cartellino: lo controlliamo insieme."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.64,
+   0.4
+  ],
+  [
+   "whoosh",
+   20.6,
+   0.4
+  ],
+  [
+   "whoosh",
+   29.76,
+   0.4
+  ],
+  [
+   "whoosh",
+   37.5,
+   0.4
+  ],
+  [
+   "drone",
+   29.86,
+   0.5
+  ],
+  [
+   "vento",
+   30.16,
+   0.26
+  ],
+  [
+   "boom",
+   37.7,
+   0.45
+  ],
+  [
+   "scintilla",
+   9.96,
+   0.32
+  ],
+  [
+   "pagina",
+   13.5,
+   0.32
+  ],
+  [
+   "scintilla",
+   23.08,
+   0.32
+  ],
+  [
+   "colpo",
+   44.26,
+   0.33
+  ],
+  [
+   "colpo",
+   45.54,
+   0.33
+  ],
+  [
+   "colpo",
+   47.52,
+   0.33
+  ],
+  [
+   "colpo",
+   48.86,
+   0.33
+  ],
+  [
+   "colpo",
+   50.5,
+   0.33
+  ],
+  [
+   "colpo",
+   51.86,
+   0.33
+  ],
+  [
+   "boom",
+   52.66,
+   0.55
+  ]
+ ]
+}
