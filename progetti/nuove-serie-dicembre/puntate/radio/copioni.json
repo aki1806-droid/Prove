@@ -5,175 +5,849 @@
  "dario": "a healthcare assistant, a man with short curly dark hair, light green scrubs",
  "puntate": [
   {
-   "n": 2, "slug": "02-messaggio-delle-tre", "titolo": "Il messaggio delle tre", "ora": "03:00", "tema": "la chat di reparto fuori orario",
+   "n": 2,
+   "slug": "02-messaggio-delle-tre",
+   "titolo": "Il messaggio delle tre",
+   "ora": "03:00",
+   "tema": "la chat di reparto fuori orario",
    "scene": [
-    {"img": "An old valve radio glowing amber on a table in a dark hospital break room, a smartphone lying next to it with its screen lit, city lights through the window.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Sono le tre in punto. Questa è Radio Notte, la frequenza di chi è sveglio per lavoro."}]},
-    {"img": "Close-up of a hand holding a smartphone in a dim hospital corridor, the screen glowing with a group chat full of messages, a medication cart blurred behind.",
-     "x": [{"r": "notifica", "d": "notifica del telefono"}, {"v": "DARIO", "t": "Elsa, è arrivato un messaggio nel gruppo del reparto. Chi può coprire sabato mattina?"}, {"v": "ELSA", "t": "Alle tre di notte?", "i": "ALLE TRE DI NOTTE?"}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, sitting at the nurses' station at night, looking at a phone screen glowing in her hand.",
-     "x": [{"v": "DARIO", "t": "Alle tre di notte. Chi dorme non risponde. Chi lavora si sente in colpa."}, {"v": "ELSA", "t": "E chi non risponde sembra quello che non collabora."}]},
-    {"img": "A smartphone face down on a hospital desk next to a paper cup of coffee, the faint glow of the screen leaking around the edges, monitors softly lit in the background.",
-     "x": [{"r": "fruscio", "d": "fruscio"}, {"v": "SPEAKER", "t": "A chi ci ascolta dai reparti: un messaggio alle tre di notte può aspettare la mattina. Anche la risposta.", "i": "PUÒ ASPETTARE|LA MATTINA"}]},
-    {"img": "Two hospital workers seen from behind walking side by side down a dim night corridor, a nurse in navy scrubs and a man in light green scrubs, warm light at the end.",
-     "x": [{"v": "ELSA", "t": "Silenzio le notifiche, Dario. Domattina rispondo, con calma."}, {"v": "DARIO", "t": "E la chat la portiamo in riunione. Servono delle regole.", "i": "SERVONO DELLE REGOLE"}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle moving across the frequencies, dust in the light.",
-     "x": [{"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "An old valve radio glowing amber on a table in a dark hospital break room, a smartphone lying next to it with its screen lit, city lights through the window.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Sono le tre in punto. Questa è Radio Notte, la frequenza di chi è sveglio per lavoro."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of a hand holding a smartphone in a dim hospital corridor, the screen glowing with a group chat full of messages, a medication cart blurred behind.",
+     "x": [
+      {
+       "r": "notifica",
+       "d": "notifica del telefono"
+      },
+      {
+       "v": "DARIO",
+       "t": "Elsa, è arrivato un messaggio nel gruppo del reparto. Chi può coprire sabato mattina?"
+      },
+      {
+       "v": "ELSA",
+       "t": "Alle tre di notte?",
+       "i": "ALLE TRE DI NOTTE?"
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, sitting at the nurses' station at night, looking at a phone screen glowing in her hand.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Alle tre di notte. Chi dorme non risponde. Chi lavora si sente in colpa."
+      },
+      {
+       "v": "ELSA",
+       "t": "E chi non risponde sembra quello che non collabora."
+      }
+     ]
+    },
+    {
+     "img": "A smartphone face down on a hospital desk next to a paper cup of coffee, the faint glow of the screen leaking around the edges, monitors softly lit in the background.",
+     "x": [
+      {
+       "r": "fruscio",
+       "d": "fruscio"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta dai reparti: un messaggio alle tre di notte può aspettare la mattina. Anche la risposta.",
+       "i": "PUÒ ASPETTARE|LA MATTINA"
+      }
+     ]
+    },
+    {
+     "img": "Two hospital workers seen from behind walking side by side down a dim night corridor, a nurse in navy scrubs and a man in light green scrubs, warm light at the end.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "Silenzio le notifiche, Dario. Domattina rispondo, con calma."
+      },
+      {
+       "v": "DARIO",
+       "t": "E la chat la portiamo in riunione. Servono delle regole.",
+       "i": "SERVONO DELLE REGOLE"
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle moving across the frequencies, dust in the light.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. La chat di reparto non deve diventare un turno in più: le regole si possono chiedere insieme. Ci trovi qui.",
-   "chiusura": {"frase": ["La chat di reparto", "non è un turno in più."], "insegna": "LE REGOLE SI CHIEDONO INSIEME", "da": "le regole"}
+   "chiusura": {
+    "frase": [
+     "La chat di reparto non deve",
+     "diventare un turno in più:"
+    ],
+    "insegna": "LE REGOLE SI POSSONO CHIEDERE INSIEME",
+    "da": "le regole"
+   }
   },
   {
-   "n": 3, "slug": "03-chi-chiama", "titolo": "Chi chiama", "ora": "01:40", "tema": "il collega in difficoltà",
+   "n": 3,
+   "slug": "03-chi-chiama",
+   "titolo": "Chi chiama",
+   "ora": "01:40",
+   "tema": "il collega in difficoltà",
    "scene": [
-    {"img": "An old valve radio glowing amber on a shelf of a dark hospital ward office, an old wall telephone beside it, night city through the window.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "L'una e quaranta. Radio Notte, la frequenza di chi è sveglio per lavoro."}]},
-    {"img": "A hand picking up the receiver of a beige hospital desk telephone at night, a small red light blinking on the phone, a ward corridor softly lit behind.",
-     "x": [{"r": "telefono", "d": "squilla il telefono del reparto"}, {"v": "DARIO", "t": "Era Giulia, dalla medicina. Piangeva. Dice che non ce la fa a finire il turno.", "i": "NON CE LA FA"}]},
-    {"img": "The man with short curly dark hair, light green scrubs, seen from behind, standing still in a dim corridor, one hand on the wall, head slightly bowed.",
-     "x": [{"v": "ELSA", "t": "Vai da lei. Il tuo giro lo copro io, per dieci minuti."}, {"v": "DARIO", "t": "E se mi chiede cosa deve fare? Io non lo so."}]},
-    {"img": "Two pairs of hands holding warm paper cups of tea across a small table in a hospital break room at night, soft amber lamp light.",
-     "x": [{"r": "passi", "d": "passi veloci"}, {"v": "ELSA", "t": "Non devi saperlo tu. Devi solo non lasciarla sola."}]},
-    {"img": "Close-up of an old valve radio speaker grille glowing amber, soft light waves rising from it like warm smoke, dark background.",
-     "x": [{"v": "SPEAKER", "t": "A chi ci ascolta: quando un collega chiama, non serve avere tutte le risposte. Basta esserci.", "i": "BASTA|ESSERCI"}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle moving across the frequencies, dust in the light.",
-     "x": [{"v": "DARIO", "t": "Domani cerchiamo chi la può aiutare. Insieme."}, {"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "An old valve radio glowing amber on a shelf of a dark hospital ward office, an old wall telephone beside it, night city through the window.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "L'una e quaranta. Radio Notte, la frequenza di chi è sveglio per lavoro."
+      }
+     ]
+    },
+    {
+     "img": "A hand picking up the receiver of a beige hospital desk telephone at night, a small red light blinking on the phone, a ward corridor softly lit behind.",
+     "x": [
+      {
+       "r": "telefono",
+       "d": "squilla il telefono del reparto"
+      },
+      {
+       "v": "DARIO",
+       "t": "Era Giulia, dalla medicina. Piangeva. Dice che non ce la fa a finire il turno.",
+       "i": "NON CE LA FA"
+      }
+     ]
+    },
+    {
+     "img": "The man with short curly dark hair, light green scrubs, seen from behind, standing still in a dim corridor, one hand on the wall, head slightly bowed.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "Vai da lei. Il tuo giro lo copro io, per dieci minuti."
+      },
+      {
+       "v": "DARIO",
+       "t": "E se mi chiede cosa deve fare? Io non lo so."
+      }
+     ]
+    },
+    {
+     "img": "Two pairs of hands holding warm paper cups of tea across a small table in a hospital break room at night, soft amber lamp light.",
+     "x": [
+      {
+       "r": "passi",
+       "d": "passi veloci"
+      },
+      {
+       "v": "ELSA",
+       "t": "Non devi saperlo tu. Devi solo non lasciarla sola."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of an old valve radio speaker grille glowing amber, soft light waves rising from it like warm smoke, dark background.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta: quando un collega chiama, non serve avere tutte le risposte. Basta esserci.",
+       "i": "BASTA|ESSERCI"
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle moving across the frequencies, dust in the light.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Domani cerchiamo chi la può aiutare. Insieme."
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se un collega è in difficoltà, o se lo sei tu, chiamaci: troviamo insieme a chi rivolgersi. Ci trovi qui.",
-   "chiusura": {"frase": ["Se un collega è in difficoltà,", "o se lo sei tu,"], "insegna": "CHIAMACI", "da": "chiamaci"}
+   "chiusura": {
+    "frase": [
+     "Se un collega è in difficoltà,",
+     "o se lo sei tu,"
+    ],
+    "insegna": "CHIAMACI",
+    "da": "chiamaci"
+   }
   },
   {
-   "n": 4, "slug": "04-interferenze", "titolo": "Interferenze", "ora": "04:15", "tema": "le voci di corridoio",
+   "n": 4,
+   "slug": "04-interferenze",
+   "titolo": "Interferenze",
+   "ora": "04:15",
+   "tema": "le voci di corridoio",
    "scene": [
-    {"img": "An old valve radio on a hospital break room table at night, its amber dial flickering, faint static lines in the air, rain on the window.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Le quattro e un quarto. Stanotte la frequenza è disturbata. Ci sono interferenze.", "i": "INTERFERENZE"}]},
-    {"img": "Two hospital workers seen from behind whispering near a corridor corner at night, one leaning toward the other, long shadows on the floor.",
-     "x": [{"v": "DARIO", "t": "Hai sentito? Dicono che da gennaio chiudono il reparto."}, {"v": "ELSA", "t": "Chi lo dice?"}]},
-    {"img": "A long empty hospital corridor at night with doors ajar, light spilling from one door, a sense of murmurs, cool teal light.",
-     "x": [{"v": "DARIO", "t": "Lo dicono. In corridoio."}, {"v": "ELSA", "t": "In corridoio si dice di tutto. Ieri dicevano che ci toglievano le ferie."}]},
-    {"img": "Close-up of the old radio dial with the needle stuck between two stations, flickering amber light, blurred static in the air.",
-     "x": [{"r": "fruscio", "d": "interferenze"}, {"v": "SPEAKER", "t": "A chi ci ascolta: una voce di corridoio non è una notizia. Una notizia ha una fonte.", "i": "UNA NOTIZIA|HA UNA FONTE"}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, writing a short note on a notepad at the nurses' station, a desk lamp glowing.",
-     "x": [{"v": "ELSA", "t": "Domattina chiediamo. A chi lo sa davvero.", "i": "CHIEDIAMO"}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle settling on a clear frequency, dust in the light.",
-     "x": [{"r": "sintonia", "d": "la frequenza si pulisce"}, {"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "An old valve radio on a hospital break room table at night, its amber dial flickering, faint static lines in the air, rain on the window.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Le quattro e un quarto. Stanotte la frequenza è disturbata. Ci sono interferenze."
+      }
+     ]
+    },
+    {
+     "img": "Two hospital workers seen from behind whispering near a corridor corner at night, one leaning toward the other, long shadows on the floor.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Hai sentito? Dicono che da gennaio chiudono il reparto."
+      },
+      {
+       "v": "ELSA",
+       "t": "Chi lo dice?"
+      }
+     ]
+    },
+    {
+     "img": "A long empty hospital corridor at night with doors ajar, light spilling from one door, a sense of murmurs, cool teal light.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Lo dicono. In corridoio."
+      },
+      {
+       "v": "ELSA",
+       "t": "In corridoio si dice di tutto. Ieri dicevano che ci toglievano le ferie."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of the old radio dial with the needle stuck between two stations, flickering amber light, blurred static in the air.",
+     "x": [
+      {
+       "r": "fruscio",
+       "d": "interferenze"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta: una voce di corridoio non è una notizia. Una notizia ha una fonte.",
+       "i": "UNA NOTIZIA|HA UNA FONTE"
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, writing a short note on a notepad at the nurses' station, a desk lamp glowing.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "Domattina chiediamo. A chi lo sa davvero.",
+       "i": "CHIEDIAMO"
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle settling on a clear frequency, dust in the light.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "la frequenza si pulisce"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Prima di preoccuparti per una voce di corridoio, chiedi a noi: ti diamo l'informazione giusta. Ci trovi qui.",
-   "chiusura": {"frase": ["Prima di preoccuparti", "per una voce di corridoio,"], "insegna": "CHIEDI A NOI", "da": "chiedi a noi"}
+   "chiusura": {
+    "frase": [
+     "Prima di preoccuparti",
+     "per una voce di corridoio,"
+    ],
+    "insegna": "CHIEDI A NOI",
+    "da": "chiedi a noi"
+   }
   },
   {
-   "n": 5, "slug": "05-notturno-che-non-finisce", "titolo": "Il notturno che non finisce", "ora": "06:50", "tema": "lo smonto che salta",
+   "n": 5,
+   "slug": "05-notturno-che-non-finisce",
+   "titolo": "Il notturno che non finisce",
+   "ora": "06:50",
+   "tema": "lo smonto che salta",
    "scene": [
-    {"img": "A hospital ward window at dawn, the sky turning pale blue and pink over the city, an old valve radio glowing on the windowsill.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Sono le sette meno dieci. Radio Notte resta accesa anche all'alba."}]},
-    {"img": "A wall clock in a hospital corridor showing ten to seven, the nurse in navy scrubs seen from behind looking up at it, tired posture.",
-     "x": [{"r": "beep", "d": "bip di un monitor"}, {"v": "ELSA", "t": "Il cambio dovrebbe arrivare alle sette."}, {"v": "DARIO", "t": "Ha chiamato la collega del mattino. È malata."}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, leaning both hands on a medication cart in a corridor at dawn, head lowered.",
-     "x": [{"v": "ELSA", "t": "E quindi resto io. Ancora.", "i": "ANCORA"}, {"v": "DARIO", "t": "È la terza volta questo mese che il tuo smonto salta."}]},
-    {"img": "Close-up of a hand resting on a hospital bed rail at dawn, a patient's blanket and a monitor glowing softly, pale morning light.",
-     "x": [{"v": "ELSA", "t": "Lo so. Ma il reparto non lo posso lasciare."}]},
-    {"img": "Close-up of an old valve radio speaker grille glowing amber in pale dawn light, warm light waves rising from it.",
-     "x": [{"v": "SPEAKER", "t": "A chi ci ascolta all'alba: restare per non lasciare i pazienti è un gesto grande. Ma non può diventare la regola.", "i": "NON PUÒ DIVENTARE|LA REGOLA"}]},
-    {"img": "A hand writing hours in a small notebook on a hospital desk at dawn, a pen and a coffee cup, the radio dial glowing in the background.",
-     "x": [{"v": "DARIO", "t": "Questa volta lo segniamo. Ora per ora.", "i": "ORA PER ORA"}, {"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "A hospital ward window at dawn, the sky turning pale blue and pink over the city, an old valve radio glowing on the windowsill.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Sono le sette meno dieci. Radio Notte resta accesa anche all'alba."
+      }
+     ]
+    },
+    {
+     "img": "A wall clock in a hospital corridor showing ten to seven, the nurse in navy scrubs seen from behind looking up at it, tired posture.",
+     "x": [
+      {
+       "r": "beep",
+       "d": "bip di un monitor"
+      },
+      {
+       "v": "ELSA",
+       "t": "Il cambio dovrebbe arrivare alle sette."
+      },
+      {
+       "v": "DARIO",
+       "t": "Ha chiamato la collega del mattino. È malata."
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, leaning both hands on a medication cart in a corridor at dawn, head lowered.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "E quindi resto io. Ancora.",
+       "i": "ANCORA"
+      },
+      {
+       "v": "DARIO",
+       "t": "È la terza volta questo mese che il tuo smonto salta."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of a hand resting on a hospital bed rail at dawn, a patient's blanket and a monitor glowing softly, pale morning light.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "Lo so. Ma il reparto non lo posso lasciare."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of an old valve radio speaker grille glowing amber in pale dawn light, warm light waves rising from it.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta all'alba: restare per non lasciare i pazienti è un gesto grande. Ma non può diventare la regola.",
+       "i": "NON PUÒ DIVENTARE|LA REGOLA"
+      }
+     ]
+    },
+    {
+     "img": "A hand writing hours in a small notebook on a hospital desk at dawn, a pen and a coffee cup, the radio dial glowing in the background.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Questa volta lo segniamo. Ora per ora.",
+       "i": "ORA PER ORA"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se lo smonto salta di continuo, non è più un imprevisto: affrontiamolo insieme. Ci trovi qui.",
-   "chiusura": {"frase": ["Se lo smonto salta di continuo,", "non è più un imprevisto."], "insegna": "AFFRONTIAMOLO INSIEME", "da": "affrontiamolo"}
+   "chiusura": {
+    "frase": [
+     "Se lo smonto salta di continuo,",
+     "non è più un imprevisto."
+    ],
+    "insegna": "AFFRONTIAMOLO INSIEME",
+    "da": "affrontiamolo"
+   }
   },
   {
-   "n": 6, "slug": "06-la-lettera", "titolo": "La lettera", "ora": "02:30", "tema": "mettere per iscritto",
+   "n": 6,
+   "slug": "06-la-lettera",
+   "titolo": "La lettera",
+   "ora": "02:30",
+   "tema": "mettere per iscritto",
    "scene": [
-    {"img": "An old valve radio glowing amber on a hospital break room table at night, a stack of paper and a pen beside it under a desk lamp.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Le due e mezza. Su Radio Notte, stanotte, si scrive."}]},
-    {"img": "Close-up of a hand writing dates in a column on a sheet of paper under a warm desk lamp, a hospital badge clipped to the scrubs pocket in the corner of the frame.",
-     "x": [{"r": "carta", "d": "fogli"}, {"v": "ELSA", "t": "Dario, ho scritto le date. I rientri, gli smonti saltati, le ore."}]},
-    {"img": "A sheet of paper full of handwritten dates and hours lying on a table, seen from above, a coffee cup ring on the corner, amber lamp light.",
-     "x": [{"v": "DARIO", "t": "Sono tante, scritte tutte insieme."}, {"v": "ELSA", "t": "A voce sembravano poche. Sulla carta no.", "i": "SULLA CARTA NO"}]},
-    {"img": "Two hands, one in navy sleeve and one in light green sleeve, signing the bottom of the same sheet of paper, two pens, warm lamp light.",
-     "x": [{"v": "DARIO", "t": "Firmiamo in due?"}, {"v": "ELSA", "t": "In due. E chi vuole, firma con noi."}]},
-    {"img": "Close-up of an old valve radio speaker grille glowing amber, soft light waves rising from it, a sheet of paper resting against the radio.",
-     "x": [{"v": "SPEAKER", "t": "A chi ci ascolta: quello che si dice a voce si dimentica. Quello che si scrive resta.", "i": "QUELLO CHE SI SCRIVE|RESTA"}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle moving across the frequencies, dust in the light.",
-     "x": [{"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "An old valve radio glowing amber on a hospital break room table at night, a stack of paper and a pen beside it under a desk lamp.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Le due e mezza. Su Radio Notte, stanotte, si scrive."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of a hand writing dates in a column on a sheet of paper under a warm desk lamp, a hospital badge clipped to the scrubs pocket in the corner of the frame.",
+     "x": [
+      {
+       "r": "carta",
+       "d": "fogli"
+      },
+      {
+       "v": "ELSA",
+       "t": "Dario, ho scritto le date. I rientri, gli smonti saltati, le ore."
+      }
+     ]
+    },
+    {
+     "img": "A sheet of paper full of handwritten dates and hours lying on a table, seen from above, a coffee cup ring on the corner, amber lamp light.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Sono tante, scritte tutte insieme."
+      },
+      {
+       "v": "ELSA",
+       "t": "A voce sembravano poche. Sulla carta no.",
+       "i": "SULLA CARTA NO"
+      }
+     ]
+    },
+    {
+     "img": "Two hands, one in navy sleeve and one in light green sleeve, signing the bottom of the same sheet of paper, two pens, warm lamp light.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Firmiamo in due?"
+      },
+      {
+       "v": "ELSA",
+       "t": "In due. E chi vuole, firma con noi."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of an old valve radio speaker grille glowing amber, soft light waves rising from it, a sheet of paper resting against the radio.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta: quello che si dice a voce si dimentica. Quello che si scrive resta.",
+       "i": "QUELLO CHE SI SCRIVE|RESTA"
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle moving across the frequencies, dust in the light.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Una richiesta scritta pesa di più: ti aiutiamo a scriverla e a farla arrivare a chi deve rispondere. Ci trovi qui.",
-   "chiusura": {"frase": ["Una richiesta scritta", "pesa di più."], "insegna": "TI AIUTIAMO A SCRIVERLA", "da": "ti aiutiamo"}
+   "chiusura": {
+    "frase": [
+     "Una richiesta scritta",
+     "pesa di più."
+    ],
+    "insegna": "TI AIUTIAMO A SCRIVERLA",
+    "da": "ti aiutiamo"
+   }
   },
   {
-   "n": 7, "slug": "07-silenzio-radio", "titolo": "Silenzio radio", "ora": "03:20", "tema": "la paura di chiedere",
+   "n": 7,
+   "slug": "07-silenzio-radio",
+   "titolo": "Silenzio radio",
+   "ora": "03:20",
+   "tema": "la paura di chiedere",
    "scene": [
-    {"img": "An old valve radio in a dark hospital break room at night, its dial almost dark, only a faint amber glow, deep shadows.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Le tre e venti. Stanotte, per qualche minuto, Radio Notte resta in silenzio."}, {"r": "silenzio", "d": "silenzio"}]},
-    {"img": "The man with short curly dark hair, light green scrubs, seen from behind, standing in the doorway of a dim nurses' room, looking toward a seated figure.",
-     "x": [{"v": "DARIO", "t": "Elsa, la lettera. L'hai consegnata?"}, {"v": "ELSA", "t": "No. È ancora qui, nella tasca."}]},
-    {"img": "Close-up of a folded letter half sticking out of the pocket of navy blue scrubs, a hand resting over it, dim teal light.",
-     "x": [{"v": "DARIO", "t": "Perché?"}, {"v": "ELSA", "t": "Ho paura. Che pensino che non voglio lavorare. Che poi me la facciano pagare.", "i": "HO PAURA"}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, sitting alone by a dark window at night, the city lights far away.",
-     "x": [{"r": "fruscio", "d": "fruscio"}, {"v": "SPEAKER", "t": "A chi ci ascolta: chiedere un diritto non è chiedere un favore. E chi chiede non è solo.", "i": "CHI CHIEDE|NON È SOLO"}]},
-    {"img": "Two hospital workers seen from behind sitting side by side on a bench in a dim corridor, shoulders close, a folded letter between them.",
-     "x": [{"v": "DARIO", "t": "Domani la portiamo insieme.", "i": "INSIEME"}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio coming back to life, amber light growing, the red needle moving, dust in the light.",
-     "x": [{"r": "sintonia", "d": "la radio si riaccende"}, {"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "An old valve radio in a dark hospital break room at night, its dial almost dark, only a faint amber glow, deep shadows.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Le tre e venti. Stanotte, per qualche minuto, Radio Notte resta in silenzio."
+      },
+      {
+       "r": "silenzio",
+       "d": "silenzio"
+      }
+     ]
+    },
+    {
+     "img": "The man with short curly dark hair, light green scrubs, seen from behind, standing in the doorway of a dim nurses' room, looking toward a seated figure.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Elsa, la lettera. L'hai consegnata?"
+      },
+      {
+       "v": "ELSA",
+       "t": "No. È ancora qui, nella tasca."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of a folded letter half sticking out of the pocket of navy blue scrubs, a hand resting over it, dim teal light.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Perché?"
+      },
+      {
+       "v": "ELSA",
+       "t": "Ho paura. Che pensino che non voglio lavorare. Che poi me la facciano pagare.",
+       "i": "HO PAURA"
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, sitting alone by a dark window at night, the city lights far away.",
+     "x": [
+      {
+       "r": "fruscio",
+       "d": "fruscio"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta: chiedere un diritto non è chiedere un favore. E chi chiede non è solo.",
+       "i": "CHI CHIEDE|NON È SOLO"
+      }
+     ]
+    },
+    {
+     "img": "Two hospital workers seen from behind sitting side by side on a bench in a dim corridor, shoulders close, a folded letter between them.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Domani la portiamo insieme.",
+       "i": "INSIEME"
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio coming back to life, amber light growing, the red needle moving, dust in the light.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "la radio si riaccende"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se hai paura di chiedere, non chiedere da solo: veniamo con te. Ci trovi qui.",
-   "chiusura": {"frase": ["Se hai paura di chiedere,", "non chiedere da solo."], "insegna": "VENIAMO CON TE", "da": "veniamo"}
+   "chiusura": {
+    "frase": [
+     "Se hai paura di chiedere,",
+     "non chiedere da solo."
+    ],
+    "insegna": "VENIAMO CON TE",
+    "da": "veniamo"
+   }
   },
   {
-   "n": 8, "slug": "08-il-coro", "titolo": "Il coro", "ora": "01:15", "tema": "i colleghi che si uniscono",
+   "n": 8,
+   "slug": "08-il-coro",
+   "titolo": "Il coro",
+   "ora": "01:15",
+   "tema": "i colleghi che si uniscono",
    "scene": [
-    {"img": "An old valve radio glowing amber on a hospital break room table at night, several smartphones around it lighting up one after another.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "L'una e un quarto. Radio Notte, la frequenza di chi è sveglio per lavoro."}]},
-    {"img": "Close-up of a smartphone in a hand in a dim hospital corridor, the screen filling with many new message notifications, light reflecting on the scrubs.",
-     "x": [{"r": "notifiche", "d": "notifiche, una dopo l'altra"}, {"v": "DARIO", "t": "Elsa, guarda il telefono. Hanno risposto in tanti."}, {"v": "ELSA", "t": "Chi?"}]},
-    {"img": "Several hospital workers in different scrubs seen from behind, standing in a row in a long corridor at night, each holding a glowing phone.",
-     "x": [{"v": "DARIO", "t": "Quelli della notte di medicina. Il blocco operatorio. Due della geriatria."}, {"v": "ELSA", "t": "Anche loro hanno gli smonti che saltano?"}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, looking at a phone screen full of messages, her free hand over her mouth in surprise.",
-     "x": [{"v": "DARIO", "t": "Anche loro. Solo che nessuno lo diceva.", "i": "NESSUNO LO DICEVA"}]},
-    {"img": "Close-up of an old valve radio speaker grille glowing amber, many thin light waves rising from it and braiding together like voices.",
-     "x": [{"v": "SPEAKER", "t": "A chi ci ascolta: una voce sola si sente poco. Tante voci insieme fanno un coro.", "i": "TANTE VOCI|FANNO UN CORO"}]},
-    {"img": "A sheet of paper on a table with many different signatures in different inks, seen from above, warm lamp light and the radio dial glowing at the edge.",
-     "x": [{"v": "ELSA", "t": "Allora la lettera la firmiamo in tanti."}, {"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "An old valve radio glowing amber on a hospital break room table at night, several smartphones around it lighting up one after another.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "L'una e un quarto. Radio Notte, la frequenza di chi è sveglio per lavoro."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of a smartphone in a hand in a dim hospital corridor, the screen filling with many new message notifications, light reflecting on the scrubs.",
+     "x": [
+      {
+       "r": "notifiche",
+       "d": "notifiche, una dopo l'altra"
+      },
+      {
+       "v": "DARIO",
+       "t": "Elsa, guarda il telefono. Hanno risposto in tanti."
+      },
+      {
+       "v": "ELSA",
+       "t": "Chi?"
+      }
+     ]
+    },
+    {
+     "img": "Several hospital workers in different scrubs seen from behind, standing in a row in a long corridor at night, each holding a glowing phone.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Quelli della notte di medicina. Il blocco operatorio. Due della geriatria."
+      },
+      {
+       "v": "ELSA",
+       "t": "Anche loro hanno gli smonti che saltano?"
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, looking at a phone screen full of messages, her free hand over her mouth in surprise.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Anche loro. Solo che nessuno lo diceva.",
+       "i": "NESSUNO LO DICEVA"
+      }
+     ]
+    },
+    {
+     "img": "Close-up of an old valve radio speaker grille glowing amber, many thin light waves rising from it and braiding together like voices.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta: una voce sola si sente poco. Tante voci insieme fanno un coro.",
+       "i": "TANTE VOCI|FANNO UN CORO"
+      }
+     ]
+    },
+    {
+     "img": "A sheet of paper on a table with many different signatures in different inks, seen from above, warm lamp light and the radio dial glowing at the edge.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "Allora la lettera la firmiamo in tanti."
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Quando lo stesso problema riguarda tanti, insieme si ottiene di più: unisciti al coro. Ci trovi qui.",
-   "chiusura": {"frase": ["Quando lo stesso problema", "riguarda tanti,"], "insegna": "UNISCITI AL CORO", "da": "unisciti"}
+   "chiusura": {
+    "frase": [
+     "Quando lo stesso problema",
+     "riguarda tanti,"
+    ],
+    "insegna": "UNISCITI AL CORO",
+    "da": "unisciti"
+   }
   },
   {
-   "n": 9, "slug": "09-l-alba", "titolo": "L'alba", "ora": "06:30", "tema": "la risposta che arriva",
+   "n": 9,
+   "slug": "09-l-alba",
+   "titolo": "L'alba",
+   "ora": "06:30",
+   "tema": "la risposta che arriva",
    "scene": [
-    {"img": "A hospital ward window at dawn, the sky turning gold over the city rooftops, an old valve radio glowing on the windowsill.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Sono le sei e mezza. Fuori, piano piano, si fa giorno."}]},
-    {"img": "The man with short curly dark hair, light green scrubs, seen from behind, walking quickly down a corridor at dawn holding an envelope.",
-     "x": [{"r": "passi", "d": "passi veloci"}, {"v": "DARIO", "t": "Elsa. È arrivata una risposta. Alla lettera.", "i": "UNA RISPOSTA"}, {"v": "ELSA", "t": "Cosa dice?"}]},
-    {"img": "Close-up of hands opening an envelope and unfolding a typed letter in golden morning light, the text blurred and unreadable.",
-     "x": [{"v": "DARIO", "t": "Che ci convocano. Per parlare dei turni. Tutti quelli che hanno firmato."}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, standing by a window at dawn, light on her shoulders, a letter in her hand.",
-     "x": [{"v": "ELSA", "t": "Non è ancora una soluzione."}, {"v": "DARIO", "t": "No. Ma è una porta che si apre.", "i": "UNA PORTA|CHE SI APRE"}]},
-    {"img": "A hospital corridor door opening slowly toward bright morning light, long shadows on the floor, warm gold tones.",
-     "x": [{"v": "SPEAKER", "t": "A chi ci ascolta: una risposta non arriva da sola. Arriva quando qualcuno chiede, e non smette di chiedere."}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio in golden dawn light, the red needle moving across the frequencies.",
-     "x": [{"v": "SPEAKER", "t": "Radio Notte. Continua."}]}
+    {
+     "img": "A hospital ward window at dawn, the sky turning gold over the city rooftops, an old valve radio glowing on the windowsill.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Sono le sei e mezza. Fuori, piano piano, si fa giorno."
+      }
+     ]
+    },
+    {
+     "img": "The man with short curly dark hair, light green scrubs, seen from behind, walking quickly down a corridor at dawn holding an envelope.",
+     "x": [
+      {
+       "r": "passi",
+       "d": "passi veloci"
+      },
+      {
+       "v": "DARIO",
+       "t": "Elsa. È arrivata una risposta. Alla lettera.",
+       "i": "UNA RISPOSTA"
+      },
+      {
+       "v": "ELSA",
+       "t": "Cosa dice?"
+      }
+     ]
+    },
+    {
+     "img": "Close-up of hands opening an envelope and unfolding a typed letter in golden morning light, the text blurred and unreadable.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "Che ci convocano. Per parlare dei turni. Tutti quelli che hanno firmato."
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, standing by a window at dawn, light on her shoulders, a letter in her hand.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "Non è ancora una soluzione."
+      },
+      {
+       "v": "DARIO",
+       "t": "No. Ma è una porta che si apre.",
+       "i": "UNA PORTA|CHE SI APRE"
+      }
+     ]
+    },
+    {
+     "img": "A hospital corridor door opening slowly toward bright morning light, long shadows on the floor, warm gold tones.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta: una risposta non arriva da sola. Arriva quando qualcuno chiede, e non smette di chiedere."
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio in golden dawn light, the red needle moving across the frequencies.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Continua."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Quando arriva la convocazione, non ci vai da solo: ci prepariamo insieme e ci andiamo insieme. Ci trovi qui.",
-   "chiusura": {"frase": ["Quando arriva la convocazione,", "non ci vai da solo."], "insegna": "CI ANDIAMO INSIEME", "da": "ci prepariamo"}
+   "chiusura": {
+    "frase": [
+     "Quando arriva la convocazione,",
+     "non ci vai da solo."
+    ],
+    "insegna": "CI ANDIAMO INSIEME",
+    "da": "ci prepariamo"
+   }
   },
   {
-   "n": 10, "slug": "10-ultima-frequenza", "titolo": "Ultima frequenza", "ora": "02:10", "tema": "finale: chi resta in ascolto",
+   "n": 10,
+   "slug": "10-ultima-frequenza",
+   "titolo": "Ultima frequenza",
+   "ora": "02:10",
+   "tema": "finale: chi resta in ascolto",
    "scene": [
-    {"img": "An old valve radio glowing amber on a hospital break room table at night, city lights through the window, a calm and peaceful mood.",
-     "x": [{"r": "sintonia", "d": "fruscio · manopola che gira"}, {"v": "SPEAKER", "t": "Sono le due e dieci. Questa è l'ultima puntata di Radio Notte."}]},
-    {"img": "A quiet hospital ward at night, patients' rooms with soft lights, the nurses' station calm, a medication cart neatly in place.",
-     "x": [{"r": "beep", "d": "bip lontano di un monitor"}, {"v": "ELSA", "t": "Dario, stanotte il reparto è tranquillo."}, {"v": "DARIO", "t": "E domani hai il riposo. Vero, stavolta."}]},
-    {"img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, sitting relaxed at a table with a cup of tea, the radio glowing in front of her.",
-     "x": [{"v": "ELSA", "t": "L'abbiamo scritto. L'abbiamo chiesto insieme. E stavolta ce l'hanno dato.", "i": "INSIEME"}]},
-    {"img": "Two hospital workers seen from behind sitting side by side in front of a glowing old radio in a dark break room, one in navy scrubs, one in light green scrubs.",
-     "x": [{"v": "DARIO", "t": "E adesso?"}, {"v": "ELSA", "t": "Adesso tengo la radio accesa. Per chi stanotte è dove eravamo noi."}]},
-    {"img": "Close-up of an old valve radio speaker grille glowing amber, warm light waves rising from it and spreading out over a dark city skyline.",
-     "x": [{"v": "SPEAKER", "t": "A chi ci ascolta dai reparti: questa frequenza non si spegne. C'è sempre qualcuno in ascolto.", "i": "C'È SEMPRE QUALCUNO|IN ASCOLTO"}]},
-    {"img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle resting on one frequency, dust in the light.",
-     "x": [{"v": "SPEAKER", "t": "Radio Notte. Fine."}]}
+    {
+     "img": "An old valve radio glowing amber on a hospital break room table at night, city lights through the window, a calm and peaceful mood.",
+     "x": [
+      {
+       "r": "sintonia",
+       "d": "fruscio · manopola che gira"
+      },
+      {
+       "v": "SPEAKER",
+       "t": "Sono le due e dieci. Questa è l'ultima puntata di Radio Notte."
+      }
+     ]
+    },
+    {
+     "img": "A quiet hospital ward at night, patients' rooms with soft lights, the nurses' station calm, a medication cart neatly in place.",
+     "x": [
+      {
+       "r": "beep",
+       "d": "bip lontano di un monitor"
+      },
+      {
+       "v": "ELSA",
+       "t": "Dario, stanotte il reparto è tranquillo."
+      },
+      {
+       "v": "DARIO",
+       "t": "E domani hai il riposo. Vero, stavolta."
+      }
+     ]
+    },
+    {
+     "img": "The nurse with dark hair in a low bun, navy scrubs, seen from behind, sitting relaxed at a table with a cup of tea, the radio glowing in front of her.",
+     "x": [
+      {
+       "v": "ELSA",
+       "t": "L'abbiamo scritto. L'abbiamo chiesto insieme. E stavolta ce l'hanno dato.",
+       "i": "INSIEME"
+      }
+     ]
+    },
+    {
+     "img": "Two hospital workers seen from behind sitting side by side in front of a glowing old radio in a dark break room, one in navy scrubs, one in light green scrubs.",
+     "x": [
+      {
+       "v": "DARIO",
+       "t": "E adesso?"
+      },
+      {
+       "v": "ELSA",
+       "t": "Adesso tengo la radio accesa. Per chi stanotte è dove eravamo noi."
+      }
+     ]
+    },
+    {
+     "img": "Close-up of an old valve radio speaker grille glowing amber, warm light waves rising from it and spreading out over a dark city skyline.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "A chi ci ascolta dai reparti: questa frequenza non si spegne. C'è sempre qualcuno in ascolto.",
+       "i": "C'È SEMPRE QUALCUNO|IN ASCOLTO"
+      }
+     ]
+    },
+    {
+     "img": "Extreme close-up of the glowing dial of an old valve radio, amber light, the red needle resting on one frequency, dust in the light.",
+     "x": [
+      {
+       "v": "SPEAKER",
+       "t": "Radio Notte. Fine."
+      }
+     ]
+    }
    ],
    "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Questa frequenza resta accesa: ogni notte, per ogni turno, c'è qualcuno in ascolto. Ci trovi qui.",
-   "chiusura": {"frase": ["Questa frequenza", "resta accesa:"], "insegna": "C'È QUALCUNO IN ASCOLTO", "da": "ogni notte"}
+   "chiusura": {
+    "frase": [
+     "Questa frequenza",
+     "resta accesa:"
+    ],
+    "insegna": "C'È QUALCUNO IN ASCOLTO",
+    "da": "ogni notte"
+   }
   }
  ]
 }
