@@ -159,7 +159,30 @@ commento con i tre testi insieme; TikTok senza commenti.
 | 5 Domani ne facciamo uno più bello | 1292733 | gio 17/12 | 1292738 | ven 18/12 |
 | 6 Sarò felice quando | 1292734 | sab 19/12 | 1292739 | dom 20/12 |
 
+## Film di sala su Robin (programmati l'8/12, versioni `_piano`)
+Testi in `post_sala.md` (bozza approvata da Achille l'8/12). Social: FB Achille Pagliaro (12322) e La Rotta Giusta (12323) come
+video normali (16:9), IG cartografidellanima (18047) reels, TikTok (24681); YouTube Achille Pagliaro (18261) lo stesso giorno.
+Etichette «Eredità Invisibili» e «Film di sala 22/12». Nessuna etichetta AI (come i trailer).
+
+| film | social | YouTube | quando (Europe/Rome) |
+|---|---|---|---|
+| 02 La mattina | 1299128 | 1299129 | mer 9/12 21:00, YT 21:30 |
+| 03 Quanto manca | 1299133 | 1299134 | gio 10/12 13:00 |
+| 04 Venti minuti | 1299135 | 1299136 | ven 11/12 21:00, YT 21:30 |
+| 05 Il sasso | 1299137 | 1299138 | sab 12/12 13:00 |
+| 06 Acqua | 1299139 | 1299140 | dom 13/12 21:00, YT 21:30 |
+| 07 Stelle sul marciapiede | 1299144 | 1299145 | lun 14/12 21:00 |
+| 08 Nel vuoto si galleggia | 1299146 | 1299147 | mar 15/12 13:00 |
+| 09 Cadere mille volte | 1299148 | 1299149 | mer 16/12 21:00, YT 21:30 |
+| 10 Sono qui | 1299150 | 1299151 | gio 17/12 13:00 |
+| 11 Prendimi | 1299152 | 1299153 | ven 18/12 21:00, YT 21:30 |
+| 12 Ti voglio bene, papà | 1299159 | 1299160 | sab 19/12 13:00 |
+| 13 Domani | 1299161 | 1299162 | dom 20/12 21:00, YT 21:30 |
+| 14 In entrambe le direzioni | 1299163 | 1299164 | lun 21/12 21:00 |
+| 01 Prima che cominci | 1299165 | 1299166 | mar 22/12 10:00 |
+
 ## Da fare
 - [x] OK di Achille su trailer 1 e film 02/14 (implicito in «Programma tutti e poi passa agli altri video», 7/12)
 - [x] trailer 2–6, programmati su Robin
 - [x] film di sala 01, 03–13 e `sala_tutti_muto` (7/12)
+- [x] film di sala col pianoforte programmati su Robin (8/12)
