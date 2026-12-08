@@ -332,6 +332,11 @@ avatar e clip con la chiave API (account 1), immagini dal connettore HeyGen.
 | 7 | La progressione | 54,3 s | a3009e30fdb44fc39a86d069a2c3ed46 |
 | 8 | Il buono welfare | 55,9 s | bbf9bbaa9daa40f0bd1b0cfd9d10acb4 |
 | 9 | Il part-time | 54,2 s | e7fec6f0a9ae45d6bfb5731da4e91f61 |
+| 10 | La trattativa | 54,7 s | 84227555fd4e42aaa470d075aeb37ce6 |
+
+Serie chiusa l'8/12/2026: dieci puntate (la 1 è il pilota), voci ElevenLabs diretto eleven_v4, avatar e clip con la chiave API
+dell'account 1, immagini gpt-image-2.6 dal connettore HeyGen. Nessuna programmazione su Robin. Attenzione ai glifi: «→» non
+esiste nei font della serie (nell'ep10 usciva un quadratino, corretto in «da … a …»).
 
 Attenzione: `comune.py` riusa `lavoro/montaggio/grafica.mov` se esiste. Dopo aver cambiato un testo in `monta.py`
 va cancellato quel file, altrimenti il nuovo render riporta la grafica vecchia (successo con la didascalia della 4).
