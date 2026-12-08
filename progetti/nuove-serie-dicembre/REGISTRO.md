@@ -280,7 +280,13 @@ Dal 8/12, su indicazione di Achille, **avatar e clip con la chiave API** (portaf
 - Voci: flow BRK2C6IZffsVmHpoxjtK (speaker, 240), v1TjAJs353crWFwv9dJu (Elsa, 160), h9xhEEUuG5ZSPLnR9SoN (Dario, 187),
   6DYMtlwyWFhUcgcU2CQj (Achille, 139). T_ACH 38,57, durata prevista 48,8 s.
 - Avatar API: audio 4ea7f544114b4978aadf5b257bce8c47, video bb76646874a69a9edd990726fcdb9f9e (0,32 $); clip 3,60 $. Saldo API 118,40 → 114,48 $.
+- Risultato 48,8 s, −14,2 LUFS, picco −1,1. Archivio 3a0a6b4c90dd452f9e9fac65b3c961fe.
 
 ### Radio Notte 6 «La lettera» (8/12)
 - Voci: flow RLUAahpVQrCNAV99m2sg (speaker, 198), kyYpeCavDqwauqs3Uobw (Elsa, 199), RxLT5pZkfkHCOiWL5JJP (Dario, 107),
   cZY64aKw9sWh5XIDDjgK (Achille, 160). T_ACH 35,48, durata prevista 46,3 s.
+- Avatar API 0,35 $, clip 3,60 $. Saldo API 114,48 → 110,53 $.
+
+### Radio Notte 7 «Silenzio radio» (8/12)
+- Voci: flow 3zkEUAwFnQKbix96h3nv (speaker, 233), 2ck497FmZKPxLhJup4px (Elsa, 167), zt3ePROFmEHnToxSNZmY (Dario, 129),
+  NIyNeFSw0dsarifPB8x4 (Achille, 123). T_ACH 39,36, durata prevista 48,7 s.
