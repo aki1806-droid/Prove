@@ -37,7 +37,7 @@ pop(cartoncino([testo('tocca all’Azienda', TIT(62), BLU), testo('farle fare da
 L.regola(40.8, [testo('Le ferie si chiedono', LORA(56), INK), testo('per tempo', TIT(100), BLU),
                 testo('e la risposta si pretende.', LORA_I(56), ROSSO)], 42.2)
 # FINE Achille
-L.chiusura('Hai ferie arretrate?', 'DILLO A NOI', T_ACH + 3.1, 'le ferie sono un diritto, non un favore', T_ACH + 7.0)
+L.chiusura('Hai ferie arretrate?', 'DILLO A NOI', T_ACH + 3.1, 'un diritto, non un favore', T_ACH + 7.7)
 L.fondo_fine('6', 6)
 
 if __name__ == '__main__':
