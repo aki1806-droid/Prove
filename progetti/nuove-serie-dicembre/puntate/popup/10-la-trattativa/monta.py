@@ -28,7 +28,7 @@ pop(cartoncino([testo('si firma una', LORA_I(52), INK), testo('preintesa', TIT(9
 pop(cartoncino([testo('efficace con il parere favorevole', LORA_I(44), INK), testo('del Collegio sindacale', TIT(60), ROSSO)], seed=10, inclin=-2, larg=940), 540, 1680, 18.3)
 # S4 il conto di un anno
 pop(linguetta('IL CONTO DI UN ANNO', VERDE, 11, -2, 48), 520, 250, 22.9)
-pop(cartoncino([testo('dicembre 2025 → settembre 2026', LORA_I(46), INK)], seed=12, inclin=2, larg=940), 540, 480, 24.4)
+pop(cartoncino([testo('da dicembre 2025 a settembre 2026', LORA_I(44), INK)], seed=12, inclin=2, larg=940), 540, 480, 24.4)
 pop(cartoncino([testo('12', TIT(150), ROSSO), testo('intese firmate in Azienda', LORA_I(48), INK)], seed=13, pad=(56, 12), inclin=-2), 540, 1640, 27.7)
 # S5 il sito
 pop(linguetta('LA COSA PIÙ IMPORTANTE', ARANCIO, 14, 2, 44), 520, 250, 30.9)
