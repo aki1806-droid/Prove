@@ -237,3 +237,9 @@ Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una 
 - Avatar: audio asset e325b3b3e46d495f8a1f0533f55387da, webm 3297c1270b0c2127f5c41cd75e8cb575.
 - Immagine 2 (aggressione verbale): nessun contatto fisico, solo il dito puntato e le grida; passata al filtro.
 - Video finito: 46,6 s, −13,6 LUFS, picco −1,3; archivio asset 9c994eb78b404caeae8eb06ed37cc750, inviato.
+
+### 9 · Il seme (8/12)
+- Narratrice flow i5Xz4KBxYlDcONv8Lw9u (576 crediti, 35,6 s); Achille dEOf95tL2mkd5SEoEOPx (150 crediti).
+- Avatar: audio asset 46d6a04780eb4a63b59c6e923871303b, webm 6181e13b9dd8331472758c929648ba71.
+- Immagini: il seme e l'albero hanno un piccolo volto disegnato (stile favola), tenuti.
+- Video finito: 45,2 s, −13,6 LUFS, picco −1,3; archivio asset 1fb619cc0dc742fd89c4f4ae96949d3c, inviato.
