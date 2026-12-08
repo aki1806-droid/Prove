@@ -223,3 +223,11 @@ Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una 
   aveva forme simili a virus.
 - Saldo HeyGen account 1 all'inizio della 6: 2.725 crediti premium (rinnovo 5/1/2027).
 
+- Didascalie: tolte due frasi tra virgolette inventate («Sarà colpa mia?», «È normale»), sostituite con parole della narrazione.
+- Video finito: 46,6 s, −13,7 LUFS, picco −1,1; archivio asset 6e45296759a446b6ad215a5d2225fa31, inviato.
+
+### 7 · Il ponte di carta (8/12)
+- Narratrice flow iFGrNG1j9ir9TrxWaIU0 (573 crediti, 36,3 s); Achille pzLPpuDG1wnA9pYGsote (140 crediti).
+- Avatar: audio asset 33c5a881de454f49805a67effba70371, webm d21a7f7410e8548e42fd8e3c81048054.
+- Didascalie riallineate parola per parola alla narrazione («Ne aggiunse un altro…», «cominciarono a passare…»).
+- Video finito: 45,6 s, −14,1 LUFS, picco −1,4; archivio asset 4873acaf0f294a268cc5b75eb78d1d07, inviato.
