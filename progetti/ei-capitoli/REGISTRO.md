@@ -53,3 +53,12 @@ Link: `https://resource2.heygen.ai/video/<asset>/original.mp4` (account HeyGen 1
 
 Durate sotto la forbice del pacchetto (1:50–2:15) tranne l'01: la voce legge al suo passo naturale, senza rallentarla.
 Achille (8/12): vanno bene così, nessun allungamento. Robin: nulla programmato.
+
+## EI_11 «Amare senza condizioni» (capitolo XVI) – video di prova, 8/12/2026
+
+- Achille: «Facciamo la prova di un ulteriore video, un capitolo in più». Scelte: capitolo XVI «Amare senza condizioni»;
+  copione scritto da Claude dal libro; voce Luca Ward su ElevenLabs diretto e animazioni su Heygen 2, come EI_01–10;
+  **immagini fatte con ChatGPT** (Achille, 8/12).
+- Copione in `pacchetti/EI_11_Amare_senza_condizioni/SCRIPT.md` (207 parole, ~1:50), in attesa di approvazione.
+- Prompt immagini in `PROMPT_IMMAGINI_CHATGPT.md` (e11a ingresso, e11b mani, e11c tavolo la sera).
+- Citazione per C2: «Il loro amore non ha un termometro.»
