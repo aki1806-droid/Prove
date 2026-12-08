@@ -155,3 +155,12 @@ sua famiglia (libri «Eredità Invisibili», «Mappe Silenziose», video persona
 capelli corti, e l'adulto con loro è **il papà**. Mai una bambina, mai un bambino con lo chignon o i capelli lunghi
 raccolti: un'immagine così si rifà prima di montarla. Nei prompt delle immagini si scrive esplicitamente «two young
 brothers, short hair» e si controlla ogni fotogramma.
+
+## Immagini: «API OpenAI»
+
+Dall'8 dicembre 2026 (Achille): quando chiede le immagini «con ChatGPT», «con OpenAI» o «con l'API OpenAI», si generano
+**direttamente con la OpenAI Images API** (`/v1/images/generations`, modello `gpt-image-2`, 1536×1024, quality high), non
+si preparano prompt da incollare a mano in ChatGPT. La chiave la aggiunge il proxy per `api.openai.com`: non va mai nel
+repository. Lo script è `progetti/strumenti/ei-capitoli/openai_img.py` (blocco STILE + prompt per scena). Valgono le stesse
+regole di sempre: due fratelli maschi a capelli corti, nessun volto dei bambini o del papà, nessuna scritta, ogni
+immagine controllata prima di usarla.
