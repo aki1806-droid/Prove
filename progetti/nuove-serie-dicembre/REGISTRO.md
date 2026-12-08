@@ -231,3 +231,9 @@ Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una 
 - Avatar: audio asset 33c5a881de454f49805a67effba70371, webm d21a7f7410e8548e42fd8e3c81048054.
 - Didascalie riallineate parola per parola alla narrazione («Ne aggiunse un altro…», «cominciarono a passare…»).
 - Video finito: 45,6 s, −14,1 LUFS, picco −1,4; archivio asset 4873acaf0f294a268cc5b75eb78d1d07, inviato.
+
+### 8 · La voce nel muro (8/12)
+- Narratrice flow N01fPvoqHz7usrqPT6wv (603 crediti, 36,9 s); Achille TEqaBlFJ41jJXt3UenLM (145 crediti).
+- Avatar: audio asset e325b3b3e46d495f8a1f0533f55387da, webm 3297c1270b0c2127f5c41cd75e8cb575.
+- Immagine 2 (aggressione verbale): nessun contatto fisico, solo il dito puntato e le grida; passata al filtro.
+- Video finito: 46,6 s, −13,6 LUFS, picco −1,3; archivio asset 9c994eb78b404caeae8eb06ed37cc750, inviato.
