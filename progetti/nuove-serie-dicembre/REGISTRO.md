@@ -274,7 +274,13 @@ Dal 8/12, su indicazione di Achille, **avatar e clip con la chiave API** (portaf
 - Voci: flow vvT6FJUnCy2v9xoYrRXW (speaker, 226), N0pZNMkuIZuJLJgL1qPZ (Elsa, 192), ZCDHmXHa8aJOfYhuAIEF (Dario, 131),
   mIPj97veqHWxpzyr3rXP (Achille, 154).
 - Avatar API: audio cae1b7563c1143ed81cbd254e37e4077, video ba6c1cf39af88ac9ac3979c5b9ab2182. Saldo API 122,32 → 118,40 $.
+- Risultato 47,8 s, −14,4 LUFS, picco −1,1. Archivio d817bd014f8f4fd192f9307b6f50cd18.
 
 ### Radio Notte 5 «Il notturno che non finisce» (8/12)
 - Voci: flow BRK2C6IZffsVmHpoxjtK (speaker, 240), v1TjAJs353crWFwv9dJu (Elsa, 160), h9xhEEUuG5ZSPLnR9SoN (Dario, 187),
   6DYMtlwyWFhUcgcU2CQj (Achille, 139). T_ACH 38,57, durata prevista 48,8 s.
+- Avatar API: audio 4ea7f544114b4978aadf5b257bce8c47, video bb76646874a69a9edd990726fcdb9f9e (0,32 $); clip 3,60 $. Saldo API 118,40 → 114,48 $.
+
+### Radio Notte 6 «La lettera» (8/12)
+- Voci: flow RLUAahpVQrCNAV99m2sg (speaker, 198), kyYpeCavDqwauqs3Uobw (Elsa, 199), RxLT5pZkfkHCOiWL5JJP (Dario, 107),
+  cZY64aKw9sWh5XIDDjgK (Achille, 160). T_ACH 35,48, durata prevista 46,3 s.
