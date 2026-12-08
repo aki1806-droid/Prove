@@ -1,0 +1,376 @@
+[
+ {
+  "n": 2,
+  "slug": "02-la-firma",
+  "titolo": "La firma",
+  "tema": "leggere prima di firmare",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand holding a pen hovering above a printed sheet on a desk, not yet signing. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. an index finger slowly following the lines of a printed document, word by word. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. two hands turning a page of a stapled document under a desk lamp. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand putting the pen down on the desk next to the unsigned sheet, pausing. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. two pairs of hands side by side reading the same sheet together at a small table. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -14
+   ],
+   [
+    "pagina",
+    2.0,
+    -18
+   ],
+   [
+    "pagina",
+    9.6,
+    -16
+   ],
+   [
+    "penna",
+    14.3,
+    -16
+   ],
+   [
+    "pagina",
+    19.0,
+    -18
+   ]
+  ],
+  "achille": "Prima di firmare, si legge. Riga per riga. Se hai un dubbio, lo leggiamo insieme."
+ },
+ {
+  "n": 3,
+  "slug": "03-la-stretta",
+  "titolo": "La stretta",
+  "tema": "il cambio turno, la squadra",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand hanging a stethoscope on a hook in a staff locker room at dawn. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand passing a clipboard of handover notes to another hand across a nurses station counter. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a firm handshake between two people in scrubs, close-up of the hands only. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand resting for a moment on a colleague shoulder in scrubs, seen close. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. many hands in scrubs stacked one on top of the other in the middle of a small circle, team gesture. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -14
+   ],
+   [
+    "click",
+    1.0,
+    -24
+   ],
+   [
+    "pagina",
+    5.0,
+    -18
+   ],
+   [
+    "bip",
+    7.0,
+    -32
+   ],
+   [
+    "tap",
+    9.8,
+    -14
+   ],
+   [
+    "bip",
+    15.5,
+    -34
+   ]
+  ],
+  "achille": "Il turno finisce, la cura no. Passa di mano in mano. Nessuno lavora da solo."
+ },
+ {
+  "n": 4,
+  "slug": "04-il-guanto",
+  "titolo": "Il guanto",
+  "tema": "le aggressioni",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands pulling on blue nitrile gloves in a hospital corridor at night. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a gloved hand gently holding the wrist of an elderly patient on a bed. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a gloved hand pressed flat against a closed door, tense, harsh light from under the door. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. two gloved hands slightly trembling, resting on the edge of a sink. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a bare hand taking off a glove and taking the hand of a colleague, reassuring. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -14
+   ],
+   [
+    "guanto",
+    0.6,
+    -16
+   ],
+   [
+    "bip",
+    6.0,
+    -32
+   ],
+   [
+    "colpo",
+    9.6,
+    -12
+   ],
+   [
+    "acqua",
+    14.0,
+    -20
+   ]
+  ],
+  "achille": "Queste mani curano. Nessuno ha il diritto di colpirle. Se succede, non restare in silenzio."
+ },
+ {
+  "n": 5,
+  "slug": "05-le-mani-che-contano",
+  "titolo": "Le mani che contano",
+  "tema": "il cedolino",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand holding a folded payslip envelope on a kitchen table at night. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a finger running down the columns of a payslip, numbers blurred and unreadable. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand ticking items on a small paper calendar of shifts with a pencil. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. two hands with a pocket calculator and a payslip on a kitchen table, lamp light. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. two pairs of hands, one pointing at a line on a payslip, at a union office desk. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -16
+   ],
+   [
+    "pagina",
+    0.8,
+    -16
+   ],
+   [
+    "penna",
+    9.8,
+    -16
+   ],
+   [
+    "tasti",
+    14.2,
+    -20
+   ],
+   [
+    "pagina",
+    18.8,
+    -18
+   ]
+  ],
+  "achille": "Ogni ora lavorata ha un valore. Contala, voce per voce. Noi la contiamo con te."
+ },
+ {
+  "n": 6,
+  "slug": "06-il-primo-giorno",
+  "titolo": "Il primo giorno",
+  "tema": "i neoassunti",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands unfolding a brand new set of scrubs still with the creases from the packaging. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a hand clipping a new blank staff badge onto a scrubs pocket, the badge blank and unreadable. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. young hands nervously holding a pen and a small notebook, slightly trembling. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. an experienced older hand showing a young hand how to set up an infusion pump. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a young hand and an older hand together fixing a bed sheet, teamwork. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -14
+   ],
+   [
+    "pagina",
+    0.9,
+    -20
+   ],
+   [
+    "click",
+    5.4,
+    -22
+   ],
+   [
+    "penna",
+    10.0,
+    -18
+   ],
+   [
+    "bip",
+    14.4,
+    -30
+   ],
+   [
+    "bip",
+    16.0,
+    -32
+   ]
+  ],
+  "achille": "Il primo giorno, le mani tremano un po'. È normale. Non sei solo: ci siamo dal primo giorno."
+ },
+ {
+  "n": 7,
+  "slug": "07-l-ultimo-giorno",
+  "titolo": "L'ultimo giorno",
+  "tema": "chi va in pensione",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. older hands folding a worn pair of scrubs for the last time on a bench. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. an older hand slowly closing a metal locker door. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. older hands holding a small wrapped gift and a bunch of flowers. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. many hands of colleagues clapping, close-up of the hands only. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. an older hand placing a staff badge on a table next to a coffee cup, morning light. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -16
+   ],
+   [
+    "pagina",
+    1.5,
+    -22
+   ],
+   [
+    "armadietto",
+    5.6,
+    -16
+   ],
+   [
+    "applausi",
+    13.9,
+    -14
+   ],
+   [
+    "tap",
+    19.0,
+    -16
+   ]
+  ],
+  "achille": "Una vita di turni, in queste mani. Grazie. Ti accompagniamo anche in quest'ultimo passo."
+ },
+ {
+  "n": 8,
+  "slug": "08-le-mani-alzate",
+  "titolo": "Le mani alzate",
+  "tema": "l'assemblea",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. rows of empty chairs in a hospital meeting room, a hand placing a sheet on each chair. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands of workers in scrubs sitting in a meeting, holding papers on their knees. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a single hand raised among seated people, seen from behind at shoulder height, no heads visible. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. many hands raised together in a meeting room, seen from behind, only arms and hands. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands applauding in a meeting room, close-up of the hands only. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -18
+   ],
+   [
+    "pagina",
+    1.0,
+    -18
+   ],
+   [
+    "pagina",
+    6.0,
+    -20
+   ],
+   [
+    "tap",
+    9.6,
+    -16
+   ],
+   [
+    "applausi",
+    18.6,
+    -14
+   ]
+  ],
+  "achille": "Una mano alzata è una voce. Tante mani alzate sono una decisione."
+ },
+ {
+  "n": 9,
+  "slug": "09-le-mani-che-curano",
+  "titolo": "Le mani che curano",
+  "tema": "il valore del lavoro di cura",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands gently washing the feet of an elderly patient with a soft sponge. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands combing the white hair of an elderly woman, seen from behind the shoulders, no face. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands feeding a patient with a spoon, close-up of the hands and the spoon only. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands tucking a warm blanket around a patient in bed, night light. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. an old hand and a caring hand intertwined on a white bed sheet. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -16
+   ],
+   [
+    "acqua",
+    0.5,
+    -22
+   ],
+   [
+    "tap",
+    10.2,
+    -20
+   ],
+   [
+    "pagina",
+    14.4,
+    -24
+   ]
+  ],
+  "achille": "Curare è un lavoro. E ogni lavoro merita rispetto."
+ },
+ {
+  "n": 10,
+  "slug": "10-tutte-le-mani",
+  "titolo": "Tutte le mani",
+  "tema": "finale: insieme",
+  "img": [
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands washing under running water at a hospital sink at night. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. hands signing a sheet with a pen at a desk. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. a firm handshake between two people in scrubs. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. many hands raised together in a meeting room, only arms and hands visible. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos.",
+   "Cinematic realistic photo, vertical, intimate close-up of hands only in an Italian hospital, soft natural light, dim warm amber and cool blue palette, shallow depth of field, 35mm film grain. many hands of different ages stacked together in a circle, warm morning light. Hands and forearms only, no faces, no heads. No readable text, no letters, no logos."
+  ],
+  "suoni": [
+   [
+    "ronzio",
+    0,
+    -16
+   ],
+   [
+    "acqua",
+    0.4,
+    -18
+   ],
+   [
+    "penna",
+    5.0,
+    -16
+   ],
+   [
+    "tap",
+    9.6,
+    -14
+   ],
+   [
+    "applausi",
+    13.9,
+    -16
+   ]
+  ],
+  "achille": "Da sole, queste mani fanno tanto. Insieme, fanno la differenza."
+ }
+]
