@@ -1,0 +1,3 @@
+# Noir di corsia: asset d'archivio (account 1), link https://resource2.heygen.ai/video/<asset>/original.mp4
+02 Il caso del cedolino scomparso	48.6	9d523e8d06034b21808cbdfd43139270
+03 Il mistero dei minuti di vestizione	52.1	64d0cabfbf16483a81f17355075f6e6f
