@@ -3,7 +3,7 @@
 Tutti i video finiti del repository, divisi per serie, con l'indirizzo dell'originale. Raccolti dai `REGISTRO.md` dei
 progetti il 1 novembre 2026; dove ci sono più versioni è indicata l'ultima (le precedenti sono nei registri).
 
-**229 video** in 17 sezioni.
+**306 video** in 26 sezioni (aggiornato l'8 dicembre 2026 con le nove serie di dicembre).
 
 La colonna «Uscita sui social» riporta giorno e ora (di Roma) dei post programmati su Robin, aggiornata il 22 novembre
 2026: fino al 22/11 compreso i video sono già usciti. Vuota se il video non è programmato su Robin o se è uscito prima.
@@ -398,6 +398,128 @@ I video 02-04 sono stati montati dentro HeyGen: il link apre il video nel tuo ac
 | PDRO · MUSEO DELLA SANITÀ 2126 · Ep.8 – La bacheca strappata (reel 9:16) | sab 16/1 11:00 | [apri](https://resource2.heygen.ai/video/965af7302d1f49358fb2232dc13bedcb/original.mp4) |
 | PDRO · MUSEO DELLA SANITÀ 2126 · Ep.9 – La macchinetta del caffè (reel 9:16) | sab 23/1 11:00 | [apri](https://resource2.heygen.ai/video/88349e69975f40fda422682465726e56/original.mp4) |
 | PDRO · MUSEO DELLA SANITÀ 2126 · Ep.10 – La teca vuota (reel 9:16) | sab 30/1 11:00 | [apri](https://resource2.heygen.ai/video/9e401db43ca647f698d15183ca280a1a/original.mp4) |
+
+## PDRO · Il Bestiario del Turno (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Bestiario · Ep.1 – La Chimera dello Straordinario (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/c44549cb146746e4a4c336c546c8b9fc/original.mp4) |
+
+## PDRO · Atlante delle terre di corsia (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Atlante · Ep.1 – Il Mare delle Notti (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/434ab754951a40bea596dfac07c345d1/original.mp4) |
+| PDRO · Atlante · Ep.2 – I Monti del Turno Doppio (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/e291323d047c40bfa4282e7fe7958895/original.mp4) |
+| PDRO · Atlante · Ep.3 – L'Isola del Part-time (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/01637a62f2b54f2296d228f1592fbf6f/original.mp4) |
+| PDRO · Atlante · Ep.4 – La Palude delle Graduatorie (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/6b7111d0a138484786650f8245b05483/original.mp4) |
+| PDRO · Atlante · Ep.5 – Il Deserto dell'Organico (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/cfa69fa1716e48c0b3f8974f4adcc465/original.mp4) |
+| PDRO · Atlante · Ep.6 – Il Porto delle Ferie (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/97bdff6922fb4ce28230f873aaffce9f/original.mp4) |
+| PDRO · Atlante · Ep.7 – Lo Stretto dei Permessi (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/81e7c73c54a34809957dea47e162cd6a/original.mp4) |
+| PDRO · Atlante · Ep.8 – La Foresta dei Moduli (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/9696b333d2254029ad4292d354e4c611/original.mp4) |
+| PDRO · Atlante · Ep.9 – L'Arcipelago della Formazione (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/c2cb8655c73546178b17cefa5815f37b/original.mp4) |
+| PDRO · Atlante · Ep.10 – La Terra di Noi (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/de790f19ca8b44958deb7f01f745d738/original.mp4) |
+
+## PDRO · Teatro d'ombre (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Teatro d'ombre · Ep.1 – La lanterna (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/427f27eadaeb4c0bb6206d97525c1375/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.2 – Il guardiano delle chiavi (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/d534955a70d54913bb25f8b38d23a739/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.3 – Il filo (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/49946568436a4c19908d18fd2510222b/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.4 – Il pozzo delle ore (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/28a749fcf9944deaa42fbd5795b43825/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.5 – La scala senza gradini (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/454c647736174b6da624a6c46d7c367f/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.6 – Le due ombre (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/6e45296759a446b6ad215a5d2225fa31/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.7 – Il ponte di carta (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/4873acaf0f294a268cc5b75eb78d1d07/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.8 – La voce nel muro (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/9c994eb78b404caeae8eb06ed37cc750/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.9 – Il seme (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/1fb619cc0dc742fd89c4f4ae96949d3c/original.mp4) |
+| PDRO · Teatro d'ombre · Ep.10 – Il cerchio (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/a91e0eb1460142659f0476d190415409/original.mp4) |
+
+## PDRO · Radio Notte (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Radio Notte · Ep.1 – Sintonia (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/eb91f30cf65f420194fb60daa150d6c9/original.mp4) |
+| PDRO · Radio Notte · Ep.2 – Il messaggio delle tre (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/f9d7825154b14321a4279df48111862f/original.mp4) |
+| PDRO · Radio Notte · Ep.3 – Chi chiama (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/3c7e72c9afba4804a73174c3ed9338a0/original.mp4) |
+| PDRO · Radio Notte · Ep.4 – Interferenze (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/d817bd014f8f4fd192f9307b6f50cd18/original.mp4) |
+| PDRO · Radio Notte · Ep.5 – Il notturno che non finisce (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/3a0a6b4c90dd452f9e9fac65b3c961fe/original.mp4) |
+| PDRO · Radio Notte · Ep.6 – La lettera (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/730610208eb14962b66c200b832cfb60/original.mp4) |
+| PDRO · Radio Notte · Ep.7 – Silenzio radio (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/b126fb4b51744fd8a54083af026fa539/original.mp4) |
+| PDRO · Radio Notte · Ep.8 – Il coro (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/b15e2d8179c94b53b696c3fc5e705f69/original.mp4) |
+| PDRO · Radio Notte · Ep.9 – L'alba (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/cc7a810b65934eb6a5e6368922aca472/original.mp4) |
+| PDRO · Radio Notte · Ep.10 – L'ultima frequenza (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/5cc859bfe15744a0b7629a6e5602a762/original.mp4) |
+
+## PDRO · Il Libro pop-up (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Libro pop-up · Ep.1 – Il cedolino (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/6d17b8019f93457ba910f5e95de8f58f/original.mp4) |
+| PDRO · Libro pop-up · Ep.2 – Il permesso (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/693d499cc0a84629b7ed735887aff24b/original.mp4) |
+| PDRO · Libro pop-up · Ep.3 – La graduatoria (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/ee7435a33f7245f69388ed2283661b8c/original.mp4) |
+| PDRO · Libro pop-up · Ep.4 – Le ferie (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/3c01610173de482198c1658a611c56f0/original.mp4) |
+| PDRO · Libro pop-up · Ep.5 – Il tempo che conta (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/fd4ee729ad3e4264ab93fe9689a940ec/original.mp4) |
+| PDRO · Libro pop-up · Ep.6 – L'aggressione (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/c6b564841ebf49d1b3790b1a0f8cf16d/original.mp4) |
+| PDRO · Libro pop-up · Ep.7 – La progressione (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/a3009e30fdb44fc39a86d069a2c3ed46/original.mp4) |
+| PDRO · Libro pop-up · Ep.8 – Il buono welfare (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/bbf9bbaa9daa40f0bd1b0cfd9d10acb4/original.mp4) |
+| PDRO · Libro pop-up · Ep.9 – Il part-time (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/e7fec6f0a9ae45d6bfb5731da4e91f61/original.mp4) |
+| PDRO · Libro pop-up · Ep.10 – La trattativa (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/84227555fd4e42aaa470d075aeb37ce6/original.mp4) |
+
+## PDRO · Noir di corsia (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Noir di corsia · Ep.1 – La donna che non prese le ferie (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/5a778b1399724c7a87e071eef7d69e38/original.mp4) |
+| PDRO · Noir di corsia · Ep.2 – Il caso del cedolino scomparso (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/9d523e8d06034b21808cbdfd43139270/original.mp4) |
+| PDRO · Noir di corsia · Ep.3 – Il mistero dei minuti di vestizione (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/64d0cabfbf16483a81f17355075f6e6f/original.mp4) |
+| PDRO · Noir di corsia · Ep.4 – Delitto al cambio turno (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/e1aa4d3a31484680863faa5d38d9d354/original.mp4) |
+| PDRO · Noir di corsia · Ep.5 – Il testimone silenzioso (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/3f3a9dc8a65545c29ee38ceaf87df93d/original.mp4) |
+| PDRO · Noir di corsia · Ep.6 – Il tredicesimo armadietto (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/f224aa360277483489d803a30b2409e0/original.mp4) |
+| PDRO · Noir di corsia · Ep.7 – Il bando che nessuno lesse (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/e10690a060c04093b0fb6681c9efea3c/original.mp4) |
+| PDRO · Noir di corsia · Ep.8 – Un fascicolo di troppo (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/a67ad1903d9e440c9a84e366c576ea12/original.mp4) |
+| PDRO · Noir di corsia · Ep.9 – Ombre sulla graduatoria (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/46c96aff5ab647f7833f1cba17cb2fa2/original.mp4) |
+| PDRO · Noir di corsia · Ep.10 – Caso chiuso (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/53b7592138a245e694d2efe855e6c5b7/original.mp4) |
+
+## PDRO · Le mani (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Le mani · Ep.1 – Le quattro del mattino (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/63b044914afa45f7bc3171c7c2ef3c8d/original.mp4) |
+
+## PDRO · Opera buffa in tre minuti (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Opera buffa · Ep.1 – La Traviata del turno di notte (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/23908fe36bee47a4af181b6f1bc1b54f/original.mp4) |
+
+## PDRO · Leggende di corsia (solo AOUP)
+
+| Video | Uscita sui social | Indirizzo |
+|---|---|---|
+| PDRO · Leggende di corsia · Ep.1 – Il pifferaio delle voci (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/f76d5407e19046639d58fefab67a86d3/original.mp4) |
+| PDRO · Leggende di corsia · Ep.2 – Il naso di legno (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/9f57366f6a6649158d50b13b0d1ef4bb/original.mp4) |
+| PDRO · Leggende di corsia · Ep.3 – Il patto in fondo alla pagina (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/bd9657382361497f91c91c2bff42ce36/original.mp4) |
+| PDRO · Leggende di corsia · Ep.4 – Il Conte delle ore (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/d794b5ca05d144f89b7e489f09e3fc25/original.mp4) |
+| PDRO · Leggende di corsia · Ep.5 – La notte del lupo (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/06e2a58397b4435fa12d6e9c116d441e/original.mp4) |
+| PDRO · Leggende di corsia · Ep.6 – Il labirinto delle carte (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/8e50abb86c9943a7a1cae0ba94076b1e/original.mp4) |
+| PDRO · Leggende di corsia · Ep.7 – Il canto delle sirene (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/c06ce3e96845409ab52990ccc8735139/original.mp4) |
+| PDRO · Leggende di corsia · Ep.8 – Lo sguardo di Medusa (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/3d56d53c506b4bc0922e576f6658847d/original.mp4) |
+| PDRO · Leggende di corsia · Ep.9 – Il masso dei turni (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/bd9369ba594340d58538ceeb49281a39/original.mp4) |
+| PDRO · Leggende di corsia · Ep.10 – Il Mazariol (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/d38f399338414422b76a27ff2c1b9a07/original.mp4) |
+| PDRO · Leggende di corsia · Ep.11 – La casetta di zucchero (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/4e6ebca6d3134212ae18fef14409ecbc/original.mp4) |
+| PDRO · Leggende di corsia · Ep.12 – Il gigante d'argilla (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/f93df4c1aaeb480bb7d1b8111a788e53/original.mp4) |
+| PDRO · Leggende di corsia · Ep.13 – La bella addormentata nel contratto (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/8d461265527a4c2e815e47414db40383/original.mp4) |
+| PDRO · Leggende di corsia · Ep.14 – Il barone nella palude (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/5ee2ffb131db4cdf8f2b489751d88527/original.mp4) |
+| PDRO · Leggende di corsia · Ep.15 – Il vaso della busta paga (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/97099a0d28d54040937c936c10f1b461/original.mp4) |
+| PDRO · Leggende di corsia · Ep.16 – Il reparto cucito (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/0894e9bbe9f2453b8f5cae790c4455fd/original.mp4) |
+| PDRO · Leggende di corsia · Ep.17 – Il dottor Turno e mister Straordinario (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/cfcc66b75cb0465a8b415994f7e5f178/original.mp4) |
+| PDRO · Leggende di corsia · Ep.18 – Il ritratto nell'armadietto (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/ffc286be437f4bfcba65f9cb2e0fcc2b/original.mp4) |
+| PDRO · Leggende di corsia · Ep.19 – Il cavaliere senza firma (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/8510b9d3fd53498fba72485f0949207a/original.mp4) |
+| PDRO · Leggende di corsia · Ep.20 – La stanza di Barbablù (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/9c4ca0e06f794e7fb2e6b6d9776fb1cb/original.mp4) |
+| PDRO · Leggende di corsia · Ep.21 – La nave che non attracca (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/1f130c9bc9d4400681f89c99846ff45f/original.mp4) |
+| PDRO · Leggende di corsia · Ep.22 – Il cuore sotto il pavimento (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/5ccb861934304f8da71f404d3119625b/original.mp4) |
+| PDRO · Leggende di corsia · Ep.23 – La dama bianca della notte (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/595a1184942f4c9d81cac19a77847e4a/original.mp4) |
+| PDRO · Leggende di corsia · Ep.24 – Il pendolo delle scadenze (reel 9:16) |  | [apri](https://resource2.heygen.ai/video/d654dd126fb6416eb7fbe97e78315f66/original.mp4) |
 
 ## PDRO · Reel informativi e campagne
 
