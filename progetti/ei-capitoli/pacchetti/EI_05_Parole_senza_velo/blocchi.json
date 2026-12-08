@@ -1,0 +1,78 @@
+{
+ "titolo": "Parole senza velo",
+ "capitolo": "CAPITOLO V",
+ "formato": "16:9",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Apertura – titolo",
+   "tipo": "CLIP + GRAFICA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[calm, warm] Papà, perché quel signore ha una faccia triste? Eravamo in fila alla cassa del supermercato, un sabato pomeriggio.",
+   "testo_sottotitoli": "Papà, perché quel signore ha una faccia triste? Eravamo in fila alla cassa del supermercato, un sabato pomeriggio.",
+   "parole": 18,
+   "frame": [
+    "S01A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Parte `clip_animate/C1_titolo.mp4` (6 s, muta): pulviscolo dorato che fluttua, il titolo si rivela dall'alto. Musica che entra piano. La voce parte a metà clip; finita la clip resta il frame S01A con zoom lentissimo."
+  },
+  {
+   "scena": 2,
+   "titolo": "Il racconto",
+   "tipo": "FOTO ANIMATA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[storytelling] Il grande era nel carrello, tra le buste della spesa, con le gambe a penzoloni. [short pause] L'uomo davanti a noi, giacca grigia, una busta con dentro poco, aveva davvero una faccia triste. E mio figlio lo aveva detto ad alta voce, con la sua voce di cinque anni. Ho sentito il sangue salirmi al viso. Ho sorriso all'uomo, e ho detto a mio figlio: non si dicono queste cose.",
+   "testo_sottotitoli": "Il grande era nel carrello, tra le buste della spesa, con le gambe a penzoloni. L'uomo davanti a noi, giacca grigia, una busta con dentro poco, aveva davvero una faccia triste. E mio figlio lo aveva detto ad alta voce, con la sua voce di cinque anni. Ho sentito il sangue salirmi al viso. Ho sorriso all'uomo, e ho detto a mio figlio: non si dicono queste cose.",
+   "parole": 68,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e05a.jpg",
+   "regia": "Foto `img/e05a.jpg` animata (image-to-video 5–8 s, movimento quasi impercettibile: luce che cambia, foglie, respiro) oppure push-in lento del frame S02A (Ken Burns 3%). Sopra, solo l'etichetta del capitolo già presente nel frame."
+  },
+  {
+   "scena": 3,
+   "titolo": "La svolta",
+   "tipo": "FOTO ANIMATA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[reflective] Ma l'uomo lo ha guardato davvero, e ha sorriso. [short pause] Ha ragione, sa. Oggi sono un po' triste. E il grande, senza nessun imbarazzo, ha risposto: Anch'io a volte sono triste. Poi passa. Due parole. Non un consiglio, non una frase fatta. Solo una verità piccola e luminosa, offerta senza calcolo. L'uomo è uscito con un sorriso che prima non aveva.",
+   "testo_sottotitoli": "Ma l'uomo lo ha guardato davvero, e ha sorriso. Ha ragione, sa. Oggi sono un po' triste. E il grande, senza nessun imbarazzo, ha risposto: Anch'io a volte sono triste. Poi passa. Due parole. Non un consiglio, non una frase fatta. Solo una verità piccola e luminosa, offerta senza calcolo. L'uomo è uscito con un sorriso che prima non aveva.",
+   "parole": 60,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": "img/e05b.jpg",
+   "regia": "Foto `img/e05b.jpg` animata come la precedente, movimento opposto (pull-out o pan laterale lento). Dissolvenza incrociata di 1 s dalla scena precedente."
+  },
+  {
+   "scena": 4,
+   "titolo": "La frase",
+   "tipo": "CLIP + GRAFICA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[soft] E io sono rimasto con la vergogna. [short pause] Non per quello che mio figlio aveva detto, ma per quello che io avevo fatto: avevo cercato di insegnargli che la verità è maleducata. Lui gli aveva dato il riconoscimento. Lo aveva visto. I bambini ci ricordano che la verità non è nemica della gentilezza. Anzi: è la gentilezza più profonda.",
+   "testo_sottotitoli": "E io sono rimasto con la vergogna. Non per quello che mio figlio aveva detto, ma per quello che io avevo fatto: avevo cercato di insegnargli che la verità è maleducata. Lui gli aveva dato il riconoscimento. Lo aveva visto. I bambini ci ricordano che la verità non è nemica della gentilezza. Anzi: è la gentilezza più profonda.",
+   "parole": 58,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C2_citazione.mp4` (6 s): la frase del libro si scrive lettera per lettera su carta color crema. Entra sulla prima metà della voce; poi resta il frame S04A. Abbassare la musica di 3 dB."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[slow, intimate] Forse il mondo non ha bisogno di più diplomazia. Ha bisogno di bambini che dicono la verità. E di adulti che, invece di zittirli, abbiano il coraggio di ascoltare.",
+   "testo_sottotitoli": "Forse il mondo non ha bisogno di più diplomazia. Ha bisogno di bambini che dicono la verità. E di adulti che, invece di zittirli, abbiano il coraggio di ascoltare.",
+   "parole": 29,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Frame S05A con la frase finale mentre la voce la pronuncia; poi 4 secondi di silenzio sulla musica e dissolvenza sul cartello S05B (titolo del libro e autore), tenuto 5 secondi prima del nero."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "titolo": "Lacrime senza vergogna",
+ "capitolo": "CAPITOLO VII",
+ "formato": "16:9",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Apertura – titolo",
+   "tipo": "CLIP + GRAFICA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[calm, warm] Le lacrime sono acqua. Sembra una banalità. È una verità che ho messo anni a capire, e che i miei figli mi hanno insegnato semplicemente piangendo.",
+   "testo_sottotitoli": "Le lacrime sono acqua. Sembra una banalità. È una verità che ho messo anni a capire, e che i miei figli mi hanno insegnato semplicemente piangendo.",
+   "parole": 26,
+   "frame": [
+    "S01A"
+   ],
+   "foto_da_animare": null,
+   "regia": "Parte `clip_animate/C1_titolo.mp4` (6 s, muta): pulviscolo dorato che fluttua, il titolo si rivela dall'alto. Musica che entra piano. La voce parte a metà clip; finita la clip resta il frame S01A con zoom lentissimo."
+  },
+  {
+   "scena": 2,
+   "titolo": "Il racconto",
+   "tipo": "FOTO ANIMATA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[storytelling] L'acqua scava la roccia, modella le coste, trova sempre una strada. [short pause] E le lacrime fanno lo stesso: portano via ciò che pesa. Il piccolo piange come piove. Il dolore arriva, un ginocchio sbucciato, un giocattolo strappato dalle mani, e il pianto esce, con tutto il corpo. E poi smette. Come la pioggia. Gli occhi si riaprono, e il mondo è di nuovo lì.",
+   "testo_sottotitoli": "L'acqua scava la roccia, modella le coste, trova sempre una strada. E le lacrime fanno lo stesso: portano via ciò che pesa. Il piccolo piange come piove. Il dolore arriva, un ginocchio sbucciato, un giocattolo strappato dalle mani, e il pianto esce, con tutto il corpo. E poi smette. Come la pioggia. Gli occhi si riaprono, e il mondo è di nuovo lì.",
+   "parole": 63,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e06a.jpg",
+   "regia": "Foto `img/e06a.jpg` animata (image-to-video 5–8 s, movimento quasi impercettibile: luce che cambia, foglie, respiro) oppure push-in lento del frame S02A (Ken Burns 3%). Sopra, solo l'etichetta del capitolo già presente nel frame."
+  },
+  {
+   "scena": 3,
+   "titolo": "La svolta",
+   "tipo": "FOTO ANIMATA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[reflective] Poi è arrivato il mondo, e ci ha insegnato che l'acqua va trattenuta. [short pause] Che le dighe sono più importanti dei fiumi. Che un uomo si misura dalla quantità di lacrime che riesce a non versare. Quante notti ho pianto da solo, perché nessuno mi aveva insegnato che si poteva piangere accompagnati.",
+   "testo_sottotitoli": "Poi è arrivato il mondo, e ci ha insegnato che l'acqua va trattenuta. Che le dighe sono più importanti dei fiumi. Che un uomo si misura dalla quantità di lacrime che riesce a non versare. Quante notti ho pianto da solo, perché nessuno mi aveva insegnato che si poteva piangere accompagnati.",
+   "parole": 51,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": "img/e06b.jpg",
+   "regia": "Foto `img/e06b.jpg` animata come la precedente, movimento opposto (pull-out o pan laterale lento). Dissolvenza incrociata di 1 s dalla scena precedente."
+  },
+  {
+   "scena": 4,
+   "titolo": "La frase",
+   "tipo": "CLIP + GRAFICA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[soft] Il mare che non sfoga le onde rompe gli scogli. [short pause] Ma il mare che piange le sue tempeste e poi torna calmo, che si agita e poi si placa, quel mare resta intero. Resta mare. I bambini ce lo insegnano: le lacrime non rompono niente. Piangere non è perdere.",
+   "testo_sottotitoli": "Il mare che non sfoga le onde rompe gli scogli. Ma il mare che piange le sue tempeste e poi torna calmo, che si agita e poi si placa, quel mare resta intero. Resta mare. I bambini ce lo insegnano: le lacrime non rompono niente. Piangere non è perdere.",
+   "parole": 49,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null,
+   "regia": "`clip_animate/C2_citazione.mp4` (6 s): la frase del libro si scrive lettera per lettera su carta color crema. Entra sulla prima metà della voce; poi resta il frame S04A. Abbassare la musica di 3 dB."
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura",
+   "tipo": "GRAFICA",
+   "voce": "ElevenLabs · voce \"Luca Ward\" (voice ID tVdVcJPudubxmTmAw4tE), modello eleven_v4 con tag – voce narrante, nessun avatar",
+   "testo_voce": "[slow, intimate] Acqua. Solo acqua. La cosa più potente del mondo.",
+   "testo_sottotitoli": "Acqua. Solo acqua. La cosa più potente del mondo.",
+   "parole": 9,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": null,
+   "regia": "Frame S05A con la frase finale mentre la voce la pronuncia; poi 4 secondi di silenzio sulla musica e dissolvenza sul cartello S05B (titolo del libro e autore), tenuto 5 secondi prima del nero."
+  }
+ ]
+}

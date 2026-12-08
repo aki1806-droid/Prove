@@ -1,0 +1,6 @@
+# media e lavorazioni: fuori dal repository
+lavoro/
+output/
+pacchetti/**/*.mp4
+pacchetti/**/*.jpg
+pacchetti/**/*.png
