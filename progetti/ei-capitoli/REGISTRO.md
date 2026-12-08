@@ -52,4 +52,4 @@ Link: `https://resource2.heygen.ai/video/<asset>/original.mp4` (account HeyGen 1
 | EI_10 L'eredità che fluisce in entrambe le direzioni | 1:47,7 | −15,9 / −1,3 | 330c4e2daf474e1cb17efe73f584e638 |
 
 Durate sotto la forbice del pacchetto (1:50–2:15) tranne l'01: la voce legge al suo passo naturale, senza rallentarla.
-Da decidere con Achille: allungare (respiri più lunghi, immagini tenute) o lasciare così. Robin: nulla programmato.
+Achille (8/12): vanno bene così, nessun allungamento. Robin: nulla programmato.
