@@ -2,7 +2,7 @@
 python3 prepara.py SLUG url_speaker url_elsa url_dario url_achille
 
 Ogni voce è una presa unica eleven_v4 (ElevenLabs diretto) con le sue battute separate da una riga vuota, nell'ordine del
-copione. Le battute si ritagliano coi tempi delle parole di ElevenLabs, scritti in SLUG/lavoro/parole.json
+copione. Le battute si ritagliano coi tempi delle parole di ElevenLabs, scritti in parole/SLUG.json
 ({voce: [[inizio, fine] di ogni battuta]}, più ACHILLE: {frammento: istante} per la grafica di chiusura); senza quel
 file si prova con le N-1 pause più lunghe (ma eleven_v4 fra battute della stessa presa pausa poco: meglio i tempi). Poi si mettono in fila con i rumori di scena e si scrive:
   SLUG/lavoro/audio/narr.wav        radiodramma (voci, filtro radio sullo speaker, rumori)
@@ -79,7 +79,7 @@ def main(slug, urls):
     run('ffmpeg', '-v', 'error', '-y', '-i', L + 'chiusura.wav', '-b:a', '192k', L + 'chiusura_1_12.mp3')
     suoni(L)
     battute = {v: [x for s in pu['scene'] for x in s['x'] if x.get('v') == v] for v in VOCI}
-    par = json.load(open(R + 'lavoro/parole.json')) if os.path.exists(R + 'lavoro/parole.json') else {}
+    par = json.load(open(Q + 'parole/' + slug + '.json')) if os.path.exists(Q + 'parole/' + slug + '.json') else {}
     tagli = {}
     for v in VOCI:
         if v in par:     # [inizio della prima parola, fine dell'ultima] di ogni battuta, dai tempi di ElevenLabs
