@@ -67,6 +67,7 @@ nome = f"Radio_Notte_{PU['n']:02d}_{re.sub(r'[^A-Za-z0-9]+', '_', PU['titolo'].r
 rv = Reel(R, SC, DUR, T_ACH, nome, musica_db=-24, sfx_db=-22, flash=(255, 190, 110), alone=(255, 200, 140),
           logo=logo_su_carta(180, fondo=(250, 244, 230), bordo=None), logo_pos=lambda t: (W - 200, 14) if t < FINE else None)
 el = rv.el
+rv.AV = dict(crop='crop=ih:ih:440:0', h=760)     # l'avatar via API esce 1920x1072, quello del connettore 1920x1080
 
 # testata fissa
 el(riquadro(pila([testo('RADIO NOTTE', DISP(54), AMBRA), testo(f"{PU['ora']} · la frequenza di chi è sveglio per lavoro", SANS(30), AMBRA_C)], gap=0),

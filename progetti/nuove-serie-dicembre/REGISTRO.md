@@ -252,3 +252,19 @@ Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una 
 
 ### Radio Notte, puntate 2-10
 - Copioni in `puntate/radio/copioni.json` (scritti da Claude l'8/12, da approvare).
+
+## Radio Notte, puntate 2-10 (motore in puntate/radio/)
+Voci ElevenLabs diretto eleven_v4 (speaker Andy, Elsa Rossana, Dario Leonardo, Achille nuovo 1), una presa per voce; tagli
+coi tempi delle parole in `puntate/radio/parole/`. Immagini dal connettore HeyGen (gpt-image-2.6, 2 crediti l'una).
+Dal 8/12, su indicazione di Achille, **avatar e clip con la chiave API** (portafoglio API): 3,95 $ a puntata
+(avatar circa 9 s + 6 clip da 8 s). L'avatar via API esce 1920x1072: il taglio segue l'altezza del video.
+
+### Radio Notte 2 «Il messaggio delle tre» (8/12)
+- Voci: flow eZsNAiQiQAOPa0WWPlW3 (speaker, 251), YWn1iQMevdTJx7Ve2QdF (Elsa, 193), t8Q3S31zvh77qK1ULCXC (Dario, 270),
+  KbAAH35VhptkqaNvcLpq (Achille, 153).
+- Avatar API: audio 52f8393d19ab415f90a5de3451acd7b0, video e1a336fde7153f2debf17e8c8ea84e03. Saldo API 130,22 → 126,27 $.
+- Risultato 55,8 s, −14,0 LUFS, picco −1,3. Archivio f9d7825154b14321a4279df48111862f.
+
+### Radio Notte 3 «Chi chiama» (8/12)
+- Voci: flow AcjmTgUPyfRQKZJlcXKi (226), 1JFw2WouvJsWlkbeqEcN (169), qOXKeOYzWFcFPHhScmpF (233), r27bYB3zy0bACa4QdtTY (151).
+- Avatar API: audio 6b3a3872dff5497984e25dc65c99e618, video cd2084a39bfdf068b42c010310e70297. Saldo API 126,27 → 122,32 $.
