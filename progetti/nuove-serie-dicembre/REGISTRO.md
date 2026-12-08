@@ -268,3 +268,13 @@ Dal 8/12, su indicazione di Achille, **avatar e clip con la chiave API** (portaf
 ### Radio Notte 3 «Chi chiama» (8/12)
 - Voci: flow AcjmTgUPyfRQKZJlcXKi (226), 1JFw2WouvJsWlkbeqEcN (169), qOXKeOYzWFcFPHhScmpF (233), r27bYB3zy0bACa4QdtTY (151).
 - Avatar API: audio 6b3a3872dff5497984e25dc65c99e618, video cd2084a39bfdf068b42c010310e70297. Saldo API 126,27 → 122,32 $.
+- Risultato 53,0 s, −14,5 LUFS, picco −1,4. Archivio 3c7e72c9afba4804a73174c3ed9338a0.
+
+### Radio Notte 4 «Interferenze» (8/12)
+- Voci: flow vvT6FJUnCy2v9xoYrRXW (speaker, 226), N0pZNMkuIZuJLJgL1qPZ (Elsa, 192), ZCDHmXHa8aJOfYhuAIEF (Dario, 131),
+  mIPj97veqHWxpzyr3rXP (Achille, 154).
+- Avatar API: audio cae1b7563c1143ed81cbd254e37e4077, video ba6c1cf39af88ac9ac3979c5b9ab2182. Saldo API 122,32 → 118,40 $.
+
+### Radio Notte 5 «Il notturno che non finisce» (8/12)
+- Voci: flow BRK2C6IZffsVmHpoxjtK (speaker, 240), v1TjAJs353crWFwv9dJu (Elsa, 160), h9xhEEUuG5ZSPLnR9SoN (Dario, 187),
+  6DYMtlwyWFhUcgcU2CQj (Achille, 139). T_ACH 38,57, durata prevista 48,8 s.
