@@ -33,3 +33,23 @@ fotogrammi ciascuna. **e04b non usata**: nella clip il volto del padre diventa n
 - Musica: un solo brano per tutti e dieci, pianoforte e violoncello lento dal catalogo HeyGen (20c2c419…, 128 s), −22 dB
   sotto la voce (RMS), sale di 10 dB nel silenzio finale. Finale −16 LUFS, picco −1,5 dB.
 - Sottotitoli: non messi (facoltativi in sala; «niente scritte superflue»).
+
+## Consegna (8/12)
+Tutti controllati su 12 fotogrammi ciascuno (sequenza, etichette, dissolvenze, cartello finale, nero) e in loudness.
+Link: `https://resource2.heygen.ai/video/<asset>/original.mp4` (account HeyGen 1, caricati con `consegna.py`).
+
+| video | durata | LUFS / picco | asset |
+|---|---|---|---|
+| EI_01 Quando gli allievi diventano maestri | 1:54,5 | −15,8 / −1,5 | bbdfd83aa9e34f018c57266d171a0f85 |
+| EI_02 Il tempo dei sassi | 1:45,6 | −15,9 / −1,4 | b1e18a01b0834d6586282d5aea0dc836 |
+| EI_03 Geografie dell'istante | 1:43,9 | −15,8 / −1,4 | eb4ffb5f9d9946ee9b49595d80eb9401 |
+| EI_04 La febbre della lentezza | 1:43,4 | −15,8 / −1,4 | 46b7241d50394a5d972d0cb9bb149c1f |
+| EI_05 Parole senza velo | 1:48,4 | −15,9 / −1,3 | 13a8ac78f15143aa9b6191ccb75ade5e |
+| EI_06 Lacrime senza vergogna | 1:36,0 | −16,0 / −1,5 | abf2c85e55444b60b766f84123a67554 |
+| EI_07 Stelle sul marciapiede | 1:39,7 | −16,0 / −1,1 | 42210d5a00314bb7addcc188e3b73fbe |
+| EI_08 Cadere mille volte | 1:47,1 | −15,8 / −1,4 | 432daa9408d44cbaad3434466539c5a3 |
+| EI_09 Perdonare in due minuti | 1:41,8 | −15,7 / −1,5 | e65e4a45ecc84910a67b72bf94e64546 |
+| EI_10 L'eredità che fluisce in entrambe le direzioni | 1:47,7 | −15,9 / −1,3 | 330c4e2daf474e1cb17efe73f584e638 |
+
+Durate sotto la forbice del pacchetto (1:50–2:15) tranne l'01: la voce legge al suo passo naturale, senza rallentarla.
+Da decidere con Achille: allungare (respiri più lunghi, immagini tenute) o lasciare così. Robin: nulla programmato.
