@@ -1,137 +1,674 @@
 [
-{"n":"01","titolo":"Il pifferaio delle voci","fonte":"Il pifferaio di Hamelin","scene":[
-"C'era una volta un ospedale avvolto dalla nebbia. Un giorno, nei suoi corridoi, arrivò un suonatore. Non suonava musica. Suonava voci.",
-"Il suo flauto diceva: arretrati domani. Contratto firmato. Turni cambiati da lunedì. Ogni nota era più dolce della precedente, e nessuna aveva una firma.",
-"Così, reparto dopo reparto, i colleghi lo seguirono. Chi scriveva in chat, chi inoltrava, chi raccontava al cambio turno. Nessuno chiedeva da dove arrivasse la musica.",
-"Poi il suonatore smise di suonare. Gli arretrati non erano arrivati. Le date erano sbagliate. E chi aveva seguito la melodia si ritrovò lontano, senza sapere come tornare.",
-"Perché il flauto delle voci ha una regola sola: chi lo suona non deve mai rispondere di quello che dice.",
-"Ecco la differenza. Il pifferaio suona quello che vuoi sentire. Noi diciamo quello che sappiamo. Lui non firma niente. Noi mettiamo per iscritto. E quando la musica finisce, lui se ne va. Noi restiamo."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Le voci corrono più veloci dei fatti. Prima di seguire una melodia, chiedi chi la suona. Se hai un dubbio su contratto, arretrati o turni, scrivici: ti rispondiamo con le carte. Ci trovi qui.",
-"diff":[["Suona quello che vuoi sentire","Dice quello che sa"],["Non firma niente","Mette per iscritto"],["Finita la musica, sparisce","Resta"]]},
-{"n":"02","titolo":"Il naso di legno","fonte":"Pinocchio","scene":[
-"C'era una volta, in un vecchio ospedale, un burattino di legno. Lavorava in corsia come tutti. Aveva solo un difetto: gli piaceva raccontare.",
-"Ogni mattina appendeva in bacheca una novità. Aumenti in arrivo. Ferie raddoppiate. Straordinari pagati il doppio. E ogni volta il suo naso cresceva di un palmo.",
-"I colleghi leggevano, fotografavano, giravano nelle chat. Nessuno guardava il naso. Guardavano solo le promesse.",
-"A fine mese il naso attraversava tutto il corridoio. Ci si inciampava andando in sala. E delle promesse in bacheca, in busta paga, non c'era traccia.",
-"Allora una collega fece una cosa semplice. Prese un foglio vero, con una firma e una data. E il naso, piano piano, tornò al suo posto.",
-"Ecco la differenza. Il burattino promette, e il naso cresce. Noi mostriamo le carte. Lui scrive in bacheca. Noi rispondiamo di quello che scriviamo. E se una notizia non ha una firma, per noi non è una notizia."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Prima di condividere una notizia sul contratto, guarda se ha una fonte. Se non ce l'ha, chiedila a noi: ti diciamo cosa è vero e cosa no. Il naso lungo lasciamolo alle fiabe. Ci trovi qui.",
-"diff":[["Promette, e il naso cresce","Mostra le carte"],["Scrive in bacheca","Risponde di quello che scrive"],["Notizie senza firma","Solo notizie con la fonte"]]},
-{"n":"03","titolo":"Il patto in fondo alla pagina","fonte":"Faust","scene":[
-"C'era una volta un'operatrice stanca, alla fine di un turno lungo. Bussarono alla porta. Entrò uno sconosciuto elegante, con un mantello rosso e un sorriso gentile.",
-"Aveva un foglio da firmare. Una formalità, disse. Un piccolo cambio d'orario, un accordo comodo per tutti. Firma qui, e torni a casa prima.",
-"Il foglio però era lunghissimo. Si srotolava sul pavimento, fino alla porta. E le righe in fondo erano così piccole che nessuno riusciva a leggerle.",
-"Lei firmò, in fretta. Solo dopo, rileggendo, trovò l'ultima riga. Quella che cambiava tutto il resto.",
-"Si dice che il diavolo stia nei dettagli. In questa storia, stava proprio lì: in fondo alla pagina.",
-"Ecco la differenza. Lui dice: firma qui, è una formalità. Noi diciamo: leggiamolo prima, riga per riga. Lui ha fretta. Noi abbiamo tempo per te. E un foglio letto insieme fa molta meno paura."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Un cambio d'orario, un part-time, un accordo: prima di firmare, portacelo. Lo leggiamo insieme, anche l'ultima riga. Una firma non si cancella. Una domanda in più, sì. Ci trovi qui.",
-"diff":[["«Firma qui, è una formalità»","«Leggiamolo prima»"],["Ha fretta","Ha tempo per te"],["Nasconde l'ultima riga","La legge con te"]]},
-{"n":"04","titolo":"Il Conte delle ore","fonte":"Il vampiro","scene":[
-"C'era una volta un Conte, pallido ed elegante, che abitava nei corridoi di un grande ospedale. Usciva solo di notte. E non beveva sangue.",
-"Beveva minuti. Dieci prima del turno, venti dopo. Una consegna che si allungava, un cambio all'ultimo momento. Sorso dopo sorso, nessuno se ne accorgeva.",
-"Alla fine del mese, il Conte era rotondo e soddisfatto. E i colleghi erano stanchi, senza sapere bene perché.",
-"Qualcuno provò con l'aglio. Qualcuno con il crocifisso. Niente. Il Conte rideva, e continuava a bere.",
-"Poi un'infermiera fece la cosa che il Conte temeva di più. Prese un quaderno, e cominciò a contare.",
-"Ecco la differenza. Con il Conte, le ore spariscono. Con noi, le ore si contano. Lui beve al buio. Noi accendiamo la luce sul cartellino. E un'ora contata è un'ora che non si perde."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni minuto in più è lavoro. Se le tue ore non tornano, segnatele e portacele: le controlliamo insieme. Il Conte ha paura di una cosa sola: di chi conta. Ci trovi qui.",
-"diff":[["Le ore spariscono","Le ore si contano"],["Beve al buio","Luce sul cartellino"],["Nessuno se ne accorge","Ogni minuto è lavoro"]]},
-{"n":"05","titolo":"La notte del lupo","fonte":"Il lupo mannaro","scene":[
-"C'era una volta un collega tranquillo. Di giorno sorrideva, salutava, scherzava al bar. Poi arrivava la luna piena.",
-"La luna piena, in reparto, si chiama turno di notte. E quando le notti erano tre di fila, il collega tranquillo cominciava a cambiare.",
-"Gli spuntava il pelo della stanchezza. Gli occhi si arrossavano. Di giorno non riusciva a dormire, e di notte non riusciva a fermarsi.",
-"Tutti dicevano: è la notte, si sa. È sempre stato così. E il lupo ululava, da solo, sul tetto dell'ospedale.",
-"Ma la luna, a guardarla bene, ha un calendario. E anche le notti, a guardarle bene, hanno delle regole.",
-"Ecco la differenza. Qualcuno dice: è la notte, si sa. Noi diciamo: le regole valgono anche di notte. Riposi, recuperi, turni programmati. Il lupo non va domato. Va rispettato."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Chi lavora di notte tiene in piedi l'ospedale mentre gli altri dormono. Se le tue notti non hanno regole, parliamone: le conosciamo, e le facciamo rispettare. Ci trovi qui.",
-"diff":[["«È la notte, si sa»","Le regole valgono anche di notte"],["Turni a sorpresa","Turni programmati"],["Il lupo va domato","Il lupo va rispettato"]]},
-{"n":"06","titolo":"Il labirinto delle carte","fonte":"Il Minotauro","scene":[
-"C'era una volta un labirinto, sotto un grande ospedale. Non aveva muri di pietra. Aveva muri di moduli.",
-"Domande, allegati, protocolli, scadenze. Chi ci entrava per chiedere un permesso o un congedo, girava, girava, e tornava sempre allo stesso punto.",
-"E in fondo al labirinto, qualcosa respirava. Nessuno l'aveva mai visto. Ma tutti sapevano il suo nome: Pratica Respinta.",
-"Molti si arrendevano prima di arrivare. Rinunciavano a un diritto, solo per non perdersi tra le carte.",
-"Poi una giovane infermiera entrò con un filo verde in mano. Glielo aveva dato chi il labirinto lo conosceva a memoria. E uscì, al primo tentativo.",
-"Ecco la differenza. Il labirinto ti lascia solo tra le carte. Noi ti diamo il filo. Lui ti fa girare in tondo. Noi conosciamo la strada. E nessun diritto merita di restare in fondo a un labirinto."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Permessi, congedi, domande: prima di entrare nel labirinto, chiedi a noi. Ti diciamo quale modulo, quale scadenza, quale porta. Il filo ce l'abbiamo noi. Ci trovi qui.",
-"diff":[["Ti lascia solo tra le carte","Ti dà il filo"],["Ti fa girare in tondo","Conosce la strada"],["Diritti persi per strada","Nessun diritto lasciato indietro"]]},
-{"n":"07","titolo":"Il canto delle sirene","fonte":"Ulisse e le sirene","scene":[
-"C'era una volta un mare in tempesta, e una nave carica di lavoratori stanchi. Navigavano da mesi, in attesa di un porto.",
-"Poi, dagli scogli, arrivò un canto. Aumenti sicuri. Arretrati in arrivo. Date certissime. Era la musica più bella che avessero mai sentito.",
-"Le sirene erano bellissime, e cantavano sempre più forte. E intorno agli scogli, se si guardava bene, c'erano già tante barche affondate.",
-"Molti volevano virare. Andare verso il canto. Credere, finalmente, a una buona notizia.",
-"Ma un marinaio si fece legare all'albero maestro. E strinse al petto l'unica cosa che le sirene non sopportano: i documenti.",
-"Ecco la differenza. Le sirene cantano. Noi mettiamo per iscritto. Loro promettono il porto. Noi ti diciamo quanto manca, davvero. E una notizia vera, anche quando è meno bella, non ti porta mai sugli scogli."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Quando senti un annuncio troppo bello, chiediti dov'è scritto. Noi ti diamo le notizie quando sono certe, con le carte in mano. Legati ai documenti, e il viaggio è più sicuro. Ci trovi qui.",
-"diff":[["Cantano","Mettono per iscritto"],["Promettono il porto","Ti dicono quanto manca"],["Ti portano sugli scogli","Ti portano a casa"]]},
-{"n":"08","titolo":"Lo sguardo di Medusa","fonte":"Medusa","scene":[
-"C'era una volta un antico ospedale, con colonne di marmo e corridoi lunghissimi. E in fondo al corridoio abitava Medusa.",
-"Bastava un suo sguardo. Chi stava per chiedere qualcosa, un permesso, un chiarimento, una spiegazione, restava lì. Con la mano alzata. Di pietra.",
-"Così il corridoio si riempì di statue. Statue che volevano chiedere delle ferie. Statue che non avevano capito il cedolino. Statue che avevano paura di disturbare.",
-"Nessuno sapeva come sconfiggerla. Guardarla in faccia, da soli, voleva dire diventare di pietra.",
-"Poi un'infermiera alzò uno scudo lucidissimo, come uno specchio. E dietro di lei, i colleghi. Insieme, lo sguardo di Medusa non faceva più paura.",
-"Ecco la differenza. La paura ti fa tacere. Noi chiediamo con te. Da soli si resta di pietra. Insieme si parla. E nessuna domanda, se è giusta, è una domanda di troppo."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Chiedere un diritto non è disturbare. Se hai paura di fare una domanda, falla a noi: la portiamo avanti insieme, e non resti mai da solo davanti a Medusa. Ci trovi qui.",
-"diff":[["Ti fa tacere","Chiede con te"],["Da soli, di pietra","Insieme, si parla"],["«Non disturbare»","Nessuna domanda è di troppo"]]},
-{"n":"09","titolo":"Il masso dei turni","fonte":"Sisifo","scene":[
-"C'era una volta, su una montagna ripida, un uomo condannato dagli dèi a una fatica senza fine. Si chiamava Sisifo. E oggi lavora in reparto.",
-"Ogni mese spinge un masso enorme fino in cima. Sopra c'è scritto: turni scoperti. Malattie, ferie, posti vuoti. E lui copre, copre, copre.",
-"Ma ogni volta che arriva in cima, il masso torna giù. E il mese dopo, si ricomincia da capo.",
-"Gli dèi avevano pensato a tutto. Una fatica che non finisce mai, e un uomo che la fa da solo.",
-"Su una cosa, però, si erano sbagliati. Non avevano previsto che un giorno, dalla cima, arrivassero dei colleghi con le lanterne. E che il masso, spinto in tanti, salisse davvero.",
-"Ecco la differenza. C'è chi dice: arrangiati. Noi diciamo: si spinge insieme. Da soli il masso torna sempre giù. In tanti, si può cambiare la montagna."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Se nel tuo reparto copri sempre tu, non è normale e non è giusto. Parliamone: i turni scoperti sono un problema da risolvere insieme, non un masso da spingere da soli. Ci trovi qui.",
-"diff":[["«Arrangiati»","Si spinge insieme"],["Il masso torna giù","Il masso sale"],["Fatica senza fine","Un problema da risolvere"]]},
-{"n":"10","titolo":"Il Mazariol","fonte":"Leggenda veneta","scene":[
-"Nelle nostre campagne, tra Padova e Rovigo, i vecchi lo raccontano ancora. Di notte, nella nebbia, gira un folletto con il berretto rosso. Si chiama Mazariol.",
-"Se pesti la sua orma, dice la leggenda, perdi la strada di casa. E il Mazariol, a quanto pare, ha trovato lavoro anche in ospedale.",
-"Sposta le scadenze. Cambia i moduli all'ultimo momento. Gira i cartelli, così ogni freccia indica una porta diversa.",
-"E tu, con la tua domanda in mano, cammini, cammini, e ti ritrovi sempre al punto di partenza. Mentre il Mazariol ride, seduto sul cartello.",
-"Per fortuna la leggenda ha anche un rimedio. Chi conosce bene la strada, ti riporta sempre a casa.",
-"Ecco la differenza. Il Mazariol ti fa girare in tondo. Noi ti indichiamo la strada. Lui sposta le scadenze. Noi te le ricordiamo prima. E tra la nebbia e la carta, c'è sempre qualcuno che conosce il sentiero."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Scadenze, moduli, domande: se ti senti perso, non girare da solo nella nebbia. Chiamaci: conosciamo la strada, e ti accompagniamo fino a casa. Ci trovi qui.",
-"diff":[["Ti fa girare in tondo","Ti indica la strada"],["Sposta le scadenze","Te le ricorda prima"],["Ride dal cartello","Ti accompagna a casa"]]},
-{"n":"11","titolo":"La casetta di zucchero","fonte":"Hansel e Gretel","scene":[
-"C'era una volta, in un bosco scuro, una casetta tutta di zucchero. Le finestre erano di caramello, il tetto di cioccolato. E brillava nella notte.",
-"Ogni dolcetto era una proposta. Un incarico in più, senza dire quanto vale. Una disponibilità che diventa abitudine. Un favore che diventa obbligo.",
-"Due giovani colleghi, appena arrivati, si avvicinarono. Era tutto così buono. Così gentile. Così conveniente.",
-"Ma ogni casetta di zucchero ha un prezzo. E di solito, lo scopri quando sei già dentro.",
-"Per fortuna i due avevano fatto una cosa furba. Lungo il sentiero avevano lasciato delle molliche. Anzi, dei foglietti: i cedolini. E seguendo quelli, ritrovarono la strada.",
-"Ecco la differenza. La casetta ti attira con il dolce. Noi ti facciamo leggere l'etichetta. Lei ti dice: fidati. Noi ti diciamo: conserva tutto. E chi conserva le sue carte, nel bosco non si perde."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Prima di accettare una proposta, chiediti quanto vale e cosa comporta. E conserva cedolini e documenti: sono le tue molliche. Se qualcosa è troppo dolce, portalo a noi. Ci trovi qui.",
-"diff":[["Ti attira con il dolce","Ti fa leggere l'etichetta"],["«Fidati»","«Conserva tutto»"],["Il prezzo lo scopri dopo","Il prezzo lo sai prima"]]},
-{"n":"12","titolo":"Il gigante d'argilla","fonte":"Il Golem","scene":[
-"C'era una volta, in una vecchia città, un gigante fatto di argilla. Era fortissimo. Portava pesi, spingeva carrelli, non si fermava mai.",
-"In ospedale lo adoravano. Faceva il turno di chi mancava. Restava oltre l'orario. Diceva sempre sì. E non chiedeva mai niente.",
-"Non chiedeva il riposo. Non chiedeva le ore. Non chiedeva cosa gli spettasse. Non per orgoglio: semplicemente, non lo sapeva.",
-"Perché al gigante, quando l'avevano fatto, avevano dimenticato una parola. Quella che, scritta sulla fronte, gli avrebbe dato coscienza.",
-"Una sera, una piccola infermiera si arrampicò su una sedia. E gli scrisse sulla fronte la parola che mancava: sapere. Gli occhi del gigante, piano piano, si accesero.",
-"Ecco la differenza. Chi non conosce i suoi diritti esegue. Chi li conosce, sa cosa gli spetta. Il lavoro resta lo stesso. Cambia il modo di stare in piedi."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Lavorare tanto è un merito. Lavorare senza sapere cosa ti spetta è un rischio. Vieni a scoprire i tuoi diritti con noi, uno per uno. Ci trovi qui.",
-"diff":[["Esegue","Sa cosa gli spetta"],["Dice sempre sì","Sa quando dire no"],["Occhi spenti","Occhi accesi"]]},
-{"n":"13","titolo":"La bella addormentata nel contratto","fonte":"La bella addormentata","scene":[
-"C'era una volta una giovane infermiera, appena assunta in un grande ospedale. Il primo giorno ricevette un libro pesantissimo: il contratto.",
-"Lo appoggiò sul comodino. Lo leggo domani, pensò. E si addormentò.",
-"Mentre dormiva, intorno a lei succedevano cose. Accordi nuovi, regole cambiate, opportunità che arrivavano e passavano. E i rovi crescevano sulle pareti.",
-"Dormì a lungo. E quando aprì gli occhi, il contratto sul comodino non era più quello di prima. Era cambiato, e lei non se n'era accorta.",
-"In questa fiaba non arriva nessun principe. A svegliarla è un raggio di sole. E un collega, con la notizia giusta al momento giusto.",
-"Ecco la differenza. C'è chi ti lascia dormire. Noi ti teniamo aggiornata. Chi dorme scopre le novità quando è tardi. Chi è informato, le usa. E nessun diritto dovrebbe passare mentre dormi."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Le regole cambiano, e non sempre lo vieni a sapere. Seguici e iscriviti al canale WhatsApp: ti avvisiamo noi quando qualcosa ti riguarda. Svegliarsi in tempo, a volte, vale molto. Ci trovi qui.",
-"diff":[["Ti lascia dormire","Ti tiene aggiornata"],["Le novità arrivano tardi","Le novità le usi"],["Diritti che passano","Diritti che restano"]]},
-{"n":"14","titolo":"Il barone nella palude","fonte":"Il barone di Münchhausen","scene":[
-"C'era una volta un barone famoso in tutta Europa per le sue avventure. Aveva una parrucca enorme, un cavallo bianco, e una frase preferita: io me la cavo da solo.",
-"Un giorno, a cavallo, finì in una palude. Il fango gli arrivava alla cintura. Ma il barone non si scompose.",
-"Si prese per i capelli, e cominciò a tirare. Raccontò a tutti di essersi tirato fuori così. Da solo. Per i capelli.",
-"Il barone, però, raccontava un sacco di frottole. Perché più tirava, più affondava. E la parrucca, ormai, era piena di fango.",
-"Sulla riva, intanto, c'era una fila di colleghi. Tenevano una corda lunghissima. E aspettavano solo che il barone la smettesse di fare tutto da solo.",
-"Ecco la differenza. Il barone si tira per i capelli. Noi tendiamo la corda. Da soli si affonda con stile. Insieme si esce dalla palude. Anche senza parrucca."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Dire io me la cavo da solo è facile, finché non si finisce nel fango. Una corda tenuta in tanti regge di più. Iscriviti a CISL FP, e afferra la corda. Ci trovi qui.",
-"diff":[["Si tira per i capelli","Tende la corda"],["Da soli si affonda","Insieme si esce"],["«Me la cavo da solo»","«Afferra la corda»"]]},
-{"n":"15","titolo":"Il vaso della busta paga","fonte":"Il vaso di Pandora","scene":[
-"C'era una volta, nell'antica Grecia, una giovane di nome Pandora. Gli dèi le avevano consegnato un vaso, con un ordine preciso: non aprirlo mai.",
-"Ma era il giorno dello stipendio. E il vaso, a guardarlo bene, aveva la forma di una busta paga.",
-"Pandora lo aprì. E uscirono tutti insieme. Le voci incomprensibili. Le sigle misteriose. Le trattenute senza nome. Una nuvola di dubbi che riempì la stanza.",
-"Pandora provò a richiuderlo, ma era troppo tardi. I dubbi volavano ovunque, e lei non sapeva da dove cominciare.",
-"Poi guardò in fondo al vaso. E vide che era rimasta una cosa sola: una piccola luce. La speranza. Che in questa storia ha un nome preciso: qualcuno che ti legge il cedolino riga per riga.",
-"Ecco la differenza. C'è chi ti lascia coi dubbi. Noi te lo spieghiamo. Il cedolino non è un vaso maledetto. È un documento. E ogni riga ha un significato, se qualcuno te lo spiega."],
-"achille":"Sono Achille Pagliaro, CISL FP Padova Rovigo. Il tuo cedolino non deve essere un mistero. Portalo da noi: lo leggiamo insieme, voce per voce, e se qualcosa non torna lo verifichiamo. Ci trovi qui.",
-"diff":[["Ti lascia coi dubbi","Te lo spiega"],["Sigle misteriose","Ogni riga ha un significato"],["Vaso maledetto","Un documento"]]}
+ {
+  "n": "01",
+  "titolo": "Il pifferaio delle voci",
+  "fonte": "Il pifferaio di Hamelin",
+  "scene": [
+   "C'era una volta un ospedale avvolto dalla nebbia. Un giorno, nei suoi corridoi, arrivò un suonatore. Non suonava musica. Suonava voci.",
+   "Il suo flauto diceva: arretrati domani. Contratto firmato. Turni cambiati da lunedì. Ogni nota era più dolce della precedente, e nessuna aveva una firma.",
+   "Così, reparto dopo reparto, i colleghi lo seguirono. Chi scriveva in chat, chi inoltrava, chi raccontava al cambio turno. Nessuno chiedeva da dove arrivasse la musica.",
+   "Poi il suonatore smise di suonare. Gli arretrati non erano arrivati. Le date erano sbagliate. E chi aveva seguito la melodia si ritrovò lontano, senza sapere come tornare.",
+   "Perché il flauto delle voci ha una regola sola: chi lo suona non deve mai rispondere di quello che dice.",
+   "Ecco la differenza. Il pifferaio suona quello che vuoi sentire. Noi diciamo quello che sappiamo. Lui non firma niente. Noi mettiamo per iscritto. E quando la musica finisce, lui se ne va. Noi restiamo."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Le voci corrono più veloci dei fatti. Prima di seguire una melodia, chiedi chi la suona. Se hai un dubbio su contratto, arretrati o turni, scrivici: ti rispondiamo con le carte. Ci trovi qui.",
+  "diff": [
+   [
+    "Suona quello che vuoi sentire",
+    "Dice quello che sa"
+   ],
+   [
+    "Non firma niente",
+    "Mette per iscritto"
+   ],
+   [
+    "Finita la musica, sparisce",
+    "Resta"
+   ]
+  ]
+ },
+ {
+  "n": "02",
+  "titolo": "Il naso di legno",
+  "fonte": "Pinocchio",
+  "scene": [
+   "C'era una volta, in un vecchio ospedale, un burattino di legno. Lavorava in corsia come tutti. Aveva solo un difetto: gli piaceva raccontare.",
+   "Ogni mattina appendeva in bacheca una novità. Aumenti in arrivo. Ferie raddoppiate. Straordinari pagati il doppio. E ogni volta il suo naso cresceva di un palmo.",
+   "I colleghi leggevano, fotografavano, giravano nelle chat. Nessuno guardava il naso. Guardavano solo le promesse.",
+   "A fine mese il naso attraversava tutto il corridoio. Ci si inciampava andando in sala. E delle promesse in bacheca, in busta paga, non c'era traccia.",
+   "Allora una collega fece una cosa semplice. Prese un foglio vero, con una firma e una data. E il naso, piano piano, tornò al suo posto.",
+   "Ecco la differenza. Il burattino promette, e il naso cresce. Noi mostriamo le carte. Lui scrive in bacheca. Noi rispondiamo di quello che scriviamo. E se una notizia non ha una firma, per noi non è una notizia."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Prima di condividere una notizia sul contratto, guarda se ha una fonte. Se non ce l'ha, chiedila a noi: ti diciamo cosa è vero e cosa no. Il naso lungo lasciamolo alle fiabe. Ci trovi qui.",
+  "diff": [
+   [
+    "Promette, e il naso cresce",
+    "Mostra le carte"
+   ],
+   [
+    "Scrive in bacheca",
+    "Risponde di quello che scrive"
+   ],
+   [
+    "Notizie senza firma",
+    "Solo notizie con la fonte"
+   ]
+  ]
+ },
+ {
+  "n": "03",
+  "titolo": "Il patto in fondo alla pagina",
+  "fonte": "Faust",
+  "scene": [
+   "C'era una volta un'operatrice stanca, alla fine di un turno lungo. Bussarono alla porta. Entrò uno sconosciuto elegante, con un mantello rosso e un sorriso gentile.",
+   "Aveva un foglio da firmare. Una formalità, disse. Un piccolo cambio d'orario, un accordo comodo per tutti. Firma qui, e torni a casa prima.",
+   "Il foglio però era lunghissimo. Si srotolava sul pavimento, fino alla porta. E le righe in fondo erano così piccole che nessuno riusciva a leggerle.",
+   "Lei firmò, in fretta. Solo dopo, rileggendo, trovò l'ultima riga. Quella che cambiava tutto il resto.",
+   "Si dice che il diavolo stia nei dettagli. In questa storia, stava proprio lì: in fondo alla pagina.",
+   "Ecco la differenza. Lui dice: firma qui, è una formalità. Noi diciamo: leggiamolo prima, riga per riga. Lui ha fretta. Noi abbiamo tempo per te. E un foglio letto insieme fa molta meno paura."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Un cambio d'orario, un part-time, un accordo: prima di firmare, portacelo. Lo leggiamo insieme, anche l'ultima riga. Una firma non si cancella. Una domanda in più, sì. Ci trovi qui.",
+  "diff": [
+   [
+    "«Firma qui, è una formalità»",
+    "«Leggiamolo prima»"
+   ],
+   [
+    "Ha fretta",
+    "Ha tempo per te"
+   ],
+   [
+    "Nasconde l'ultima riga",
+    "La legge con te"
+   ]
+  ]
+ },
+ {
+  "n": "04",
+  "titolo": "Il Conte delle ore",
+  "fonte": "Il vampiro",
+  "scene": [
+   "C'era una volta un Conte, pallido ed elegante, che abitava nei corridoi di un grande ospedale. Usciva solo di notte. E non beveva sangue.",
+   "Beveva minuti. Dieci prima del turno, venti dopo. Una consegna che si allungava, un cambio all'ultimo momento. Sorso dopo sorso, nessuno se ne accorgeva.",
+   "Alla fine del mese, il Conte era rotondo e soddisfatto. E i colleghi erano stanchi, senza sapere bene perché.",
+   "Qualcuno provò con l'aglio. Qualcuno con il crocifisso. Niente. Il Conte rideva, e continuava a bere.",
+   "Poi un'infermiera fece la cosa che il Conte temeva di più. Prese un quaderno, e cominciò a contare.",
+   "Ecco la differenza. Con il Conte, le ore spariscono. Con noi, le ore si contano. Lui beve al buio. Noi accendiamo la luce sul cartellino. E un'ora contata è un'ora che non si perde."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni minuto in più è lavoro. Se le tue ore non tornano, segnatele e portacele: le controlliamo insieme. Il Conte ha paura di una cosa sola: di chi conta. Ci trovi qui.",
+  "diff": [
+   [
+    "Le ore spariscono",
+    "Le ore si contano"
+   ],
+   [
+    "Beve al buio",
+    "Luce sul cartellino"
+   ],
+   [
+    "Nessuno se ne accorge",
+    "Ogni minuto è lavoro"
+   ]
+  ]
+ },
+ {
+  "n": "05",
+  "titolo": "La notte del lupo",
+  "fonte": "Il lupo mannaro",
+  "scene": [
+   "C'era una volta un collega tranquillo. Di giorno sorrideva, salutava, scherzava al bar. Poi arrivava la luna piena.",
+   "La luna piena, in reparto, si chiama turno di notte. E quando le notti erano tre di fila, il collega tranquillo cominciava a cambiare.",
+   "Gli spuntava il pelo della stanchezza. Gli occhi si arrossavano. Di giorno non riusciva a dormire, e di notte non riusciva a fermarsi.",
+   "Tutti dicevano: è la notte, si sa. È sempre stato così. E il lupo ululava, da solo, sul tetto dell'ospedale.",
+   "Ma la luna, a guardarla bene, ha un calendario. E anche le notti, a guardarle bene, hanno delle regole.",
+   "Ecco la differenza. Qualcuno dice: è la notte, si sa. Noi diciamo: le regole valgono anche di notte. Riposi, recuperi, turni programmati. Il lupo non va domato. Va rispettato."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Chi lavora di notte tiene in piedi l'ospedale mentre gli altri dormono. Se le tue notti non hanno regole, parliamone: le conosciamo, e le facciamo rispettare. Ci trovi qui.",
+  "diff": [
+   [
+    "«È la notte, si sa»",
+    "Le regole valgono anche di notte"
+   ],
+   [
+    "Turni a sorpresa",
+    "Turni programmati"
+   ],
+   [
+    "Il lupo va domato",
+    "Il lupo va rispettato"
+   ]
+  ]
+ },
+ {
+  "n": "06",
+  "titolo": "Il labirinto delle carte",
+  "fonte": "Il Minotauro",
+  "scene": [
+   "C'era una volta un labirinto, sotto un grande ospedale. Non aveva muri di pietra. Aveva muri di moduli.",
+   "Domande, allegati, protocolli, scadenze. Chi ci entrava per chiedere un permesso o un congedo, girava, girava, e tornava sempre allo stesso punto.",
+   "E in fondo al labirinto, qualcosa respirava. Nessuno l'aveva mai visto. Ma tutti sapevano il suo nome: Pratica Respinta.",
+   "Molti si arrendevano prima di arrivare. Rinunciavano a un diritto, solo per non perdersi tra le carte.",
+   "Poi una giovane infermiera entrò con un filo verde in mano. Glielo aveva dato chi il labirinto lo conosceva a memoria. E uscì, al primo tentativo.",
+   "Ecco la differenza. Il labirinto ti lascia solo tra le carte. Noi ti diamo il filo. Lui ti fa girare in tondo. Noi conosciamo la strada. E nessun diritto merita di restare in fondo a un labirinto."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Permessi, congedi, domande: prima di entrare nel labirinto, chiedi a noi. Ti diciamo quale modulo, quale scadenza, quale porta. Il filo ce l'abbiamo noi. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti lascia solo tra le carte",
+    "Ti dà il filo"
+   ],
+   [
+    "Ti fa girare in tondo",
+    "Conosce la strada"
+   ],
+   [
+    "Diritti persi per strada",
+    "Nessun diritto lasciato indietro"
+   ]
+  ]
+ },
+ {
+  "n": "07",
+  "titolo": "Il canto delle sirene",
+  "fonte": "Ulisse e le sirene",
+  "scene": [
+   "C'era una volta un mare in tempesta, e una nave carica di lavoratori stanchi. Navigavano da mesi, in attesa di un porto.",
+   "Poi, dagli scogli, arrivò un canto. Aumenti sicuri. Arretrati in arrivo. Date certissime. Era la musica più bella che avessero mai sentito.",
+   "Le sirene erano bellissime, e cantavano sempre più forte. E intorno agli scogli, se si guardava bene, c'erano già tante barche affondate.",
+   "Molti volevano virare. Andare verso il canto. Credere, finalmente, a una buona notizia.",
+   "Ma un marinaio si fece legare all'albero maestro. E strinse al petto l'unica cosa che le sirene non sopportano: i documenti.",
+   "Ecco la differenza. Le sirene cantano. Noi mettiamo per iscritto. Loro promettono il porto. Noi ti diciamo quanto manca, davvero. E una notizia vera, anche quando è meno bella, non ti porta mai sugli scogli."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Quando senti un annuncio troppo bello, chiediti dov'è scritto. Noi ti diamo le notizie quando sono certe, con le carte in mano. Legati ai documenti, e il viaggio è più sicuro. Ci trovi qui.",
+  "diff": [
+   [
+    "Cantano",
+    "Mettono per iscritto"
+   ],
+   [
+    "Promettono il porto",
+    "Ti dicono quanto manca"
+   ],
+   [
+    "Ti portano sugli scogli",
+    "Ti portano a casa"
+   ]
+  ]
+ },
+ {
+  "n": "08",
+  "titolo": "Lo sguardo di Medusa",
+  "fonte": "Medusa",
+  "scene": [
+   "C'era una volta un antico ospedale, con colonne di marmo e corridoi lunghissimi. E in fondo al corridoio abitava Medusa.",
+   "Bastava un suo sguardo. Chi stava per chiedere qualcosa, un permesso, un chiarimento, una spiegazione, restava lì. Con la mano alzata. Di pietra.",
+   "Così il corridoio si riempì di statue. Statue che volevano chiedere delle ferie. Statue che non avevano capito il cedolino. Statue che avevano paura di disturbare.",
+   "Nessuno sapeva come sconfiggerla. Guardarla in faccia, da soli, voleva dire diventare di pietra.",
+   "Poi un'infermiera alzò uno scudo lucidissimo, come uno specchio. E dietro di lei, i colleghi. Insieme, lo sguardo di Medusa non faceva più paura.",
+   "Ecco la differenza. La paura ti fa tacere. Noi chiediamo con te. Da soli si resta di pietra. Insieme si parla. E nessuna domanda, se è giusta, è una domanda di troppo."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Chiedere un diritto non è disturbare. Se hai paura di fare una domanda, falla a noi: la portiamo avanti insieme, e non resti mai da solo davanti a Medusa. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti fa tacere",
+    "Chiede con te"
+   ],
+   [
+    "Da soli, di pietra",
+    "Insieme, si parla"
+   ],
+   [
+    "«Non disturbare»",
+    "Nessuna domanda è di troppo"
+   ]
+  ]
+ },
+ {
+  "n": "09",
+  "titolo": "Il masso dei turni",
+  "fonte": "Sisifo",
+  "scene": [
+   "C'era una volta, su una montagna ripida, un uomo condannato dagli dèi a una fatica senza fine. Si chiamava Sisifo. E oggi lavora in reparto.",
+   "Ogni mese spinge un masso enorme fino in cima. Sopra c'è scritto: turni scoperti. Malattie, ferie, posti vuoti. E lui copre, copre, copre.",
+   "Ma ogni volta che arriva in cima, il masso torna giù. E il mese dopo, si ricomincia da capo.",
+   "Gli dèi avevano pensato a tutto. Una fatica che non finisce mai, e un uomo che la fa da solo.",
+   "Su una cosa, però, si erano sbagliati. Non avevano previsto che un giorno, dalla cima, arrivassero dei colleghi con le lanterne. E che il masso, spinto in tanti, salisse davvero.",
+   "Ecco la differenza. C'è chi dice: arrangiati. Noi diciamo: si spinge insieme. Da soli il masso torna sempre giù. In tanti, si può cambiare la montagna."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se nel tuo reparto copri sempre tu, non è normale e non è giusto. Parliamone: i turni scoperti sono un problema da risolvere insieme, non un masso da spingere da soli. Ci trovi qui.",
+  "diff": [
+   [
+    "«Arrangiati»",
+    "Si spinge insieme"
+   ],
+   [
+    "Il masso torna giù",
+    "Il masso sale"
+   ],
+   [
+    "Fatica senza fine",
+    "Un problema da risolvere"
+   ]
+  ]
+ },
+ {
+  "n": "10",
+  "titolo": "Il Mazariol",
+  "fonte": "Leggenda veneta",
+  "scene": [
+   "Nelle nostre campagne, tra Padova e Rovigo, i vecchi lo raccontano ancora. Di notte, nella nebbia, gira un folletto con il berretto rosso. Si chiama Mazariol.",
+   "Se pesti la sua orma, dice la leggenda, perdi la strada di casa. E il Mazariol, a quanto pare, ha trovato lavoro anche in ospedale.",
+   "Sposta le scadenze. Cambia i moduli all'ultimo momento. Gira i cartelli, così ogni freccia indica una porta diversa.",
+   "E tu, con la tua domanda in mano, cammini, cammini, e ti ritrovi sempre al punto di partenza. Mentre il Mazariol ride, seduto sul cartello.",
+   "Per fortuna la leggenda ha anche un rimedio. Chi conosce bene la strada, ti riporta sempre a casa.",
+   "Ecco la differenza. Il Mazariol ti fa girare in tondo. Noi ti indichiamo la strada. Lui sposta le scadenze. Noi te le ricordiamo prima. E tra la nebbia e la carta, c'è sempre qualcuno che conosce il sentiero."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Scadenze, moduli, domande: se ti senti perso, non girare da solo nella nebbia. Chiamaci: conosciamo la strada, e ti accompagniamo fino a casa. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti fa girare in tondo",
+    "Ti indica la strada"
+   ],
+   [
+    "Sposta le scadenze",
+    "Te le ricorda prima"
+   ],
+   [
+    "Ride dal cartello",
+    "Ti accompagna a casa"
+   ]
+  ]
+ },
+ {
+  "n": "11",
+  "titolo": "La casetta di zucchero",
+  "fonte": "Hansel e Gretel",
+  "scene": [
+   "C'era una volta, in un bosco scuro, una casetta tutta di zucchero. Le finestre erano di caramello, il tetto di cioccolato. E brillava nella notte.",
+   "Ogni dolcetto era una proposta. Un incarico in più, senza dire quanto vale. Una disponibilità che diventa abitudine. Un favore che diventa obbligo.",
+   "Due giovani colleghi, appena arrivati, si avvicinarono. Era tutto così buono. Così gentile. Così conveniente.",
+   "Ma ogni casetta di zucchero ha un prezzo. E di solito, lo scopri quando sei già dentro.",
+   "Per fortuna i due avevano fatto una cosa furba. Lungo il sentiero avevano lasciato delle molliche. Anzi, dei foglietti: i cedolini. E seguendo quelli, ritrovarono la strada.",
+   "Ecco la differenza. La casetta ti attira con il dolce. Noi ti facciamo leggere l'etichetta. Lei ti dice: fidati. Noi ti diciamo: conserva tutto. E chi conserva le sue carte, nel bosco non si perde."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Prima di accettare una proposta, chiediti quanto vale e cosa comporta. E conserva cedolini e documenti: sono le tue molliche. Se qualcosa è troppo dolce, portalo a noi. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti attira con il dolce",
+    "Ti fa leggere l'etichetta"
+   ],
+   [
+    "«Fidati»",
+    "«Conserva tutto»"
+   ],
+   [
+    "Il prezzo lo scopri dopo",
+    "Il prezzo lo sai prima"
+   ]
+  ]
+ },
+ {
+  "n": "12",
+  "titolo": "Il gigante d'argilla",
+  "fonte": "Il Golem",
+  "scene": [
+   "C'era una volta, in una vecchia città, un gigante fatto di argilla. Era fortissimo. Portava pesi, spingeva carrelli, non si fermava mai.",
+   "In ospedale lo adoravano. Faceva il turno di chi mancava. Restava oltre l'orario. Diceva sempre sì. E non chiedeva mai niente.",
+   "Non chiedeva il riposo. Non chiedeva le ore. Non chiedeva cosa gli spettasse. Non per orgoglio: semplicemente, non lo sapeva.",
+   "Perché al gigante, quando l'avevano fatto, avevano dimenticato una parola. Quella che, scritta sulla fronte, gli avrebbe dato coscienza.",
+   "Una sera, una piccola infermiera si arrampicò su una sedia. E gli scrisse sulla fronte la parola che mancava: sapere. Gli occhi del gigante, piano piano, si accesero.",
+   "Ecco la differenza. Chi non conosce i suoi diritti esegue. Chi li conosce, sa cosa gli spetta. Il lavoro resta lo stesso. Cambia il modo di stare in piedi."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Lavorare tanto è un merito. Lavorare senza sapere cosa ti spetta è un rischio. Vieni a scoprire i tuoi diritti con noi, uno per uno. Ci trovi qui.",
+  "diff": [
+   [
+    "Esegue",
+    "Sa cosa gli spetta"
+   ],
+   [
+    "Dice sempre sì",
+    "Sa quando dire no"
+   ],
+   [
+    "Occhi spenti",
+    "Occhi accesi"
+   ]
+  ]
+ },
+ {
+  "n": "13",
+  "titolo": "La bella addormentata nel contratto",
+  "fonte": "La bella addormentata",
+  "scene": [
+   "C'era una volta una giovane infermiera, appena assunta in un grande ospedale. Il primo giorno ricevette un libro pesantissimo: il contratto.",
+   "Lo appoggiò sul comodino. Lo leggo domani, pensò. E si addormentò.",
+   "Mentre dormiva, intorno a lei succedevano cose. Accordi nuovi, regole cambiate, opportunità che arrivavano e passavano. E i rovi crescevano sulle pareti.",
+   "Dormì a lungo. E quando aprì gli occhi, il contratto sul comodino non era più quello di prima. Era cambiato, e lei non se n'era accorta.",
+   "In questa fiaba non arriva nessun principe. A svegliarla è un raggio di sole. E un collega, con la notizia giusta al momento giusto.",
+   "Ecco la differenza. C'è chi ti lascia dormire. Noi ti teniamo aggiornata. Chi dorme scopre le novità quando è tardi. Chi è informato, le usa. E nessun diritto dovrebbe passare mentre dormi."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Le regole cambiano, e non sempre lo vieni a sapere. Seguici e iscriviti al canale WhatsApp: ti avvisiamo noi quando qualcosa ti riguarda. Svegliarsi in tempo, a volte, vale molto. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti lascia dormire",
+    "Ti tiene aggiornata"
+   ],
+   [
+    "Le novità arrivano tardi",
+    "Le novità le usi"
+   ],
+   [
+    "Diritti che passano",
+    "Diritti che restano"
+   ]
+  ]
+ },
+ {
+  "n": "14",
+  "titolo": "Il barone nella palude",
+  "fonte": "Il barone di Münchhausen",
+  "scene": [
+   "C'era una volta un barone famoso in tutta Europa per le sue avventure. Aveva una parrucca enorme, un cavallo bianco, e una frase preferita: io me la cavo da solo.",
+   "Un giorno, a cavallo, finì in una palude. Il fango gli arrivava alla cintura. Ma il barone non si scompose.",
+   "Si prese per i capelli, e cominciò a tirare. Raccontò a tutti di essersi tirato fuori così. Da solo. Per i capelli.",
+   "Il barone, però, raccontava un sacco di frottole. Perché più tirava, più affondava. E la parrucca, ormai, era piena di fango.",
+   "Sulla riva, intanto, c'era una fila di colleghi. Tenevano una corda lunghissima. E aspettavano solo che il barone la smettesse di fare tutto da solo.",
+   "Ecco la differenza. Il barone si tira per i capelli. Noi tendiamo la corda. Da soli si affonda con stile. Insieme si esce dalla palude. Anche senza parrucca."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Dire io me la cavo da solo è facile, finché non si finisce nel fango. Una corda tenuta in tanti regge di più. Iscriviti a CISL FP, e afferra la corda. Ci trovi qui.",
+  "diff": [
+   [
+    "Si tira per i capelli",
+    "Tende la corda"
+   ],
+   [
+    "Da soli si affonda",
+    "Insieme si esce"
+   ],
+   [
+    "«Me la cavo da solo»",
+    "«Afferra la corda»"
+   ]
+  ]
+ },
+ {
+  "n": "15",
+  "titolo": "Il vaso della busta paga",
+  "fonte": "Il vaso di Pandora",
+  "scene": [
+   "C'era una volta, nell'antica Grecia, una giovane di nome Pandora. Gli dèi le avevano consegnato un vaso, con un ordine preciso: non aprirlo mai.",
+   "Ma era il giorno dello stipendio. E il vaso, a guardarlo bene, aveva la forma di una busta paga.",
+   "Pandora lo aprì. E uscirono tutti insieme. Le voci incomprensibili. Le sigle misteriose. Le trattenute senza nome. Una nuvola di dubbi che riempì la stanza.",
+   "Pandora provò a richiuderlo, ma era troppo tardi. I dubbi volavano ovunque, e lei non sapeva da dove cominciare.",
+   "Poi guardò in fondo al vaso. E vide che era rimasta una cosa sola: una piccola luce. La speranza. Che in questa storia ha un nome preciso: qualcuno che ti legge il cedolino riga per riga.",
+   "Ecco la differenza. C'è chi ti lascia coi dubbi. Noi te lo spieghiamo. Il cedolino non è un vaso maledetto. È un documento. E ogni riga ha un significato, se qualcuno te lo spiega."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Il tuo cedolino non deve essere un mistero. Portalo da noi: lo leggiamo insieme, voce per voce, e se qualcosa non torna lo verifichiamo. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti lascia coi dubbi",
+    "Te lo spiega"
+   ],
+   [
+    "Sigle misteriose",
+    "Ogni riga ha un significato"
+   ],
+   [
+    "Vaso maledetto",
+    "Un documento"
+   ]
+  ]
+ },
+ {
+  "n": "16",
+  "titolo": "Il reparto cucito",
+  "fonte": "Frankenstein",
+  "scene": [
+   "C'era una volta, in un vecchio ospedale sulle colline, un dottore che voleva creare il reparto perfetto. Non aveva personale nuovo. Aveva solo pezzi.",
+   "Un infermiere preso in prestito dalla chirurgia. Un turno strappato alla medicina. Una collega spostata di notte, senza preavviso. Ago e filo, e via.",
+   "Una notte di tempesta, il reparto si alzò dal tavolo. Camminava, sì. Ma ogni pezzo veniva da un posto diverso, e nessuno sapeva più a chi rispondere.",
+   "I pezzi cominciarono a tirare le cuciture. Chi era stato spostato non conosceva i pazienti. Chi era rimasto faceva il lavoro di due. E il dottore guardava la sua creatura, spaventato.",
+   "Perché un reparto non si cuce con i pezzi degli altri. Si costruisce con le persone giuste, nel numero giusto, con regole chiare.",
+   "Ecco la differenza. Il dottore cuce i buchi. Noi chiediamo personale. Lui sposta senza dire niente. Noi pretendiamo regole chiare. Lui crea mostri. Noi costruiamo squadre."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Non sei un pezzo di ricambio. Se ti spostano da un reparto all'altro senza regole né preavviso, raccontacelo: verifichiamo insieme cosa prevedono gli accordi. Ci trovi qui.",
+  "diff": [
+   [
+    "Cuce i buchi",
+    "Chiede personale"
+   ],
+   [
+    "Sposta senza dire niente",
+    "Pretende regole chiare"
+   ],
+   [
+    "Crea mostri",
+    "Costruisce squadre"
+   ]
+  ]
+ },
+ {
+  "n": "17",
+  "titolo": "Il dottor Turno e mister Straordinario",
+  "fonte": "Lo strano caso del dottor Jekyll e del signor Hyde",
+  "scene": [
+   "C'era una volta, nella Londra della nebbia, un dottore gentile e rispettato. Di giorno salutava tutti, firmava i turni in ordine, sorrideva ai colleghi.",
+   "Ma la sera beveva una pozione. E diventava un altro. Mister Straordinario. Ti fermava sulla porta: resta solo un'oretta. È solo un favore. Tanto domani recuperi.",
+   "Le ore in più si accumulavano nel buio. Nessuna era scritta da nessuna parte. Nessuna finiva nel cartellino. E il mattino dopo, il dottore gentile non se ne ricordava.",
+   "Alla fine del mese, le ore lavorate e le ore pagate non si somigliavano più. Due conti diversi, come due facce della stessa persona.",
+   "Perché mister Straordinario vive di una cosa sola: delle ore che nessuno registra.",
+   "Ecco la differenza. Lui chiede un favore. Noi parliamo di ore lavorate. Lui non scrive niente. Noi registriamo tutto. Lui se ne dimentica. Noi teniamo il conto."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Ogni ora che lavori deve risultare da qualche parte. Se resti oltre il turno, fallo registrare. E se i conti non tornano, portaci il cartellino: lo controlliamo insieme. Ci trovi qui.",
+  "diff": [
+   [
+    "Chiede un favore",
+    "Parla di ore lavorate"
+   ],
+   [
+    "Non scrive niente",
+    "Registra tutto"
+   ],
+   [
+    "Se ne dimentica",
+    "Tiene il conto"
+   ]
+  ]
+ },
+ {
+  "n": "18",
+  "titolo": "Il ritratto nell'armadietto",
+  "fonte": "Il ritratto di Dorian Gray",
+  "scene": [
+   "C'era una volta un'infermiera che non si stancava mai. Turni doppi, notti di fila, rientri dalle ferie. Sempre sorridente, sempre in ordine.",
+   "Il suo segreto era chiuso nell'armadietto dello spogliatoio: un ritratto. Ogni volta che saltava un riposo, era il ritratto a invecchiare al posto suo.",
+   "Nel ritratto, le occhiaie si facevano scure. La schiena si piegava. Le mani tremavano. Ma lei chiudeva l'armadietto e tornava in corsia.",
+   "Una notte aprì l'armadietto e non riconobbe la faccia dipinta. Era stanca, spenta, invecchiata di dieci anni. E capì che il ritratto, prima o poi, presenta il conto.",
+   "Perché la fatica non sparisce. Si nasconde. E il riposo non è un premio: è parte del lavoro.",
+   "Ecco la differenza. C'è chi dice: tieni duro. Noi diciamo: riposa. C'è chi nasconde la fatica. Noi la mettiamo sul tavolo. C'è chi aspetta il conto. Noi lo preveniamo."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Il riposo è un diritto, non un favore. Se salti i riposi tra un turno e l'altro o accumuli notti di fila, non tenerlo chiuso nell'armadietto: parlane con noi. Ci trovi qui.",
+  "diff": [
+   [
+    "Tieni duro",
+    "Riposa"
+   ],
+   [
+    "Nasconde la fatica",
+    "La mette sul tavolo"
+   ],
+   [
+    "Aspetta il conto",
+    "Lo previene"
+   ]
+  ]
+ },
+ {
+  "n": "19",
+  "titolo": "Il cavaliere senza firma",
+  "fonte": "La leggenda di Sleepy Hollow",
+  "scene": [
+   "C'era una volta un ospedale vicino a un bosco, dove ogni notte, al cambio turno, si sentiva un galoppo nei corridoi.",
+   "Era il cavaliere senza testa. Non aveva volto, non aveva nome. Portava solo ordini. Da domani cambi reparto. Stanotte resti tu. Così hanno deciso.",
+   "Chi aveva deciso? Nessuno lo sapeva. Il cavaliere passava, lasciava l'ordine e spariva nella nebbia. Senza una firma. Senza un foglio.",
+   "E quando qualcosa andava storto, tutti cercavano chi avesse dato l'ordine. Ma un cavaliere senza testa non risponde a nessuna domanda.",
+   "Perché un ordine senza firma ha un vantaggio, per chi lo dà: nessuno ne è responsabile. Tranne chi lo esegue.",
+   "Ecco la differenza. Il cavaliere dice: così hanno deciso. Noi chiediamo: chi? Lui non lascia tracce. Noi chiediamo per iscritto. Lui sparisce nella nebbia. Noi restiamo."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Un ordine che cambia il tuo lavoro deve avere un nome e una firma. Se ti arriva solo a voce, chiedilo per iscritto. E se hai un dubbio, scrivici. Ci trovi qui.",
+  "diff": [
+   [
+    "Così hanno deciso",
+    "Chi ha deciso?"
+   ],
+   [
+    "Non lascia tracce",
+    "Chiede per iscritto"
+   ],
+   [
+    "Sparisce nella nebbia",
+    "Resta"
+   ]
+  ]
+ },
+ {
+  "n": "20",
+  "titolo": "La stanza di Barbablù",
+  "fonte": "Barbablù",
+  "scene": [
+   "C'era una volta un castello con cento stanze. Il padrone, Barbablù, consegnò le chiavi alla nuova arrivata, con un avvertimento: puoi entrare ovunque, tranne in una stanza.",
+   "Era una stanza in fondo al corridoio, con la porta chiusa. Dentro, dicevano, c'era tutto ciò che il castello sapeva di lei. Le sue valutazioni. I suoi richiami. I suoi documenti.",
+   "Per mesi lei passò davanti a quella porta. Sentiva parlare di sé, ma non poteva leggere niente. E più la porta restava chiusa, più cresceva la paura.",
+   "Una sera prese la chiave più piccola e aprì. Non c'era nessun mostro. C'erano solo fogli. Fogli che parlavano di lei, e che nessuno le aveva mai fatto vedere.",
+   "Perché nella fiaba la stanza è proibita. Ma nella vita vera, i documenti che ti riguardano hai il diritto di vederli.",
+   "Ecco la differenza. Barbablù chiude la porta. Noi ti aiutiamo ad aprirla. Lui custodisce i segreti. Noi chiediamo trasparenza. Lui fa paura. Noi facciamo domande."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Il tuo fascicolo non è una stanza proibita. Se vuoi vedere i documenti che ti riguardano, o una valutazione, ti aiutiamo a fare la richiesta. Ci trovi qui.",
+  "diff": [
+   [
+    "Chiude la porta",
+    "Ti aiuta ad aprirla"
+   ],
+   [
+    "Custodisce i segreti",
+    "Chiede trasparenza"
+   ],
+   [
+    "Fa paura",
+    "Fa domande"
+   ]
+  ]
+ },
+ {
+  "n": "21",
+  "titolo": "La nave che non attracca",
+  "fonte": "L'Olandese volante",
+  "scene": [
+   "C'era una volta una nave che nessun porto voleva. L'Olandese volante. Il suo equipaggio era condannato a navigare per sempre, senza mai toccare terra.",
+   "A bordo c'erano infermieri, tecnici, operatori socio sanitari. Ognuno con un contratto in tasca. Sei mesi. Poi altri sei. Poi un'altra proroga.",
+   "Ogni volta la costa sembrava vicina. Ogni volta arrivava un vento contrario, e la nave tornava al largo. Senza sapere fino a quando.",
+   "Chi era a bordo non poteva fare progetti. Un mutuo, una casa, una famiglia. Tutto restava sospeso, come la nave nella nebbia.",
+   "Perché la maledizione dell'Olandese volante non era il mare. Era non sapere mai quale sarebbe stato il prossimo porto.",
+   "Ecco la differenza. C'è chi ti lascia al largo. Noi cerchiamo il porto. C'è chi rinnova e basta. Noi seguiamo le graduatorie. C'è chi naviga a vista. Noi tracciamo la rotta."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se lavori con un contratto a tempo determinato, non navigare da solo. Ti aiutiamo a capire scadenze e graduatorie, e le possibilità di stabilizzazione. Ci trovi qui.",
+  "diff": [
+   [
+    "Ti lascia al largo",
+    "Cerca il porto"
+   ],
+   [
+    "Rinnova e basta",
+    "Segue le graduatorie"
+   ],
+   [
+    "Naviga a vista",
+    "Traccia la rotta"
+   ]
+  ]
+ },
+ {
+  "n": "22",
+  "titolo": "Il cuore sotto il pavimento",
+  "fonte": "Il cuore rivelatore",
+  "scene": [
+   "C'era una volta un collega che aveva ricevuto una lettera. Una contestazione. Non la fece leggere a nessuno. La nascose sotto il pavimento dello spogliatoio.",
+   "Pensava: se non ne parlo, sparisce. Se non rispondo, si dimenticano. E rimise a posto le assi, con cura.",
+   "Ma quella notte, nel silenzio della corsia, sentì un battito. Lento. Sordo. Veniva da sotto il pavimento. Tum. Tum. Tum.",
+   "Ogni giorno il battito era più forte. I giorni per rispondere passavano. E lui, da solo, contava i colpi senza sapere cosa fare.",
+   "Perché una contestazione nascosta non smette di battere. Ha dei tempi precisi. E il silenzio, di solito, non la fa sparire.",
+   "Ecco la differenza. C'è chi la nasconde. Noi la leggiamo con te. C'è chi aspetta. Noi rispettiamo i tempi. C'è chi resta da solo. Noi ti accompagniamo."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Se ricevi una contestazione, non nasconderla e non rispondere da solo. Portacela subito: i tempi contano, e la leggiamo insieme. Ci trovi qui.",
+  "diff": [
+   [
+    "La nasconde",
+    "La legge con te"
+   ],
+   [
+    "Aspetta",
+    "Rispetta i tempi"
+   ],
+   [
+    "Resta da solo",
+    "Ti accompagna"
+   ]
+  ]
+ },
+ {
+  "n": "23",
+  "titolo": "La dama bianca della notte",
+  "fonte": "La leggenda della dama bianca",
+  "scene": [
+   "C'era una volta un antico ospedale, e nei suoi corridoi, ogni notte, si diceva che passasse una dama bianca. Silenziosa, leggera, instancabile.",
+   "Ma chi lavorava di notte lo sapeva: la dama bianca non era un fantasma. Era l'infermiera del turno di notte, con la sua divisa e la sua lampada.",
+   "Di giorno nessuno la vedeva. Le riunioni si facevano di mattina. Le decisioni si prendevano di pomeriggio. E lei, la sera, trovava solo i fogli con le novità.",
+   "Pian piano, la dama diventò davvero un fantasma. Presente in reparto, assente da tutto il resto. Come se la notte non contasse.",
+   "Perché chi lavora di notte tiene in piedi l'ospedale. E merita di essere visto, ascoltato, informato.",
+   "Ecco la differenza. C'è chi dimentica la notte. Noi la mettiamo al centro. C'è chi decide di giorno. Noi portiamo la voce della notte. C'è chi vede un fantasma. Noi vediamo una collega."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Chi lavora di notte non è un fantasma. Se ti senti tagliato fuori, scrivici: ti teniamo informato e portiamo la tua voce dove si decide. Ci trovi qui.",
+  "diff": [
+   [
+    "Dimentica la notte",
+    "La mette al centro"
+   ],
+   [
+    "Decide di giorno",
+    "Porta la voce della notte"
+   ],
+   [
+    "Vede un fantasma",
+    "Vede una collega"
+   ]
+  ]
+ },
+ {
+  "n": "24",
+  "titolo": "Il pendolo delle scadenze",
+  "fonte": "Il pozzo e il pendolo",
+  "scene": [
+   "C'era una volta una stanza buia, e sopra il letto di chi ci dormiva oscillava un pendolo. Ogni giorno scendeva un po'. Senza rumore.",
+   "Il pendolo aveva un nome per ogni oscillazione. La domanda per il part time. Il bando per la progressione. La richiesta dei permessi studio. Ognuno con la sua data.",
+   "Ma il prigioniero non guardava in alto. Pensava: c'è tempo. Lo faccio la settimana prossima. E il pendolo, intanto, scendeva.",
+   "Un mattino alzò gli occhi, e il pendolo era lì, a un soffio. La scadenza era passata ieri. E la porta, ormai, era chiusa.",
+   "Perché le scadenze non fanno rumore. Ma quando arrivano, non aspettano nessuno.",
+   "Ecco la differenza. Il pendolo scende in silenzio. Noi te lo diciamo prima. C'è chi dice: c'è tempo. Noi segniamo le date. C'è chi arriva tardi. Noi arriviamo prima."
+  ],
+  "achille": "Sono Achille Pagliaro, CISL FP Padova Rovigo. Bandi, domande e permessi hanno sempre una scadenza. Iscriviti al nostro canale: le date te le diciamo prima. E se hai un dubbio, scrivici. Ci trovi qui.",
+  "diff": [
+   [
+    "Scende in silenzio",
+    "Te lo dice prima"
+   ],
+   [
+    "C'è tempo",
+    "Segna le date"
+   ],
+   [
+    "Arriva tardi",
+    "Arriva prima"
+   ]
+  ]
+ }
 ]
