@@ -314,3 +314,14 @@ Dal 8/12, su indicazione di Achille, **avatar e clip con la chiave API** (portaf
 
 **Radio Notte completa (8/12):** le dieci puntate sono finite e inviate ad Achille, testi scritti da Claude da approvare.
 Prossima serie: popup.
+
+## Il Libro pop-up (dicembre 2026, solo AOUP)
+
+Testi scritti da Claude, dati dal discorso dell'assemblea del 7/12/2026 (ipotesi CCNL 2025-27 in attesa di firma
+definitiva). Tre temi sostituiti perché non coperti dal discorso: cambio turno → «Il tempo che conta», infortunio →
+«L'aggressione», formazione obbligatoria → «Il buono welfare». Voci eleven_v4 ElevenLabs diretto (Lea + Achille),
+avatar e clip con la chiave API (account 1), immagini dal connettore HeyGen.
+
+| ep | titolo | durata | asset d'archivio |
+|---|---|---|---|
+| 2 | Il permesso | 52,3 s | 693d499cc0a84629b7ed735887aff24b |
