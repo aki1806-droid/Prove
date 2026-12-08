@@ -1,0 +1,68 @@
+{
+ "titolo": "Amare senza condizioni",
+ "capitolo": "CAPITOLO XVI",
+ "formato": "16:9",
+ "scene": [
+  {
+   "scena": 1,
+   "titolo": "Apertura – titolo",
+   "tipo": "CLIP + GRAFICA",
+   "testo_voce": "[calm, warm] C'è una frase che nessuno ti dice mai, quando diventi genitore. Nessuno ti avverte che un giorno tuo figlio ti guarderà, dopo che hai urlato, e ti dirà: Ti voglio bene, papà.",
+   "testo_sottotitoli": "C'è una frase che nessuno ti dice mai, quando diventi genitore. Nessuno ti avverte che un giorno tuo figlio ti guarderà, dopo che hai urlato, e ti dirà: Ti voglio bene, papà.",
+   "parole": 32,
+   "frame": [
+    "S01A"
+   ],
+   "foto_da_animare": null
+  },
+  {
+   "scena": 2,
+   "titolo": "Il racconto",
+   "tipo": "FOTO ANIMATA",
+   "testo_voce": "[storytelling] Avevo alzato la voce per qualcosa che non meritava la voce alta, e me ne ero pentito subito, con quella vergogna calda che sale dal petto e arriva agli occhi. [short pause] E proprio lì, quando mi sentivo la persona meno meritevole di amore, il grande mi ha guardato e ha detto quella frase. Non per consolarmi. L'ha detto perché era vero.",
+   "testo_sottotitoli": "Avevo alzato la voce per qualcosa che non meritava la voce alta, e me ne ero pentito subito, con quella vergogna calda che sale dal petto e arriva agli occhi. E proprio lì, quando mi sentivo la persona meno meritevole di amore, il grande mi ha guardato e ha detto quella frase. Non per consolarmi. L'ha detto perché era vero.",
+   "parole": 60,
+   "frame": [
+    "S02A"
+   ],
+   "foto_da_animare": "img/e11a.jpg"
+  },
+  {
+   "scena": 3,
+   "titolo": "La svolta",
+   "tipo": "FOTO ANIMATA",
+   "testo_voce": "[reflective] Il piccolo, quando torno a casa, mi corre incontro. Non importa a che ora, non importa se sono stanco o sereno. [short pause] Si aggrappa alle mie ginocchia come se fossi un albero e lui avesse appena attraversato una tempesta. Non mi chiede com'è andata. Corre e basta. Si aggrappa e basta. Mi ama e basta.",
+   "testo_sottotitoli": "Il piccolo, quando torno a casa, mi corre incontro. Non importa a che ora, non importa se sono stanco o sereno. Si aggrappa alle mie ginocchia come se fossi un albero e lui avesse appena attraversato una tempesta. Non mi chiede com'è andata. Corre e basta. Si aggrappa e basta. Mi ama e basta.",
+   "parole": 54,
+   "frame": [
+    "S03A"
+   ],
+   "foto_da_animare": "img/e11b.jpg"
+  },
+  {
+   "scena": 4,
+   "titolo": "La frase",
+   "tipo": "CLIP + GRAFICA",
+   "testo_voce": "[soft] I bambini vedono. Vedono la mia impazienza, la mia stanchezza, i miei momenti di durezza. [short pause] E mi amano lo stesso. Non nonostante le mie debolezze. Non in attesa che le corregga. Mi amano adesso, così come sono.",
+   "testo_sottotitoli": "I bambini vedono. Vedono la mia impazienza, la mia stanchezza, i miei momenti di durezza. E mi amano lo stesso. Non nonostante le mie debolezze. Non in attesa che le corregga. Mi amano adesso, così come sono.",
+   "parole": 37,
+   "frame": [
+    "S04A"
+   ],
+   "foto_da_animare": null
+  },
+  {
+   "scena": 5,
+   "titolo": "Chiusura",
+   "tipo": "GRAFICA",
+   "testo_voce": "[slow, intimate] L'amore senza condizioni non è un traguardo. È il punto di partenza che avevamo dimenticato. Ti voglio bene, papà. E in quelle parole c'è tutto ciò che devo ancora imparare.",
+   "testo_sottotitoli": "L'amore senza condizioni non è un traguardo. È il punto di partenza che avevamo dimenticato. Ti voglio bene, papà. E in quelle parole c'è tutto ciò che devo ancora imparare.",
+   "parole": 30,
+   "frame": [
+    "S05A",
+    "S05B"
+   ],
+   "foto_da_animare": null
+  }
+ ]
+}

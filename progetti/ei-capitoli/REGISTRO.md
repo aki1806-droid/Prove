@@ -64,3 +64,12 @@ Achille (8/12): vanno bene così, nessun allungamento. Robin: nulla programmato.
   la chiave la aggiunge il proxy, non è nel repository), tre su tre buone al primo colpo: e11a ingresso, e11b mani, e11c tavolo.
   Script `strumenti/ei-capitoli/openai_img.py`, prompt in `PROMPT_IMMAGINI_CHATGPT.md`.
 - Citazione per C2: «Il loro amore non ha un termometro.»
+- 8/12: Achille approva il copione. Voce Luca Ward, una generazione (sessione EVgMMQzIqAskgwPkpSEU, 1.344 crediti, 79,9 s);
+  divisa con dividi.py, somiglianza 0,97–1,00. L'unico scarto, «Li bambini» nella scena 4, era di Whisper: riascoltata
+  la finestra da sola, legge «I bambini vedono».
+- Clip Heygen 2: e11a b9420279ee6a4b719df37f9a99c9f00a (il piccolo verso il papà), e11b e23b478464d845b6add37d60eff363f6
+  (mano nel vialetto). Nessun volto, buone tutte e due.
+- Grafiche e clip C1/C2 fatte da Claude (non c'era un pacchetto): `strumenti/ei-capitoli/grafiche11.py`; cartello finale
+  con «Credevo di crescerli. Mi stavano ricrescendo.»
+- Montaggio monta.py: **1:39,3**, −15,9 LUFS, picco −1,4 dB.
+  Consegna: https://resource2.heygen.ai/video/2a6a13c18d004aef98f5fa962e1939c6/original.mp4
