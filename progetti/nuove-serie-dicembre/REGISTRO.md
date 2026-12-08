@@ -243,3 +243,12 @@ Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una 
 - Avatar: audio asset 46d6a04780eb4a63b59c6e923871303b, webm 6181e13b9dd8331472758c929648ba71.
 - Immagini: il seme e l'albero hanno un piccolo volto disegnato (stile favola), tenuti.
 - Video finito: 45,2 s, −13,6 LUFS, picco −1,3; archivio asset 1fb619cc0dc742fd89c4f4ae96949d3c, inviato.
+
+### Teatro d'ombre 10 «Il cerchio» (8/12)
+- Narratrice: flow ia0eAp7WArOXMouyXJZB (583 crediti ElevenLabs, 35,04 s); Achille: flow NJMrD0jHSpGlVc6ea37m (144 crediti).
+- Audio avatar: asset a1d78fe2679b48de8f5a5b5a77964eb4; webm 5b41eb0aafac85adfefca8256573e46c.
+- Risultato: 44,4 s, −13,5 LUFS, picco −1,4 dBFS. Archivio: asset a91e0eb1460142659f0476d190415409.
+- Serie Teatro d'ombre completa (10 puntate). Testi scritti da Claude, da approvare.
+
+### Radio Notte, puntate 2-10
+- Copioni in `puntate/radio/copioni.json` (scritti da Claude l'8/12, da approvare).
