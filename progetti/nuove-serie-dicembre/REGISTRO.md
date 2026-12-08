@@ -326,3 +326,9 @@ avatar e clip con la chiave API (account 1), immagini dal connettore HeyGen.
 |---|---|---|---|
 | 2 | Il permesso | 52,3 s | 693d499cc0a84629b7ed735887aff24b |
 | 3 | La graduatoria | 50,4 s | ee7435a33f7245f69388ed2283661b8c |
+| 4 | Le ferie | 57,8 s | 3c01610173de482198c1658a611c56f0 |
+| 5 | Il tempo che conta | 52,4 s | fd4ee729ad3e4264ab93fe9689a940ec |
+| 6 | L'aggressione | 50,8 s | c6b564841ebf49d1b3790b1a0f8cf16d |
+
+Attenzione: `comune.py` riusa `lavoro/montaggio/grafica.mov` se esiste. Dopo aver cambiato un testo in `monta.py`
+va cancellato quel file, altrimenti il nuovo render riporta la grafica vecchia (successo con la didascalia della 4).
