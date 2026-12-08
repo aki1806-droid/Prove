@@ -304,7 +304,13 @@ Dal 8/12, su indicazione di Achille, **avatar e clip con la chiave API** (portaf
 - Voci: flow hZIUEf4cpONz1T254Goo (speaker, 238), 5GdeSOIEpeqYifMYBXLx (Elsa, 94), 5ceZUe9HcZlcFaRkq1O7 (Dario, 217),
   bHtsONPUcsWxVLofnhLE (Achille, 154). T_ACH 34,62, durata prevista 45,7 s.
 - Avatar API 0,35 $, clip 3,60 $. Saldo API 102,70 → 98,75 $.
+- Risultato 45,7 s, −14,0 LUFS, picco −1,1. Archivio cc7a810b65934eb6a5e6368922aca472.
 
 ### Radio Notte 10 «L'ultima frequenza» (8/12)
 - Voci: flow bZJPug3tVn9zdVATCTx3 (speaker, 228), N9xk5CxvF7Q4FHCPQbgL (Elsa, 241), 8A0yFnq1xApWHldBDc89 (Dario, 107),
   uuquCteDqIfxmaV6DmDy (Achille, 143). T_ACH 36,27, durata prevista 47,2 s.
+- Avatar API 0,35 $, clip 3,60 $. Saldo API 98,75 → 94,80 $.
+- Risultato 47,2 s, −14,3 LUFS, picco −1,4. Archivio 5cc859bfe15744a0b7629a6e5602a762.
+
+**Radio Notte completa (8/12):** le dieci puntate sono finite e inviate ad Achille, testi scritti da Claude da approvare.
+Prossima serie: popup.
