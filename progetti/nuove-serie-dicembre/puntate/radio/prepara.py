@@ -2,8 +2,9 @@
 python3 prepara.py SLUG url_speaker url_elsa url_dario url_achille
 
 Ogni voce è una presa unica eleven_v4 (ElevenLabs diretto) con le sue battute separate da una riga vuota, nell'ordine del
-copione. Le battute si ritagliano da sole: fra una battuta e l'altra c'è la pausa più lunga, quindi si prendono le N-1
-pause più lunghe della presa (N = battute di quella voce). Poi si mettono in fila con i rumori di scena e si scrive:
+copione. Le battute si ritagliano coi tempi delle parole di ElevenLabs, scritti in SLUG/lavoro/parole.json
+({voce: [[inizio, fine] di ogni battuta]}, più ACHILLE: {frammento: istante} per la grafica di chiusura); senza quel
+file si prova con le N-1 pause più lunghe (ma eleven_v4 fra battute della stessa presa pausa poco: meglio i tempi). Poi si mettono in fila con i rumori di scena e si scrive:
   SLUG/lavoro/audio/narr.wav        radiodramma (voci, filtro radio sullo speaker, rumori)
   SLUG/lavoro/audio/chiusura.wav    Achille con atempo 1,12, e chiusura_1_12.mp3 da caricare per l'avatar
   SLUG/lavoro/tempi.json            istanti di ogni battuta e rumore, scene, T_ACH e DUR per monta.py
@@ -78,7 +79,15 @@ def main(slug, urls):
     run('ffmpeg', '-v', 'error', '-y', '-i', L + 'chiusura.wav', '-b:a', '192k', L + 'chiusura_1_12.mp3')
     suoni(L)
     battute = {v: [x for s in pu['scene'] for x in s['x'] if x.get('v') == v] for v in VOCI}
-    tagli = {v: taglia(L + v.lower() + '_A.mp3', len(battute[v])) for v in VOCI}
+    par = json.load(open(R + 'lavoro/parole.json')) if os.path.exists(R + 'lavoro/parole.json') else {}
+    tagli = {}
+    for v in VOCI:
+        if v in par:     # [inizio della prima parola, fine dell'ultima] di ogni battuta, dai tempi di ElevenLabs
+            b = par[v]; D = dura(L + v.lower() + '_A.mp3')
+            tagli[v] = [(max(0, a - 0.05), min(e + 0.15, b[j + 1][0] - 0.02 if j + 1 < len(b) else D)) for j, (a, e) in enumerate(b)]
+            if len(b) != len(battute[v]): sys.exit(f'{v}: {len(b)} tempi per {len(battute[v])} battute')
+        else:
+            tagli[v] = taglia(L + v.lower() + '_A.mp3', len(battute[v]))
     usati = {v: 0 for v in VOCI}
     ev, sc, t = [], [], 0.0
     for k, s in enumerate(pu['scene']):

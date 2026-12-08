@@ -103,8 +103,9 @@ for j, (t, k, ims) in enumerate(ins):
 
 # chiusura: le parole a schermo compaiono quando Achille le dice (stima in proporzione al testo)
 ach, ch = PU['achille'], PU['chiusura']; da = TE['dur_achille']
-quando = lambda frammento: T_ACH + da * ach.lower().index(frammento.lower()) / len(ach)
-t_fr = quando(ch['frase'][0].split()[0] + ' ' + ch['frase'][0].split()[1])
+PAR = json.load(open(R + 'lavoro/parole.json')).get('ACHILLE', {}) if os.path.exists(R + 'lavoro/parole.json') else {}
+quando = lambda frammento: T_ACH + (PAR[frammento] / 1.12 if frammento in PAR else da * ach.lower().index(frammento.lower()) / len(ach))
+t_fr = quando(' '.join(ch['frase'][0].split()[:2]))
 t_in = max(quando(ch['da']), t_fr + 2.0)
 el(insegna('RADIO NOTTE', 64), 300, 110, FINE + 0.1)
 el(testo(MOTTO, CORS(40), AMBRA_C, alone=(0, 0, 0)), 330, 190, FINE + 0.3)
