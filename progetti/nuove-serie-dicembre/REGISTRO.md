@@ -214,3 +214,12 @@ Attenzione: `monta.py` riusa `lavoro/montaggio/grafica.mov` se esiste; dopo una 
 ### 5 · La scala senza gradini (7/12)
 - Narratrice flow 8EN44MTFL4cJ1WccwJcu (592 crediti, 36,6 s); Achille y6pI99Fjxwegf4Rqob3E (161 crediti).
 - Avatar: audio asset 42e83d6402a1446489df34502deb6d52, video 9afb87b8253c39141addf472780f7db6.
+- Video finito: 46,6 s, −13,7 LUFS, picco −1,4; archivio asset 454c647736174b6da624a6c46d7c367f, inviato.
+
+### 6 · Le due ombre (8/12)
+- Narratrice flow i8H7jWonyM229sGCZYh6 (581 crediti, 36,4 s); Achille APtsdg2t9kr9feVozOLv (164 crediti).
+- Avatar: audio asset 2ebade1675c343c9ba346886e9bebae2, webm 08074d198ce7b61cfb853e9a66058b9c.
+- Immagine 3 rifiutata dal filtro (ombra che «schiaccia» l'uomo): rifatta come ombra sul muro. Immagine 6 rifatta perché
+  aveva forme simili a virus.
+- Saldo HeyGen account 1 all'inizio della 6: 2.725 crediti premium (rinnovo 5/1/2027).
+
