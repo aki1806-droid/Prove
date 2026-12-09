@@ -1,0 +1,249 @@
+{
+ "nota": "tempi FINALI: voce 1,08x con pause inserite (tagli_voce: secondo del grezzo accelerato, pausa)",
+ "durata": 62.5,
+ "tagli_voce": [
+  [
+   6.5,
+   0.8
+  ],
+  [
+   10.1,
+   0.5
+  ],
+  [
+   15.7,
+   0.5
+  ],
+  [
+   18.93,
+   0.5
+  ],
+  [
+   23.1,
+   0.4
+  ],
+  [
+   54.4,
+   0.4
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 5.2
+  },
+  {
+   "nome": "s02",
+   "inizio": 5.2,
+   "durata": 2.15
+  },
+  {
+   "nome": "s03",
+   "inizio": 7.35,
+   "durata": 4.1
+  },
+  {
+   "nome": "s04",
+   "inizio": 11.45,
+   "durata": 6.05
+  },
+  {
+   "nome": "s05",
+   "inizio": 17.5,
+   "durata": 3.7
+  },
+  {
+   "nome": "s06",
+   "inizio": 21.2,
+   "durata": 4.7
+  },
+  {
+   "nome": "s07",
+   "inizio": 25.9,
+   "durata": 4.2
+  },
+  {
+   "nome": "s08",
+   "inizio": 30.1,
+   "durata": 7.85
+  },
+  {
+   "nome": "s09",
+   "inizio": 37.95,
+   "durata": 2.35
+  },
+  {
+   "nome": "s10",
+   "inizio": 40.3,
+   "durata": 3.4
+  },
+  {
+   "nome": "s11",
+   "inizio": 43.7,
+   "durata": 2.95
+  },
+  {
+   "nome": "s12",
+   "inizio": 46.65,
+   "durata": 7.35
+  },
+  {
+   "nome": "s13",
+   "inizio": 54.0,
+   "durata": 3.6
+  },
+  {
+   "nome": "s14",
+   "inizio": 57.6,
+   "durata": 4.9
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.45,
+   "a": 3.26,
+   "testo": "Concorso Azienda Zero. 792 posti."
+  },
+  {
+   "da": 3.36,
+   "a": 5.18,
+   "testo": "Giocatori in coda: migliaia."
+  },
+  {
+   "da": 5.28,
+   "a": 7.34,
+   "testo": "Scegli il tuo infermiere!"
+  },
+  {
+   "da": 7.44,
+   "a": 10.08,
+   "testo": "Livello 1: il labirinto delle fotocopie."
+  },
+  {
+   "da": 10.18,
+   "a": 11.5,
+   "testo": "Game over."
+  },
+  {
+   "da": 11.6,
+   "a": 13.8,
+   "testo": "Livello 2: la notte infinita."
+  },
+  {
+   "da": 13.9,
+   "a": 16.12,
+   "testo": "Il caffè ti dà energia… per tre minuti."
+  },
+  {
+   "da": 16.22,
+   "a": 17.54,
+   "testo": "Game over."
+  },
+  {
+   "da": 17.64,
+   "a": 19.8,
+   "testo": "Livello 3: la palude dei vocali."
+  },
+  {
+   "da": 19.9,
+   "a": 21.28,
+   "testo": "Game over."
+  },
+  {
+   "da": 21.38,
+   "a": 22.58,
+   "testo": "Hai perso tre vite."
+  },
+  {
+   "da": 22.68,
+   "a": 25.92,
+   "testo": "Forse il problema non sei tu. È l'equipaggiamento."
+  },
+  {
+   "da": 26.02,
+   "a": 27.12,
+   "testo": "Power-up trovato:"
+  },
+  {
+   "da": 27.22,
+   "a": 30.1,
+   "testo": "il corso di preparazione della CISL FP Padova Rovigo!"
+  },
+  {
+   "da": 30.2,
+   "a": 33.32,
+   "testo": "24 livelli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 33.42,
+   "a": 35.76,
+   "testo": "430 simulazioni da 30 domande:"
+  },
+  {
+   "da": 35.86,
+   "a": 37.9,
+   "testo": "ogni errore ti mostra la mossa giusta."
+  },
+  {
+   "da": 38.0,
+   "a": 40.24,
+   "testo": "Si gioca quando vuoi. Anche dopo il notturno."
+  },
+  {
+   "da": 40.34,
+   "a": 41.72,
+   "testo": "Modalità multigiocatore:"
+  },
+  {
+   "da": 41.82,
+   "a": 43.68,
+   "testo": "in tantissimi sono già in partita."
+  },
+  {
+   "da": 43.78,
+   "a": 45.44,
+   "testo": "Boss finale: la prova."
+  },
+  {
+   "da": 45.54,
+   "a": 46.62,
+   "testo": "Stavolta sei pronto."
+  },
+  {
+   "da": 46.72,
+   "a": 49.34,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 49.44,
+   "a": 52.14,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 52.24,
+   "a": 53.94,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 54.04,
+   "a": 56.06,
+   "testo": "Niente gettoni: ci vuole solo un minuto."
+  },
+  {
+   "da": 56.16,
+   "a": 57.66,
+   "testo": "Premi start!"
+  },
+  {
+   "da": 57.76,
+   "a": 59.38,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 59.48,
+   "a": 61.9,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}

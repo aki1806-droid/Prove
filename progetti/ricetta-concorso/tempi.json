@@ -1,0 +1,221 @@
+{
+ "nota": "tempi FINALI: voce 1,15x + 1,0 s di pausa dopo 27,6 (grezzo accelerato)",
+ "durata": 66.7,
+ "tagli_voce": [
+  27.6
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 8.1
+  },
+  {
+   "nome": "s02",
+   "inizio": 8.1,
+   "durata": 2.6
+  },
+  {
+   "nome": "s03",
+   "inizio": 10.7,
+   "durata": 4.8
+  },
+  {
+   "nome": "s04",
+   "inizio": 15.5,
+   "durata": 5.7
+  },
+  {
+   "nome": "s05",
+   "inizio": 21.2,
+   "durata": 4.0
+  },
+  {
+   "nome": "s06",
+   "inizio": 25.2,
+   "durata": 3.4
+  },
+  {
+   "nome": "s07",
+   "inizio": 28.6,
+   "durata": 4.7
+  },
+  {
+   "nome": "s08",
+   "inizio": 33.3,
+   "durata": 3.55
+  },
+  {
+   "nome": "s09",
+   "inizio": 36.85,
+   "durata": 5.25
+  },
+  {
+   "nome": "s10",
+   "inizio": 42.1,
+   "durata": 3.3
+  },
+  {
+   "nome": "s11",
+   "inizio": 45.4,
+   "durata": 2.1
+  },
+  {
+   "nome": "s12",
+   "inizio": 47.5,
+   "durata": 3.45
+  },
+  {
+   "nome": "s13",
+   "inizio": 50.95,
+   "durata": 7.05
+  },
+  {
+   "nome": "s14",
+   "inizio": 58.0,
+   "durata": 8.7
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.0,
+   "a": 2.24,
+   "testo": "Benvenuti a «La ricetta del concorso»!"
+  },
+  {
+   "da": 2.36,
+   "a": 4.9,
+   "testo": "Oggi cuciniamo il piatto più difficile dell'anno:"
+  },
+  {
+   "da": 5.02,
+   "a": 8.1,
+   "testo": "792 posti da infermiere, Azienda Zero."
+  },
+  {
+   "da": 8.22,
+   "a": 10.68,
+   "testo": "E come sempre… partiamo dagli errori."
+  },
+  {
+   "da": 10.8,
+   "a": 13.18,
+   "testo": "Primo errore: il minestrone di fotocopie."
+  },
+  {
+   "da": 13.3,
+   "a": 15.52,
+   "testo": "Bolle da settimane. Indigesto."
+  },
+  {
+   "da": 15.64,
+   "a": 18.18,
+   "testo": "Secondo: il caffè ristretto dopo il notturno."
+  },
+  {
+   "da": 18.3,
+   "a": 21.2,
+   "testo": "Uno, due… sette. Si è addormentata la cuoca."
+  },
+  {
+   "da": 21.32,
+   "a": 24.14,
+   "testo": "Terzo: il frullato di vocali e appunti sparsi."
+  },
+  {
+   "da": 24.26,
+   "a": 25.2,
+   "testo": "È esploso."
+  },
+  {
+   "da": 25.32,
+   "a": 28.5,
+   "testo": "Non è colpa della cuoca. È la ricetta."
+  },
+  {
+   "da": 28.76,
+   "a": 29.92,
+   "testo": "Ecco l'ingrediente segreto:"
+  },
+  {
+   "da": 30.04,
+   "a": 33.32,
+   "testo": "il corso di preparazione della CISL FP Padova Rovigo!"
+  },
+  {
+   "da": 33.44,
+   "a": 36.8,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 36.92,
+   "a": 40.18,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 40.3,
+   "a": 42.08,
+   "testo": "Sbagli, assaggi, correggi."
+  },
+  {
+   "da": 42.2,
+   "a": 43.48,
+   "testo": "E lo cucini quando vuoi."
+  },
+  {
+   "da": 43.6,
+   "a": 45.4,
+   "testo": "Anche alle 3 di notte, dopo il turno."
+  },
+  {
+   "da": 45.52,
+   "a": 47.54,
+   "testo": "In cucina siete già in tantissimi."
+  },
+  {
+   "da": 47.66,
+   "a": 50.12,
+   "testo": "Il giorno della prova, il piatto è pronto."
+  },
+  {
+   "da": 50.24,
+   "a": 50.96,
+   "testo": "E anche tu."
+  },
+  {
+   "da": 51.08,
+   "a": 53.78,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 53.9,
+   "a": 56.42,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 56.54,
+   "a": 58.0,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 58.12,
+   "a": 59.9,
+   "testo": "Prenoti il tuo posto in un minuto."
+  },
+  {
+   "da": 60.02,
+   "a": 61.92,
+   "testo": "Buon appetito… e buono studio!"
+  },
+  {
+   "da": 62.04,
+   "a": 63.68,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 63.8,
+   "a": 66.0,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}
