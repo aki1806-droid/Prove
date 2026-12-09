@@ -1,0 +1,10 @@
+lavoro/
+output/
+kit/**/immagini/
+kit/**/assets/
+*.mp4
+*.wav
+*.mp3
+*.webm
+*.mov
+*.m4a
