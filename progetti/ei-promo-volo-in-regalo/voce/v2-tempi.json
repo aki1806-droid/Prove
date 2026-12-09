@@ -1,0 +1,1177 @@
+{
+ "totale": 53.301,
+ "blocchi": [
+  {
+   "blocco": 0,
+   "inizio": 2.2,
+   "fine": 5.121,
+   "sorg": [
+    0,
+    2.9210000000000003
+   ]
+  },
+  {
+   "blocco": 1,
+   "inizio": 5.921,
+   "fine": 8.191,
+   "sorg": [
+    3.14,
+    5.409999999999999
+   ]
+  },
+  {
+   "blocco": 2,
+   "inizio": 9.391,
+   "fine": 14.683,
+   "sorg": [
+    5.771,
+    11.063
+   ]
+  },
+  {
+   "blocco": 3,
+   "inizio": 15.883,
+   "fine": 20.212,
+   "sorg": [
+    11.379000000000001,
+    15.708
+   ]
+  },
+  {
+   "blocco": 4,
+   "inizio": 21.612,
+   "fine": 26.694,
+   "sorg": [
+    15.942,
+    21.023999999999997
+   ]
+  },
+  {
+   "blocco": 5,
+   "inizio": 28.194,
+   "fine": 32.561,
+   "sorg": [
+    21.298000000000002,
+    25.665
+   ]
+  },
+  {
+   "blocco": 6,
+   "inizio": 33.661,
+   "fine": 38.085,
+   "sorg": [
+    25.949,
+    30.372999999999998
+   ]
+  },
+  {
+   "blocco": 7,
+   "inizio": 38.885,
+   "fine": 46.972,
+   "sorg": [
+    30.579,
+    38.666000000000004
+   ]
+  },
+  {
+   "blocco": 8,
+   "inizio": 47.872,
+   "fine": 51.301,
+   "sorg": [
+    38.921,
+    42.35
+   ]
+  }
+ ],
+ "parole": [
+  {
+   "text": "Il",
+   "type": "word",
+   "start": 0,
+   "end": 0.16,
+   "t0": 2.2,
+   "t1": 2.36,
+   "blocco": 0
+  },
+  {
+   "text": "mio",
+   "type": "word",
+   "start": 0.213,
+   "end": 0.32,
+   "t0": 2.413,
+   "t1": 2.52,
+   "blocco": 0
+  },
+  {
+   "text": "primo",
+   "type": "word",
+   "start": 0.36,
+   "end": 0.56,
+   "t0": 2.56,
+   "t1": 2.76,
+   "blocco": 0
+  },
+  {
+   "text": "libro",
+   "type": "word",
+   "start": 0.68,
+   "end": 1.04,
+   "t0": 2.88,
+   "t1": 3.24,
+   "blocco": 0
+  },
+  {
+   "text": "comincia",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.44,
+   "t0": 3.32,
+   "t1": 3.64,
+   "blocco": 0
+  },
+  {
+   "text": "da",
+   "type": "word",
+   "start": 1.52,
+   "end": 1.6,
+   "t0": 3.72,
+   "t1": 3.8,
+   "blocco": 0
+  },
+  {
+   "text": "un",
+   "type": "word",
+   "start": 1.64,
+   "end": 1.68,
+   "t0": 3.84,
+   "t1": 3.88,
+   "blocco": 0
+  },
+  {
+   "text": "carretto",
+   "type": "word",
+   "start": 1.76,
+   "end": 2.16,
+   "t0": 3.96,
+   "t1": 4.36,
+   "blocco": 0
+  },
+  {
+   "text": "della",
+   "type": "word",
+   "start": 2.213,
+   "end": 2.32,
+   "t0": 4.413,
+   "t1": 4.52,
+   "blocco": 0
+  },
+  {
+   "text": "frutta.",
+   "type": "word",
+   "start": 2.4,
+   "end": 3.2,
+   "t0": 4.6,
+   "t1": 5.4,
+   "blocco": 0
+  },
+  {
+   "text": "Le",
+   "type": "word",
+   "start": 3.24,
+   "end": 3.28,
+   "t0": 6.021,
+   "t1": 6.061,
+   "blocco": 1
+  },
+  {
+   "text": "estati",
+   "type": "word",
+   "start": 3.4,
+   "end": 3.68,
+   "t0": 6.181,
+   "t1": 6.461,
+   "blocco": 1
+  },
+  {
+   "text": "con",
+   "type": "word",
+   "start": 3.76,
+   "end": 3.84,
+   "t0": 6.541,
+   "t1": 6.621,
+   "blocco": 1
+  },
+  {
+   "text": "mio",
+   "type": "word",
+   "start": 3.893,
+   "end": 4,
+   "t0": 6.674,
+   "t1": 6.781,
+   "blocco": 1
+  },
+  {
+   "text": "nonno,",
+   "type": "word",
+   "start": 4.12,
+   "end": 4.56,
+   "t0": 6.901,
+   "t1": 7.341,
+   "blocco": 1
+  },
+  {
+   "text": "sotto",
+   "type": "word",
+   "start": 4.6,
+   "end": 4.8,
+   "t0": 7.381,
+   "t1": 7.581,
+   "blocco": 1
+  },
+  {
+   "text": "il",
+   "type": "word",
+   "start": 4.88,
+   "end": 4.96,
+   "t0": 7.661,
+   "t1": 7.741,
+   "blocco": 1
+  },
+  {
+   "text": "sole.",
+   "type": "word",
+   "start": 5.04,
+   "end": 5.76,
+   "t0": 7.821,
+   "t1": 8.541,
+   "blocco": 1
+  },
+  {
+   "text": "«Imparavo",
+   "type": "word",
+   "start": 5.84,
+   "end": 6.24,
+   "t0": 9.46,
+   "t1": 9.86,
+   "blocco": 2
+  },
+  {
+   "text": "non",
+   "type": "word",
+   "start": 6.32,
+   "end": 6.48,
+   "t0": 9.94,
+   "t1": 10.1,
+   "blocco": 2
+  },
+  {
+   "text": "solo",
+   "type": "word",
+   "start": 6.56,
+   "end": 6.8,
+   "t0": 10.18,
+   "t1": 10.42,
+   "blocco": 2
+  },
+  {
+   "text": "l'arte",
+   "type": "word",
+   "start": 6.84,
+   "end": 7.12,
+   "t0": 10.46,
+   "t1": 10.74,
+   "blocco": 2
+  },
+  {
+   "text": "del",
+   "type": "word",
+   "start": 7.2,
+   "end": 7.28,
+   "t0": 10.82,
+   "t1": 10.9,
+   "blocco": 2
+  },
+  {
+   "text": "commercio,",
+   "type": "word",
+   "start": 7.36,
+   "end": 8.16,
+   "t0": 10.98,
+   "t1": 11.78,
+   "blocco": 2
+  },
+  {
+   "text": "ma",
+   "type": "word",
+   "start": 8.2,
+   "end": 8.24,
+   "t0": 11.82,
+   "t1": 11.86,
+   "blocco": 2
+  },
+  {
+   "text": "lezioni",
+   "type": "word",
+   "start": 8.32,
+   "end": 8.72,
+   "t0": 11.94,
+   "t1": 12.34,
+   "blocco": 2
+  },
+  {
+   "text": "di",
+   "type": "word",
+   "start": 8.8,
+   "end": 8.84,
+   "t0": 12.42,
+   "t1": 12.46,
+   "blocco": 2
+  },
+  {
+   "text": "vita",
+   "type": "word",
+   "start": 8.88,
+   "end": 9.2,
+   "t0": 12.5,
+   "t1": 12.82,
+   "blocco": 2
+  },
+  {
+   "text": "che",
+   "type": "word",
+   "start": 9.28,
+   "end": 9.36,
+   "t0": 12.9,
+   "t1": 12.98,
+   "blocco": 2
+  },
+  {
+   "text": "avrebbero",
+   "type": "word",
+   "start": 9.4,
+   "end": 9.84,
+   "t0": 13.02,
+   "t1": 13.46,
+   "blocco": 2
+  },
+  {
+   "text": "plasmato",
+   "type": "word",
+   "start": 9.88,
+   "end": 10.32,
+   "t0": 13.5,
+   "t1": 13.94,
+   "blocco": 2
+  },
+  {
+   "text": "il",
+   "type": "word",
+   "start": 10.36,
+   "end": 10.4,
+   "t0": 13.98,
+   "t1": 14.02,
+   "blocco": 2
+  },
+  {
+   "text": "mio",
+   "type": "word",
+   "start": 10.453,
+   "end": 10.56,
+   "t0": 14.073,
+   "t1": 14.18,
+   "blocco": 2
+  },
+  {
+   "text": "futuro.»",
+   "type": "word",
+   "start": 10.6,
+   "end": 11.38,
+   "t0": 14.22,
+   "t1": 15.0,
+   "blocco": 2
+  },
+  {
+   "text": "«L'integrità",
+   "type": "word",
+   "start": 11.4,
+   "end": 12,
+   "t0": 15.904,
+   "t1": 16.504,
+   "blocco": 3
+  },
+  {
+   "text": "nel",
+   "type": "word",
+   "start": 12.12,
+   "end": 12.24,
+   "t0": 16.624,
+   "t1": 16.744,
+   "blocco": 3
+  },
+  {
+   "text": "pesare",
+   "type": "word",
+   "start": 12.32,
+   "end": 12.64,
+   "t0": 16.824,
+   "t1": 17.144,
+   "blocco": 3
+  },
+  {
+   "text": "sempre",
+   "type": "word",
+   "start": 12.72,
+   "end": 13.12,
+   "t0": 17.224,
+   "t1": 17.624,
+   "blocco": 3
+  },
+  {
+   "text": "con",
+   "type": "word",
+   "start": 13.2,
+   "end": 13.28,
+   "t0": 17.704,
+   "t1": 17.784,
+   "blocco": 3
+  },
+  {
+   "text": "onestà,",
+   "type": "word",
+   "start": 13.48,
+   "end": 14.08,
+   "t0": 17.984,
+   "t1": 18.584,
+   "blocco": 3
+  },
+  {
+   "text": "anche",
+   "type": "word",
+   "start": 14.24,
+   "end": 14.4,
+   "t0": 18.744,
+   "t1": 18.904,
+   "blocco": 3
+  },
+  {
+   "text": "quando",
+   "type": "word",
+   "start": 14.44,
+   "end": 14.64,
+   "t0": 18.944,
+   "t1": 19.144,
+   "blocco": 3
+  },
+  {
+   "text": "nessuno",
+   "type": "word",
+   "start": 14.76,
+   "end": 15.04,
+   "t0": 19.264,
+   "t1": 19.544,
+   "blocco": 3
+  },
+  {
+   "text": "guardava.»",
+   "type": "word",
+   "start": 15.12,
+   "end": 15.96,
+   "t0": 19.624,
+   "t1": 20.464,
+   "blocco": 3
+  },
+  {
+   "text": "«La",
+   "type": "word",
+   "start": 16,
+   "end": 16.08,
+   "t0": 21.67,
+   "t1": 21.75,
+   "blocco": 4
+  },
+  {
+   "text": "pazienza",
+   "type": "word",
+   "start": 16.12,
+   "end": 16.64,
+   "t0": 21.79,
+   "t1": 22.31,
+   "blocco": 4
+  },
+  {
+   "text": "nell'ascoltare",
+   "type": "word",
+   "start": 16.72,
+   "end": 17.36,
+   "t0": 22.39,
+   "t1": 23.03,
+   "blocco": 4
+  },
+  {
+   "text": "le",
+   "type": "word",
+   "start": 17.44,
+   "end": 17.48,
+   "t0": 23.11,
+   "t1": 23.15,
+   "blocco": 4
+  },
+  {
+   "text": "storie",
+   "type": "word",
+   "start": 17.52,
+   "end": 17.84,
+   "t0": 23.19,
+   "t1": 23.51,
+   "blocco": 4
+  },
+  {
+   "text": "dei",
+   "type": "word",
+   "start": 17.92,
+   "end": 18,
+   "t0": 23.59,
+   "t1": 23.67,
+   "blocco": 4
+  },
+  {
+   "text": "clienti",
+   "type": "word",
+   "start": 18.16,
+   "end": 18.4,
+   "t0": 23.83,
+   "t1": 24.07,
+   "blocco": 4
+  },
+  {
+   "text": "anziani,",
+   "type": "word",
+   "start": 18.52,
+   "end": 19.28,
+   "t0": 24.19,
+   "t1": 24.95,
+   "blocco": 4
+  },
+  {
+   "text": "anche",
+   "type": "word",
+   "start": 19.44,
+   "end": 19.6,
+   "t0": 25.11,
+   "t1": 25.27,
+   "blocco": 4
+  },
+  {
+   "text": "quando",
+   "type": "word",
+   "start": 19.64,
+   "end": 19.84,
+   "t0": 25.31,
+   "t1": 25.51,
+   "blocco": 4
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 19.92,
+   "end": 20,
+   "t0": 25.59,
+   "t1": 25.67,
+   "blocco": 4
+  },
+  {
+   "text": "fila",
+   "type": "word",
+   "start": 20.12,
+   "end": 20.24,
+   "t0": 25.79,
+   "t1": 25.91,
+   "blocco": 4
+  },
+  {
+   "text": "si",
+   "type": "word",
+   "start": 20.28,
+   "end": 20.32,
+   "t0": 25.95,
+   "t1": 25.99,
+   "blocco": 4
+  },
+  {
+   "text": "allungava.»",
+   "type": "word",
+   "start": 20.4,
+   "end": 21.307,
+   "t0": 26.07,
+   "t1": 26.977,
+   "blocco": 4
+  },
+  {
+   "text": "Quel",
+   "type": "word",
+   "start": 21.333,
+   "end": 21.44,
+   "t0": 28.229,
+   "t1": 28.336,
+   "blocco": 5
+  },
+  {
+   "text": "libro",
+   "type": "word",
+   "start": 21.56,
+   "end": 21.92,
+   "t0": 28.456,
+   "t1": 28.816,
+   "blocco": 5
+  },
+  {
+   "text": "si",
+   "type": "word",
+   "start": 22,
+   "end": 22.08,
+   "t0": 28.896,
+   "t1": 28.976,
+   "blocco": 5
+  },
+  {
+   "text": "chiama",
+   "type": "word",
+   "start": 22.12,
+   "end": 22.4,
+   "t0": 29.016,
+   "t1": 29.296,
+   "blocco": 5
+  },
+  {
+   "text": "Il",
+   "type": "word",
+   "start": 22.48,
+   "end": 22.56,
+   "t0": 29.376,
+   "t1": 29.456,
+   "blocco": 5
+  },
+  {
+   "text": "Volo",
+   "type": "word",
+   "start": 22.72,
+   "end": 22.96,
+   "t0": 29.616,
+   "t1": 29.856,
+   "blocco": 5
+  },
+  {
+   "text": "delle",
+   "type": "word",
+   "start": 23.013,
+   "end": 23.12,
+   "t0": 29.909,
+   "t1": 30.016,
+   "blocco": 5
+  },
+  {
+   "text": "Radici.",
+   "type": "word",
+   "start": 23.2,
+   "end": 24,
+   "t0": 30.096,
+   "t1": 30.896,
+   "blocco": 5
+  },
+  {
+   "text": "È",
+   "type": "word",
+   "start": 24.04,
+   "end": 24.08,
+   "t0": 30.936,
+   "t1": 30.976,
+   "blocco": 5
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 24.16,
+   "end": 24.24,
+   "t0": 31.056,
+   "t1": 31.136,
+   "blocco": 5
+  },
+  {
+   "text": "prima",
+   "type": "word",
+   "start": 24.28,
+   "end": 24.48,
+   "t0": 31.176,
+   "t1": 31.376,
+   "blocco": 5
+  },
+  {
+   "text": "tappa",
+   "type": "word",
+   "start": 24.56,
+   "end": 24.8,
+   "t0": 31.456,
+   "t1": 31.696,
+   "blocco": 5
+  },
+  {
+   "text": "del",
+   "type": "word",
+   "start": 24.88,
+   "end": 24.96,
+   "t0": 31.776,
+   "t1": 31.856,
+   "blocco": 5
+  },
+  {
+   "text": "mio",
+   "type": "word",
+   "start": 25.013,
+   "end": 25.12,
+   "t0": 31.909,
+   "t1": 32.016,
+   "blocco": 5
+  },
+  {
+   "text": "cammino.",
+   "type": "word",
+   "start": 25.2,
+   "end": 25.92,
+   "t0": 32.096,
+   "t1": 32.816,
+   "blocco": 5
+  },
+  {
+   "text": "Il",
+   "type": "word",
+   "start": 26,
+   "end": 26.08,
+   "t0": 33.712,
+   "t1": 33.792,
+   "blocco": 6
+  },
+  {
+   "text": "22",
+   "type": "word",
+   "start": 26.16,
+   "end": 26.4,
+   "t0": 33.872,
+   "t1": 34.112,
+   "blocco": 6
+  },
+  {
+   "text": "dicembre,",
+   "type": "word",
+   "start": 26.48,
+   "end": 27.12,
+   "t0": 34.192,
+   "t1": 34.832,
+   "blocco": 6
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 27.2,
+   "end": 27.28,
+   "t0": 34.912,
+   "t1": 34.992,
+   "blocco": 6
+  },
+  {
+   "text": "Padova,",
+   "type": "word",
+   "start": 27.4,
+   "end": 27.84,
+   "t0": 35.112,
+   "t1": 35.552,
+   "blocco": 6
+  },
+  {
+   "text": "presento",
+   "type": "word",
+   "start": 28,
+   "end": 28.24,
+   "t0": 35.712,
+   "t1": 35.952,
+   "blocco": 6
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 28.28,
+   "end": 28.32,
+   "t0": 35.992,
+   "t1": 36.032,
+   "blocco": 6
+  },
+  {
+   "text": "terza:",
+   "type": "word",
+   "start": 28.4,
+   "end": 29.12,
+   "t0": 36.112,
+   "t1": 36.832,
+   "blocco": 6
+  },
+  {
+   "text": "Eredità",
+   "type": "word",
+   "start": 29.16,
+   "end": 29.6,
+   "t0": 36.872,
+   "t1": 37.312,
+   "blocco": 6
+  },
+  {
+   "text": "Invisibili.",
+   "type": "word",
+   "start": 29.68,
+   "end": 30.64,
+   "t0": 37.392,
+   "t1": 38.352,
+   "blocco": 6
+  },
+  {
+   "text": "Fino",
+   "type": "word",
+   "start": 30.693,
+   "end": 30.8,
+   "t0": 38.999,
+   "t1": 39.106,
+   "blocco": 7
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 30.84,
+   "end": 30.88,
+   "t0": 39.146,
+   "t1": 39.186,
+   "blocco": 7
+  },
+  {
+   "text": "lunedì",
+   "type": "word",
+   "start": 30.92,
+   "end": 31.2,
+   "t0": 39.226,
+   "t1": 39.506,
+   "blocco": 7
+  },
+  {
+   "text": "14",
+   "type": "word",
+   "start": 31.28,
+   "end": 31.84,
+   "t0": 39.586,
+   "t1": 40.146,
+   "blocco": 7
+  },
+  {
+   "text": "alle",
+   "type": "word",
+   "start": 31.92,
+   "end": 32.08,
+   "t0": 40.226,
+   "t1": 40.386,
+   "blocco": 7
+  },
+  {
+   "text": "20,",
+   "type": "word",
+   "start": 32.24,
+   "end": 32.64,
+   "t0": 40.546,
+   "t1": 40.946,
+   "blocco": 7
+  },
+  {
+   "text": "se",
+   "type": "word",
+   "start": 32.72,
+   "end": 32.8,
+   "t0": 41.026,
+   "t1": 41.106,
+   "blocco": 7
+  },
+  {
+   "text": "vieni",
+   "type": "word",
+   "start": 32.88,
+   "end": 33.2,
+   "t0": 41.186,
+   "t1": 41.506,
+   "blocco": 7
+  },
+  {
+   "text": "e",
+   "type": "word",
+   "start": 33.24,
+   "end": 33.28,
+   "t0": 41.546,
+   "t1": 41.586,
+   "blocco": 7
+  },
+  {
+   "text": "compri",
+   "type": "word",
+   "start": 33.4,
+   "end": 33.6,
+   "t0": 41.706,
+   "t1": 41.906,
+   "blocco": 7
+  },
+  {
+   "text": "il",
+   "type": "word",
+   "start": 33.64,
+   "end": 33.68,
+   "t0": 41.946,
+   "t1": 41.986,
+   "blocco": 7
+  },
+  {
+   "text": "libro,",
+   "type": "word",
+   "start": 33.8,
+   "end": 34.24,
+   "t0": 42.106,
+   "t1": 42.546,
+   "blocco": 7
+  },
+  {
+   "text": "o",
+   "type": "word",
+   "start": 34.28,
+   "end": 34.32,
+   "t0": 42.586,
+   "t1": 42.626,
+   "blocco": 7
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 34.36,
+   "end": 34.4,
+   "t0": 42.666,
+   "t1": 42.706,
+   "blocco": 7
+  },
+  {
+   "text": "prenoti",
+   "type": "word",
+   "start": 34.48,
+   "end": 34.8,
+   "t0": 42.786,
+   "t1": 43.106,
+   "blocco": 7
+  },
+  {
+   "text": "dal",
+   "type": "word",
+   "start": 34.88,
+   "end": 34.96,
+   "t0": 43.186,
+   "t1": 43.266,
+   "blocco": 7
+  },
+  {
+   "text": "modulo,",
+   "type": "word",
+   "start": 35.04,
+   "end": 35.68,
+   "t0": 43.346,
+   "t1": 43.986,
+   "blocco": 7
+  },
+  {
+   "text": "il",
+   "type": "word",
+   "start": 35.72,
+   "end": 35.76,
+   "t0": 44.026,
+   "t1": 44.066,
+   "blocco": 7
+  },
+  {
+   "text": "link",
+   "type": "word",
+   "start": 35.84,
+   "end": 36.08,
+   "t0": 44.146,
+   "t1": 44.386,
+   "blocco": 7
+  },
+  {
+   "text": "per",
+   "type": "word",
+   "start": 36.12,
+   "end": 36.16,
+   "t0": 44.426,
+   "t1": 44.466,
+   "blocco": 7
+  },
+  {
+   "text": "scaricare",
+   "type": "word",
+   "start": 36.24,
+   "end": 36.72,
+   "t0": 44.546,
+   "t1": 45.026,
+   "blocco": 7
+  },
+  {
+   "text": "l'ebook",
+   "type": "word",
+   "start": 36.76,
+   "end": 37.12,
+   "t0": 45.066,
+   "t1": 45.426,
+   "blocco": 7
+  },
+  {
+   "text": "del",
+   "type": "word",
+   "start": 37.24,
+   "end": 37.36,
+   "t0": 45.546,
+   "t1": 45.666,
+   "blocco": 7
+  },
+  {
+   "text": "primo",
+   "type": "word",
+   "start": 37.44,
+   "end": 37.68,
+   "t0": 45.746,
+   "t1": 45.986,
+   "blocco": 7
+  },
+  {
+   "text": "ti",
+   "type": "word",
+   "start": 37.76,
+   "end": 37.84,
+   "t0": 46.066,
+   "t1": 46.146,
+   "blocco": 7
+  },
+  {
+   "text": "arriva",
+   "type": "word",
+   "start": 37.92,
+   "end": 38.16,
+   "t0": 46.226,
+   "t1": 46.466,
+   "blocco": 7
+  },
+  {
+   "text": "subito.",
+   "type": "word",
+   "start": 38.28,
+   "end": 38.96,
+   "t0": 46.586,
+   "t1": 47.266,
+   "blocco": 7
+  },
+  {
+   "text": "Stavolta,",
+   "type": "word",
+   "start": 39.04,
+   "end": 39.68,
+   "t0": 47.991,
+   "t1": 48.631,
+   "blocco": 8
+  },
+  {
+   "text": "sulla",
+   "type": "word",
+   "start": 39.733,
+   "end": 39.84,
+   "t0": 48.684,
+   "t1": 48.791,
+   "blocco": 8
+  },
+  {
+   "text": "bilancia,",
+   "type": "word",
+   "start": 39.92,
+   "end": 40.64,
+   "t0": 48.871,
+   "t1": 49.591,
+   "blocco": 8
+  },
+  {
+   "text": "il",
+   "type": "word",
+   "start": 40.72,
+   "end": 40.8,
+   "t0": 49.671,
+   "t1": 49.751,
+   "blocco": 8
+  },
+  {
+   "text": "peso",
+   "type": "word",
+   "start": 40.88,
+   "end": 41.093,
+   "t0": 49.831,
+   "t1": 50.044,
+   "blocco": 8
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 41.147,
+   "end": 41.2,
+   "t0": 50.098,
+   "t1": 50.151,
+   "blocco": 8
+  },
+  {
+   "text": "più",
+   "type": "word",
+   "start": 41.24,
+   "end": 41.36,
+   "t0": 50.191,
+   "t1": 50.311,
+   "blocco": 8
+  },
+  {
+   "text": "ce",
+   "type": "word",
+   "start": 41.52,
+   "end": 41.6,
+   "t0": 50.471,
+   "t1": 50.551,
+   "blocco": 8
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 41.64,
+   "end": 41.68,
+   "t0": 50.591,
+   "t1": 50.631,
+   "blocco": 8
+  },
+  {
+   "text": "metto",
+   "type": "word",
+   "start": 41.76,
+   "end": 42,
+   "t0": 50.711,
+   "t1": 50.951,
+   "blocco": 8
+  },
+  {
+   "text": "io.",
+   "type": "word",
+   "start": 42.08,
+   "end": 42.56,
+   "t0": 51.031,
+   "t1": 51.511,
+   "blocco": 8
+  }
+ ]
+}
