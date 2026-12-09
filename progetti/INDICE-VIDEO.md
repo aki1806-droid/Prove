@@ -3,7 +3,7 @@
 Tutti i video finiti del repository, divisi per serie, con l'indirizzo dell'originale. Raccolti dai `REGISTRO.md` dei
 progetti il 1 novembre 2026; dove ci sono più versioni è indicata l'ultima (le precedenti sono nei registri).
 
-**306 video** in 26 sezioni (aggiornato l'8 dicembre 2026 con le nove serie di dicembre).
+**312 video** in 26 sezioni (aggiornato il 9 dicembre 2026 con i tre promo «Il Volo delle Radici in regalo», in 9:16 e 16:9).
 
 La colonna «Uscita sui social» riporta giorno e ora (di Roma) dei post programmati su Robin, aggiornata il 22 novembre
 2026: fino al 22/11 compreso i video sono già usciti. Vuota se il video non è programmato su Robin o se è uscito prima.
@@ -86,10 +86,13 @@ Non hanno un originale online «Oncoematologia pediatrica» (pdro-oncoematologia
 | gio 10/12 12:30 | 20 format · 06 «La classifica dei turni» | 4 canali AOUP |
 | gio 10/12 18:15 | Calendario dei diritti · Casella 10 «Malattia» | 4 canali AOUP |
 | gio 10/12 19:00 | CISL FP Pictures · Ep.3 «Per un pugno di ferie» | 4 canali AOUP |
+| gio 10/12 21:00 | Promo «Il Volo delle Radici in regalo» · 1 «La domanda» | 3 profili personali di Achille (FB, IG, TikTok) |
 | ven 11/12 18:15 | Calendario dei diritti · Casella 11 «Visite ed esami» | 4 canali AOUP |
 | sab 12/12 11:00 | Museo della Sanità 2126 · Ep.3 «Il foglio turni a matita» | 4 canali AOUP |
+| sab 12/12 12:00 | Promo «Il Volo delle Radici in regalo» · 2 «Il carretto» | 3 profili personali di Achille (FB, IG, TikTok) |
 | sab 12/12 18:15 | Calendario dei diritti · Casella 12 «Lutto» | 4 canali AOUP |
 | dom 13/12 18:15 | Calendario dei diritti · Casella 13 «Matrimonio» | 4 canali AOUP |
+| lun 14/12 08:00 | Promo «Il Volo delle Radici in regalo» · 3 «Tre passi» | 3 profili personali di Achille (FB, IG, TikTok) |
 | lun 14/12 18:15 | Calendario dei diritti · Casella 14 «Donazione di sangue» | 4 canali AOUP |
 | lun 14/12 19:00 | Lettere dal futuro · Ep. 4 «Quel cedolino mai controllato» | 4 canali AOUP |
 | mar 15/12 18:15 | Calendario dei diritti · Casella 15 «Assemblea» | 4 canali AOUP |
@@ -200,6 +203,12 @@ Non hanno un originale online «Oncoematologia pediatrica» (pdro-oncoematologia
 | Booktrailer «Mappe Silenziose» (9:16) | [apri](https://resource2.heygen.ai/video/12351b8d935c4d38b4b939f75cdb5c37/original.mp4) |
 | «Mappe Silenziose» · Reel 1 · «Silenzio» (9:16) | [apri](https://resource2.heygen.ai/video/04b6c73f24f741968471c374fc39bdd0/original.mp4) |
 | «Mappe Silenziose» · Reel Mappe 2 · «La parola giusta» (9:16) | [apri](https://resource2.heygen.ai/video/ecd573ebbb6444d4acfc15bba3e4a1ad/original.mp4) |
+| Promo «Il Volo delle Radici in regalo» · 1 «La domanda» (9:16) | [apri](https://resource2.heygen.ai/video/3d399d70902646c192e599ea77ceee52/original.mp4) |
+| Promo «Il Volo delle Radici in regalo» · 1 «La domanda» (16:9) | [apri](https://resource2.heygen.ai/video/feb4a59e55d149a4a3c031971f5d1e41/original.mp4) |
+| Promo «Il Volo delle Radici in regalo» · 2 «Il carretto» (9:16) | [apri](https://resource2.heygen.ai/video/2302939a1a0843a8924fe689e23cf467/original.mp4) |
+| Promo «Il Volo delle Radici in regalo» · 2 «Il carretto» (16:9) | [apri](https://resource2.heygen.ai/video/9bab25d83c6a415ca5655968b5d43626/original.mp4) |
+| Promo «Il Volo delle Radici in regalo» · 3 «Tre passi» (9:16) | [apri](https://resource2.heygen.ai/video/b07a7ddedf484353aee20e9b755dc106/original.mp4) |
+| Promo «Il Volo delle Radici in regalo» · 3 «Tre passi» (16:9) | [apri](https://resource2.heygen.ai/video/69ddda8a757e4137be9443f421c2aa34/original.mp4) |
 
 ## YouTube «La Parola Giusta» – Achille Pagliaro
 

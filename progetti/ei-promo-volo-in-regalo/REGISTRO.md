@@ -39,3 +39,7 @@ Offerta: da giovedì 10/12 ore 9 a lunedì 14/12 ore 20. Dopo il 14 alle 20 i vi
 ## YouTube
 Robin rifiuta YouTube 18261 per il limite di 5 post al giorno sul profilo «Achille Pagliaro». I tre video vanno aggiunti su YouTube dopo
 la mezzanotte del 10/12 (promemoria programmato alle 00:20).
+
+## Copie d'archivio (account HeyGen 1, `https://resource2.heygen.ai/video/<id>/original.mp4`)
+1 9:16 3d399d70902646c192e599ea77ceee52 · 1 16:9 feb4a59e55d149a4a3c031971f5d1e41 · 2 9:16 2302939a1a0843a8924fe689e23cf467 ·
+2 16:9 9bab25d83c6a415ca5655968b5d43626 · 3 9:16 b07a7ddedf484353aee20e9b755dc106 · 3 16:9 69ddda8a757e4137be9443f421c2aa34
