@@ -23,3 +23,7 @@ Voce **ElevenLabs diretto**, destinatari **provinciale**, animazione **Heygen 2*
 ## Risultato (9/12/2026)
 `output/video-the-game-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **62,5 s**, **24,5 MB**, audio −16,6 LUFS,
 picco −1,4 dB. Mandato ad Achille.
+
+## Programmazione su Robin (9/12/2026)
+- Social: post **1306583**, sabato 12/12 alle 8:40, su FB 29022 + 18051, IG 18045, TikTok 18053 e Telegram 30474 + 30477; etichetta IA, due commenti.
+- YouTube 18260: post **1306585**, lunedì 14/12 alle 8:40, senza etichetta sintetica perché è un cartone.

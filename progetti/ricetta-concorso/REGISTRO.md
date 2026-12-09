@@ -24,3 +24,7 @@ Scelte valide da Lucia: voce **ElevenLabs diretto**, destinatari **provinciale**
 ## Risultato (9/12/2026)
 `output/video-ricetta-del-concorso-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **66,7 s**, **26,0 MB**
 (x264 a due passate a 3 Mbit/s, `strumenti-kit/codifica.sh`), audio −16,3 LUFS, picco −1,5 dB. Mandato ad Achille.
+
+## Programmazione su Robin (9/12/2026)
+- Social: post **1306582**, venerdì 11/12 alle 8:40, su FB 29022 + 18051, IG 18045, TikTok 18053 e Telegram 30474 + 30477; etichetta IA, due commenti.
+- YouTube 18260: post **1306584**, domenica 13/12 alle 8:40 (il 12/12 YouTube era pieno), senza etichetta sintetica perché è un cartone.
