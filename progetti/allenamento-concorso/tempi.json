@@ -1,0 +1,200 @@
+{
+ "durata": 61.56,
+ "atempo": 1.15,
+ "ritardo": 0.4,
+ "tagli_voce": [
+  [
+   28.4,
+   0.5
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 4.285
+  },
+  {
+   "nome": "s02",
+   "inizio": 4.285,
+   "durata": 5.982
+  },
+  {
+   "nome": "s03",
+   "inizio": 10.267,
+   "durata": 4.104
+  },
+  {
+   "nome": "s04",
+   "inizio": 14.372,
+   "durata": 4.035
+  },
+  {
+   "nome": "s05",
+   "inizio": 18.407,
+   "durata": 4.243
+  },
+  {
+   "nome": "s06",
+   "inizio": 22.65,
+   "durata": 3.004
+  },
+  {
+   "nome": "s07",
+   "inizio": 25.654,
+   "durata": 3.165
+  },
+  {
+   "nome": "s08",
+   "inizio": 28.82,
+   "durata": 3.2
+  },
+  {
+   "nome": "s09",
+   "inizio": 32.02,
+   "durata": 5.634
+  },
+  {
+   "nome": "s10",
+   "inizio": 37.654,
+   "durata": 2.713
+  },
+  {
+   "nome": "s11",
+   "inizio": 40.367,
+   "durata": 2.957
+  },
+  {
+   "nome": "s12",
+   "inizio": 43.324,
+   "durata": 3.061
+  },
+  {
+   "nome": "s13",
+   "inizio": 46.385,
+   "durata": 7.13
+  },
+  {
+   "nome": "s14",
+   "inizio": 53.515,
+   "durata": 8.045
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.32,
+   "a": 4.33,
+   "testo": "792 posti. Azienda Zero."
+  },
+  {
+   "da": 4.35,
+   "a": 5.87,
+   "testo": "Non è una gara di fortuna."
+  },
+  {
+   "da": 5.88,
+   "a": 7.47,
+   "testo": "È una gara di preparazione."
+  },
+  {
+   "da": 7.49,
+   "a": 10.32,
+   "testo": "Davide lo sa. Ma all'inizio si allena male."
+  },
+  {
+   "da": 10.34,
+   "a": 14.38,
+   "testo": "Le fotocopie: tante, disordinate. Fiato corto."
+  },
+  {
+   "da": 14.44,
+   "a": 18.46,
+   "testo": "Il notturno, il caffè, il libro aperto. Gambe pesanti."
+  },
+  {
+   "da": 18.48,
+   "a": 22.66,
+   "testo": "I vocali, i gruppi, le voci di tutti. Nessuna direzione."
+  },
+  {
+   "da": 22.72,
+   "a": 25.24,
+   "testo": "Il talento c'era. Mancava l'allenatore."
+  },
+  {
+   "da": 25.72,
+   "a": 28.87,
+   "testo": "Il corso di preparazione della CISL FP Padova Rovigo."
+  },
+  {
+   "da": 28.89,
+   "a": 32.07,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 32.09,
+   "a": 35.76,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 35.78,
+   "a": 37.7,
+   "testo": "Sbagli in allenamento, non in gara."
+  },
+  {
+   "da": 37.72,
+   "a": 40.42,
+   "testo": "Ti alleni quando vuoi. Anche all'alba, dopo il turno."
+  },
+  {
+   "da": 40.44,
+   "a": 43.37,
+   "testo": "E in squadra si corre meglio: siete già in tantissimi."
+  },
+  {
+   "da": 43.39,
+   "a": 45.65,
+   "testo": "Il giorno della prova, entra in campo."
+  },
+  {
+   "da": 45.67,
+   "a": 46.33,
+   "testo": "Pronto."
+  },
+  {
+   "da": 46.45,
+   "a": 49.11,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 49.13,
+   "a": 51.86,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 51.88,
+   "a": 53.56,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 53.59,
+   "a": 55.62,
+   "testo": "Il primo allenamento dura un minuto."
+  },
+  {
+   "da": 55.64,
+   "a": 56.63,
+   "testo": "Inizia adesso."
+  },
+  {
+   "da": 56.65,
+   "a": 58.33,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 58.35,
+   "a": 61.36,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}

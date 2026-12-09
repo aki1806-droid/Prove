@@ -1,0 +1,205 @@
+{
+ "durata": 62.53,
+ "atempo": 1.15,
+ "ritardo": 0.4,
+ "tagli_voce": [
+  [
+   29.48,
+   0.5
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 6.302
+  },
+  {
+   "nome": "s02",
+   "inizio": 6.302,
+   "durata": 3.617
+  },
+  {
+   "nome": "s03",
+   "inizio": 9.92,
+   "durata": 4.452
+  },
+  {
+   "nome": "s04",
+   "inizio": 14.372,
+   "durata": 2.783
+  },
+  {
+   "nome": "s05",
+   "inizio": 17.154,
+   "durata": 3.359
+  },
+  {
+   "nome": "s06",
+   "inizio": 20.513,
+   "durata": 2.276
+  },
+  {
+   "nome": "s07",
+   "inizio": 22.789,
+   "durata": 6.97
+  },
+  {
+   "nome": "s08",
+   "inizio": 29.759,
+   "durata": 3.304
+  },
+  {
+   "nome": "s09",
+   "inizio": 33.063,
+   "durata": 5.391
+  },
+  {
+   "nome": "s10",
+   "inizio": 38.454,
+   "durata": 1.67
+  },
+  {
+   "nome": "s11",
+   "inizio": 40.124,
+   "durata": 3.27
+  },
+  {
+   "nome": "s12",
+   "inizio": 43.393,
+   "durata": 3.339
+  },
+  {
+   "nome": "s13",
+   "inizio": 46.733,
+   "durata": 7.339
+  },
+  {
+   "nome": "s14",
+   "inizio": 54.072,
+   "durata": 8.458
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.32,
+   "a": 3.96,
+   "testo": "792 posti da infermiere con Azienda Zero."
+  },
+  {
+   "da": 3.98,
+   "a": 6.32,
+   "testo": "E una domanda sola: per chi lo fai?"
+  },
+  {
+   "da": 6.37,
+   "a": 9.97,
+   "testo": "Marta lo sa. Lo fa per sé. E per chi l'aspetta a casa."
+  },
+  {
+   "da": 9.99,
+   "a": 12.2,
+   "testo": "Ma studiare tra un turno e l'altro…"
+  },
+  {
+   "da": 12.22,
+   "a": 14.42,
+   "testo": "…sono fotocopie lette sul pullman di notte."
+  },
+  {
+   "da": 14.44,
+   "a": 17.2,
+   "testo": "Sono notti in reparto, e mattine senza forze."
+  },
+  {
+   "da": 17.22,
+   "a": 20.61,
+   "testo": "Sono chat piene di consigli, e un tempo che non basta mai."
+  },
+  {
+   "da": 20.63,
+   "a": 22.84,
+   "testo": "Una sera ha pensato di lasciar perdere."
+  },
+  {
+   "da": 22.86,
+   "a": 26.21,
+   "testo": "Poi ha capito che non doveva fare di più. Doveva fare meglio."
+  },
+  {
+   "da": 26.63,
+   "a": 29.81,
+   "testo": "Il corso di preparazione della CISL FP Padova Rovigo."
+  },
+  {
+   "da": 29.83,
+   "a": 33.11,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 33.13,
+   "a": 36.7,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 36.72,
+   "a": 38.5,
+   "testo": "Mezz'ora alla volta, quando poteva."
+  },
+  {
+   "da": 38.52,
+   "a": 40.17,
+   "testo": "Anche di notte, dopo il turno."
+  },
+  {
+   "da": 40.19,
+   "a": 43.44,
+   "testo": "E non era sola: in tantissimi si stavano preparando con lei."
+  },
+  {
+   "da": 43.46,
+   "a": 46.07,
+   "testo": "La mattina della prova è uscita di casa tranquilla."
+  },
+  {
+   "da": 46.09,
+   "a": 46.78,
+   "testo": "Pronta."
+  },
+  {
+   "da": 46.8,
+   "a": 49.53,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 49.55,
+   "a": 52.28,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 52.3,
+   "a": 54.12,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 54.14,
+   "a": 55.73,
+   "testo": "E tu, per chi lo fai?"
+  },
+  {
+   "da": 55.75,
+   "a": 57.6,
+   "testo": "Inizia oggi: ci vuole un minuto."
+  },
+  {
+   "da": 57.62,
+   "a": 59.27,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 59.29,
+   "a": 62.33,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}
