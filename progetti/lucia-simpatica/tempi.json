@@ -1,0 +1,247 @@
+{
+ "nota": "tempi FINALI: voce 1,15x + 0,8 s dopo 41,72 + 1,6 s dopo 64,93 (grezzo accelerato)",
+ "durata": 82.4,
+ "tagli_voce": [
+  41.72,
+  64.93
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 5.0
+  },
+  {
+   "nome": "s02",
+   "inizio": 5.0,
+   "durata": 5.2
+  },
+  {
+   "nome": "s03",
+   "inizio": 10.2,
+   "durata": 7.4
+  },
+  {
+   "nome": "s04",
+   "inizio": 17.6,
+   "durata": 6.4
+  },
+  {
+   "nome": "s05",
+   "inizio": 24.0,
+   "durata": 6.9
+  },
+  {
+   "nome": "s06",
+   "inizio": 30.9,
+   "durata": 6.1
+  },
+  {
+   "nome": "s07",
+   "inizio": 37.0,
+   "durata": 4.72
+  },
+  {
+   "nome": "s08",
+   "inizio": 41.72,
+   "durata": 5.03
+  },
+  {
+   "nome": "s09",
+   "inizio": 46.75,
+   "durata": 9.0
+  },
+  {
+   "nome": "s10",
+   "inizio": 55.75,
+   "durata": 3.75
+  },
+  {
+   "nome": "s11",
+   "inizio": 59.5,
+   "durata": 3.4
+  },
+  {
+   "nome": "s12",
+   "inizio": 62.9,
+   "durata": 4.43
+  },
+  {
+   "nome": "s13",
+   "inizio": 67.33,
+   "durata": 6.87
+  },
+  {
+   "nome": "s14",
+   "inizio": 74.2,
+   "durata": 8.2
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.0,
+   "a": 3.45,
+   "testo": "792 posti. Migliaia di candidati."
+  },
+  {
+   "da": 3.58,
+   "a": 4.95,
+   "testo": "E poi c'è Lucia."
+  },
+  {
+   "da": 5.16,
+   "a": 7.65,
+   "testo": "Lucia ha un piano. Anzi, cinque."
+  },
+  {
+   "da": 7.78,
+   "a": 10.2,
+   "testo": "I metodi infallibili per vincere il concorso."
+  },
+  {
+   "da": 10.38,
+   "a": 13.9,
+   "testo": "Metodo numero uno: la fotocopia della fotocopia della fotocopia."
+  },
+  {
+   "da": 13.96,
+   "a": 14.85,
+   "testo": "Del 2009."
+  },
+  {
+   "da": 14.94,
+   "a": 17.6,
+   "testo": "Non si legge più niente, ma ha un grande valore affettivo."
+  },
+  {
+   "da": 17.74,
+   "a": 20.4,
+   "testo": "Metodo numero due: il quattordicesimo caffè."
+  },
+  {
+   "da": 20.46,
+   "a": 21.45,
+   "testo": "Alle tre di notte."
+  },
+  {
+   "da": 21.52,
+   "a": 24.0,
+   "testo": "Lucia non sta studiando. Sta vibrando."
+  },
+  {
+   "da": 24.14,
+   "a": 26.45,
+   "testo": "Metodo numero tre: il gruppo chat."
+  },
+  {
+   "da": 26.5,
+   "a": 28.6,
+   "testo": "312 vocali da 7 minuti."
+  },
+  {
+   "da": 28.66,
+   "a": 30.9,
+   "testo": "Nessuno ha ancora capito qual era la domanda."
+  },
+  {
+   "da": 31.08,
+   "a": 33.95,
+   "testo": "Metodo numero quattro: il cornetto portafortuna."
+  },
+  {
+   "da": 34.06,
+   "a": 37.0,
+   "testo": "Ottimo per trovare parcheggio. Meno per la farmacologia."
+  },
+  {
+   "da": 37.18,
+   "a": 40.2,
+   "testo": "Metodo numero cinque: «Tanto è a crocette.»"
+  },
+  {
+   "da": 40.3,
+   "a": 41.7,
+   "testo": "Famose ultime parole."
+  },
+  {
+   "da": 42.66,
+   "a": 45.8,
+   "testo": "Poi Lucia ha scoperto l'unico metodo che funziona davvero."
+  },
+  {
+   "da": 45.96,
+   "a": 46.75,
+   "testo": "Allenarsi."
+  },
+  {
+   "da": 46.92,
+   "a": 49.7,
+   "testo": "Il corso di preparazione della CISL FP Padova Rovigo:"
+  },
+  {
+   "da": 49.84,
+   "a": 52.2,
+   "testo": "24 moduli di videolezioni con le dispense,"
+  },
+  {
+   "da": 52.26,
+   "a": 55.75,
+   "testo": "430 simulazioni da 30 domande, con ogni risposta spiegata."
+  },
+  {
+   "da": 55.84,
+   "a": 57.95,
+   "testo": "Lo segui quando vuoi. Anche dopo il notturno."
+  },
+  {
+   "da": 58.02,
+   "a": 59.4,
+   "testo": "Il gatto non è incluso."
+  },
+  {
+   "da": 59.52,
+   "a": 61.3,
+   "testo": "In tantissimi si sono già iscritti."
+  },
+  {
+   "da": 61.46,
+   "a": 62.8,
+   "testo": "Lucia non è più sola."
+  },
+  {
+   "da": 62.94,
+   "a": 65.7,
+   "testo": "E il giorno della prova… Lucia entra così."
+  },
+  {
+   "da": 67.44,
+   "a": 69.95,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 70.04,
+   "a": 72.55,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 72.64,
+   "a": 74.2,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 74.3,
+   "a": 76.5,
+   "testo": "Ci vuole un minuto. Il cornetto puoi tenerlo."
+  },
+  {
+   "da": 76.56,
+   "a": 77.4,
+   "testo": "Ma iscriviti."
+  },
+  {
+   "da": 77.52,
+   "a": 80.9,
+   "testo": "CISL FP Padova Rovigo. Poche promesse, molti fatti."
+  }
+ ]
+}
