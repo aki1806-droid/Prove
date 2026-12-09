@@ -16,4 +16,4 @@ provino ElevenLabs, eleven_v4 via `create_speech`; copiata anche su Heygen 2), d
 - Volti sempre scoperti: controllati sui fotogrammi di anteprima, scritte spostate dove coprivano.
 
 ## Risultato (9/12/2026)
-`output/video-giada-supereroina-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **58,0 s**. Mandato ad Achille per la revisione; **non** programmato su Robin.
+`output/video-giada-supereroina-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **57,9 s**, **27,0 MB** (x264 due passate 3,6 Mbit/s), audio −16,1 LUFS, picco −1,8 dB. Mandato ad Achille per la revisione; **non** programmato su Robin.

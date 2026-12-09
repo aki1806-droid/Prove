@@ -16,4 +16,4 @@ provino ElevenLabs, eleven_v4 via `create_speech`; copiata anche su Heygen 2), d
 - Volti sempre scoperti: controllati sui fotogrammi di anteprima, scritte spostate dove coprivano.
 
 ## Risultato (9/12/2026)
-`output/video-pianeta-dei-concorsi-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **69,4 s**. Mandato ad Achille per la revisione; **non** programmato su Robin.
+`output/video-pianeta-dei-concorsi-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **69,4 s**, **28,9 MB** (x264 due passate 3,2 Mbit/s), audio −16,2 LUFS, picco −2,6 dB. Mandato ad Achille per la revisione; **non** programmato su Robin.
