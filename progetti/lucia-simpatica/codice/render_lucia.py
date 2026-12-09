@@ -45,17 +45,37 @@ def pr(t, a, d): return cl((t - a) / d)
 
 # ---------------- immagini: copertura 9:16 + Ken Burns ----------------
 _cov = {}
-def copertura(nome, extra=1.25):
-    """Immagine 1024x1536 ingrandita a coprire 1080x1920 con margine per zoom e carrellate."""
-    if nome not in _cov:
-        im = Image.open(IM(nome)).convert("RGBA")
-        s = max(W / im.width, H / im.height) * extra
-        _cov[nome] = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-    return _cov[nome]
+EXTRA = 1.12
+CLIPDIR = os.path.join(LAV, "clip")
+CUR = {"scena": None, "t": 0.0}
+# scene che riprendono la clip della scena precedente: (immagine, scena) -> secondi di partenza
+OFFSET = {("07-la-svolta-allenamento.jpg", "s08"): -0.8, ("07-la-svolta-allenamento.jpg", "s09"): 4.23,
+          ("11-finale-cta.jpg", "s14"): 6.87}
+_cov, _clipf = {}, {}
+def clip_frame(nome):
+    """Fotogramma della clip animata (Heygen 2) al tempo della scena corrente, se la clip esiste."""
+    base = nome[:-4]; d = os.path.join(CLIPDIR, base)
+    if base not in _clipf:
+        _clipf[base] = sorted(os.listdir(d)) if os.path.isdir(d) else []
+    fr = _clipf[base]
+    if not fr: return None
+    ct = max(0.0, CUR["t"] + OFFSET.get((nome, CUR["scena"]), 0.0))
+    k = min(len(fr) - 1, int(ct * 24))
+    return os.path.join(d, fr[k])
+
+def copertura(nome):
+    """Immagine (o fotogramma della clip) ingrandita a coprire 1080x1920 con margine per zoom e carrellate."""
+    src = clip_frame(nome) or IM(nome)
+    if src not in _cov:
+        if len(_cov) > 6: _cov.clear()
+        im = Image.open(src).convert("RGBA")
+        s = max(W / im.width, H / im.height) * EXTRA
+        _cov[src] = im.resize((int(im.width * s), int(im.height * s)), Image.BILINEAR)
+    return _cov[src]
 
 def kb(nome, z, cx=0.5, cy=0.5, dx=0, dy=0):
     """Inquadratura: z = zoom rispetto alla copertura minima (1 = minima), cx,cy = centro (0-1)."""
-    big = copertura(nome); base = big.width / 1.25  # larghezza alla copertura minima
+    big = copertura(nome); base = big.width / EXTRA  # larghezza alla copertura minima
     s = z * base / big.width
     cw, ch = W / s, H / s
     x0 = cl(cx * big.width - cw/2, 0, big.width - cw) + dx / s
@@ -341,12 +361,12 @@ def s03(t, d):
             r = rng.uniform(1.5, 4.5); a = int(110 + 100 * math.sin(t*3 + i))
             dd.ellipse((x-r, y-r, x+r, y+r), fill=(255, 240, 210, max(0, a)))
         img.alpha_composite(L)
-    kbf = lambda t: kb("02-metodo-fotocopia.jpg", 1.0 + 0.16 * eio(t / d), 0.45, 0.42)
+    kbf = lambda t: kb("02-metodo-fotocopia.jpg", 1.0 + 0.04 * eio(t / d), 0.45, 0.42)
     return scena_metodo(None, 1, "La fotocopia della fotocopia (del 2009)", ("non si legge più niente", 4.8), t, d, 6.9, polvere, kbf)
 
 def s04(t, d):
     def kbf(t):
-        j = 6 * math.sin(t * 63) if t > 5.5 else 2.5 * math.sin(t * 41)
+        j = 5 * math.sin(t * 63) if t > 5.5 else 0
         return kb("03-metodo-caffe.jpg", 1.06 + 0.05 * t / d, 0.5, 0.45, dx=j, dy=0.6*j*math.cos(t*37))
     def tazzine(img, t):
         n = int(1 + 13 * eio(pr(t, 1.6, 1.6)))
@@ -358,7 +378,7 @@ def s04(t, d):
 
 def s05(t, d):
     def kbf(t):
-        z = 1.04 + 0.05 * t / d + 0.012 * math.sin(t * 9)
+        z = 1.04 + 0.04 * t / d
         return kb("04-metodo-gruppo-chat.jpg", z, 0.52, 0.45)
     def notif(img, t):
         n = int(round(312 * eio(pr(t, 2.3, 1.5))))
@@ -379,7 +399,7 @@ def s06(t, d):
             dd.line((x - r, y, x + r, y), fill=c, width=4); dd.line((x, y - r, x, y + r), fill=c, width=4)
         img.alpha_composite(L)
     def kbf(t):
-        ang = 1.4 * math.sin(t * 2.2)
+        ang = 0
         im = kb("05-metodo-portafortuna.jpg", 1.08 + 0.05 * t / d, 0.5, 0.42)
         return im.rotate(ang, Image.BILINEAR, center=(W*0.62, H*0.25)) if ang else im
     return scena_metodo(None, 4, "Cornetto portafortuna", ("ottimo per il parcheggio", 3.2), t, d, 5.7, scintille, kbf)
@@ -569,9 +589,10 @@ def frame(TM, tg, didas=True):
     for i, sc in enumerate(SC):
         st, du = sc["inizio"], sc["durata"]
         if st <= tg < st + du or i == len(SC) - 1:
-            tl = tg - st; img = FUNZ[sc["nome"]](tl, du)
+            tl = tg - st; CUR["scena"], CUR["t"] = sc["nome"], tl; img = FUNZ[sc["nome"]](tl, du)
             if i > 0 and tl < 0.2 and sc["nome"] != "s08" and sc["nome"] != "s01":
-                p = SC[i-1]; prev = FUNZ[p["nome"]](p["durata"] - 0.001, p["durata"])
+                p = SC[i-1]; CUR["scena"], CUR["t"] = p["nome"], p["durata"] - 0.001
+                prev = FUNZ[p["nome"]](p["durata"] - 0.001, p["durata"]); CUR["scena"], CUR["t"] = sc["nome"], tl
                 k = eio(tl / 0.2); z = 1 + 0.06 * k
                 pv = prev.resize((int(W*z), int(H*z)), Image.BILINEAR).crop((int(W*(z-1)/2), int(H*(z-1)/2), int(W*(z-1)/2)+W, int(H*(z-1)/2)+H))
                 img = Image.blend(pv, img, k)
