@@ -168,3 +168,23 @@ Il libro: https://amzn.eu/d/0dczxFNi
 #EreditàInvisibili #AchillePagliaro
 ```
 
+
+## Programmazione su Robin (9/12/2026)
+
+Commento unico (YouTube ne accetta uno): invito agli altri social + «Quale frase di questo capitolo vi è rimasta addosso?».
+Etichette «Eredità Invisibili» e «Capitoli YouTube». **Limite del piano Robin: 5 video YouTube al giorno per profilo**
+(contando trailer e film di sala già programmati), quindi gli 11 sono distribuiti su sei notti, alle 01:20 circa.
+
+| video | post Robin | uscita (Europe/Rome) |
+|---|---|---|
+| EI_01 Quando gli allievi diventano maestri | 1299374 | 9/12 01:20 |
+| EI_02 Il tempo dei sassi | 1299375 | 9/12 01:22 |
+| EI_03 Geografie dell'istante | 1299376 | 9/12 01:24 |
+| EI_04 La febbre della lentezza | 1299377 | 10/12 01:20 |
+| EI_05 Parole senza velo | 1299378 | 10/12 01:22 |
+| EI_07 Stelle sul marciapiede | 1299379 | 11/12 01:20 |
+| EI_10 L'eredità che fluisce in entrambe le direzioni | 1299380 | 12/12 01:20 |
+| EI_11 Amare senza condizioni | 1299381 | 12/12 01:22 |
+| EI_06 Lacrime senza vergogna | 1299382 | 13/12 01:20 |
+| EI_08 Cadere mille volte | 1299383 | 14/12 01:20 |
+| EI_09 Perdonare in due minuti | 1299384 | 14/12 01:22 |
