@@ -19,3 +19,23 @@ Offerta: da giovedì 10/12 ore 9 a lunedì 14/12 ore 20. Dopo il 14 alle 20 i vi
 - Musica: ElevenLabs eleven_music_v2_5, pianoforte solo 50 s (flow ziNAgkcVNf4TxkWJjvBM, 900 crediti), entra a 19 s dopo la domanda,
   a -34 LUFS sotto la voce a -16. Ambiente: passi su ghiaia e vento (flow CQnBXYM7NOLZBo0lt0EQ) da 2,4 a 13,4 s. Finale -14 LUFS.
 - Montaggio: `monta.py 1 9x16|16x9` + `video1.py`. Copertine solo dai file del pacchetto, composte sulle soste con la luce della lanterna.
+- Robin: post 1305741, 10/12 ore 21:00, Facebook 12322 (reel), Instagram 18047 (reel), TikTok 24681, con etichette IA.
+
+## Video 2 «Il carretto»
+- Voce: `voce/assembla_v2.py` (pause allungate ai silenzi, gancio muto 2,2 s), voce montata 53,3 s.
+- Clip Heygen 2 (asset bilancia 6ae5c591…, bilancia_due deacf334…): bilancia_oscilla ce662551 · mani_cassetta 2cb57383 ·
+  fico_piatto 8fe234b9 · lampione d2e939de · bilancia_due_inclina b1fe3c4f · bilancia_due_pari 8ec10066.
+  Le copertine sui piatti sono composte in `clip/componi_bilancia.py` (fotogrammi chiave misurati a mano, bordo del piatto davanti).
+- Musica pianoforte e violoncello 36 s (flow Jhg06d7MsnF4LvMFXCmy) da 21 s; ambiente paese al tramonto (flow ulTRwBWhdA7pSNjKxoS7) 0–15,4 s.
+  Finale -14,0 LUFS (9:16 rimixato +0,5 dB, 16:9 con volume 1,2 dB in `video2.py`).
+- Robin: post 1306130, 12/12 ore 12:00, stessi tre profili.
+
+## Video 3 «Tre passi» (senza voce, niente srt)
+- Clip Heygen 2: clessidra f08423a9 (10,1 s, asset 966e0571…), rallentata 1,2× nitida e 3× sfocata come fondo.
+- Musica pizzicato 43 s (flow 5Q53oTte7DlmyvagJ6Rj), 0–33 s con dissolvenza. Finale -14,0 LUFS.
+- Copertina: `copertina3.py`. Robin: post 1306143, 14/12 ore 08:00, stessi tre profili.
+  Attenzione: alla stessa ora c'è già il post d'offerta 1303744 (altra sessione) su 12322 e 18047.
+
+## YouTube
+Robin rifiuta YouTube 18261 per il limite di 5 post al giorno sul profilo «Achille Pagliaro». I tre video vanno aggiunti su YouTube dopo
+la mezzanotte del 10/12 (promemoria programmato alle 00:20).
