@@ -1,0 +1,230 @@
+{
+ "durata": 69.41,
+ "atempo": 1.15,
+ "ritardo": 0.4,
+ "tagli_voce": [
+  [
+   27.438,
+   0.5
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 4.517
+  },
+  {
+   "nome": "s02",
+   "inizio": 4.517,
+   "durata": 4.674
+  },
+  {
+   "nome": "s03",
+   "inizio": 9.191,
+   "durata": 3.265
+  },
+  {
+   "nome": "s04",
+   "inizio": 12.456,
+   "durata": 3.932
+  },
+  {
+   "nome": "s05",
+   "inizio": 16.388,
+   "durata": 3.986
+  },
+  {
+   "nome": "s06",
+   "inizio": 20.374,
+   "durata": 4.358
+  },
+  {
+   "nome": "s07",
+   "inizio": 24.733,
+   "durata": 5.101
+  },
+  {
+   "nome": "s08",
+   "inizio": 29.833,
+   "durata": 6.308
+  },
+  {
+   "nome": "s09",
+   "inizio": 36.141,
+   "durata": 6.506
+  },
+  {
+   "nome": "s10",
+   "inizio": 42.647,
+   "durata": 3.117
+  },
+  {
+   "nome": "s11",
+   "inizio": 45.764,
+   "durata": 2.709
+  },
+  {
+   "nome": "s12",
+   "inizio": 48.473,
+   "durata": 2.877
+  },
+  {
+   "nome": "s13",
+   "inizio": 51.349,
+   "durata": 7.94
+  },
+  {
+   "nome": "s14",
+   "inizio": 59.289,
+   "durata": 10.121
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.54,
+   "a": 4.57,
+   "testo": "Qui, nelle pianure di Azienda Zero, 792 posti attendono."
+  },
+  {
+   "da": 4.59,
+   "a": 7.54,
+   "testo": "E una specie rara si prepara: l'Infermiere candidato."
+  },
+  {
+   "da": 7.55,
+   "a": 9.24,
+   "testo": "Osserviamolo in silenzio."
+  },
+  {
+   "da": 9.26,
+   "a": 11.58,
+   "testo": "Per istinto costruisce nidi di fotocopie."
+  },
+  {
+   "da": 11.6,
+   "a": 12.51,
+   "testo": "Non reggono."
+  },
+  {
+   "da": 12.53,
+   "a": 15.33,
+   "testo": "Nelle ore notturne, dopo il turno, si abbevera al caffè."
+  },
+  {
+   "da": 15.35,
+   "a": 16.44,
+   "testo": "Molto. Troppo."
+  },
+  {
+   "da": 16.46,
+   "a": 19.05,
+   "testo": "Ed ecco la grande migrazione dei vocali."
+  },
+  {
+   "da": 19.07,
+   "a": 20.42,
+   "testo": "Ha perso gli occhiali."
+  },
+  {
+   "da": 20.44,
+   "a": 21.57,
+   "testo": "Non è debolezza."
+  },
+  {
+   "da": 21.6,
+   "a": 24.49,
+   "testo": "In natura, nessuno sopravvive senza la fonte giusta."
+  },
+  {
+   "da": 24.8,
+   "a": 26.38,
+   "testo": "Ed eccola: la sorgente."
+  },
+  {
+   "da": 26.4,
+   "a": 29.88,
+   "testo": "Il corso di preparazione della CISL FP Padova Rovigo."
+  },
+  {
+   "da": 29.9,
+   "a": 33.56,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa:"
+  },
+  {
+   "da": 33.58,
+   "a": 36.19,
+   "testo": "un sasso alla volta, il fiume si attraversa."
+  },
+  {
+   "da": 36.21,
+   "a": 40.62,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 40.64,
+   "a": 42.7,
+   "testo": "Sbaglia, impara, riprova."
+  },
+  {
+   "da": 42.72,
+   "a": 44.03,
+   "testo": "Si nutre quando vuole."
+  },
+  {
+   "da": 44.05,
+   "a": 45.81,
+   "testo": "Anche di notte, dopo il turno."
+  },
+  {
+   "da": 45.83,
+   "a": 48.52,
+   "testo": "E non è più solo: il branco è già numerosissimo."
+  },
+  {
+   "da": 48.54,
+   "a": 50.64,
+   "testo": "All'alba della prova, avanza con calma."
+  },
+  {
+   "da": 50.66,
+   "a": 51.4,
+   "testo": "È pronto."
+  },
+  {
+   "da": 51.42,
+   "a": 54.59,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 54.61,
+   "a": 57.41,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 57.43,
+   "a": 59.34,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 59.36,
+   "a": 61.44,
+   "testo": "Unirsi al branco richiede un minuto."
+  },
+  {
+   "da": 61.46,
+   "a": 63.77,
+   "testo": "Non spaventarlo: aspetta solo te."
+  },
+  {
+   "da": 63.79,
+   "a": 65.78,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 65.8,
+   "a": 69.21,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}

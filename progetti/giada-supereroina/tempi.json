@@ -1,0 +1,210 @@
+{
+ "durata": 57.95,
+ "atempo": 1.15,
+ "ritardo": 0.4,
+ "tagli_voce": [
+  [
+   20.86,
+   0.5
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 5.778
+  },
+  {
+   "nome": "s02",
+   "inizio": 5.778,
+   "durata": 1.856
+  },
+  {
+   "nome": "s03",
+   "inizio": 7.633,
+   "durata": 2.146
+  },
+  {
+   "nome": "s04",
+   "inizio": 9.78,
+   "durata": 2.634
+  },
+  {
+   "nome": "s05",
+   "inizio": 12.413,
+   "durata": 2.523
+  },
+  {
+   "nome": "s06",
+   "inizio": 14.937,
+   "durata": 4.12
+  },
+  {
+   "nome": "s07",
+   "inizio": 19.057,
+   "durata": 4.897
+  },
+  {
+   "nome": "s08",
+   "inizio": 23.954,
+   "durata": 3.396
+  },
+  {
+   "nome": "s09",
+   "inizio": 27.35,
+   "durata": 6.27
+  },
+  {
+   "nome": "s10",
+   "inizio": 33.62,
+   "durata": 3.022
+  },
+  {
+   "nome": "s11",
+   "inizio": 36.642,
+   "durata": 2.635
+  },
+  {
+   "nome": "s12",
+   "inizio": 39.277,
+   "durata": 2.337
+  },
+  {
+   "nome": "s13",
+   "inizio": 41.614,
+   "durata": 7.69
+  },
+  {
+   "nome": "s14",
+   "inizio": 49.305,
+   "durata": 8.645
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.54,
+   "a": 4.27,
+   "testo": "In una città con 792 posti da infermiere, Azienda Zero…"
+  },
+  {
+   "da": 4.29,
+   "a": 5.83,
+   "testo": "…un'eroina si prepara."
+  },
+  {
+   "da": 5.85,
+   "a": 7.68,
+   "testo": "Ma ogni eroina ha i suoi nemici."
+  },
+  {
+   "da": 7.7,
+   "a": 9.83,
+   "testo": "Il Mostro delle Fotocopie! Sconfitta."
+  },
+  {
+   "da": 9.85,
+   "a": 12.46,
+   "testo": "La Notte Infinita, armata di caffè. Sconfitta."
+  },
+  {
+   "da": 12.48,
+   "a": 14.99,
+   "testo": "Lo Sciame dei Vocali! Sconfitta. Di nuovo."
+  },
+  {
+   "da": 15.01,
+   "a": 16.54,
+   "testo": "Il problema non era l'eroina."
+  },
+  {
+   "da": 16.57,
+   "a": 18.72,
+   "testo": "Le mancava solo l'allenamento giusto."
+  },
+  {
+   "da": 19.13,
+   "a": 20.78,
+   "testo": "Poi trovò la fonte del suo potere:"
+  },
+  {
+   "da": 20.8,
+   "a": 24.0,
+   "testo": "il corso di preparazione della CISL FP Padova Rovigo!"
+  },
+  {
+   "da": 24.02,
+   "a": 27.4,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 27.42,
+   "a": 31.26,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 31.28,
+   "a": 33.67,
+   "testo": "Ogni errore, un colpo in più messo a segno."
+  },
+  {
+   "da": 33.69,
+   "a": 34.97,
+   "testo": "Si allena quando vuole."
+  },
+  {
+   "da": 34.99,
+   "a": 36.69,
+   "testo": "Anche di notte, dopo il turno."
+  },
+  {
+   "da": 36.71,
+   "a": 39.33,
+   "testo": "E non è sola: in tantissimi hanno già indossato il mantello."
+  },
+  {
+   "da": 39.35,
+   "a": 40.74,
+   "testo": "Il giorno della prova arriva."
+  },
+  {
+   "da": 40.76,
+   "a": 41.66,
+   "testo": "E lei è pronta."
+  },
+  {
+   "da": 41.68,
+   "a": 44.65,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 44.67,
+   "a": 47.36,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 47.38,
+   "a": 49.35,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 49.38,
+   "a": 51.32,
+   "testo": "Ogni eroina inizia con un minuto."
+  },
+  {
+   "da": 51.34,
+   "a": 52.8,
+   "testo": "Il prossimo numero sei tu."
+  },
+  {
+   "da": 52.83,
+   "a": 54.66,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 54.68,
+   "a": 57.75,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# «Giada, le origini di un'eroina» — registro di produzione
+
+Kit di Achille (9/12/2026). Scelte chieste prima di cominciare: voce **«Luca» clonata in HeyGen** (stessa voce del
+provino ElevenLabs, eleven_v4 via `create_speech`; copiata anche su Heygen 2), destinatari **provinciale**, animazione
+**connettore HeyGen**, Robin: **non programmato**, prima lo guarda Achille.
+
+| passo | cosa | costo |
+|---|---|---|
+| voce | «Luca» cf500e21bbb4478c9930e18bcc021680, un take con i tempi dei caratteri (`lavoro/voce_heygen.json`), `atempo` 1,15, 0,5 s di respiro prima del blocco 6 | connettore HeyGen |
+| clip | 12 × `image_to_video` 1080×1620, 8 s, 24 fps, id in `clip.json`; nessuna rifatta | 257 crediti HeyGen per voci e 36 clip dei tre video (1705 → 1448) |
+| musica ed effetti | ElevenLabs eleven_music_v2_5 + eleven_text_to_sound_v3, sessioni in `el_sessioni.txt` | crediti ElevenLabs |
+
+## Montaggio
+- Motore comune nuovo: `strumenti-kit/motore_kit.py` (scene, tempi dalla voce, didascalie, transizioni) e `strumenti-kit/mix_kit.py`.
+- `tempi.json`: tempi FINALI di scene e didascalie. `codice/render_*.py` disegna, `codice/mix_*.py` fa l'audio (loudnorm −16).
+- Volti sempre scoperti: controllati sui fotogrammi di anteprima, scritte spostate dove coprivano.
+
+## Risultato (9/12/2026)
+`output/video-giada-supereroina-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **58,0 s**. Mandato ad Achille per la revisione; **non** programmato su Robin.

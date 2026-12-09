@@ -1,0 +1,230 @@
+{
+ "durata": 63.14,
+ "atempo": 1.15,
+ "ritardo": 0.4,
+ "tagli_voce": [
+  [
+   26.2365,
+   0.5
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 6.409
+  },
+  {
+   "nome": "s02",
+   "inizio": 6.409,
+   "durata": 1.743
+  },
+  {
+   "nome": "s03",
+   "inizio": 8.153,
+   "durata": 3.961
+  },
+  {
+   "nome": "s04",
+   "inizio": 12.113,
+   "durata": 4.192
+  },
+  {
+   "nome": "s05",
+   "inizio": 16.306,
+   "durata": 3.729
+  },
+  {
+   "nome": "s06",
+   "inizio": 20.034,
+   "durata": 3.69
+  },
+  {
+   "nome": "s07",
+   "inizio": 23.725,
+   "durata": 4.211
+  },
+  {
+   "nome": "s08",
+   "inizio": 27.936,
+   "durata": 3.338
+  },
+  {
+   "nome": "s09",
+   "inizio": 31.274,
+   "durata": 6.473
+  },
+  {
+   "nome": "s10",
+   "inizio": 37.747,
+   "durata": 2.968
+  },
+  {
+   "nome": "s11",
+   "inizio": 40.714,
+   "durata": 2.857
+  },
+  {
+   "nome": "s12",
+   "inizio": 43.571,
+   "durata": 2.883
+  },
+  {
+   "nome": "s13",
+   "inizio": 46.453,
+   "durata": 7.457
+  },
+  {
+   "nome": "s14",
+   "inizio": 53.911,
+   "durata": 9.229
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.58,
+   "a": 2.82,
+   "testo": "Buonasera e benvenuti al meteo del concorso."
+  },
+  {
+   "da": 2.84,
+   "a": 6.46,
+   "testo": "Zona: Azienda Zero. Posti disponibili: 792."
+  },
+  {
+   "da": 6.48,
+   "a": 8.2,
+   "testo": "Ma vediamo la situazione dei candidati."
+  },
+  {
+   "da": 8.22,
+   "a": 10.12,
+   "testo": "Sulla pianura, nuvole di fotocopie."
+  },
+  {
+   "da": 10.14,
+   "a": 12.16,
+   "testo": "Precipitazioni di fogli fino a domenica."
+  },
+  {
+   "da": 12.18,
+   "a": 14.39,
+   "testo": "Nella notte, temporali di caffè dopo il turno."
+  },
+  {
+   "da": 14.41,
+   "a": 16.36,
+   "testo": "Visibilità sul libro: zero."
+  },
+  {
+   "da": 16.38,
+   "a": 18.43,
+   "testo": "E da tutte le chat, grandinate di vocali."
+  },
+  {
+   "da": 18.45,
+   "a": 20.08,
+   "testo": "Allerta ansia: arancione."
+  },
+  {
+   "da": 20.1,
+   "a": 21.46,
+   "testo": "Non è colpa tua se piove."
+  },
+  {
+   "da": 21.48,
+   "a": 23.4,
+   "testo": "Ti serve solo un ombrello migliore."
+  },
+  {
+   "da": 23.8,
+   "a": 24.7,
+   "testo": "Ed ecco la schiarita:"
+  },
+  {
+   "da": 24.72,
+   "a": 27.99,
+   "testo": "il corso di preparazione della CISL FP Padova Rovigo!"
+  },
+  {
+   "da": 28.01,
+   "a": 31.32,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 31.34,
+   "a": 35.33,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 35.35,
+   "a": 37.8,
+   "testo": "Vento a favore: ogni errore ti spinge avanti."
+  },
+  {
+   "da": 37.82,
+   "a": 39.06,
+   "testo": "Cielo sereno quando vuoi tu:"
+  },
+  {
+   "da": 39.08,
+   "a": 40.76,
+   "testo": "anche di notte, dopo il turno."
+  },
+  {
+   "da": 40.78,
+   "a": 41.69,
+   "testo": "Temperature in aumento:"
+  },
+  {
+   "da": 41.71,
+   "a": 43.62,
+   "testo": "in tantissimi si stanno già preparando."
+  },
+  {
+   "da": 43.64,
+   "a": 45.14,
+   "testo": "Previsione per il giorno della prova:"
+  },
+  {
+   "da": 45.16,
+   "a": 46.5,
+   "testo": "sereno. Su di te."
+  },
+  {
+   "da": 46.52,
+   "a": 49.51,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 49.53,
+   "a": 52.07,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 52.09,
+   "a": 53.96,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 53.98,
+   "a": 55.54,
+   "testo": "Ci vuole un minuto per richiederlo."
+  },
+  {
+   "da": 55.56,
+   "a": 57.81,
+   "testo": "Dal meteo del concorso è tutto: linea a te!"
+  },
+  {
+   "da": 57.83,
+   "a": 59.85,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 59.87,
+   "a": 62.94,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}
