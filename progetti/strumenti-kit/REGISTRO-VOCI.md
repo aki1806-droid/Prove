@@ -8,3 +8,5 @@
   Achille il 9/12: «Luca Ward è solo un'etichetta».
 - Campione: le tracce voce di Lucia, Ricetta e The Game concatenate, silenzi oltre 0,7 s tolti, 3 min 47 s, mp3 192k (asset e42b56fa8e624f3cb96ea837830ae0d0).
 - Rumore di fondo non rimosso (le tracce sono già pulite).
+- **Heygen 2** (account diverso, 9/12): voice_id **e85190caf1a64a3a8aa2471e91493b5b**, nome «Luca», stesso campione
+  (passato per URL dall'asset del connettore HeyGen).
