@@ -44,3 +44,12 @@ id in `clip.json`. Costo: **7 crediti ogni 8 s** di clip (misurato: 322 → 315)
   finti che si sommavano a quelli delle clip. Scena 1: campo largo rallentato, poi stacco veloce sul viso su «Lucia».
 - Le scene 8–9 proseguono la stessa clip della svolta (14 s), le scene 13–14 la clip finale.
 - Uscita: `output/video-lucia-9x16-animato.mp4`, stesso audio della prima versione.
+
+## Robin (9/12, Achille: «Programma anche questo per domani mattina»)
+- Media Robin 2588299 (versione animata, 27,96 MB).
+- Post **1306199**, gio 10/12 alle 8:40: Sanità Social Club 29022, pagina 18051 (reel), Instagram 18045 (reel),
+  TikTok 18053, Telegram 30474 (gruppo concorso 792) e 30477 (Sanità Social Club). Testi dal kit (`testi-social.md`);
+  Facebook con i delegati di tutti i territori (provinciale); Instagram e TikTok «link in bio»; Telegram = testo WhatsApp/Telegram.
+  Commenti: altri social + «Tagga il collega che sta ancora usando il metodo n.2 ☕👇 E il tuo metodo infallibile qual è?».
+  Etichetta IA su Instagram, Facebook e TikTok (cartone animato, quindi su YouTube no).
+- **YouTube** 18260: il 10/12 era pieno (5 al giorno), l'11/12 libero → post **1306205** ven 11/12 alle 8:40.
