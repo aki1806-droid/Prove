@@ -1,0 +1,210 @@
+{
+ "durata": 57.53,
+ "atempo": 1.15,
+ "ritardo": 0.4,
+ "tagli_voce": [
+  [
+   24.36,
+   0.5
+  ]
+ ],
+ "scene": [
+  {
+   "nome": "s01",
+   "inizio": 0,
+   "durata": 3.52
+  },
+  {
+   "nome": "s02",
+   "inizio": 3.52,
+   "durata": 4.8
+  },
+  {
+   "nome": "s03",
+   "inizio": 8.32,
+   "durata": 3.617
+  },
+  {
+   "nome": "s04",
+   "inizio": 11.937,
+   "durata": 3.548
+  },
+  {
+   "nome": "s05",
+   "inizio": 15.485,
+   "durata": 3.687
+  },
+  {
+   "nome": "s06",
+   "inizio": 19.172,
+   "durata": 2.935
+  },
+  {
+   "nome": "s07",
+   "inizio": 22.107,
+   "durata": 3.235
+  },
+  {
+   "nome": "s08",
+   "inizio": 25.341,
+   "durata": 3.061
+  },
+  {
+   "nome": "s09",
+   "inizio": 28.402,
+   "durata": 5.705
+  },
+  {
+   "nome": "s10",
+   "inizio": 34.107,
+   "durata": 2.296
+  },
+  {
+   "nome": "s11",
+   "inizio": 36.402,
+   "durata": 2.852
+  },
+  {
+   "nome": "s12",
+   "inizio": 39.254,
+   "durata": 3.443
+  },
+  {
+   "nome": "s13",
+   "inizio": 42.698,
+   "durata": 6.922
+  },
+  {
+   "nome": "s14",
+   "inizio": 49.62,
+   "durata": 7.91
+  }
+ ],
+ "didascalie": [
+  {
+   "da": 0.32,
+   "a": 3.57,
+   "testo": "792 posti. Azienda Zero."
+  },
+  {
+   "da": 3.59,
+   "a": 5.73,
+   "testo": "Il conto alla rovescia è già partito."
+  },
+  {
+   "da": 5.75,
+   "a": 8.37,
+   "testo": "E ogni notte, il tempo scorre più veloce."
+  },
+  {
+   "da": 8.39,
+   "a": 10.04,
+   "testo": "Fotocopie fino alle due."
+  },
+  {
+   "da": 10.06,
+   "a": 11.99,
+   "testo": "La mattina non ricordi niente."
+  },
+  {
+   "da": 12.01,
+   "a": 13.73,
+   "testo": "Il caffè dopo il notturno."
+  },
+  {
+   "da": 13.75,
+   "a": 15.54,
+   "testo": "Gli occhi che si chiudono sul libro."
+  },
+  {
+   "da": 15.55,
+   "a": 18.11,
+   "testo": "Cento messaggi. Mille consigli."
+  },
+  {
+   "da": 18.13,
+   "a": 19.22,
+   "testo": "Nessuna strada."
+  },
+  {
+   "da": 19.24,
+   "a": 21.76,
+   "testo": "Non ti manca la volontà. Ti manca un metodo."
+  },
+  {
+   "da": 22.18,
+   "a": 25.39,
+   "testo": "Il corso di preparazione della CISL FP Padova Rovigo."
+  },
+  {
+   "da": 25.41,
+   "a": 28.45,
+   "testo": "24 moduli di videolezioni, ognuno con la sua dispensa."
+  },
+  {
+   "da": 28.47,
+   "a": 32.14,
+   "testo": "430 simulazioni da 30 domande, con le risposte spiegate."
+  },
+  {
+   "da": 32.16,
+   "a": 34.16,
+   "testo": "Ogni errore diventa un passo avanti."
+  },
+  {
+   "da": 34.18,
+   "a": 36.45,
+   "testo": "Quando vuoi. Anche all'alba, dopo il turno."
+  },
+  {
+   "da": 36.47,
+   "a": 39.3,
+   "testo": "E non sei sola: in tantissimi hanno già cominciato."
+  },
+  {
+   "da": 39.32,
+   "a": 41.25,
+   "testo": "Quando il conto arriverà a zero…"
+  },
+  {
+   "da": 41.27,
+   "a": 42.64,
+   "testo": "…tu sarai pronta."
+  },
+  {
+   "da": 42.77,
+   "a": 45.29,
+   "testo": "Gratis per gli iscritti CISL FP Padova Rovigo."
+  },
+  {
+   "da": 45.31,
+   "a": 48.0,
+   "testo": "70 euro per tutti gli altri, con la delega speciale:"
+  },
+  {
+   "da": 48.02,
+   "a": 49.67,
+   "testo": "una volta sola, senza rinnovi."
+  },
+  {
+   "da": 49.69,
+   "a": 50.81,
+   "testo": "Ci vuole un minuto."
+  },
+  {
+   "da": 50.83,
+   "a": 52.73,
+   "testo": "E il momento giusto è adesso."
+  },
+  {
+   "da": 52.75,
+   "a": 54.33,
+   "testo": "CISL FP Padova Rovigo."
+  },
+  {
+   "da": 54.35,
+   "a": 57.33,
+   "testo": "Poche promesse, molti fatti."
+  }
+ ]
+}
