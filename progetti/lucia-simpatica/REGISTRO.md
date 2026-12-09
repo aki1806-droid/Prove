@@ -34,3 +34,13 @@ Per arrivare a 60 s servirebbe un copione più corto (c'è la versione da 25 s n
 ## Risultato (9/12/2026)
 `output/video-lucia-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **82,4 s**, **27,9 MB** (x264 a due passate,
 2,55 Mbit/s), audio −16,3 LUFS, picco −1,5 dB. Mandato ad Achille per la visione; **non programmato su Robin**.
+
+## Versione animata (9/12/2026, richiesta di Achille: «animare quelle immagini»)
+Strumento scelto da Achille: **Heygen 2**, `image_to_video` heygen-video-1 a 1080p (esce 1080×1620, 24 fps); 12 clip,
+id in `clip.json`. Costo: **7 crediti ogni 8 s** di clip (misurato: 322 → 315); in tutto 14 generazioni.
+- Due rifatte: il personaggio (lo sfondo diventava rosa) e il finale (stacca su un primo piano; anche la seconda lo fa a
+  4,5 s, quindi se ne usano i primi 108 fotogrammi avanti e indietro, sotto le schede e il QR).
+- Il motore legge i fotogrammi delle clip (`lavoro/clip/<immagine>/`) al posto delle immagini ferme; tolti i movimenti
+  finti che si sommavano a quelli delle clip. Scena 1: campo largo rallentato, poi stacco veloce sul viso su «Lucia».
+- Le scene 8–9 proseguono la stessa clip della svolta (14 s), le scene 13–14 la clip finale.
+- Uscita: `output/video-lucia-9x16-animato.mp4`, stesso audio della prima versione.
