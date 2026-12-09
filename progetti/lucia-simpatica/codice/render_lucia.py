@@ -51,6 +51,8 @@ CUR = {"scena": None, "t": 0.0}
 # scene che riprendono la clip della scena precedente: (immagine, scena) -> secondi di partenza
 OFFSET = {("07-la-svolta-allenamento.jpg", "s08"): -0.8, ("07-la-svolta-allenamento.jpg", "s09"): 4.23,
           ("11-finale-cta.jpg", "s14"): 6.87}
+# la clip finale stacca su un primo piano a 4,5 s: si usano i primi 108 fotogrammi (campo largo)
+PINGPONG = {"11-finale-cta": 108}
 _cov, _clipf = {}, {}
 def clip_frame(nome):
     """Fotogramma della clip animata (Heygen 2) al tempo della scena corrente, se la clip esiste."""
@@ -60,7 +62,13 @@ def clip_frame(nome):
     fr = _clipf[base]
     if not fr: return None
     ct = max(0.0, CUR["t"] + OFFSET.get((nome, CUR["scena"]), 0.0))
-    k = min(len(fr) - 1, int(ct * 24))
+    if CUR["scena"] == "s01":   # campo largo lento, poi stacco veloce sul viso su «Lucia»
+        t = CUR["t"]; ct = 0.25 * t if t < 4.15 else 1.04 + (5.6 - 1.04) * eo(pr(t, 4.15, 0.4))
+    if base in PINGPONG:   # solo la parte buona della clip, avanti e indietro
+        n = PINGPONG[base]; k = int(ct * 24) % (2*n - 2)
+        if k >= n: k = 2*n - 2 - k
+    else:
+        k = min(len(fr) - 1, int(ct * 24))
     return os.path.join(d, fr[k])
 
 def copertura(nome):
@@ -301,11 +309,7 @@ def frase(img, t, t0, testo, y=1420, size=74, col=CREMA, evid=(), passo=0.08):
 # ======================= SCENE (t locale, d durata) =======================
 def s01(t, d):
     # zoom lento sulla fila, poi stacco veloce sul viso di Lucia
-    if t < 4.15:
-        img = kb("01-gancio-la-fila.jpg", 1.0 + 0.05*t/4.15, 0.55, 0.45)
-    else:
-        k = eo(pr(t, 4.15, 0.35))
-        img = kb("01-gancio-la-fila.jpg", 1.05 + 0.75*k, 0.5 - 0.12*k, 0.45 - 0.17*k)
+    img = kb("01-gancio-la-fila.jpg", 1.0, 0.5, 0.45)
     img = look(img, t, scuro=0.12 if t < 4.15 else 0)
     sfuma_alto(img, 0.42, 225)
     p = eo(pr(t, 0.05, 1.1)); n = int(round(792 * p))
@@ -405,7 +409,7 @@ def s06(t, d):
     return scena_metodo(None, 4, "Cornetto portafortuna", ("ottimo per il parcheggio", 3.2), t, d, 5.7, scintille, kbf)
 
 def s07(t, d):
-    kbf = lambda t: kb("06-metodo-tanto-crocette.jpg", 1.12, 0.5, 0.62 - 0.32 * eio(t / 3.0))
+    kbf = lambda t: kb("06-metodo-tanto-crocette.jpg", 1.0, 0.5, 0.5)
     return scena_metodo(None, 5, "«Tanto è a crocette»", ("famose ultime parole", 3.3), t, d, 3.25, None, kbf, timbro_size=165)
 
 def s08(t, d):
@@ -426,7 +430,7 @@ def s08(t, d):
     return scossa(img, tl, [st + 0.12], 22)
 
 def s09(t, d):
-    img = kb("07-la-svolta-allenamento.jpg", 1.55 + 0.08 * t / d, 0.5, 0.36)
+    img = kb("07-la-svolta-allenamento.jpg", 1.0, 0.5, 0.5)
     img = look(img, t, scuro=0.25)
     sfuma_alto(img, 0.3, 200); sfuma_basso(img, 0.45, 235)
     logo(img, W/2, 290, 96, alpha=eo(pr(t, 0.1, 0.4)))
@@ -493,7 +497,7 @@ def s11(t, d):
 
 def s12(t, d):
     z = 1.0 + 0.10 * eio(t / d)
-    img = kb("10-il-giorno-della-prova.jpg", z, 0.5, 0.48 + 0.04 * t / d)
+    img = kb("10-il-giorno-della-prova.jpg", 1.0 + 0.04 * t / d, 0.5, 0.5)
     # raggi di luce che si muovono dalle finestre
     L = Image.new("RGBA", (W//4, H//4), (0, 0, 0, 0)); dd = ImageDraw.Draw(L)
     for k in range(4):
