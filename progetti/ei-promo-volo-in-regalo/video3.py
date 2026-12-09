@@ -15,12 +15,12 @@ def costruisci(m):
     def ov(nome, f):
         img = m.tela(); f(img); return m.png(img, nome)
 
-    # la clessidra rallentata due volte (20 s di sabbia), sfocata e scurita dietro ai cartelli
-    T0 = {0: 0, 3: 1.5, 8: 4.0, 12: 6.0, 17: 0.2, 22: 2.7, 27: 5.2}   # la sabbia riparte a metà, sotto una dissolvenza
+    # la clessidra rallentata tre volte, sfocata e appena scurita dietro ai cartelli
+    T0 = {0: 0, 3: 0.3, 8: 2.0, 12: 0.3, 17: 2.0, 22: 0.3, 27: 2.0}   # solo i primi 4 s (la clip poi zooma troppo), sotto le dissolvenze
 
     def fondo(T, nitida=False):
         t0 = T0[T]
-        f = 'setpts=2*PTS' + ('' if nitida else ',gblur=sigma=14,eq=brightness=-0.20:saturation=0.85')
+        f = ('setpts=1.2*PTS' if nitida else 'setpts=3*PTS,gblur=sigma=7,eq=brightness=-0.06:saturation=0.9')
         return ('clip', 'clessidra', round(t0, 2), 0.5, f)
 
     def sposta(img, cx):
@@ -101,7 +101,7 @@ def costruisci(m):
     # musica: archi pizzicati fino a 31, sfumano entro 33, gli ultimi due secondi in silenzio. Livello -14 LUFS
     tot = tagli[-1]; mix = os.path.join(LAV, 'mix.wav')
     fc = ("[0:a]atrim=0:33,afade=t=in:d=0.3,afade=t=out:st=31:d=2,apad=whole_dur=%.2f,"
-          "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[a]" % tot)
+          "loudnorm=I=-14:TP=-1.5:LRA=11,volume=-0.5dB,alimiter=limit=0.84:level=disabled[a]" % tot)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', P('audio', 'pizzicato_v3.mp3'), '-filter_complex', fc, '-map', '[a]',
                     '-ar', '48000', '-ac', '2', mix], check=True)
     out_dir = P('output', 'promo'); os.makedirs(out_dir, exist_ok=True)
