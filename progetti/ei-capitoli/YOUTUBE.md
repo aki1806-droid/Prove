@@ -177,9 +177,9 @@ Etichette «Eredità Invisibili» e «Capitoli YouTube». **Limite del piano Rob
 
 | video | post Robin | uscita (Europe/Rome) |
 |---|---|---|
-| EI_01 Quando gli allievi diventano maestri | 1299374 | 9/12 01:20 |
-| EI_02 Il tempo dei sassi | 1299375 | 9/12 01:22 |
-| EI_03 Geografie dell'istante | 1299376 | 9/12 01:24 |
+| EI_01 Quando gli allievi diventano maestri | 1299374 | 9/12 01:20 · https://www.youtube.com/watch?v=0bjTXUKTWpE |
+| EI_02 Il tempo dei sassi | 1299375 | 9/12 01:22 · https://www.youtube.com/watch?v=rhOEgd8L2I8 |
+| EI_03 Geografie dell'istante | 1299376 | 9/12 01:24 · https://www.youtube.com/watch?v=Ph5O3YMhIVo |
 | EI_04 La febbre della lentezza | 1299377 | 10/12 01:20 |
 | EI_05 Parole senza velo | 1299378 | 10/12 01:22 |
 | EI_07 Stelle sul marciapiede | 1299379 | 11/12 01:20 |
