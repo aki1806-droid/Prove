@@ -113,6 +113,10 @@ def chiusura(img):
 
 def etichetta(img, testo):
     y = TOP + 40 * S if V else TOP + 10
+    # alone scuro dietro all'etichetta, per leggerla anche sul cielo chiaro
+    g = Image.new('RGBA', img.size, (0, 0, 0, 0)); cy0 = y + 52 * S
+    ImageDraw.Draw(g).ellipse((W / 2 - 520 * S, cy0 - 110 * S, W / 2 + 520 * S, cy0 + 110 * S), fill=NOTTE + (105,))
+    img.alpha_composite(g.filter(ImageFilter.GaussianBlur(int(75 * S))))
     righe_centrate(img, [(testo, 'jost', 44, ORO, 6, 1.2)], y + 30 * S)
 
 
@@ -226,10 +230,10 @@ def unisci(scene, durate, dissolvenza, sottotitoli, audio, out):
         args += ['-i', p]
         fc.append(f"{prev}[{n + j}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[y{j}]"); prev = f'[y{j}]'
     # grana fine da pellicola
-    fc.append(f'{prev}noise=alls=7:allf=t,format=yuv420p[v]')
+    fc.append(f'{prev}noise=alls=5:allf=t,format=yuv420p[v]')
     args += ['-i', audio]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', f'{n + len(sottotitoli)}:a',
-                    '-r', str(FPS), '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                    '-r', str(FPS), '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '14M', '-bufsize', '28M', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out], check=True)
     return t
 
