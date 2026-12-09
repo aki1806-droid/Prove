@@ -30,3 +30,7 @@ Per arrivare a 60 s servirebbe un copione più corto (c'è la versione da 25 s n
 - La musica è rimontata in tre pezzi (intro, pizzicato fino allo stop, groove dopo la svolta) per far cadere lo stop
   sulla svolta a 41,7 s.
 - Parallasse 2.5D non fatta (niente scontorno): Ken Burns, vibrazione, dondolio, carrellata e raggi di luce.
+
+## Risultato (9/12/2026)
+`output/video-lucia-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **82,4 s**, **27,9 MB** (x264 a due passate,
+2,55 Mbit/s), audio −16,3 LUFS, picco −1,5 dB. Mandato ad Achille per la visione; **non programmato su Robin**.
