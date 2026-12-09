@@ -74,7 +74,7 @@ def costruisci(m):
           "[1:a]loudnorm=I=-34:TP=-8,atrim=0:%.2f,afade=t=in:d=2.5,afade=t=out:st=%.2f:d=3.0,adelay=%d|%d,apad=whole_dur=%.2f[mu];"
           % (tot - mu0, tot - mu0 - 3.0, mu0 * 1000, mu0 * 1000, tot) +
           "[2:a]loudnorm=I=-33:TP=-9,atrim=0:15.4,afade=t=in:d=0.8,afade=t=out:st=14.2:d=1.2,apad=whole_dur=%.2f[sf];" % tot +
-          "[v][mu][sf]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,volume=0.7dB,alimiter=limit=0.84:level=disabled[a]")
+          "[v][mu][sf]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,volume=1.2dB,alimiter=limit=0.84:level=disabled[a]")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', P('voce', 'v2-montata.wav'), '-i', P('audio', 'piano_cello_v2.mp3'),
                     '-i', P('audio', 'paese_tramonto.mp3'), '-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '2', mix], check=True)
     out = os.path.join(out_dir, f'promo_2_{m.FMT}.mp4')
