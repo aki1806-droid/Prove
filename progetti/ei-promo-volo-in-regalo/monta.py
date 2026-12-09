@@ -145,6 +145,8 @@ def fermo(nome, t, out, scuro=0.55, sfoca=6, fy=0.5):
 def scena(idx, dur, fondo, sopra=None, zoom=0.04):
     """fondo: ('clip', nome, t0, fy) | ('img', png) | ('tinta',) ; sopra: png RGBA. Scrive scenaNN.mp4"""
     out = os.path.join(LAV, f'scena{idx:02d}.mp4'); args = []; fc = []
+    rifai = os.environ.get('RIFAI', '')
+    if os.path.exists(out) and rifai != 'tutto' and str(idx) not in rifai.split(','): return out
     if fondo[0] == 'clip':
         a, vf = fondo_clip(fondo[1], fondo[2], dur, fondo[3]); args += a
         extra = ',' + fondo[4] if len(fondo) > 4 and fondo[4] else ''

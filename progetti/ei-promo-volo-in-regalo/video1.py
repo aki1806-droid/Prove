@@ -70,7 +70,7 @@ def costruisci(m):
     mix = os.path.join(LAV, 'mix.wav')
     fc = ("[0:a]apad=whole_dur=%.2f[v];" % tot +
           "[1:a]loudnorm=I=-34:TP=-8,atrim=0:%.2f,afade=t=in:d=2.5,afade=t=out:st=%.2f:d=3.5,adelay=19000|19000,apad=whole_dur=%.2f[mu];" % (tot - 19.0, tot - 19.0 - 3.6, tot) +
-          "[2:a]loudnorm=I=-36:TP=-10,atrim=0:11,afade=t=in:d=1.2,afade=t=out:st=9.4:d=1.6,adelay=2400|2400,apad=whole_dur=%.2f[sf];" % tot +
+          "[2:a]loudnorm=I=-36:TP=-9,atrim=0:11,afade=t=in:d=1.2,afade=t=out:st=9.4:d=1.6,adelay=2400|2400,apad=whole_dur=%.2f[sf];" % tot +
           "[v][mu][sf]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', P('voce', 'v1-montata.wav'), '-i', P('audio', 'piano_v1.mp3'), '-i', P('audio', 'ghiaia_vento.mp3'),
                     '-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '2', mix], check=True)
