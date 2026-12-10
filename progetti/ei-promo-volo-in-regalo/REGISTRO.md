@@ -37,8 +37,9 @@ Offerta: da giovedì 10/12 ore 9 a lunedì 14/12 ore 20. Dopo il 14 alle 20 i vi
   Attenzione: alla stessa ora c'è già il post d'offerta 1303744 (altra sessione) su 12322 e 18047.
 
 ## YouTube
-Robin rifiuta YouTube 18261 per il limite di 5 post al giorno sul profilo «Achille Pagliaro». I tre video vanno aggiunti su YouTube dopo
-la mezzanotte del 10/12 (promemoria programmato alle 00:20).
+Il limite di Robin (5 post YouTube al giorno sul profilo «Achille Pagliaro» 18261) conta il giorno di USCITA: il 10 e l'11/12 sono pieni.
+Video 2: post 1306952, 12/12 ore 12:00. Video 3: post 1306953, 14/12 ore 08:00. Entrambi con etichetta «contenuto sintetico».
+Video 1: non programmato su YouTube (10/12 e 11/12 pieni), in attesa di decisione di Achille.
 
 ## Copie d'archivio (account HeyGen 1, `https://resource2.heygen.ai/video/<id>/original.mp4`)
 1 9:16 3d399d70902646c192e599ea77ceee52 · 1 16:9 feb4a59e55d149a4a3c031971f5d1e41 · 2 9:16 2302939a1a0843a8924fe689e23cf467 ·
