@@ -5,3 +5,4 @@
 *.m4a
 *.mov
 montaggio*/
+__pycache__/
