@@ -1,0 +1,22 @@
+# Registro — «La mail che vale 350 euro» (AOUP, 15/12/2026)
+
+## Voce
+- HeyGen passante (API account 1), voce «Achille nuovo 1» 9b851842ce54449fb9ff501751ca0271, eleven_v4, tag espressivi.
+- Achille ha chiesto prima la voce Luca (cf500e21bbb4478c9930e18bcc021680, prova OR23GXU0VOrp99eevFeE), poi è tornato ad
+  Achille perché l'avatar è il suo.
+- 9 tracce (una per scena), 74,9 s grezzi; tagli dei silenzi e atempo 1,06 («un po' più lento») → 69,0 s.
+- request_id: s1 OxJsHFG7bZMnRtsBmQpt, s2 R3oplrRbHXdgaOPvDs4r, s3 Ixq6co02szyOmM9QZXnr, s4 h6ovc53XwJEm4eU2OUZI,
+  s5 btzAeR8FiyQ1dglKFM5Q, s6 pxfESW4lBTFtnaQ7AJFu, s7 yEWEmt2IXHk3iPnlkZpm, s8 3nAs8B7EDha6n6WRL0Tl, s9 J2vx7dAuFcw8qDr65W54
+  (l'ordine dei log può non coincidere con le scene).
+
+## Immagini (Higgsfield connettore, gpt_image_2_6, ~0,75 crediti l'una)
+- s3 infermiera: 895af3f5-28b7-43a0-800b-dbff39921bf4
+- s5 vetrine: 32ae8994-152f-4735-9caa-16de938bd5d6 SCARTATA (Duomo di Firenze), rifatta 22ce67f1-8032-4171-b53a-e6bea263770c (portici)
+
+## Clip (Higgsfield connettore, seedance_2_5, 720p, senza audio)
+- s3: 9af72543-e71c-4c92-8c26-64d9a9b3abaa, 8 s, 56 crediti
+- s5: d42e4fd9-f6cd-4283-ada8-1e336b562223, 5 s, 35 crediti
+
+## Avatar (connettore HeyGen account 1, «Aki with a lapel microphone», webm 1080p 16:9)
+- audio asset 3275cc9aa6154aa8af2d3b451b2b0c49 (s1 + 0,6 s + s9)
+- video c391da8778c1860dc86490a326f52690
