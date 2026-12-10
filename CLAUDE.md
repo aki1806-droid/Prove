@@ -142,3 +142,28 @@ WhatsApp https://whatsapp.com/channel/0029Vb3QaUS1HsppE8X4ow0R.
 Dal 6 dicembre 2026 (Achille): nei video e nelle immagini sui suoi figli (Eredità Invisibili e simili) sono **sempre due
 bambini maschi**, fratelli, «il grande» e «il piccolo»: capelli corti da maschietto, mai chignon, trecce o vestitini.
 L'adulto con loro è il papà. Ogni immagine si controlla per questo prima di animarla.
+
+## Immagini e clip: si chiede sempre con quale strumento
+
+Dal 10 dicembre 2026 (Achille): **prima di generare qualunque immagine o clip animata si chiede ad Achille con quale
+strumento farla**, proponendo ogni volta tutte le opzioni, insieme alle altre domande fisse (voce, destinatari, HeyGen,
+Robin). Non si sceglie da soli, nemmeno quando una strada è già stata usata nel progetto.
+
+**Immagini**
+- Higgsfield, connettore (`generate_image`)
+- ElevenLabs, connettore (`creative_generate_image`)
+- HeyGen, connettore dell'account 1 (`create_image`, nano-banana, 2 crediti l'una)
+- Heygen 2, account 2 (`mcp__Heygen_2__create_image`)
+- ChatGPT, API OpenAI (`gpt-image-2.6-flare`): la chiave è un segreto di rete per `api.openai.com`, all'SDK si passa
+  il segnaposto `proxy-injected`
+
+**Clip animate**
+- Higgsfield, connettore (`generate_video`)
+- Higgsfield, API con Seedance 2.5 (`progetti/higgsfield-seedance/main.py`; serve la chiave `HF_KEY`)
+- ElevenLabs, connettore (`creative_generate_video`)
+- HeyGen, connettore dell'account 1 (`image_to_video`, happywan-prime): 40 crediti per una clip da 6 s, e il 10/12
+  la coda ha tenuto le clip in attesa da 48 minuti a oltre due ore
+- Heygen 2, account 2 (`mcp__Heygen_2__image_to_video`)
+
+Nella domanda si dicono, quando si sanno, costo e tempi di ogni strada. Una generazione non riuscita non si rilancia da
+sola: ci si ferma e si spiega.
