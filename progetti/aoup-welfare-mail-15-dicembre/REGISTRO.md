@@ -33,7 +33,9 @@
 - Rifatto con il logo CISL FP Padova Rovigo in testata (richiesta di Achille): nuova copia d'archivio
   asset 550f7bb5888143539827a6992902aa07 (https://resource2.heygen.ai/video/550f7bb5888143539827a6992902aa07/original.mp4)
 - Volantino A4: volantino/volantino.html -> Volantino_welfare_15dic.pdf e .png (foto Higgsfield già generate, testi di Claude)
-- Robin: non programmato (in attesa di Achille).
+- Robin, 11/12/2026 ore 9:00: video post 1312585 (TikTok 18053, Instagram Reel 18045, Facebook Reel 29022 e 18051),
+  volantino post 1312586 (Instagram 18045, Facebook 29022 e 18051). Etichette AI attive.
+  YouTube 18260 NON programmato: limite di 5 post al giorno già raggiunto l'11/12.
 
 ## Costi
 - Voce HeyGen (API account 1): 9 tracce + 1 prova Luca.
