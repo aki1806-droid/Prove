@@ -20,3 +20,19 @@
 ## Avatar (connettore HeyGen account 1, «Aki with a lapel microphone», webm 1080p 16:9)
 - audio asset 3275cc9aa6154aa8af2d3b451b2b0c49 (s1 + 0,6 s + s9)
 - video c391da8778c1860dc86490a326f52690
+
+## Montaggio
+- monta.py (grafiche PIL, testata CISL FP Sanità AOUP, sottotitoli dal parlato) + mixa.py (musica e suoni da
+  strumenti/oggetti/suoni, notifica, riser, timbro). 73,7 s, 1080×1920, −14,5 LUFS integrati.
+- Correzioni dopo il primo controllo: notifica spostata sotto la data, lente centrata su «Spam», tessera 350 € sotto il
+  viso dell'infermiera, timbro FIGURATIVO a destra dell'importo.
+
+## Consegne
+- output/Welfare_mail_15dic.mp4 — copia d'archivio account 1: asset 5c246cfbe37f4b8c93e6db0e69d81d13
+  (https://resource2.heygen.ai/video/5c246cfbe37f4b8c93e6db0e69d81d13/original.mp4)
+- Robin: non programmato (in attesa di Achille).
+
+## Costi
+- Voce HeyGen (API account 1): 9 tracce + 1 prova Luca.
+- Higgsfield: 3 immagini × ~0,75 + clip 56 + 35 = ~93 crediti.
+- Avatar HeyGen connettore: 15,8 s.
