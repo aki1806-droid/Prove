@@ -32,7 +32,8 @@ Immagini nano-banana-2.1, 9:16, 2 crediti l'una (in `img/`).
 | B_piazza | 1c5a0b40a03a55d982e7e6f7c908532e |
 | B_scrivania | 2007e69cbccb59ec9c82d13521b6f15e |
 
-10/12 ore 19:40: le sei clip sono ancora «pending» dopo 45 minuti. L'anteprima mandata ad Achille usa le foto con un
+Ogni clip: 40 crediti premium. Tempi di coda lunghissimi il 10/12: A_orologio pronta dopo ~48 min, A_telefono
+dopo ~93 min; le quattro di B ancora in coda alle 20:30. L'anteprima mandata ad Achille usa le foto con un
 lento zoom (ffmpeg zoompan) al posto delle clip.
 
 ## Montaggio
@@ -41,3 +42,7 @@ effetti, loudnorm -14 LUFS). Uscite in `output/` (non nel repository). Misurato:
 
 ## Post
 `TESTO_POST.md`: testi e due commenti per ciascuna variante, scritti da Claude, da approvare.
+
+## Consegne
+- A definitiva (clip HeyGen vere): copia d'archivio account 1, asset 7a37b388dd0e4b9194f6a41accd4c507,
+  https://resource2.heygen.ai/video/7a37b388dd0e4b9194f6a41accd4c507/original.mp4
