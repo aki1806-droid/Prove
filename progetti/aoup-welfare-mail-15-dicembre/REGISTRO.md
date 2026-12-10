@@ -35,7 +35,9 @@
 - Volantino A4: volantino/volantino.html -> Volantino_welfare_15dic.pdf e .png (foto Higgsfield già generate, testi di Claude)
 - Robin, 11/12/2026 ore 9:00: video post 1312585 (TikTok 18053, Instagram Reel 18045, Facebook Reel 29022 e 18051),
   volantino post 1312586 (Instagram 18045, Facebook 29022 e 18051). Etichette AI attive.
-  YouTube 18260 NON programmato: limite di 5 post al giorno già raggiunto l'11/12.
+  YouTube 18260 NON programmato: limite di 5 post al giorno già raggiunto l'11, il 12 e il 14/12 (libero il 13).
+- Volantino rifatto «più creativo e più verde» (busta, francobollo 350 €, timbro 15/12, bordo posta aerea, percorso a tappe);
+  sostituito nel post 1312586.
 
 ## Costi
 - Voce HeyGen (API account 1): 9 tracce + 1 prova Luca.

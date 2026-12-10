@@ -5,43 +5,87 @@
 @font-face{font-family:M;font-weight:900;src:url(../../strumenti/leggende/font/montserrat-latin-900-normal.woff2)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--v:#007a3a;--vs:#00462a;--g:#ffcc00;--n:#14161a;--r:#d62828;--b:#1b3a8c}
-body{width:210mm;height:297mm;font-family:Inter,'Inter',sans-serif;color:var(--n);background:#fff;overflow:hidden}
-.pag{position:relative;width:210mm;height:297mm;background:linear-gradient(180deg,#0b1a46 0%,#1b3a8c 48%,#0b1a46 100%);overflow:hidden}
-.alto{display:flex;justify-content:space-between;align-items:center;padding:9mm 10mm 0}
-.logo{background:#fff;border-radius:4mm;padding:2.5mm 4mm}
-.logo img{height:20mm;display:block}
-.pill{font-family:M;font-weight:900;font-size:11pt;background:var(--n);color:var(--g);padding:2.5mm 5mm;border-radius:10mm;letter-spacing:.5px}
-.hero{position:relative;margin:6mm 10mm 0;height:84mm;border-radius:6mm;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;transform:scaleX(-1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,70,.92) 0%,rgba(11,26,70,.6) 45%,rgba(11,26,70,0) 62%)}
-.hero .t{position:absolute;left:8mm;top:8mm;z-index:2;color:#fff;width:112mm}
-.data{display:inline-block;font-family:M;font-weight:900;font-size:15pt;background:var(--g);color:var(--n);padding:2mm 4mm;border-radius:2mm;transform:rotate(-2deg)}
-h1{font-family:M;font-weight:900;font-size:29pt;line-height:1.02;margin-top:5mm;letter-spacing:-.5px}
-h1 em{font-style:normal;color:var(--g)}
-.euro{position:absolute;left:8mm;bottom:7mm;z-index:2;font-family:M;font-weight:900;font-size:34pt;color:var(--n);background:var(--g);padding:0 5mm;border-radius:4mm;transform:rotate(4deg);box-shadow:0 3mm 6mm rgba(0,0,0,.35)}
-.mail{margin:5mm 10mm 0;background:#fff;border-radius:5mm;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 3mm 8mm rgba(0,0,0,.3)}
-.mail div{padding:3.5mm 6mm}
-.mail small{display:block;font-size:9.5pt;color:#78808a;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
-.mail b{display:block;font-family:M;font-weight:900;font-size:14.5pt;margin-top:1mm}
+:root{--v:#007a3a;--v2:#00a04c;--vs:#003d21;--vn:#002a17;--menta:#dff3e6;--g:#ffcc00;--n:#14161a;--r:#d62828}
+body{width:210mm;height:297mm;font-family:Inter,sans-serif;color:var(--n);overflow:hidden}
+.pag{position:relative;width:210mm;height:297mm;overflow:hidden;
+  background:radial-gradient(120mm 90mm at 85% 18%,#0fb45a 0%,rgba(15,180,90,0) 70%),
+             radial-gradient(140mm 120mm at 0% 70%,#00863f 0%,rgba(0,134,63,0) 70%),
+             linear-gradient(170deg,#006b33 0%,#00532a 55%,#003d21 100%)}
+/* motivo di buste in filigrana */
+.pag::before{content:"";position:absolute;inset:0;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Cg fill='none' stroke='white' stroke-width='3' transform='rotate(-12 60 45)'%3E%3Crect x='25' y='25' width='60' height='40' rx='5'/%3E%3Cpath d='M25 28 L55 50 L85 28'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:30mm 22.5mm}
+.alto{position:relative;display:flex;justify-content:space-between;align-items:center;padding:8mm 10mm 0;z-index:3}
+.logo{background:#fff;border-radius:4mm;padding:2.5mm 4mm;box-shadow:0 2mm 5mm rgba(0,0,0,.25)}
+.logo img{height:19mm;display:block}
+.pill{font-family:M;font-weight:900;font-size:10.5pt;background:var(--g);color:var(--n);padding:2.5mm 5mm;border-radius:10mm}
+
+/* titolo */
+.tit{position:absolute;left:10mm;top:42mm;width:108mm;color:#fff;z-index:3}
+.hai{display:inline-block;font-family:M;font-weight:900;font-size:13pt;color:var(--vn);background:var(--g);padding:1.6mm 4mm;border-radius:2mm;transform:rotate(-3deg)}
+h1{font-family:M;font-weight:900;font-size:33pt;line-height:.98;margin-top:5mm;letter-spacing:-.6px;text-shadow:0 1mm 3mm rgba(0,0,0,.25)}
+h1 span{color:var(--g)}
+.sotto{margin-top:4mm;font-size:12.5pt;font-weight:600;color:#d7f2e1;line-height:1.35}
+.sotto b{color:#fff}
+
+/* busta con lettera, francobollo e timbro */
+.busta{position:absolute;right:9mm;top:44mm;width:76mm;height:96mm;z-index:2;transform:rotate(5deg)}
+.lettera{position:absolute;left:5mm;right:5mm;top:0;height:70mm;background:#fff;border-radius:2mm;box-shadow:0 2mm 6mm rgba(0,0,0,.3);overflow:hidden}
+.lettera img{width:100%;height:46mm;object-fit:cover;object-position:50% 12%;transform:scaleX(-1)}
+.lettera p{font-family:M;font-weight:900;font-size:10pt;color:var(--v);padding:2mm 3.5mm 0}
+.lettera i{display:block;height:1.6mm;margin:2mm 3.5mm 0;background:#e6ebe8;border-radius:1mm}
+.lettera i+i{width:60%}
+.corpo{position:absolute;left:0;right:0;bottom:0;height:52mm;border-radius:3mm;background:#f4f7f5;box-shadow:0 3mm 8mm rgba(0,0,0,.35);
+  background:linear-gradient(155deg,transparent 49.6%,#e3ebe6 50%) left/50% 100% no-repeat,
+             linear-gradient(-155deg,transparent 49.6%,#e3ebe6 50%) right/50% 100% no-repeat,#f4f7f5}
+.corpo .a{position:absolute;left:5mm;bottom:5mm;font-size:8pt;color:#5b6b62;line-height:1.3}
+.corpo .a b{display:block;font-family:M;font-weight:900;font-size:9.5pt;color:var(--n)}
+.franco{position:absolute;right:4mm;top:4mm;width:24mm;height:29mm;background:var(--g);transform:rotate(4deg);
+  outline:1.4mm dotted #f4f7f5;outline-offset:-.7mm;border:1.4mm solid var(--g);box-shadow:0 1mm 2mm rgba(0,0,0,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.franco::before{content:"";position:absolute;inset:1.4mm;border:.4mm solid rgba(0,61,33,.55)}
+.franco b{font-family:M;font-weight:900;font-size:15pt;color:var(--vn);line-height:1}
+.franco small{font-family:M;font-weight:900;font-size:5pt;color:var(--vn);letter-spacing:.5px;margin-top:1mm}
+.timbro{position:absolute;right:21mm;top:13mm;width:22mm;height:22mm;border-radius:50%;border:.7mm solid rgba(0,61,33,.75);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);color:rgba(0,61,33,.85)}
+.timbro::after{content:"";position:absolute;inset:1.2mm;border-radius:50%;border:.35mm solid rgba(0,61,33,.6)}
+.timbro b{font-family:M;font-weight:900;font-size:9.5pt}
+.timbro small{font-family:M;font-weight:900;font-size:4.6pt;letter-spacing:.6px}
+.onde{position:absolute;right:40mm;top:18mm;width:16mm;height:9mm;transform:rotate(-14deg);
+  background:repeating-linear-gradient(180deg,transparent 0 1.4mm,rgba(0,61,33,.55) 1.4mm 1.9mm)}
+
+/* la mail: bordo da posta aerea verde/bianco/giallo */
+.mail{position:absolute;left:10mm;right:10mm;top:146mm;padding:1.8mm;border-radius:4mm;z-index:3;
+  background:repeating-linear-gradient(135deg,var(--v2) 0 5mm,#fff 5mm 7.5mm,var(--g) 7.5mm 12.5mm,#fff 12.5mm 15mm);box-shadow:0 3mm 8mm rgba(0,0,0,.3)}
+.mail .in{background:#fff;border-radius:2.6mm;display:grid;grid-template-columns:1fr 1.15fr;align-items:center}
+.mail .c{padding:3.6mm 5mm}
+.mail small{display:block;font-size:8.5pt;color:#6b7a71;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.mail b{display:block;font-family:M;font-weight:900;font-size:13.5pt;margin-top:.8mm}
 .mail .da b{color:var(--v)}
-.spam{grid-column:1/3;background:#ffecec;color:var(--r);font-family:M;font-weight:900;font-size:12.5pt;padding:3mm 6mm!important}
-.spam span{color:var(--n);font-family:Inter;font-weight:600}
-.griglia{margin:5mm 10mm 0;display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
-.c{background:rgba(255,255,255,.1);border:.4mm solid rgba(255,255,255,.22);border-radius:5mm;padding:3.5mm 5mm;color:#fff}
-.c .n{font-family:M;font-weight:900;font-size:11pt;color:var(--g);letter-spacing:.5px}
-.c p{font-size:10.5pt;line-height:1.32;margin-top:1.5mm}
-.c p b{font-weight:800}
-.foto{position:relative;padding:0;overflow:hidden;min-height:30mm}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.foto .cap{position:absolute;left:4mm;bottom:4mm;font-family:M;font-weight:900;font-size:11pt;background:var(--v);color:#fff;padding:1.5mm 3mm;border-radius:2mm}
-.timbro{display:inline-block;font-family:M;font-weight:900;color:var(--r);border:.8mm solid var(--r);background:#fff;border-radius:2mm;padding:.5mm 2.5mm;font-size:10pt;transform:rotate(-4deg);margin-left:1mm}
-.ass{grid-column:1/3;display:flex;align-items:center;gap:6mm;background:var(--g);color:var(--n);border:none}
-.ass .n{color:var(--n)}
-.ass .tel{font-family:M;font-weight:900;font-size:24pt;white-space:nowrap}
-.ass p{margin-top:.5mm}
-.piede{position:absolute;left:0;right:0;bottom:0;background:var(--v);color:#fff;padding:4.5mm 10mm 5.5mm;display:flex;justify-content:space-between;align-items:flex-end}
-.piede .k{font-family:M;font-weight:900;font-size:10.5pt;color:var(--g)}
+.mail .spam{grid-column:1/3;border-top:.4mm dashed #cfd8d2;padding:2.6mm 5mm;font-size:11pt;font-weight:600}
+.mail .spam em{font-style:normal;font-family:M;font-weight:900;color:var(--r)}
+
+/* percorso a tappe */
+.percorso{position:absolute;left:10mm;right:10mm;top:183mm;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.percorso::before{content:"";position:absolute;left:10%;right:10%;top:7mm;border-top:.9mm dashed rgba(255,204,0,.8)}
+.tappa{position:relative;text-align:center;color:#fff}
+.num{width:14mm;height:14mm;margin:0 auto;border-radius:50%;background:var(--g);color:var(--vn);font-family:M;font-weight:900;font-size:17pt;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.6mm #00532a}
+.tappa h3{font-family:M;font-weight:900;font-size:10.5pt;margin-top:2.5mm;color:var(--g);letter-spacing:.3px}
+.tappa p{font-size:9.6pt;line-height:1.3;margin-top:1mm;color:#e3f5ea}
+.tappa p b{color:#fff}
+.fig{display:inline-block;font-family:M;font-weight:900;color:var(--r);background:#fff;border:.6mm solid var(--r);border-radius:1.2mm;padding:0 1.6mm;font-size:8.5pt;transform:rotate(-4deg)}
+
+/* assistenza a biglietto */
+.biglietto{position:absolute;left:10mm;right:10mm;top:229mm;height:22mm;z-index:3;display:flex;align-items:center;background:var(--g);border-radius:3mm;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 4mm,#000 4.1mm) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4mm,#000 4.1mm) right/51% 100% no-repeat}
+.biglietto .s{padding:0 6mm 0 9mm;border-right:.6mm dashed rgba(0,42,23,.45);height:14mm;display:flex;flex-direction:column;justify-content:center}
+.biglietto .s small{font-family:M;font-weight:900;font-size:8.5pt;color:var(--vs);letter-spacing:.8px}
+.biglietto .s b{font-family:M;font-weight:900;font-size:22pt;color:var(--vn);white-space:nowrap}
+.biglietto p{padding:0 9mm 0 6mm;font-size:10.5pt;line-height:1.35;color:var(--vn);font-weight:600}
+
+.piede{position:absolute;left:0;right:0;bottom:0;background:var(--vn);color:#fff;padding:4.5mm 10mm 5.5mm;display:flex;justify-content:space-between;align-items:flex-end;z-index:3}
+.piede .k{font-family:M;font-weight:900;font-size:10pt;color:var(--g)}
 .piede .r{font-size:9.5pt;opacity:.9;margin-top:1mm}
 .contatti{display:flex;gap:7mm;margin-top:2mm}
 .contatti div{font-size:9.5pt}
@@ -52,26 +96,34 @@ h1 em{font-style:normal;color:var(--g)}
 <body><div class="pag">
   <div class="alto"><div class="logo"><img src="logo.png" alt="CISL FP Padova Rovigo"></div><div class="pill">WELFARE 2026 · AOUP PADOVA</div></div>
 
-  <div class="hero"><img src="infermiera.jpg" alt="">
-    <div class="t"><span class="data">MARTEDÌ 15 DICEMBRE</span>
-      <h1>Controlla la posta:<br>arriva la mail<br>che vale <em>350&nbsp;euro</em></h1></div>
-    <div class="euro">350 €</div>
+  <div class="tit">
+    <span class="hai">📩 MARTEDÌ 15 DICEMBRE</span>
+    <h1>La mail più attesa dell'anno vale <span>350&nbsp;euro</span></h1>
+    <p class="sotto">Controlla la posta: con quella mail ti registri e trovi il tuo credito in <b>buoni acquisto digitali DoubleYou</b>, su app e portale, da computer o cellulare.</p>
   </div>
 
-  <div class="mail">
-    <div class="da"><small>Da</small><b>assistenza@welfare.it</b></div>
-    <div><small>Oggetto</small><b>Partenza piano welfare 2026</b></div>
-    <div class="spam">NON LA TROVI? <span>Guarda nella posta indesiderata o nello spam.</span></div>
+  <div class="busta">
+    <div class="lettera"><img src="infermiera.jpg" alt=""><p>Il tuo credito è arrivato!</p><i></i><i></i></div>
+    <div class="corpo"><div class="onde"></div><div class="franco"><b>350 €</b><small>WELFARE 2026</small></div>
+      <div class="timbro"><small>AOUP PADOVA</small><b>15·12</b><small>2026</small></div>
+      <div class="a"><b>A te, che lavori in AOUP</b>Azienda Ospedale-Università Padova</div></div>
   </div>
 
-  <div class="griglia">
-    <div class="c"><div class="n">① TI REGISTRI</div><p>Con quella mail vedi il tuo credito: <b>350 € in buoni acquisto digitali DoubleYou</b>, su app e portale, da computer o cellulare.</p></div>
-    <div class="c"><div class="n">② LI USI A SCALARE</div><p>Non serve spenderli tutti in una volta: <b>uno o più acquisti</b>, nei negozi della tua città oppure online con le <b>gift card</b> dei marchi più noti.</p></div>
-    <div class="c foto"><img src="vetrine.jpg" alt=""><span class="cap">Hai tempo fino al 30/11/2027</span></div>
-    <div class="c"><div class="n">③ IN BUSTA PAGA</div><p>A dicembre li vedi solo in modo <span class="timbro">FIGURATIVO</span>: <b>il netto non cambia</b> e non fanno reddito. Li trovi anche nella CU 2027.</p></div>
-    <div class="c ass"><div><div class="n">ASSISTENZA</div><div class="tel">02 3045 7035</div></div>
-      <p>Dal lunedì al venerdì, <b>9–13 e 14:30–18</b>.<br>E sulla piattaforma, sempre attiva.</p></div>
+  <div class="mail"><div class="in">
+    <div class="c da"><small>Da</small><b>assistenza@welfare.it</b></div>
+    <div class="c"><small>Oggetto</small><b>Partenza piano welfare 2026</b></div>
+    <div class="spam"><em>Non la trovi?</em> Guarda nella posta indesiderata o nello spam.</div>
+  </div></div>
+
+  <div class="percorso">
+    <div class="tappa"><div class="num">1</div><h3>TI REGISTRI</h3><p>Dal link nella mail vedi <b>i tuoi 350 €</b>.</p></div>
+    <div class="tappa"><div class="num">2</div><h3>LI USI A SCALARE</h3><p>In <b>uno o più acquisti</b>: negozi della tua città oppure online con le <b>gift card</b>.</p></div>
+    <div class="tappa"><div class="num">3</div><h3>CON CALMA</h3><p>Hai tempo fino al <b>30 novembre 2027</b>.</p></div>
+    <div class="tappa"><div class="num">4</div><h3>IN BUSTA PAGA</h3><p>A dicembre solo <span class="fig">FIGURATIVO</span>: <b>il netto non cambia</b>, non fa reddito. Anche nella CU 2027.</p></div>
   </div>
+
+  <div class="biglietto"><div class="s"><small>ASSISTENZA</small><b>02 3045 7035</b></div>
+    <p>Dal lunedì al venerdì, <b>9–13 e 14:30–18</b>.<br>E sulla piattaforma, sempre attiva.</p></div>
 
   <div class="piede">
     <div><div class="k">UN RISULTATO DEGLI ACCORDI SINDACALI FIRMATI IN REGIONE</div>
