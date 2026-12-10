@@ -6,3 +6,4 @@
 *.mov
 montaggio*/
 __pycache__/
+clip_heygen/
