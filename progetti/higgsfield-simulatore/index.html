@@ -1,128 +1,173 @@
 <meta charset="utf-8">
 <title>Simulatore Higgsfield</title>
-<meta name="claude:search" content="Preventivatore per lavori di generazione AI: descrivi a parole un video, una serie di immagini o una voce e la pagina propone combinazioni di modelli e servizi (Higgsfield, HeyGen, ElevenLabs, OpenAI) con i costi, i saldi disponibili e i prompt pronti. Ha anche un listino rapido, un piano di progetto, un confronto fianco a fianco, un catalogo e le tariffe complete di ogni servizio. Somiglia a un configuratore o a un preventivo interattivo.">
+<meta name="claude:search" content="Studio di produzione per lavori di generazione AI: descrivi un video o una serie di immagini e ricevi combinazioni di modelli (Higgsfield, HeyGen, ElevenLabs, OpenAI) con costi e saldi, un costruttore di prompt che cambia a ogni scelta, uno storyboard a scene con timeline, un ottimizzatore del piano, un calcolo del budget, le scadenze dei crediti, lo storico e il catalogo completo. Somiglia a un configuratore di preventivi con menu laterale scuro.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a quote tool that turns a job description into tool combinations and prices
-   IDEA a production quote sheet: the brief on top, then priced options side by side, the chosen one ready to run
-   PICTURE the option cards with stacked cost bars per wallet against what each wallet holds
-   COLOUR white ground, ink #0b0b10, signal green #00a862 band, one mark colour per service
+/* VOICE work: a production console that turns a brief into tools, prices and prompts
+   IDEA a studio control desk: dark rack on the left with the wallets, the live job on the right
+   PICTURE the job itself: option cards with cost stacks, the live prompt sheet, the scene timeline
+   COLOUR deep green rack #05301f, white work surface, signal green #00a862, amber #ffb020 for estimates, one mark per service
    TYPE Space Grotesk + Inter
-   LAYOUT laptop: brief across the top, options in columns; phone: brief, then options stacked */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#5b6360,#9fb1a8);--rule:light-dark(#e3e7e5,#1f3329);--mist:light-dark(#eafaf2,#0d2219);--green:#00a862;--greenink:light-dark(#007a47,#3ddc97);--panel:light-dark(#f7f9f8,#0b1c14);--warn:light-dark(#9a5b00,#f0b44c);--bad:light-dark(#c92a2a,#ff8787)}
+   LAYOUT laptop: 250px rack + work area; phone: rack becomes a top band with a scrolling tab row */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08140f);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#5b6360,#9fb1a8);--rule:light-dark(#e3e7e5,#1f3329);--mist:light-dark(#eefaf4,#0f2419);--panel:light-dark(#f6f8f7,#0c1b14);--green:#00a862;--greenink:light-dark(#007a47,#3ddc97);--deep:#05301f;--deep2:#0a4a31;--amber:#ffb020;--warn:light-dark(#9a5b00,#f0b44c);--bad:light-dark(#c92a2a,#ff8787)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(30px,4vw,44px);font-weight:600}
-h2{font-size:26px;font-weight:600;margin-bottom:6px}h3{font-size:19px;font-weight:600}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header .wrap{padding-block:22px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end}
-header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
-.wallets{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end}
-.wallets div{white-space:nowrap;font-size:13px;color:var(--mute);border-left:3px solid;padding-left:7px}
-.wallets b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-nav .wrap{display:flex;gap:2px;overflow-x:auto}
-nav a{flex:none;padding:12px 13px;color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
-nav a.on{color:var(--ink);border-color:var(--green)}
-section{padding-block:22px 56px}
+h2{font-size:clamp(26px,3vw,34px);font-weight:600}h3{font-size:19px;font-weight:600}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--deep);color:#e6f5ec;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px calc(22px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+.brand{font:700 22px "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff;padding:0 8px;line-height:1.1}
+.brand small{display:block;font:500 13px Inter,sans-serif;color:#9cc9b2;letter-spacing:0;margin-top:4px}
+.grp{font-size:13px;color:#7fb79b;padding:0 8px;margin-top:6px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;color:#d4ecdf;text-decoration:none;font-weight:500;padding:9px 10px;border-radius:8px;white-space:nowrap}
+.nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a:hover{background:var(--deep2)}
+.nav a.on{background:var(--green);color:#fff}
+.nav a .cnt{margin-left:auto;font-size:12px;background:#ffffff26;border-radius:10px;padding:0 7px}
+.wal{display:grid;gap:9px;margin-top:auto;padding:12px 8px 0;border-top:1px solid #ffffff1f}
+.wal div{font-size:13px;color:#a9cfbb}
+.wal b{display:flex;justify-content:space-between;color:#fff;font:600 15px "Space Grotesk",sans-serif}
+.wal i{display:block;height:4px;border-radius:2px;margin-top:4px;background:#ffffff1a;overflow:hidden}.wal i span{display:block;height:100%}
+main{padding:26px max(4vw,16px,env(safe-area-inset-right,0px)) 60px max(4vw,16px);max-width:1260px;width:100%}
+.lede{color:var(--mute);margin:6px 0 18px;max-width:68ch}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:7px;padding:9px 10px;width:100%}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;padding:9px 10px;width:100%}
 input[type=range]{padding:0;border:0;accent-color:var(--green);height:28px}
 input[type=checkbox]{width:auto;accent-color:var(--green)}
 textarea{resize:vertical}
-.brief{background:var(--green);color:#fff;border-radius:12px;padding:20px;display:grid;gap:12px}
-.brief label{color:#fff;font-size:15px}
-.brief textarea{min-height:110px;border:0;font-size:17px;color:#0b0b10;background:#fff}
-.brief .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ex{font:500 14px Inter,sans-serif;background:color-mix(in srgb,#fff 18%,transparent);color:#fff;border:1px solid color-mix(in srgb,#fff 40%,transparent);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
-.btn{font:600 15px Inter,sans-serif;background:var(--green);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
-.btn.white{background:#fff;color:#007a47}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}.btn.wg{background:transparent;color:#fff;border:1px solid #fff}
-.btn:disabled{opacity:.55;cursor:default}
-.btn:hover:not(:disabled),.ex:hover{filter:brightness(1.07)}
+button{font-family:inherit}
+.btn{font:600 15px Inter,sans-serif;background:var(--green);color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.white{background:#fff;color:#007a47}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}.btn.wg{background:transparent;color:#fff;border:1px solid #ffffffb0}
+.btn:disabled{opacity:.55;cursor:default}.btn:hover:not(:disabled){filter:brightness(1.07)}
+.mini{font:600 13px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 9px;cursor:pointer;min-height:32px}
+.mini.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.star{font-size:17px;line-height:1;border:0;background:none;cursor:pointer;color:var(--mute);padding:4px;min-height:32px}.star.on{color:var(--amber)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 60%,transparent);outline-offset:2px}
+.brief{background:linear-gradient(135deg,var(--deep),#087a4b);color:#fff;border-radius:16px;padding:22px;display:grid;gap:12px}
+.brief label{color:#fff;font-size:15px}
+.brief textarea{min-height:104px;border:0;font-size:17px;color:#0b0b10;background:#fff;border-radius:10px}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex{font:500 14px Inter,sans-serif;background:#ffffff1f;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.ex:hover{background:#ffffff33}
 .svc{display:flex;flex-wrap:wrap;gap:6px 14px}.svc label{display:flex;gap:6px;align-items:center;font-weight:500;margin:0;color:#fff;font-size:14px}
 .status{margin:14px 0 0;color:var(--mute)}
-.read{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-.read span{background:var(--mist);border-radius:6px;padding:5px 10px;font-size:14px}.read b{font-weight:600}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:14px}
-.opt{border:1px solid var(--rule);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
-.opt.best{border:2px solid var(--green)}
-.opt .badge{align-self:flex-start;background:var(--green);color:#fff;font-size:13px;font-weight:600;border-radius:4px;padding:2px 8px}
+.read{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.read span{background:var(--mist);border-radius:7px;padding:5px 10px;font-size:14px}.read b{font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.opt{border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.opt.best{border:2px solid var(--green);box-shadow:0 6px 18px color-mix(in srgb,var(--green) 14%,transparent)}
+.badge{align-self:flex-start;background:var(--green);color:#fff;font-size:13px;font-weight:600;border-radius:5px;padding:2px 8px}
 .opt .tot{font:700 clamp(32px,4vw,44px) "Space Grotesk",sans-serif;white-space:nowrap}
 .opt p{margin:0}
-.stack{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--mist)}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--mist)}
 .stack i{display:block;height:100%}
 .wl{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;font-size:14px;align-items:center}
 .ok{color:var(--greenink)}.no{color:var(--bad);font-weight:600}
 .steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .steps li{padding:9px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px}
 .steps small{color:var(--mute);font-size:13px;grid-column:1/-1}
-.steps .c{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.c{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 details{border-top:1px solid var(--rule);padding-top:8px}
 summary{cursor:pointer;font-weight:600}
-.pr{font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
-.mini{font:600 13px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 9px;cursor:pointer;min-height:32px}
-.mini.on{background:var(--ink);color:var(--bg)}
-.master{margin-top:22px;border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--panel)}
-.grid2{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}
-.ctl{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px;display:grid;gap:14px;position:sticky;top:64px}
-.ctl h3{font-size:15px;color:var(--mute);font-family:Inter,sans-serif;letter-spacing:0}
+.pr{font:13.5px/1.5 ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.grid2{display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;align-items:start}
+.ctl{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;gap:14px;position:sticky;top:16px}
+.ctl h3{font-size:14px;color:var(--mute);font-family:Inter,sans-serif;letter-spacing:0;font-weight:600}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:600 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:38px}
+.seg button{font:600 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
 .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chk{display:flex;gap:8px;align-items:center;font-weight:500;margin:0}
-.hero{background:var(--green);color:#fff;border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
+.hero{background:linear-gradient(135deg,var(--deep),#087a4b);color:#fff;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
 .hero .num{font-size:clamp(40px,6vw,64px);font-weight:700;white-space:nowrap}
 .hero p{margin:0;font-size:15px}.hero .who{font:600 21px "Space Grotesk",sans-serif}
-.hero .side{text-align:right}.hero .side b{display:block;font:600 28px "Space Grotesk",sans-serif}
+.hero .side2{text-align:right}.hero .side2 b{display:block;font:600 28px "Space Grotesk",sans-serif}
 .list{margin-top:12px;border-top:1px solid var(--rule)}
 .it{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) max-content max-content;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
 .it .nm{font-weight:600}.it .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.bar{height:16px;background:var(--mist);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}
+.bar{height:14px;background:var(--mist);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;border-radius:7px}
 .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.val small{display:block;color:var(--mute);font-size:13px}
-.acts{display:flex;gap:4px;flex-wrap:wrap}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:4px;color:#fff;margin-right:5px;white-space:nowrap;vertical-align:1px}
+.acts{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:5px;color:#fff;margin-right:5px;white-space:nowrap;vertical-align:1px}
 .est{color:var(--warn);font-size:13px}
 .note{color:var(--mute);font-size:14px}
-.empty{padding:26px 0;color:var(--mute)}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:20px 0}
+.empty{padding:22px 0;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:18px 0}
 .figs div{padding:14px 14px 14px 0}.figs b{display:block;font:600 26px "Space Grotesk",sans-serif}.figs span{font-size:14px;color:var(--mute)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td input{padding:5px 6px;width:5.5em}
+td input,td select{padding:5px 6px;font-size:15px}
+td input[type=number]{width:4.6em}
+#tPlan td:first-child{min-width:150px}
 .cmp td,.cmp th{min-width:180px}.cmp th:first-child,.cmp td:first-child{min-width:120px;color:var(--mute)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}.filters>div{flex:1 1 160px}
-.svcard{border:1px solid var(--rule);border-left:6px solid;border-radius:10px;padding:18px;margin:16px 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px 28px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;background:var(--bg)}
+.svcard{border:1px solid var(--rule);border-left:6px solid;border-radius:12px;padding:18px;margin:16px 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px 28px}
 .svcard .big{font:600 30px "Space Grotesk",sans-serif}
-.svcard dl{margin:0;align-content:start;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px}
+.svcard dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px;align-content:start}
 .svcard dt{font-weight:600}.svcard dd{margin:0}.svcard dd small{color:var(--mute)}
 .svcard details{grid-column:1/-1}
-.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;z-index:9}
-@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.wallets{justify-content:flex-start}.grid2,.svcard{grid-template-columns:minmax(0,1fr)!important}.ctl{position:static}.grid2>.ctl{order:2}.it{grid-template-columns:minmax(0,1fr) max-content}.it .bar{grid-column:1/-1;grid-row:2}.it .acts{grid-column:1/-1}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero .side{text-align:left}table{font-size:13px}th,td{padding:6px 4px}.opts{grid-template-columns:minmax(0,1fr)}.svcard dl{grid-template-columns:minmax(0,1fr)}}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.studio .ctl{position:static}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:34px}
+.chips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.sheet{position:sticky;top:16px;display:grid;gap:12px}
+.ptabs{display:flex;gap:4px;flex-wrap:wrap}
+.ptabs button{font:600 14px Inter,sans-serif;border:0;background:var(--panel);color:var(--mute);border-radius:8px 8px 0 0;padding:9px 12px;cursor:pointer;min-height:38px}
+.ptabs button.on{background:var(--deep);color:#fff}
+.out{background:var(--deep);color:#e9f7ef;border-radius:0 12px 12px 12px;padding:16px;font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:260px;max-height:62vh;overflow-y:auto}
+.flash{animation:fl .5s ease}
+@keyframes fl{from{box-shadow:0 0 0 3px #00a86299}to{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+.costline{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;background:var(--mist);border-radius:10px;padding:10px 14px}
+.costline b{font:700 24px "Space Grotesk",sans-serif}
+.tl{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:16px 0 6px;background:var(--mist)}
+.tl div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;color:#fff;font-size:13px;line-height:1.2;overflow:hidden;white-space:nowrap;border-right:2px solid var(--bg);cursor:pointer}
+.tl div b{font-size:14px}
+.tlax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.ring{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.ring svg{width:96px;height:96px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;font-weight:600;z-index:9}
+@media(max-width:1100px){.studio{grid-template-columns:minmax(0,1fr)}.sheet{position:static}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));overflow-x:auto;overflow-y:hidden}
+ .brand small,.grp,.wal{display:none}.brand{font-size:17px;flex:none}
+ .nav{flex-direction:row;flex:none}.nav a{padding:8px 10px}
+ main{padding-top:18px}
+ .grid2,.svcard{grid-template-columns:minmax(0,1fr)!important}.ctl{position:static}.grid2>.ctl{order:2}
+ .it{grid-template-columns:minmax(0,1fr) max-content}.it .bar{grid-column:1/-1;grid-row:2}.it .acts{grid-column:1/-1}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero .side2{text-align:left}table{font-size:13px}th,td{padding:6px 4px}.opts{grid-template-columns:minmax(0,1fr)}.svcard dl{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<header><div class="wrap">
- <div><h1>Simulatore Higgsfield</h1><p>Scrivi che cosa vuoi fare: ti propongo le combinazioni di modelli, quanto costano su ogni servizio e i prompt da usare.</p></div>
- <div class="wallets" id="wallets"></div>
-</div></header>
-<nav><div class="wrap" id="nav">
- <a href="#voglio" data-v="voglio">Voglio fare…</a><a href="#listino" data-v="listino">Listino rapido</a><a href="#piano" data-v="piano">Piano <span id="nPiano"></span></a><a href="#confronta" data-v="confronta">Confronta <span id="nCmp"></span></a><a href="#tariffe" data-v="tariffe">Tariffe e saldi</a><a href="#catalogo" data-v="catalogo">Catalogo</a>
-</div></nav>
+<div class="app">
+<aside class="side">
+ <div class="brand">Simulatore Higgsfield<small>modelli, costi e prompt</small></div>
+ <div class="grp">Progetta</div>
+ <nav class="nav" id="nav1"></nav>
+ <div class="grp">Calcola</div>
+ <nav class="nav" id="nav2"></nav>
+ <div class="grp">Consulta</div>
+ <nav class="nav" id="nav3"></nav>
+ <div class="wal" id="wal"></div>
+</aside>
+<main>
 
-<main class="wrap">
 <section id="v-voglio">
+ <h2>Che cosa vuoi fare?</h2>
+ <p class="lede">Descrivi il lavoro: ricevi le combinazioni di modelli con i costi su ogni saldo. Poi aprila nello Studio per rifinire il prompt.</p>
  <form class="brief" id="fBrief">
-  <div><label for="desc">Descrivi il lavoro come lo diresti a un collega</label>
+  <div><label for="desc">Il lavoro, come lo diresti a un collega</label>
   <textarea id="desc">Un reel verticale di 40 secondi per l'AOUP sulla mail del welfare: tre clip animate da foto di corsia, la voce di Achille che spiega, un po' di musica sotto e i sottotitoli.</textarea></div>
   <div class="bar2" id="examples"></div>
   <div class="svc" id="svcPick"></div>
@@ -131,40 +176,82 @@ td input{padding:5px 6px;width:5.5em}
  <p class="status" id="status">Carico i listini…</p>
  <div class="read" id="lettura"></div>
  <div class="opts" id="opts"></div>
- <div class="master" id="master" hidden></div>
+</section>
+
+<section id="v-studio" hidden>
+ <h2>Studio dei prompt</h2>
+ <p class="lede">Ogni scelta riscrive subito i prompt a destra: immagine, clip, voce e il prompt completo per Claude Code, con costi aggiornati.</p>
+ <div class="studio">
+  <div class="ctl" id="stCtl"></div>
+  <div class="sheet">
+   <div class="costline" id="stCost"></div>
+   <div><div class="ptabs" id="ptabs"></div><div class="out" id="pout"></div></div>
+   <div class="bar2"><button class="btn" id="bPCopy" type="button">Copia questo prompt</button><button class="btn ghost" id="bPVar" type="button">Altra variante</button><button class="btn ghost" id="bPAI" type="button">Rifinisci con Claude</button><button class="btn ghost" id="bPPlan" type="button">Metti nel piano</button></div>
+   <p class="note" id="stNote"></p>
+  </div>
+ </div>
+</section>
+
+<section id="v-story" hidden>
+ <h2>Storyboard a scene</h2>
+ <p class="lede">Scena per scena: tipo, durata e modello. La timeline, i costi e i prompt di ogni scena si aggiornano insieme. I prompt usano stile e formato dello Studio.</p>
+ <div class="tl" id="tl"></div><div class="tlax" id="tlax"></div>
+ <div class="legend" id="legend"></div>
+ <div class="figs" id="sbFigs"></div>
+ <div class="scroll"><table id="tSb"></table></div>
+ <p class="bar2" style="margin-top:12px"><button class="btn ghost" id="sbAdd" type="button">Aggiungi scena</button><button class="btn" id="sbPlan" type="button">Manda tutto al piano</button><button class="btn ghost" id="sbStudio" type="button">Prompt di tutte le scene nello Studio</button></p>
 </section>
 
 <section id="v-listino" hidden>
+ <h2>Listino rapido</h2>
+ <p class="lede">Scegli il lavoro: ogni modello riceve il suo preventivo, dal più economico.</p>
  <div class="grid2">
   <form class="ctl" id="fSim" autocomplete="off">
-   <h3>1. Che cosa</h3>
+   <h3>Che cosa</h3>
    <div class="seg" id="sTipo"></div>
-   <div class="seg" id="sGen"><button type="button" data-g="gen" class="on">Generare</button><button type="button" data-g="tool">Strumenti e modifiche</button><button type="button" data-g="all">Tutto</button></div>
-   <div><label for="sQ">Cerca (facoltativo)</label><input id="sQ" placeholder="es. testo, avatar, upscale"></div>
-   <h3>2. Quanto</h3>
+   <div class="seg" id="sGen"><button type="button" data-g="gen" class="on">Generare</button><button type="button" data-g="tool">Strumenti</button><button type="button" data-g="all">Tutto</button></div>
+   <div><label for="sQ">Cerca</label><input id="sQ" placeholder="es. testo, avatar, upscale"></div>
+   <h3>Quanto</h3>
    <div class="row2"><div><label for="sQty">Quantità</label><input id="sQty" type="number" min="1" max="500" value="2"></div>
     <div id="boxRes"><label for="sRes">Risoluzione</label><select id="sRes"><option>720p</option><option>1080p</option></select></div></div>
    <div id="boxDur"><label for="sDur">Durata: <span id="lDur">8</span> s</label><input id="sDur" type="range" min="2" max="180" value="8"></div>
    <div id="boxCh"><label for="sCh">Caratteri di testo</label><input id="sCh" type="number" min="1" value="1000"></div>
-   <h3>3. Dove</h3>
+   <h3>Dove</h3>
    <div><label for="sSrc">Servizio</label><select id="sSrc"><option value="">Tutti</option></select></div>
-   <label class="chk"><input type="checkbox" id="sSenza"> Mostra anche i modelli senza prezzo</label>
+   <label class="chk"><input type="checkbox" id="sFav"> Solo i preferiti</label>
+   <label class="chk"><input type="checkbox" id="sSenza"> Anche i modelli senza prezzo</label>
    <button type="button" class="btn ghost" id="sReset">Ripristina</button>
   </form>
   <div><div class="hero" id="hero"></div><div class="list" id="rank"></div><p class="note" id="rankNote"></p></div>
  </div>
 </section>
 
+<section id="v-budget" hidden>
+ <h2>Cosa posso fare con questo budget?</h2>
+ <p class="lede">Al contrario del listino: dici quanto vuoi spendere e vedi quante unità ti dà ogni modello.</p>
+ <div class="grid2">
+  <div class="ctl">
+   <div><label for="bSrc">Da quale saldo</label><select id="bSrc"></select></div>
+   <div><label for="bAmt">Budget</label><input id="bAmt" type="number" min="0" step="0.01"></div>
+   <div class="bar2"><button class="mini" type="button" data-bpct="25">25%</button><button class="mini" type="button" data-bpct="50">50%</button><button class="mini" type="button" data-bpct="100">Tutto il saldo</button></div>
+   <div><label>Per fare</label><div class="seg" id="bJob"></div></div>
+   <div><label for="bDur">Durata clip o audio: <span id="lbDur">8</span> s</label><input id="bDur" type="range" min="2" max="180" value="8"></div>
+  </div>
+  <div><div class="hero" id="bHero"></div><div class="list" id="bList"></div></div>
+ </div>
+</section>
+
 <section id="v-piano" hidden>
- <div class="grid2" style="grid-template-columns:minmax(0,1fr) 330px">
+ <h2>Piano di progetto</h2>
+ <p class="lede">Tutto quello che scegli finisce qui. L'ottimizzatore cerca, riga per riga, un modello equivalente che costa meno.</p>
+ <div class="grid2" style="grid-template-columns:minmax(0,1fr) 320px">
   <div>
-   <h2>Piano di progetto</h2>
-   <p class="note">Le proposte e il listino finiscono qui. Cambia quantità e durate: i totali si rifanno da soli.</p>
    <div class="scroll"><table id="tPlan"></table></div>
    <div class="figs" id="planFigs"></div>
-   <label for="csv">CSV da incollare in un foglio</label>
-   <textarea id="csv" readonly style="min-height:110px;font:13px ui-monospace,monospace"></textarea>
-   <p><button class="btn ghost" id="bCopy" type="button">Copia CSV</button> <button class="btn ghost" id="bSvuota" type="button">Svuota piano</button> <span id="confSvuota" hidden> Sicuro? <button class="btn" id="bSvuotaOk" type="button">Sì, svuota</button> <button class="btn ghost" id="bSvuotaNo" type="button">No</button></span></p>
+   <div class="card" id="optim"></div>
+   <label for="csv" style="margin-top:18px">CSV da incollare in un foglio</label>
+   <textarea id="csv" readonly style="min-height:100px;font:13px ui-monospace,monospace"></textarea>
+   <p class="bar2"><button class="btn ghost" id="bCopy" type="button">Copia CSV</button><button class="btn ghost" id="bSvuota" type="button">Svuota piano</button><span id="confSvuota" hidden> Sicuro? <button class="btn" id="bSvuotaOk" type="button">Sì, svuota</button> <button class="btn ghost" id="bSvuotaNo" type="button">No</button></span></p>
   </div>
   <aside class="ctl">
    <h3>Contro i saldi</h3>
@@ -178,21 +265,26 @@ td input{padding:5px 6px;width:5.5em}
 
 <section id="v-confronta" hidden>
  <h2>Confronto fianco a fianco</h2>
- <p class="note">Fino a quattro modelli, con quantità, durata e risoluzione del listino rapido.</p>
+ <p class="lede">Fino a quattro modelli, con quantità, durata e risoluzione del listino rapido.</p>
  <div class="scroll"><table class="cmp" id="tCmp"></table></div>
 </section>
 
+<section id="v-scadenze" hidden>
+ <h2>Scadenze e ritmo di spesa</h2>
+ <p class="lede">Quanti giorni mancano al rinnovo di ogni saldo e quanto puoi usare al giorno per non lasciare crediti che scadono.</p>
+ <div class="opts" id="scad"></div>
+</section>
+
 <section id="v-tariffe" hidden>
- <h2>Tariffe e saldi di ogni servizio</h2>
- <p class="note" id="lettiIl"></p>
+ <h2>Tariffe e saldi</h2>
+ <p class="lede" id="lettiIl"></p>
  <div id="svcards"></div>
- <h3 style="margin-top:28px">Come si calcolano i costi</h3>
+ <h3 style="margin-top:26px">Come si calcolano i costi</h3>
  <ul class="note">
-  <li>Ogni prezzo resta nella moneta del suo servizio: crediti Higgsfield, HeyGen, ElevenLabs, oppure dollari. Il confronto tra servizi usa il valore in dollari del credito, che puoi cambiare qui sopra.</li>
+  <li>Ogni prezzo resta nella moneta del suo servizio. Il confronto tra servizi usa il valore in dollari del credito, che puoi cambiare qui sopra.</li>
   <li>HeyGen non dice quanto vale un credito: finché non lo imposti, i suoi lavori si confrontano con la quota del saldo che consumano.</li>
-  <li>Higgsfield connettore: prezzi letti con le stime gratuite, per i video quasi sempre a 5 s 720p; altre durate riportate al secondo e marcate «stimato».</li>
-  <li>HeyGen ed ElevenLabs: costi misurati nei lavori fatti (registri del repository), con la fonte su ogni voce. Quelli marcati «stimato» sono presunti o in conflitto.</li>
-  <li>OpenAI fattura a token: il prezzo per immagine è indicativo.</li>
+  <li>Higgsfield connettore: stime gratuite, per i video quasi sempre a 5 s 720p; altre durate riportate al secondo e marcate «stimato».</li>
+  <li>HeyGen ed ElevenLabs: costi misurati nei lavori fatti, con la fonte su ogni voce. OpenAI fattura a token: il prezzo per immagine è indicativo.</li>
  </ul>
  <p class="note" id="fonte"></p>
  <p><button class="btn ghost" id="kReset" type="button">Rimetti saldi e valori letti</button></p>
@@ -208,7 +300,17 @@ td input{padding:5px 6px;width:5.5em}
  <p class="note" id="cCount"></p>
  <div class="scroll"><table id="tCat"></table></div>
 </section>
+
+<section id="v-storico" hidden>
+ <h2>Storico e preferiti</h2>
+ <p class="lede">Le analisi che hai fatto, da riaprire con un clic, e i modelli segnati con la stella.</p>
+ <div class="grid2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+  <div><h3>Analisi</h3><div class="list" id="hist"></div></div>
+  <div><h3>Preferiti</h3><div class="list" id="favs"></div></div>
+ </div>
+</section>
 </main>
+</div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -221,20 +323,29 @@ const dIt=s=>s?s.split('-').reverse().join('/'):'';
 const COL={hf:'#00a862',hfapi:'#6b7570',hg1:'#3b5bdb',hg2:'#7d93ea',el:'#e8590c',oa:'#0b7d6e'};
 const TIPI=[['video','Video'],['immagine','Immagini'],['audio','Voce e audio'],['3d','3D']];
 const PER={img:'a immagine',s:'al secondo',kchar:'per 1.000 caratteri',min:'al minuto di audio',brano:'a brano',video:'a video'};
+const IC={spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',cart:'<path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',cols:'<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
+const VIEWS=[[1,'voglio','Voglio fare…','spark'],[1,'studio','Studio dei prompt','sliders'],[1,'story','Storyboard','film'],[2,'listino','Listino rapido','list'],[2,'budget','Budget','coins'],[2,'piano','Piano','cart'],[2,'confronta','Confronta','cols'],[3,'scadenze','Scadenze','clock'],[3,'tariffe','Tariffe e saldi','wallet'],[3,'catalogo','Catalogo','grid'],[3,'storico','Storico e preferiti','star']];
+[1,2,3].forEach(g=>$('#nav'+g).innerHTML=VIEWS.filter(v=>v[0]===g).map(v=>`<a href="#${v[1]}" data-v="${v[1]}"><svg viewBox="0 0 24 24">${IC[v[3]]}</svg>${v[2]}<span class="cnt" id="cnt-${v[1]}" hidden></span></a>`).join(''));
+
 let W={},M=[];
-let S={rates:{},saldi:{},plan:[],cmp:[],scen:{},svc:{hf:1,hfapi:1,hg1:1,hg2:1,el:1,oa:1}};
-let st={tipo:'video',gen:'gen',q:'',qty:2,dur:8,res:'720p',ch:1000,src:'',senza:false};
-const load=()=>{try{const x=JSON.parse(localStorage.getItem('hfsim.v2')||'null');if(x)S={...S,...x}}catch(e){}};
-const save=()=>{try{localStorage.setItem('hfsim.v2',JSON.stringify(S))}catch(e){}};
+const DEF_ST={dest:'aoup',fmt:'9:16',sogg:"un'infermiera in una corsia dell'ospedale di Padova guarda il telefono e sorride: è arrivata la mail del welfare",stile:'foto',luce:'naturale',inq:'medio',mov:'push',mood:'speranza',pal:'verde',testo:'',neg:true,scene:3,dur:8,res:'720p',img:'hf:gpt_image_2_6',vid:'hf:seedance_2_5',voce:'el',voceNome:'Voce di Achille',hg:'hg1',look:'',imgTool:'Higgsfield connettore',clipTool:'Higgsfield connettore',robin:'',musica:true,sott:true,avatar:true,useSb:false};
+const DEF_SB=[{t:'Apertura',k:'avatar',d:6,m:'hg1:avatar',x:"Achille in camera: martedì 15 dicembre arriva una mail che vale 350 euro"},{t:'Corsia',k:'clip',d:8,m:'hf:seedance_2_5',x:"un'infermiera in corsia guarda il telefono e sorride"},{t:'Portici',k:'clip',d:8,m:'hf:seedance_2_5',x:'portici di Padova con le vetrine illuminate, persone che passeggiano'},{t:'Come si fa',k:'grafica',d:10,m:'',x:'i passi: apri la mail, attiva il conto welfare, scegli come spendere'},{t:'Chiusura',k:'avatar',d:8,m:'hg1:avatar',x:'contatti CISL FP e invito a scrivere'}];
+let S={rates:{},saldi:{},plan:[],cmp:[],scen:{},fav:[],hist:[],svc:{hf:1,hfapi:1,hg1:1,hg2:1,el:1,oa:1},st:{...DEF_ST},sb:JSON.parse(JSON.stringify(DEF_SB)),ai:null};
+let st={tipo:'video',gen:'gen',q:'',qty:2,dur:8,res:'720p',ch:1000,src:'',senza:false,fav:false};
+let bj={src:'hf',amt:null,job:'clip',dur:8};
+const load=()=>{try{const x=JSON.parse(localStorage.getItem('hfsim.v3')||'null');if(x){S={...S,...x,st:{...DEF_ST,...x.st}}}}catch(e){}};
+const save=()=>{try{localStorage.setItem('hfsim.v3',JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1900)};
-const rate=s=>S.rates[s]!==undefined&&S.rates[s]!==null?S.rates[s]:W[s]?.usd;
-const saldo=s=>S.saldi[s]!==undefined?S.saldi[s]:W[s]?.saldo;
+const rate=s=>S.rates[s]!=null?S.rates[s]:W[s]?.usd;
+const saldo=s=>S.saldi[s]!=null?S.saldi[s]:W[s]?.saldo;
 const unitOf=s=>W[s]?.unita==='$'?'$':'cr';
 const fmtN=(x,s)=>x==null?'—':unitOf(s)==='$'?usd(x):nf(x)+' cr';
 const tag=s=>`<span class="tag" style="background:${COL[s]}">${esc(W[s]?.nome||s)}</span>`;
 const TOOL=/upscal|sfondo|background|rimozion|segment|lipsync|lip.sync|edit|modific|ingrand|restyl|sostitu|replace|extend|estend|reframe|outpaint|dub|doppi|separ|stem|interpol|enhanc|migliora|trascri|scribe|image to image|image-to-image|to image\b/i;
 const isTool=m=>TOOL.test(m.n+' '+m.id+' '+m.u);
 const byKey=k=>M.find(m=>m.key===k);
+const enabled=m=>S.svc[m.src]!==0;
+const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiato')}catch(x){toast('Copia non riuscita: seleziona il testo')}};
 
 function quote(m,p){
  let x=null,est=!!m.stima,notes=[];
@@ -249,119 +360,232 @@ function quote(m,p){
   let u=m.min;const r=(m.pr||'').match(/\$([\d.]+)\s*[–-]\s*\$([\d.]+)/);
   if(m.t==='video'&&p.res==='1080p'&&r){u=+r[2];notes.push('massimo della fascia')}
   x=(m.per==='s'?u*p.dur:u)*p.qty;
- }else{
-  const f={s:p.dur,kchar:p.ch/1000,min:p.dur/60}[m.per]??1;x=m.costo*f*p.qty;
- }
+ }else{const f={s:p.dur,kchar:p.ch/1000,min:p.dur/60}[m.per]??1;x=m.costo*f*p.qty}
  const r=rate(m.src),sl=saldo(m.src);
  return{x,usd:r?x*r:null,share:sl?x/sl:null,est,notes};
 }
 const altQ=(q,s)=>q.x==null?'':unitOf(s)==='$'?'':q.usd!=null?'≈ '+usd(q.usd):q.share!=null?nf(q.share*100,1)+'% del saldo':'';
 const sortVal=q=>q.usd??(q.share!=null?1e6+q.share:1e9);
 const P=()=>({qty:st.qty,dur:st.dur,res:st.res,ch:st.ch});
-const enabled=m=>S.svc[m.src]!==0;
 function match(m,q){if(!q)return true;const h=(m.n+' '+m.id+' '+m.u+' '+m.p).toLowerCase();return q.toLowerCase().split(/\s+/).every(w=>h.includes(w))}
+const sumBy=rows=>{const per={};let us=0,manca=false;rows.forEach(r=>{if(!r.m||r.q.x==null)return;per[r.m.src]=(per[r.m.src]||0)+r.q.x;if(r.q.usd!=null)us+=r.q.usd;else manca=true});return{per,us,manca}};
+const walletLines=per=>Object.keys(per).map(s=>{const sl=saldo(s);const ok=sl==null||per[s]<=sl;return `<span>${tag(s)}</span><span class="${ok?'ok':'no'}">${fmtN(per[s],s)}${sl!=null?' su '+nf(sl,0):''}${ok?'':' · non basta'}</span>`}).join('');
+const stackBar=per=>{const ws=Object.keys(per),tot=ws.reduce((a,s)=>a+(rate(s)?per[s]*rate(s):0),0)||1;return `<div class="stack">${ws.map(s=>rate(s)?`<i style="width:${per[s]*rate(s)/tot*100}%;background:${COL[s]}" title="${esc(W[s].nome)}"></i>`:'').join('')}</div>`};
 
-/* ---------- Voglio fare ---------- */
+/* ================= Voglio fare ================= */
 const ESEMPI=['Reel verticale di 30 secondi con avatar di Achille e due clip animate','Dieci immagini per un carosello Instagram con testo leggibile','Voce narrante di 2 minuti con sottotitoli','Volantino A4 con una foto realistica di un\'infermiera','Video orizzontale per YouTube di 3 minuti con musica e 6 clip'];
 $('#examples').innerHTML=ESEMPI.map((e,i)=>`<button type="button" class="ex" data-ex="${i}">${esc(e)}</button>`).join('');
 function cheapest(t,f,p){let best=null;for(const m of M){if(!enabled(m)||m.t!==t||isTool(m)||!f(m))continue;const q=quote(m,p);if(q.x==null)continue;if(!best||sortVal(q)<sortVal(best.q))best={m,q}}return best?.m}
 function localRead(txt){
  const s=txt.toLowerCase(),num=re=>{const m=s.match(re);return m?+m[1]:null};
- const fmt=/vertical|reel|tiktok|storia|storie|short/.test(s)?'9:16':/orizzontal|youtube|16:9/.test(s)?'16:9':/quadrat|1:1|carosell/.test(s)?'1:1':/volantin|a4|locandin/.test(s)?'A4':'9:16';
+ const fmt=/vertical|reel|tiktok|storia|storie|short/.test(s)?'9:16':/orizzontal|youtube|16:9/.test(s)?'16:9':/carosell|4:5/.test(s)?'4:5':/quadrat|1:1/.test(s)?'1:1':/volantin|a4|locandin/.test(s)?'A4':'9:16';
  let dur=num(/(\d+)\s*(?:secondi|sec|s)\b/);const min=num(/(\d+)\s*minut/);if(min)dur=(dur||0)+min*60;
  const W2={due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,dieci:10};
  const wn=re=>{const m=s.match(re);return m?(+m[1]||W2[m[1]]||null):null};
  const nClip=wn(/(\d+|due|tre|quattro|cinque|sei|sette|otto|dieci)\s+(?:clip|scene)/);
  const nImg=wn(/(\d+|due|tre|quattro|cinque|sei|sette|otto|dieci)\s+(?:immagini|foto|illustrazion|copertin|slide)/);
- const w={voce:/voce|narra|parl|spiega|speaker|racconta/.test(s),avatar:/avatar|achille parla|in camera|presentator/.test(s),musica:/music|colonna sonora|sottofondo/.test(s),sott:/sottotitol|didascal|caption/.test(s),
-  clip:/clip|animat|video|reel|movimento/.test(s),img:/immagin|foto|illustraz|volantin|carosell|copertin|grafic|locandin/.test(s),testo:/testo leggibile|scritt|carosell|volantin|grafic/.test(s)};
+ const w={voce:/voce|narra|parl|spiega|speaker|racconta/.test(s),avatar:/avatar|achille parla|in camera|presentator/.test(s),musica:/music|colonna sonora|sottofondo/.test(s),sott:/sottotitol|didascal|caption/.test(s),clip:/clip|animat|video|reel|movimento/.test(s),img:/immagin|foto|illustraz|volantin|carosell|copertin|grafic|locandin/.test(s),testo:/testo leggibile|scritt|carosell|volantin|grafic/.test(s)};
  const isVid=/video|reel|clip|tiktok|short|youtube/.test(s);
  if(isVid&&!dur)dur=30;
  const clips=w.clip&&isVid?(nClip||Math.max(1,Math.round((dur||30)/(w.avatar?12:8)))):0;
  const imgs=nImg||(w.img&&!isVid?1:0)||clips;
  const chars=w.voce||w.avatar?Math.round((dur||60)*15.7):0;
- return{fmt,dur:dur||0,clips,imgs,chars,w,sintesi:isVid?'Video '+fmt+(dur?' di '+dur+' s':''):imgs>1?imgs+' immagini '+fmt:w.voce?'Voce':'Immagine '+fmt};
+ return{fmt,dur:dur||0,clips,imgs,chars,w,dest:/provincial|ulss|rovigo|euganea|polesana/.test(s)?'prov':'aoup',sintesi:isVid?'Video '+fmt+(dur?' di '+dur+' s':''):imgs>1?imgs+' immagini '+fmt:w.voce?'Voce':'Immagine '+fmt};
 }
-function promptImg(txt,r){return `${r.fmt==='A4'?'Portrait A4 poster image':r.fmt+' frame'}, photorealistic, natural light, Italian public hospital setting (Padova), real people at work, warm and respectful tone, no logos, no readable text unless requested.${r.clips>1?' Make '+r.clips+' different scenes, one per clip.':''} Subject: ${txt.slice(0,220)}`}
-function promptVid(txt,r){return `Start from the image. Slow cinematic push-in, subtle natural movement (people, light, fabric), stable camera, no cuts, no text, ${r.fmt} framing, 8 seconds. Mood: ${/welfare|mail|soldi|euro/i.test(txt)?'hopeful, good news':'calm, human, professional'}.`}
-function masterLocal(txt,r){return `Lavoro: ${txt}\n\nFormato ${r.fmt}${r.dur?', durata '+r.dur+' s':''}${r.clips?', '+r.clips+' clip':''}${r.imgs?', '+r.imgs+' immagini':''}.\nPrima di generare chiedimi: strumento per la voce, destinatari (provinciale o solo AOUP), accesso HeyGen, strumento per immagini e clip con costi e tempi, programmazione su Robin.\nVoce solo eleven_v4; «OSS» si legge «operatori socio sanitari». Commit e push subito, niente file audio o video nel repository.`}
 function localPlan(txt){
  const r=localRead(txt),res=r.fmt==='16:9'?'1080p':'720p',p={qty:1,dur:8,res,ch:1000};
  const mk=(nome,perche,pick)=>{const passi=[];
-  const add=(m,fase,q,prompt)=>{if(m&&enabled(m))passi.push({key:m.key,fase,quantita:q.qty||1,durata_s:q.dur||8,risoluzione:q.res||res,caratteri:q.ch||1000,prompt})};
-  if(r.imgs)add(pick.img,r.clips?'Foto di partenza per le clip':'Immagini',{qty:r.imgs},promptImg(txt,r));
-  if(r.clips)add(pick.vid,'Clip animate',{qty:r.clips,dur:8,res},promptVid(txt,r));
-  if(r.chars)add(pick.voce,'Voce',{ch:r.chars},'Bozza del testo da scrivere: circa '+Math.round(r.chars/15.7)+' s di parlato, '+r.chars+' caratteri. Modello eleven_v4.');
-  if(r.w.avatar)add(pick.avatar,'Avatar che parla',{},'Carica la voce come asset, webm senza sfondo, 1080p; nel montaggio scontornato a testa e spalle, mai una cornice.');
-  if(r.w.musica)add(byKey('el:music_v2'),'Musica',{},'Instrumental background track, warm and hopeful, light piano and soft pulse, '+(r.dur||60)+' seconds, no vocals.');
-  if(r.w.sott&&r.chars)add(byKey('el:scribe'),'Sottotitoli (trascrizione)',{dur:r.dur||60},'Trascrivi la voce con i tempi delle parole per i sottotitoli.');
+  const add=(m,fase,q)=>{if(m&&enabled(m))passi.push({key:m.key,fase,quantita:q.qty||1,durata_s:q.dur||8,risoluzione:q.res||res,caratteri:q.ch||1000})};
+  if(r.imgs)add(pick.img,r.clips?'Foto di partenza':'Immagini',{qty:r.imgs});
+  if(r.clips)add(pick.vid,'Clip animate',{qty:r.clips,dur:8,res});
+  if(r.chars)add(pick.voce,'Voce',{ch:r.chars});
+  if(r.w.avatar)add(pick.avatar,'Avatar',{});
+  if(r.w.musica)add(byKey('el:music_v2'),'Musica',{});
+  if(r.w.sott&&r.chars)add(byKey('el:scribe'),'Sottotitoli',{dur:r.dur||60});
   return{nome,perche,passi}};
  const cImg=cheapest('immagine',()=>true,p),cVid=cheapest('video',m=>!/avatar/i.test(m.n),p),av=byKey('hg1:avatar');
  const out=[mk('La più economica','Per ogni passo il modello che costa meno tra i servizi scelti.',{img:cImg,vid:cVid,voce:byKey('hg1:create_speech'),avatar:av}),
   mk('Qualità Higgsfield','GPT Image 2.6 e Seedance 2.5 con voce ElevenLabs diretta: la strada del video welfare.',{img:byKey('hf:gpt_image_2_6'),vid:byKey('hf:seedance_2_5'),voce:byKey('el:tts_v4'),avatar:av}),
   mk('Tutto su HeyGen','Un solo saldo: immagini, clip, voce passante e avatar dall\'account 1.',{img:byKey('hg1:create_image'),vid:byKey('hg1:image_to_video'),voce:byKey('hg1:create_speech'),avatar:av})];
  if(r.w.testo&&r.imgs)out.push(mk('Testo nelle immagini','ChatGPT gpt-image-2.6-flare per le grafiche con scritte, il resto il più economico.',{img:byKey('oa:gpt-image-2.6-flare'),vid:cVid,voce:byKey('hg1:create_speech'),avatar:av}));
- return{lettura:{sintesi:r.sintesi,formato:r.fmt,durata_s:r.dur,clip:r.clips,immagini:r.imgs,caratteri_voce:r.chars},combinazioni:out.filter(o=>o.passi.length),consigliata:0,prompt_claude_code:masterLocal(txt,r)};
+ return{lettura:{sintesi:r.sintesi,formato:r.fmt,durata_s:r.dur,clip:r.clips,immagini:r.imgs,caratteri_voce:r.chars,dest:r.dest,musica:r.w.musica,sott:r.w.sott,avatar:r.w.avatar},combinazioni:out.filter(o=>o.passi.length),consigliata:0};
 }
-let lastPlan=null,lastFromClaude=false,ctl=null;
-function renderOpts(res,fromClaude){
- lastPlan=res;lastFromClaude=fromClaude;const L=res.lettura||{};
+let lastPlan=null,ctl=null;
+function buildC(res){return(res.combinazioni||[]).map(c=>{const passi=(c.passi||[]).map(s=>{const m=byKey(s.key);if(!m)return null;const p={qty:Math.max(1,+s.quantita||1),dur:Math.max(1,+s.durata_s||8),res:s.risoluzione==='1080p'?'1080p':'720p',ch:Math.max(1,+s.caratteri||1000)};return{s,m,p,q:quote(m,p)}}).filter(Boolean);return{c,passi,...sumBy(passi)}}).filter(o=>o.passi.length)}
+function renderOpts(){
+ const res=lastPlan;if(!res)return;const L=res.lettura||{};
  $('#lettura').innerHTML=[['Lavoro',L.sintesi],['Formato',L.formato],['Durata',L.durata_s?L.durata_s+' s':''],['Clip',L.clip],['Immagini',L.immagini],['Voce',L.caratteri_voce?nf(L.caratteri_voce,0)+' caratteri':'']].filter(x=>x[1]).map(x=>`<span>${esc(x[0])}: <b>${esc(x[1])}</b></span>`).join('')+(L.note?`<span>${esc(L.note)}</span>`:'');
- const C=(res.combinazioni||[]).map(c=>{const passi=(c.passi||[]).map(s=>{const m=byKey(s.key);if(!m)return null;const p={qty:Math.max(1,+s.quantita||1),dur:Math.max(1,+s.durata_s||8),res:s.risoluzione==='1080p'?'1080p':'720p',ch:Math.max(1,+s.caratteri||1000)};return{s,m,p,q:quote(m,p)}}).filter(Boolean);
-  const per={};let tot=0,totOk=true;passi.forEach(o=>{if(o.q.x==null)return;per[o.m.src]=(per[o.m.src]||0)+o.q.x;if(o.q.usd!=null)tot+=o.q.usd;else totOk=false});return{c,passi,per,tot,totOk}}).filter(o=>o.passi.length);
- const bestI=Math.min(Math.max(0,+res.consigliata||0),Math.max(0,C.length-1));
- res._C=C;
- $('#opts').innerHTML=C.length?C.map((o,i)=>{const ws=Object.keys(o.per);const sumU=ws.reduce((a,s)=>a+(rate(s)?o.per[s]*rate(s):0),0)||1;
-  return `<article class="opt${i===bestI?' best':''}">${i===bestI?'<span class="badge">Consigliata</span>':''}<h3>${esc(o.c.nome)}</h3><p class="note">${esc(o.c.perche||'')}</p>
-  <div class="tot">${usd(o.tot)}${o.totOk?'':'<span class="note" style="font-size:15px"> + crediti HeyGen</span>'}</div>
-  <div class="stack">${ws.map(s=>rate(s)?`<i style="width:${o.per[s]*rate(s)/sumU*100}%;background:${COL[s]}"></i>`:'').join('')}</div>
-  <div class="wl">${ws.map(s=>{const sl=saldo(s);const ok=sl==null||o.per[s]<=sl;return `<span>${tag(s)}</span><span class="${ok?'ok':'no'}">${fmtN(o.per[s],s)}${sl!=null?' su '+nf(sl,0):''}${ok?'':' · non basta'}</span>`}).join('')}</div>
+ const C=buildC(res);res._C=C;const bestI=Math.min(Math.max(0,+res.consigliata||0),Math.max(0,C.length-1));
+ $('#opts').innerHTML=C.length?C.map((o,i)=>`<article class="opt${i===bestI?' best':''}">${i===bestI?'<span class="badge">Consigliata</span>':''}<h3>${esc(o.c.nome)}</h3><p class="note">${esc(o.c.perche||'')}</p>
+  <div class="tot">${usd(o.us)}${o.manca?'<span class="note" style="font-size:15px"> + crediti HeyGen</span>':''}</div>${stackBar(o.per)}
+  <div class="wl">${walletLines(o.per)}</div>
   <ul class="steps">${o.passi.map(x=>`<li><span><b>${esc(x.s.fase||'')}</b> · ${esc(x.m.n)}</span><span class="c">${fmtN(x.q.x,x.m.src)}</span><small>${tag(x.m.src)}${x.p.qty} × ${x.m.t==='video'&&x.m.per!=='video'?x.p.dur+' s '+x.p.res:x.m.per==='kchar'?nf(x.p.ch,0)+' caratteri':x.m.per==='min'?nf(x.p.dur,0)+' s di audio':'unità'}${x.q.est?' · <span class="est">stimato</span>':''}</small></li>`).join('')}</ul>
-  ${o.passi.filter(x=>x.s.prompt).map(x=>`<details><summary>Prompt: ${esc(x.s.fase||x.m.n)}</summary><div class="pr">${esc(x.s.prompt)}</div><button type="button" class="mini" data-copy="${esc(x.s.prompt)}">Copia</button></details>`).join('')}
-  <div class="acts"><button type="button" class="btn" data-toplan="${i}">Metti nel piano</button></div></article>`}).join(''):'<p class="empty">Nessuna combinazione: descrivi di più il lavoro o riattiva qualche servizio.</p>';
- const mp=res.prompt_claude_code;
- $('#master').hidden=!mp;if(mp)$('#master').innerHTML=`<h3>Prompt per Claude Code</h3><p class="note">Da incollare in una sessione per far partire il lavoro con le regole di sempre.</p><div class="pr">${esc(mp)}</div><button type="button" class="mini" data-copy="${esc(mp)}">Copia</button>`;
+  ${o.passi.filter(x=>x.s.prompt).map(x=>`<details><summary>Prompt di Claude: ${esc(x.s.fase||x.m.n)}</summary><div class="pr">${esc(x.s.prompt)}</div><button type="button" class="mini" data-copy="${esc(x.s.prompt)}">Copia</button></details>`).join('')}
+  <div class="bar2"><button type="button" class="btn" data-tostudio="${i}">Apri nello Studio</button><button type="button" class="btn ghost" data-toplan="${i}">Metti nel piano</button></div></article>`).join(''):'<p class="empty">Nessuna combinazione: descrivi di più il lavoro o riattiva qualche servizio.</p>';
 }
+function showPlan(res,fromClaude,desc,remember){lastPlan=res;renderOpts();
+ if(remember){const c=JSON.parse(JSON.stringify(res));delete c._C;S.hist.unshift({t:Date.now(),desc,claude:fromClaude,res:c});S.hist=S.hist.slice(0,25);save();renderHist()}}
 function catalogFor(a){const t=a.tipo,q=(a.cerca||'').toLowerCase();const p={qty:1,dur:+a.durata_s||8,res:a.risoluzione||'720p',ch:+a.caratteri||1000};
  return M.filter(m=>enabled(m)&&(!t||m.t===t)&&(!q||q.split(/\s+/).some(w=>(m.n+' '+m.u+' '+m.id).toLowerCase().includes(w)))).map(m=>({m,q:quote(m,p)})).filter(o=>o.q.x!=null).sort((a,b)=>sortVal(a.q)-sortVal(b.q)).slice(0,15)
  .map(o=>({key:o.m.key,servizio:W[o.m.src].nome,nome:o.m.n,uso:o.m.u,costo:+o.q.x.toFixed(3),unita:unitOf(o.m.src)==='$'?'dollari':'crediti',dollari:o.q.usd!=null?+o.q.usd.toFixed(3):null,quota_saldo:o.q.share!=null?+(o.q.share*100).toFixed(2):null,stimato:o.q.est,strumento:isTool(o.m)}))}
+async function getSample(){try{return await window.claude?.use?.('sample')}catch(e){return null}}
 async function analizza(){
  const txt=$('#desc').value.trim();if(!txt){toast('Scrivi prima che cosa vuoi fare');return}
- let sample=null;try{sample=await window.claude?.use?.('sample')}catch(e){}
- if(!sample){renderOpts(localPlan(txt),false);$('#status').textContent='Claude non è disponibile in questa vista: ecco l\'analisi veloce, fatta dalla pagina.';return}
+ const sample=await getSample();
+ if(!sample){showPlan(localPlan(txt),false,txt,true);$('#status').textContent='Claude non è disponibile in questa vista: ecco l\'analisi veloce, fatta dalla pagina.';return}
  ctl=new AbortController();$('#bAnalizza').disabled=true;$('#bStop').hidden=false;$('#status').textContent='Claude sta leggendo la descrizione e cercando nei listini…';
  const saldi=Object.keys(W).filter(s=>S.svc[s]!==0).map(s=>`${W[s].nome}: ${saldo(s)==null?'a consumo':nf(saldo(s))+' '+W[s].unita}`).join('; ');
  const input=`Sei il produttore video di un sindacato (CISL FP Padova Rovigo). Analizza questa richiesta e proponi da 2 a 4 combinazioni di modelli per realizzarla, con i prompt.
 RICHIESTA: """${txt}"""
 SERVIZI ATTIVI E SALDI: ${saldi}.
 REGOLE DELLA CASA: voce solo con il modello eleven_v4 (ElevenLabs diretto oppure HeyGen passante), mai il TTS proprio di HeyGen; nel parlato «OSS» si dice «operatori socio sanitari»; l'avatar di Achille va scontornato a testa e spalle, mai in cornice; se compaiono i figli di Achille sono due bambini maschi; clip animate tipicamente 5-8 s; reel e storie in 9:16.
-Usa lo strumento cerca_listino per trovare modelli e prezzi (chiamalo per ogni tipo di passo: immagine, video, audio; con "cerca" puoi chiedere per esempio avatar, music, scribe, voce). Usa SOLO chiavi "key" restituite dallo strumento. Una combinazione deve essere la più economica, un'altra la migliore qualità; aggiungine altre solo se davvero diverse. Non sommare i costi: li calcola la pagina.
+Usa lo strumento cerca_listino per trovare modelli e prezzi (chiamalo per ogni tipo di passo; con "cerca" puoi chiedere per esempio avatar, music, scribe, voce). Usa SOLO chiavi "key" restituite dallo strumento. Una combinazione deve essere la più economica, un'altra la migliore qualità; aggiungine altre solo se davvero diverse. Non sommare i costi: li calcola la pagina.
 Prompt per immagini e video in inglese, concreti e visivi, uno per passo (se ci sono più scene, numerale dentro il prompt). Per la voce scrivi in italiano una bozza del testo parlato della durata giusta (circa 15,7 caratteri al secondo).
 Rispondi SOLO con JSON:
-{"lettura":{"sintesi":"","formato":"9:16|16:9|1:1|A4","durata_s":0,"clip":0,"immagini":0,"caratteri_voce":0,"note":"cosa hai dedotto o supposto"},
+{"lettura":{"sintesi":"","formato":"9:16|16:9|1:1|4:5|A4","durata_s":0,"clip":0,"immagini":0,"caratteri_voce":0,"dest":"aoup|prov","musica":false,"sott":false,"avatar":false,"note":"cosa hai dedotto o supposto"},
 "combinazioni":[{"nome":"","perche":"una frase","passi":[{"fase":"","key":"","quantita":1,"durata_s":8,"risoluzione":"720p","caratteri":1000,"prompt":""}]}],
-"consigliata":0,
-"prompt_claude_code":"istruzioni in italiano per una sessione di Claude Code che esegue il lavoro con la combinazione consigliata, passo per passo, ricordando di chiedere prima voce, destinatari, accesso HeyGen, strumento per immagini e clip e programmazione Robin"}`;
+"consigliata":0}`;
  try{
   const res=await sample.json(input,{signal:ctl.signal,modelTier:'default',tools:[{name:'cerca_listino',description:'Cerca nel listino i modelli di un tipo, ordinati dal più economico, con il prezzo di una unità coi parametri dati.',inputSchema:{type:'object',properties:{tipo:{type:'string',enum:['immagine','video','audio','3d']},cerca:{type:'string',description:'parole chiave facoltative'},durata_s:{type:'number'},risoluzione:{type:'string'},caratteri:{type:'number'}},required:['tipo']},
    execute:async a=>{$('#status').textContent='Claude guarda il listino: '+(a.tipo||'')+(a.cerca?' «'+a.cerca+'»':'')+'…';return catalogFor(a)}}]});
   if(!res||!Array.isArray(res.combinazioni))throw{code:'invalid_json'};
-  renderOpts(res,true);$('#status').textContent='Proposte di Claude. I costi li calcola la pagina sui listini.';
+  showPlan(res,true,txt,true);$('#status').textContent='Proposte di Claude. I costi li calcola la pagina sui listini.';
  }catch(e){const c=e?.code;
   $('#status').textContent=c==='cancelled'?'Analisi fermata.':c==='not_granted'?'Claude non è stato autorizzato: ecco l\'analisi veloce.':c==='rate_limited'?'Troppe richieste a Claude, riprova fra poco. Intanto ecco l\'analisi veloce.':'Claude non ha risposto in modo utilizzabile: ecco l\'analisi veloce.';
-  if(c!=='cancelled')renderOpts(localPlan(txt),false);
+  if(c!=='cancelled')showPlan(localPlan(txt),false,txt,true);
  }finally{$('#bAnalizza').disabled=false;$('#bStop').hidden=true}
 }
 $('#fBrief').addEventListener('submit',e=>{e.preventDefault();analizza()});
-$('#bRapida').onclick=()=>{const t=$('#desc').value.trim();if(t){renderOpts(localPlan(t),false);$('#status').textContent='Analisi veloce, fatta dalla pagina con regole fisse.'}};
+$('#bRapida').onclick=()=>{const t=$('#desc').value.trim();if(t){showPlan(localPlan(t),false,t,true);$('#status').textContent='Analisi veloce, fatta dalla pagina con regole fisse.'}};
 $('#bStop').onclick=()=>ctl?.abort();
 
-/* ---------- Listino rapido ---------- */
+/* ================= Studio dei prompt ================= */
+const O={
+ dest:[['aoup','Solo AOUP'],['prov','Provinciale']],
+ fmt:[['9:16','9:16 reel'],['16:9','16:9 YouTube'],['1:1','1:1'],['4:5','4:5 feed'],['A4','A4 volantino']],
+ stile:[['foto','Fotorealistico','photorealistic documentary photograph, 35mm lens, true-to-life skin and fabric'],['cine','Cinematografico','cinematic film still, anamorphic look, shallow depth of field, subtle film grain'],['flat','Illustrazione piatta','flat vector illustration, clean shapes, bold simple forms, no gradients'],['acq','Acquerello','soft watercolor illustration on textured paper, gentle washes'],['clay','3D plastilina','3D claymation style, soft plasticine characters, studio diorama'],['doc','Reportage','candid photojournalism, available light, honest unposed moment']],
+ luce:[['naturale','Naturale morbida','soft natural daylight from a window'],['oro','Ora d\'oro','warm golden-hour light, long soft shadows'],['notte','Notturna','night interior, warm practical lamps, cool blue ambience'],['studio','Da studio','clean three-point studio lighting']],
+ inq:[['primo','Primo piano','close-up shot'],['medio','Piano medio','medium shot, waist up'],['largo','Campo largo','wide establishing shot'],['alto','Dall\'alto','top-down overhead shot']],
+ mov:[['push','Avvicinamento lento','slow cinematic push-in'],['track','Carrellata laterale','smooth lateral tracking shot'],['mano','Camera a mano','gentle handheld movement'],['fissa','Camera fissa','locked-off static camera, only the subject moves'],['orbita','Orbita','slow orbit around the subject']],
+ mood:[['speranza','Speranzoso','hopeful, good-news feeling'],['serio','Serio','serious, respectful, calm'],['urgente','Urgente','urgent, energetic, determined'],['caldo','Caldo e umano','warm, human, caring'],['ironico','Ironico','light, playful, ironic']],
+ pal:[['verde','Verdi e bianchi','fresh greens and clean whites'],['caldo','Caldi','warm ambers and soft creams'],['freddo','Freddi','cool blues and teal'],['neutro','Neutri','natural neutral tones']],
+ voce:[['el','ElevenLabs diretto'],['hg','HeyGen passante']],
+ hg:[['hg1','HeyGen account 1, connettore'],['hgapi','HeyGen account 1, chiave API'],['hg2','Heygen 2']],
+ look:[['','—'],['29605ba211d24a55bccc96c39cb2d8b4','Maglione crema, verticale'],['d9da868060f946c7a5b04dd81fc99938','Giacca e cravatta, orizzontale'],['ded19f7e23e74c14b6cd70a483ea9943','Cardigan, mani giunte, verticale'],['690f805f4f5b4963af6b680cc3f71bc9','Maglione nero, scrivania, verticale'],['c5076ef10dd44a2b8ef08a90392e9f9d','Cardigan al microfono, orizzontale']],
+ tool:[['Higgsfield connettore'],['Higgsfield API Seedance 2.5'],['ElevenLabs'],['HeyGen account 1'],['Heygen 2'],['ChatGPT gpt-image-2.6-flare']]};
+const oEN=(k,v)=>(O[k].find(x=>x[0]===v)||O[k][0])[2]||'';
+const oIT=(k,v)=>(O[k].find(x=>x[0]===v)||O[k][0])[1]||v;
+let ptab='img',pvar=0;
+const chipRow=(k,lab)=>`<div><label>${lab}</label><div class="chips">${O[k].map(o=>`<button type="button" data-sk="${k}" data-sv="${esc(o[0])}" class="${S.st[k]===o[0]?'on':''}">${esc(o[1]||o[0])}</button>`).join('')}</div></div>`;
+const modelOpts=(t,sel)=>M.filter(m=>m.t===t&&!isTool(m)&&enabled(m)&&quote(m,{qty:1,dur:8,res:'720p',ch:1000}).x!=null&&!/avatar/i.test(m.n)).map(m=>`<option value="${esc(m.key)}"${m.key===sel?' selected':''}>${esc(m.n)} · ${esc(W[m.src].nome)}</option>`).join('');
+function renderStudioCtl(){const s=S.st;
+ $('#stCtl').innerHTML=`<h3>Il lavoro</h3>
+ <div><label for="stSogg">Soggetto, in italiano</label><textarea id="stSogg" data-sf="sogg" rows="3">${esc(s.sogg)}</textarea></div>
+ ${chipRow('dest','Per chi')}${chipRow('fmt','Formato')}
+ <div class="row2"><div><label for="stScene">Scene o immagini</label><input id="stScene" type="number" min="1" max="40" value="${s.scene}" data-sf="scene"></div><div><label for="stDur">Secondi per clip</label><input id="stDur" type="number" min="2" max="15" value="${s.dur}" data-sf="dur"></div></div>
+ <label class="chk"><input type="checkbox" data-sc="useSb"${s.useSb?' checked':''}> Usa le scene dello storyboard</label>
+ <h3>Lo stile</h3>${chipRow('stile','Stile')}${chipRow('luce','Luce')}${chipRow('inq','Inquadratura')}${chipRow('mov','Movimento di camera')}${chipRow('mood','Tono')}${chipRow('pal','Colori')}
+ <div><label for="stTesto">Testo dentro l'immagine (vuoto = nessun testo)</label><input id="stTesto" data-sf="testo" value="${esc(s.testo)}" placeholder="es. 350 € WELFARE 2026"></div>
+ <label class="chk"><input type="checkbox" data-sc="neg"${s.neg?' checked':''}> Aggiungi le cose da evitare (mani, volti, filigrane)</label>
+ <h3>I modelli</h3>
+ <div><label for="stImg">Modello immagine</label><select id="stImg" data-sf="img">${modelOpts('immagine',s.img)}</select></div>
+ <div><label for="stVid">Modello clip</label><select id="stVid" data-sf="vid">${modelOpts('video',s.vid)}</select></div>
+ <div><label for="stRes">Risoluzione clip</label><select id="stRes" data-sf="res"><option${s.res==='720p'?' selected':''}>720p</option><option${s.res==='1080p'?' selected':''}>1080p</option></select></div>
+ <h3>Voce, avatar e consegna</h3>
+ ${chipRow('voce','Strumento per la voce (sempre eleven_v4)')}
+ <div><label for="stVN">Voce</label><input id="stVN" data-sf="voceNome" value="${esc(s.voceNome)}"></div>
+ <label class="chk"><input type="checkbox" data-sc="avatar"${s.avatar?' checked':''}> Avatar di Achille</label>
+ ${s.avatar?chipRow('hg','Accesso HeyGen')+(s.hg==='hg2'?chipRow('look','Avatar di Heygen 2'):''):''}
+ <label class="chk"><input type="checkbox" data-sc="musica"${s.musica?' checked':''}> Musica sotto</label>
+ <label class="chk"><input type="checkbox" data-sc="sott"${s.sott?' checked':''}> Sottotitoli</label>
+ <div><label for="stIT">Strumento immagini</label><select id="stIT" data-sf="imgTool">${O.tool.map(o=>`<option${o[0]===s.imgTool?' selected':''}>${esc(o[0])}</option>`).join('')}</select></div>
+ <div><label for="stCT">Strumento clip</label><select id="stCT" data-sf="clipTool">${O.tool.filter(o=>!/ChatGPT/.test(o[0])).map(o=>`<option${o[0]===s.clipTool?' selected':''}>${esc(o[0])}</option>`).join('')}</select></div>
+ <div><label for="stRobin">Programmazione su Robin (vuoto = da decidere)</label><input id="stRobin" type="datetime-local" data-sf="robin" value="${esc(s.robin)}"></div>
+ <button type="button" class="btn ghost" id="stReset">Ripristina lo studio</button>`;
+}
+const VAR=[[],['high detail, crisp focus'],['editorial magazine look'],['soft background bokeh, subject clearly separated'],['rule-of-thirds composition, negative space for captions']];
+function sceneList(){const sb=S.sb.filter(x=>x.k==='clip'||x.k==='immagine');return S.st.useSb&&sb.length?sb.map(x=>x.x):null}
+function nScene(){const sc=sceneList();return sc?sc.length:S.st.scene}
+function promptImg(){const s=S.st,v=VAR[pvar%VAR.length];const fm=s.fmt==='A4'?'vertical A4 poster composition':s.fmt+' aspect ratio';
+ const sc=sceneList();const subj=sc?sc.map((x,i)=>`Scene ${i+1}: ${x}`).join('\n'):`Subject: ${s.sogg}`;
+ return `${oEN('stile',s.stile)}, ${fm}.\n${subj}\nFraming: ${oEN('inq',s.inq)}. Lighting: ${oEN('luce',s.luce)}.\nMood: ${oEN('mood',s.mood)}. Colour palette: ${oEN('pal',s.pal)}.${v.length?' '+v.join(', ')+'.':''}\nSetting: Italian public hospital in Padova, real staff in correct uniforms, respectful tone.\n${s.testo?`Include the exact text "${s.testo}" in a clean bold sans-serif, perfectly legible and spelled exactly.`:'No text, no letters, no logos.'}${s.neg?'\nAvoid: distorted hands, extra fingers, warped faces, watermarks, brand logos.':''}${!sc&&s.scene>1?`\nMake ${s.scene} different images, one for each scene.`:''}`}
+function promptVid(){const s=S.st,m=byKey(s.vid),n=nScene();return `Animate the start image${n>1?' (one clip per image, '+n+' clips)':''}.\nCamera: ${oEN('mov',s.mov)}; ${oEN('inq',s.inq)}.\nMotion: subtle and natural (people, light, fabric), faces stay consistent, no cuts, no on-screen text.\nMood: ${oEN('mood',s.mood)}. Lighting: ${oEN('luce',s.luce)}.\nDuration ${s.dur} s, ${s.fmt==='A4'?'9:16':s.fmt}, ${s.res}, no audio.${m?'\nModel: '+m.n+' ('+W[m.src].nome+').':''}${/HeyGen|Heygen/.test(s.clipTool)&&s.fmt==='9:16'?'\nIf it comes out 1080x1890: scale=1098:1920,crop=1080:1920.':''}`}
+function studioDur(){return S.st.useSb?S.sb.reduce((a,x)=>a+(+x.d||0),0):nScene()*S.st.dur+(S.st.avatar?14:0)}
+function voceTxt(){const s=S.st,tot=studioDur(),ch=Math.round(tot*15.7);
+ return `Voce: ${s.voceNome}, modello eleven_v4.\nStrumento: ${s.voce==='el'?'ElevenLabs diretto (creative_create_flow + nodo tts); in post atempo 1,12':'HeyGen passante (create_speech, engine elevenlabs, model_id eleven_v4); in post atempo 1,16'}.\nDurata parlata: circa ${tot} s, cioè circa ${nf(ch,0)} caratteri di testo.\nRegole: «OSS» si dice «operatori socio sanitari»; mai il TTS proprio di HeyGen.\n\nChiusura per ${s.dest==='aoup'?'l\'AOUP':'il provinciale'}:\n${s.dest==='aoup'?'«Per informazioni scrivi a cisl.fp@aopd.veneto.it, oppure chiama Achille al 391 127 1018 o Giovanna Vullo al 389 928 5301.»':'«CISL FP Padova Rovigo: siamo in AOUP Padova, ULSS 6 Euganea e ULSS 5 Polesana. Scrivi a fp.padova.rovigo@cisl.it o al delegato del tuo territorio.»'}${s.sott?'\n\nSottotitoli: dalla trascrizione con i tempi delle parole.':''}`}
+function studioRows(){const s=S.st,n=nScene(),rows=[];const add=(k,p,f)=>{const m=byKey(k);if(m)rows.push({m,p,f,q:quote(m,p)})};
+ add(s.img,{qty:n,dur:s.dur,res:s.res,ch:1000},'Immagini');add(s.vid,{qty:n,dur:s.dur,res:s.res,ch:1000},'Clip');
+ add(s.voce==='el'?'el:tts_v4':'hg1:create_speech',{qty:1,dur:8,res:'720p',ch:Math.round(studioDur()*15.7)},'Voce');
+ if(s.avatar)add(s.hg==='hg2'?'hg2:h2_avatar':'hg1:avatar',{qty:1,dur:8,res:'720p',ch:1000},'Avatar');
+ if(s.musica)add('el:music_v2',{qty:1,dur:8,res:'720p',ch:1000},'Musica');
+ if(s.sott)add('el:scribe',{qty:1,dur:studioDur(),res:'720p',ch:1000},'Sottotitoli');return rows}
+function claudeCode(){const s=S.st,rows=studioRows(),sm=sumBy(rows),n=nScene();const can=s.dest==='aoup'?'YouTube 18260, TikTok 18053, Instagram 18045, Facebook 29022 e 18051':'i canali del provinciale (chiedimeli)';
+ const dec=[`Destinatari: ${s.dest==='aoup'?'solo AOUP':'provinciale (AOUP, ULSS 6 Euganea, ULSS 5 Polesana)'}`,`Formato ${s.fmt}, ${n} scene da ${s.dur} s, durata totale circa ${studioDur()} s`,`Voce: ${s.voceNome}, eleven_v4 via ${s.voce==='el'?'ElevenLabs diretto':'HeyGen passante'}`,s.avatar?`Avatar: ${oIT('hg',s.hg)}${s.hg==='hg2'?(s.look?', look '+s.look+' ('+oIT('look',s.look)+')':', look da scegliere'):', Aki with a lapel microphone'}`:'Niente avatar',`Immagini: ${s.imgTool}, modello ${byKey(s.img)?.n||'—'}`,`Clip: ${s.clipTool}, modello ${byKey(s.vid)?.n||'—'}, ${s.res}`,`Musica: ${s.musica?'sì':'no'}; sottotitoli: ${s.sott?'sì':'no'}`,`Robin: ${s.robin?new Date(s.robin).toLocaleString('it-IT',{dateStyle:'full',timeStyle:'short'})+' su '+can:'da decidere, su '+can}`];
+ const ind=t=>t.split('\n').map(x=>'   '+x).join('\n');
+ return `Realizza questo video per CISL FP ${s.dest==='aoup'?'(solo AOUP)':'Padova Rovigo'}.\n\nIL LAVORO\n${s.sogg}\n\nGIÀ DECISO (non richiederlo)\n${dec.map(x=>'- '+x).join('\n')}\n\nPASSI\n1. Scrivi il copione: ${n} scene, circa ${nf(Math.round(studioDur()*15.7),0)} caratteri di parlato. «OSS» = «operatori socio sanitari».\n2. Immagini (${n}) con questo prompt di base:\n${ind(promptImg())}\n3. Clip animate dalle immagini:\n${ind(promptVid())}\n4. Voce come sopra${s.avatar?', poi avatar webm senza sfondo, scontornato a testa e spalle, mai in cornice':''}.\n5. Montaggio ${s.fmt}${s.musica?' con musica sotto, abbassata sotto la voce':''}${s.sott?' e sottotitoli fedeli al parlato':''}; logo CISL FP Padova Rovigo.\n6. Contatti in chiusura: ${s.dest==='aoup'?'cisl.fp@aopd.veneto.it, Achille 391 127 1018, Giovanna Vullo 389 928 5301':'fp.padova.rovigo@cisl.it e i referenti dei tre territori'}.\n7. Post su Robin con due commenti: uno che invita agli altri social, uno nello stile del post; etichette AI attive.\n\nCOSTO STIMATO\n${Object.keys(sm.per).map(k=>'- '+W[k].nome+': '+fmtN(sm.per[k],k)).join('\n')}\n- Totale ≈ ${usd(sm.us)}${sm.manca?' più i crediti HeyGen':''}\n\nPrima di ogni generazione mostrami il costo e aspetta il mio via. Commit e push subito; niente audio o video nel repository; nessuna chiave nei file.`}
+function curPrompt(){if(S.ai&&S.ai[ptab])return S.ai[ptab];return{img:promptImg,vid:promptVid,voce:voceTxt,cc:claudeCode}[ptab]()}
+function renderStudio(){
+ if(!$('#stCtl').innerHTML)renderStudioCtl();
+ const rows=studioRows(),sm=sumBy(rows);
+ $('#stCost').innerHTML=`<b>${usd(sm.us)}</b><span class="note">${sm.manca?'più crediti HeyGen · ':''}${rows.map(r=>esc(r.f)+' '+fmtN(r.q.x,r.m.src)).join(' · ')}</span>`;
+ const tabs=[['img','Immagine'],['vid','Clip'],['voce','Voce e chiusura'],['cc','Prompt per Claude Code']];
+ $('#ptabs').innerHTML=tabs.map(t=>`<button type="button" data-pt="${t[0]}" class="${ptab===t[0]?'on':''}">${t[1]}</button>`).join('');
+ const txt=curPrompt();const o=$('#pout');o.textContent=txt;o.classList.remove('flash');void o.offsetWidth;o.classList.add('flash');
+ $('#stNote').textContent=(S.ai&&S.ai[ptab]?'Versione rifinita da Claude: cambia una scelta per tornare a quella automatica. ':'')+`${txt.length} caratteri.`+(S.st.useSb?' Le scene vengono dallo storyboard.':'');
+}
+function studioChanged(rerenderCtl){S.ai=null;save();if(rerenderCtl)renderStudioCtl();renderStudio()}
+$('#stCtl').addEventListener('input',e=>{const f=e.target.dataset.sf;if(!f)return;S.st[f]=['scene','dur'].includes(f)?Math.max(1,+e.target.value||1):e.target.value;studioChanged(false)});
+$('#stCtl').addEventListener('change',e=>{const c=e.target.dataset.sc;if(c){S.st[c]=e.target.checked;studioChanged(true)}});
+$('#bPCopy').onclick=()=>copyTxt(curPrompt());
+$('#bPVar').onclick=()=>{pvar++;S.ai=null;if(ptab!=='img'&&ptab!=='cc')ptab='img';renderStudio();toast('Variante '+(pvar%VAR.length+1)+' di '+VAR.length)};
+$('#bPPlan').onclick=()=>{studioRows().forEach(r=>S.plan.push({key:r.m.key,fase:r.f,p:r.p}));all();toast('Lavoro dello Studio nel piano')};
+$('#bPAI').onclick=async()=>{const sample=await getSample();if(!sample){toast('Claude non è disponibile in questa vista');return}
+ const b=$('#bPAI');b.disabled=true;$('#stNote').textContent='Claude sta rifinendo i prompt…';
+ try{const r=await sample.json(`Rifinisci questi due prompt, uno per un modello di immagini e uno per un modello video. Mantieni ogni scelta (formato, stile, luce, inquadratura, tono, colori, testo, cose da evitare), rendili più concreti e visivi, in inglese, senza aggiungere marchi. Rispondi SOLO con JSON {"img":"...","vid":"..."}.\n\nPROMPT IMMAGINE:\n${promptImg()}\n\nPROMPT CLIP:\n${promptVid()}`,{modelTier:'default'});
+  if(r&&r.img&&r.vid){S.ai={img:String(r.img),vid:String(r.vid)};save();if(ptab!=='img'&&ptab!=='vid')ptab='img';renderStudio();toast('Prompt rifiniti')}else throw{code:'invalid_json'}}
+ catch(e){$('#stNote').textContent=e?.code==='not_granted'?'Claude non autorizzato: restano i prompt automatici.':'Non è riuscito: restano i prompt automatici.'}finally{b.disabled=false}};
+function toStudio(o){const L=lastPlan?.lettura||{};const s=S.st;
+ s.sogg=$('#desc').value.trim()||s.sogg;if(['9:16','16:9','1:1','4:5','A4'].includes(L.formato))s.fmt=L.formato;if(L.dest==='aoup'||L.dest==='prov')s.dest=L.dest;
+ s.scene=Math.max(1,+L.clip||+L.immagini||s.scene);if(L.musica!=null)s.musica=!!L.musica;if(L.sott!=null)s.sott=!!L.sott;if(L.avatar!=null)s.avatar=!!L.avatar;
+ o.passi.forEach(x=>{if(x.m.t==='immagine')s.img=x.m.key;else if(x.m.t==='video'&&!/avatar/i.test(x.m.n+x.m.id)){s.vid=x.m.key;s.dur=x.p.dur;s.res=x.p.res}else if(x.m.id==='tts_v4')s.voce='el';else if(x.m.id==='create_speech')s.voce='hg';else if(/avatar/.test(x.m.id))s.hg=x.m.src==='hg2'?'hg2':'hg1'});
+ s.useSb=false;S.ai=null;save();renderStudioCtl();ptab='cc';location.hash='#studio'}
+
+/* ================= Storyboard ================= */
+const KCOL={clip:'#00a862',immagine:'#3b5bdb',avatar:'#e8590c',grafica:'#8a8f8c'};
+const KIT={clip:'Clip animata',immagine:'Immagine ferma',avatar:'Avatar',grafica:'Grafica (montaggio)'};
+function sbRows(){return S.sb.map((x,i)=>{const rows=[];const p={qty:1,dur:x.d,res:S.st.res,ch:1000};
+ if(x.k==='clip'){const im=byKey(S.st.img),v=byKey(x.m||S.st.vid);if(im)rows.push({m:im,q:quote(im,p)});if(v)rows.push({m:v,q:quote(v,p)})}
+ else if(x.k==='immagine'){const im=byKey(x.m||S.st.img);if(im)rows.push({m:im,q:quote(im,p)})}
+ else if(x.k==='avatar'){const a=byKey(x.m||'hg1:avatar');if(a)rows.push({m:a,q:quote(a,p)})}
+ return{x,i,rows,...sumBy(rows)}})}
+function renderStory(){
+ const R=sbRows(),tot=S.sb.reduce((a,x)=>a+(+x.d||0),0)||1;
+ $('#tl').innerHTML=S.sb.map((x,i)=>{const w=x.d/tot*100;return `<div style="width:${w}%;background:${KCOL[x.k]}" data-sbfocus="${i}" title="${esc(x.t)}"><b>${w>9?esc(x.t):i+1}</b>${w>9?`<span>${x.d} s</span>`:''}</div>`}).join('');
+ $('#tlax').innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${Math.round(tot*f)} s</span>`).join('');
+ $('#legend').innerHTML=Object.keys(KIT).map(k=>`<span style="--c:${KCOL[k]}">${KIT[k]}</span>`).join('');
+ const all_=sumBy(R.flatMap(r=>r.rows)),ch=Math.round(tot*15.7);
+ $('#sbFigs').innerHTML=`<div><b>${nf(tot,0)} s</b><span>durata totale, ${S.sb.length} scene</span></div><div><b>${usd(all_.us)}</b><span>immagini, clip e avatar${all_.manca?' + crediti HeyGen':''}</span></div><div><b>${nf(ch,0)}</b><span>caratteri di voce per coprirla</span></div>`+Object.keys(all_.per).map(s=>`<div><b>${fmtN(all_.per[s],s)}</b><span>${esc(W[s].nome)}</span></div>`).join('');
+ const vOpts=sel=>modelOpts('video',sel);
+ $('#tSb').innerHTML=`<thead><tr><th>#</th><th>Titolo e descrizione</th><th>Tipo</th><th>Secondi</th><th>Modello</th><th>Costo</th><th></th></tr></thead><tbody>`+R.map(r=>{const x=r.x,i=r.i;return `<tr id="sb-${i}"><td style="border-left:4px solid ${KCOL[x.k]}">${i+1}</td>
+ <td style="min-width:220px"><input value="${esc(x.t)}" data-sb="${i}" data-sbf="t" aria-label="Titolo" style="font-weight:600;margin-bottom:4px"><textarea rows="2" data-sb="${i}" data-sbf="x" aria-label="Descrizione">${esc(x.x)}</textarea></td>
+ <td><select data-sb="${i}" data-sbf="k" aria-label="Tipo">${Object.keys(KIT).map(k=>`<option value="${k}"${x.k===k?' selected':''}>${KIT[k]}</option>`).join('')}</select></td>
+ <td><input type="number" min="1" max="60" value="${x.d}" data-sb="${i}" data-sbf="d" aria-label="Secondi"></td>
+ <td>${x.k==='clip'?`<select data-sb="${i}" data-sbf="m" aria-label="Modello clip">${vOpts(x.m||S.st.vid)}</select>`:x.k==='immagine'?`<select data-sb="${i}" data-sbf="m" aria-label="Modello immagine">${modelOpts('immagine',x.m||S.st.img)}</select>`:x.k==='avatar'?`<select data-sb="${i}" data-sbf="m" aria-label="Avatar"><option value="hg1:avatar"${(x.m||'hg1:avatar')==='hg1:avatar'?' selected':''}>HeyGen account 1</option><option value="hg2:h2_avatar"${x.m==='hg2:h2_avatar'?' selected':''}>Heygen 2</option></select>`:'<span class="note">in montaggio, gratis</span>'}</td>
+ <td class="n">${r.rows.length?Object.keys(r.per).map(s=>fmtN(r.per[s],s)).join('<br>'):'0'}</td>
+ <td><div class="acts"><button class="mini" data-sbup="${i}" aria-label="Sposta su">↑</button><button class="mini" data-sbdup="${i}">Duplica</button><button class="mini" data-sbdel="${i}">Togli</button></div></td></tr>`}).join('')+'</tbody>';
+}
+$('#tSb').addEventListener('change',e=>{const t=e.target,i=t.dataset.sb;if(i==null)return;const f=t.dataset.sbf;S.sb[+i][f]=f==='d'?Math.max(1,+t.value||1):t.value;if(f==='k')S.sb[+i].m='';save();renderStory()});
+$('#sbAdd').onclick=()=>{S.sb.push({t:'Nuova scena',k:'clip',d:8,m:'',x:''});save();renderStory()};
+$('#sbPlan').onclick=()=>{let n=0;sbRows().forEach(r=>r.rows.forEach(o=>{S.plan.push({key:o.m.key,fase:'Scena '+(r.i+1)+': '+r.x.t,p:{qty:1,dur:r.x.d,res:S.st.res,ch:1000}});n++}));all();toast(n+' voci nel piano')};
+$('#sbStudio').onclick=()=>{S.st.useSb=true;S.ai=null;save();renderStudioCtl();ptab='img';location.hash='#studio'};
+
+/* ================= Listino ================= */
 function ranked(){const p=P();
- const L=M.filter(m=>m.t===st.tipo||(st.tipo==='immagine'&&m.t==='workflow')).filter(m=>(!st.src||m.src===st.src)&&match(m,st.q)&&(st.gen==='all'||(st.gen==='tool')===isTool(m))).map(m=>({m,q:quote(m,p)}));
+ const L=M.filter(m=>m.t===st.tipo||(st.tipo==='immagine'&&m.t==='workflow')).filter(m=>(!st.src||m.src===st.src)&&(!st.fav||S.fav.includes(m.key))&&match(m,st.q)&&(st.gen==='all'||(st.gen==='tool')===isTool(m))).map(m=>({m,q:quote(m,p)}));
  return{priced:L.filter(o=>o.q.x!=null).sort((a,b)=>sortVal(a.q)-sortVal(b.q)),none:L.filter(o=>o.q.x==null)}}
+const starBtn=k=>`<button class="star ${S.fav.includes(k)?'on':''}" data-fav="${esc(k)}" aria-label="Preferito" title="Preferito">${S.fav.includes(k)?'★':'☆'}</button>`;
 function row(o,mx){const m=o.m,q=o.q,inC=S.cmp.includes(m.key),w=q.usd!=null?q.usd/mx*100:q.share!=null?q.share*100:0;
- return `<div class="it"><div class="nm">${tag(m.src)}${esc(m.n)}<small>${esc(m.p)} · ${esc(m.u)}</small></div>
+ return `<div class="it"><div class="nm">${starBtn(m.key)}${tag(m.src)}${esc(m.n)}<small>${esc(m.p)} · ${esc(m.u)}</small></div>
  <div class="bar">${q.x!=null?`<i style="width:${Math.min(100,Math.max(2,w))}%;background:${COL[m.src]};${q.usd==null?'opacity:.45':''}"></i>`:''}</div>
  <div class="val">${q.x!=null?fmtN(q.x,m.src):'<span class="note">n/d</span>'}<small>${q.x!=null?esc(altQ(q,m.src)):esc((q.why||'').slice(0,60))}${q.est?' <span class="est">stimato</span>':''}${q.notes&&q.notes.length?' <span class="est">'+esc(q.notes.join(', '))+'</span>':''}</small></div>
  <div class="acts">${q.x!=null?`<button class="mini" data-add="${esc(m.key)}">Al piano</button>`:''}<button class="mini ${inC?'on':''}" data-cmp="${esc(m.key)}">Confronta</button></div></div>`}
@@ -372,52 +596,91 @@ function renderSim(){
  const{priced,none}=ranked(),best=priced[0];
  const lav=st.qty+' × '+(st.tipo==='video'?'clip da '+st.dur+' s a '+st.res:st.tipo==='immagine'?'immagine':st.tipo==='audio'?nf(st.ch,0)+' caratteri o '+st.dur+' s':'modello 3D');
  $('#hero').innerHTML=best?`<div><p>Per ${esc(lav)} il più economico è</p><div class="who">${esc(best.m.n)} · ${esc(W[best.m.src].nome)}</div><div class="num">${fmtN(best.q.x,best.m.src)}</div><p>${esc(altQ(best.q,best.m.src))}${best.q.est?' · stimato':''}</p></div>
-  <div class="side">${saldo(best.m.src)?`<b>${nf(Math.floor(saldo(best.m.src)/best.q.x*st.qty),0)}</b><p>unità col saldo</p>`:''}<p style="margin-top:10px"><button class="btn white" data-add="${esc(best.m.key)}">Aggiungi al piano</button></p></div>`:`<div><div class="who">Nessun modello con prezzo per questa scelta.</div><p>Prova «Tutto» o un altro servizio.</p></div>`;
+  <div class="side2">${saldo(best.m.src)?`<b>${nf(Math.floor(saldo(best.m.src)/best.q.x*st.qty),0)}</b><p>unità col saldo</p>`:''}<p style="margin-top:10px"><button class="btn white" data-add="${esc(best.m.key)}">Aggiungi al piano</button></p></div>`:`<div><div class="who">Nessun modello con prezzo per questa scelta.</div><p>Prova «Tutto», un altro servizio o togli «Solo i preferiti».</p></div>`;
  const mx=Math.max(...priced.map(o=>o.q.usd||0),0.0001);
  $('#rank').innerHTML=priced.map(o=>row(o,mx)).join('')+(st.senza?none.map(o=>row(o,mx)).join(''):'')||'<p class="empty">Niente da mostrare.</p>';
- $('#rankNote').textContent=`${priced.length} con prezzo`+(none.length?`, ${none.length} senza prezzo leggibile`:'')+'. Barre piene: dollari equivalenti; barre chiare (HeyGen): quota del saldo.';
+ $('#rankNote').textContent=`${priced.length} con prezzo`+(none.length?`, ${none.length} senza prezzo leggibile`:'')+'. Barre piene: dollari equivalenti; barre chiare (HeyGen): quota del saldo. La stella aggiunge ai preferiti.';
 }
 const bind=(id,f,ev='input')=>$(id).addEventListener(ev,e=>{f(e.target.value,e.target);renderSim()});
-bind('#sQ',v=>st.q=v);bind('#sQty',v=>st.qty=Math.max(1,+v||1));bind('#sDur',v=>st.dur=+v);bind('#sCh',v=>st.ch=Math.max(1,+v||1));bind('#sRes',v=>st.res=v,'change');bind('#sSrc',v=>st.src=v,'change');bind('#sSenza',(v,t)=>st.senza=t.checked,'change');
-$('#sReset').onclick=()=>{st={tipo:'video',gen:'gen',q:'',qty:2,dur:8,res:'720p',ch:1000,src:'',senza:false};$('#fSim').reset();$('#sDur').value=8;$('#sQty').value=2;renderSim()};
+bind('#sQ',v=>st.q=v);bind('#sQty',v=>st.qty=Math.max(1,+v||1));bind('#sDur',v=>st.dur=+v);bind('#sCh',v=>st.ch=Math.max(1,+v||1));bind('#sRes',v=>st.res=v,'change');bind('#sSrc',v=>st.src=v,'change');bind('#sSenza',(v,t)=>st.senza=t.checked,'change');bind('#sFav',(v,t)=>st.fav=t.checked,'change');
+$('#sReset').onclick=()=>{st={tipo:'video',gen:'gen',q:'',qty:2,dur:8,res:'720p',ch:1000,src:'',senza:false,fav:false};$('#fSim').reset();$('#sDur').value=8;$('#sQty').value=2;renderSim()};
 $('#fSim').addEventListener('submit',e=>e.preventDefault());
 
-/* ---------- Piano ---------- */
+/* ================= Budget ================= */
+const BJ=[['clip','Clip video'],['img','Immagini'],['voce','Voce (1.000 caratteri)'],['audio','Audio e musica']];
+function renderBudget(){
+ if(!$('#bSrc').options.length)$('#bSrc').innerHTML=Object.keys(W).map(s=>`<option value="${s}">${esc(W[s].nome)}${saldo(s)!=null?' · '+nf(saldo(s),0)+' '+W[s].unita:' · a consumo ($)'}</option>`).join('');
+ $('#bSrc').value=bj.src;if(bj.amt==null)bj.amt=saldo(bj.src)??10;if(document.activeElement!==$('#bAmt'))$('#bAmt').value=bj.amt;$('#lbDur').textContent=bj.dur;
+ $('#bJob').innerHTML=BJ.map(j=>`<button type="button" data-bj="${j[0]}" class="${bj.job===j[0]?'on':''}">${j[1]}</button>`).join('');
+ const t={clip:'video',img:'immagine',voce:'audio',audio:'audio'}[bj.job];const p={qty:1,dur:bj.dur,res:'720p',ch:1000};
+ const L=M.filter(m=>m.src===bj.src&&m.t===t&&!isTool(m)&&(bj.job!=='voce'||m.per==='kchar'||m.ck)&&(bj.job!=='clip'||!/avatar/i.test(m.n))).map(m=>({m,q:quote(m,p)})).filter(o=>o.q.x>0).map(o=>({...o,n:Math.floor(bj.amt/o.q.x)})).sort((a,b)=>b.n-a.n);
+ const u=W[bj.src].unita==='$'?'$':'crediti',best=L[0],mx=Math.max(...L.map(o=>o.n),1);
+ $('#bHero').innerHTML=best?`<div><p>Con ${W[bj.src].unita==='$'?usd(bj.amt):nf(bj.amt)+' '+u} di ${esc(W[bj.src].nome)} il massimo è</p><div class="num">${nf(best.n,0)}</div><p>${esc(BJ.find(j=>j[0]===bj.job)[1].toLowerCase())}${bj.job==='clip'||bj.job==='audio'?' da '+bj.dur+' s':''} con ${esc(best.m.n)}</p></div>`:`<div><div class="who">Questo servizio non ha modelli con prezzo per questo lavoro.</div><p>Scegli un altro saldo o un altro lavoro.</p></div>`;
+ $('#bList').innerHTML=L.slice(0,40).map(o=>`<div class="it" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) max-content"><div class="nm">${esc(o.m.n)}<small>${fmtN(o.q.x,o.m.src)} l'una${o.q.est?' · stimato':''}</small></div><div class="bar"><i style="width:${Math.max(2,o.n/mx*100)}%;background:${COL[o.m.src]}"></i></div><div class="val"><b>${nf(o.n,0)}</b><small>unità</small></div></div>`).join('')||'<p class="empty">Niente da mostrare.</p>';
+}
+$('#bSrc').addEventListener('change',e=>{bj.src=e.target.value;bj.amt=saldo(bj.src)??10;renderBudget()});
+$('#bAmt').addEventListener('input',e=>{bj.amt=Math.max(0,+e.target.value||0);renderBudget()});
+$('#bDur').addEventListener('input',e=>{bj.dur=+e.target.value;renderBudget()});
+
+/* ================= Piano + ottimizzatore ================= */
+function planR(){return S.plan.map((l,i)=>{const m=byKey(l.key);return{l,i,m,q:m?quote(m,l.p):{x:null}}})}
+function suggestions(){const out=[];planR().forEach(r=>{if(!r.m||r.q.x==null||r.q.usd==null)return;
+ const av=/avatar/i.test(r.m.n+r.m.id);
+ const cand=M.filter(m=>m.key!==r.m.key&&m.t===r.m.t&&enabled(m)&&isTool(m)===isTool(r.m)&&/avatar/i.test(m.n+m.id)===av&&(r.m.per!=='kchar'||m.per==='kchar'||m.ck)&&(r.m.per!=='min'||m.per==='min')&&(r.m.per!=='brano'||m.per==='brano')).map(m=>({m,q:quote(m,r.l.p)})).filter(o=>o.q.usd!=null);
+ let best=null;cand.forEach(o=>{const a=r.q.usd-o.q.usd;if(a>0&&(!best||a>best.save))best={...o,save:a}});
+ if(best&&best.save>=r.q.usd*0.1&&best.save>=0.01)out.push({r,best})});return out}
 function renderPlan(){
- const R=S.plan.map((l,i)=>{const m=byKey(l.key);return{l,i,m,q:m?quote(m,l.p):{x:null}}}),per={};let us=0,mancaU=false;
- R.forEach(r=>{if(r.q.x==null||!r.m)return;per[r.m.src]=(per[r.m.src]||0)+r.q.x;if(r.q.usd!=null)us+=r.q.usd;else mancaU=true});
- $('#nPiano').textContent=S.plan.length?'('+S.plan.length+')':'';
+ const R=planR(),sm=sumBy(R);
+ const c=$('#cnt-piano');c.hidden=!S.plan.length;c.textContent=S.plan.length;
  $('#tPlan').innerHTML=R.length?`<thead><tr><th>Fase e modello</th><th>Servizio</th><th>Q.tà</th><th>Durata s</th><th>Car.</th><th>Costo</th><th></th></tr></thead><tbody>`+R.map(r=>{const m=r.m;return `<tr><td>${r.l.fase?'<b>'+esc(r.l.fase)+'</b><br>':''}${esc(m?m.n:r.l.key)}${r.q.est?' <span class="est">stimato</span>':''}</td><td>${m?tag(m.src):''}</td>
  <td><input type="number" min="1" value="${r.l.p.qty}" data-pi="${r.i}" data-f="qty" aria-label="Quantità"></td>
  <td>${m&&((m.t==='video'&&m.per!=='video')||m.per==='min'||m.per==='s')?`<input type="number" min="1" value="${r.l.p.dur}" data-pi="${r.i}" data-f="dur" aria-label="Durata">`:'—'}</td>
  <td>${m&&(m.per==='kchar'||m.ck)?`<input type="number" min="1" value="${r.l.p.ch}" data-pi="${r.i}" data-f="ch" aria-label="Caratteri">`:'—'}</td>
- <td class="n">${m?fmtN(r.q.x,m.src):'—'}</td><td><div class="acts"><button class="mini" data-dup="${r.i}">Duplica</button><button class="mini" data-del="${r.i}">Togli</button></div></td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="empty">Piano vuoto: parti da «Voglio fare…» o dal listino.</td></tr></tbody>';
- $('#planFigs').innerHTML=`<div><b>${usd(us)}</b><span>totale in dollari${mancaU?' (più i crediti HeyGen)':''}</span></div>`+Object.keys(per).map(s=>`<div><b>${fmtN(per[s],s)}</b><span>${esc(W[s].nome)}</span></div>`).join('');
- $('#tanks').innerHTML=Object.keys(per).length?Object.keys(per).map(s=>{const sl=saldo(s);if(sl==null)return `<span>${tag(s)}</span><span>${fmtN(per[s],s)}</span>`;const pct=per[s]/sl*100;return `<span style="grid-column:1/-1">${tag(s)}<span class="${pct>100?'no':'ok'}">${nf(pct,1)}% di ${nf(sl,0)}</span><span class="stack" style="display:flex;margin-top:4px"><i style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--bad)':COL[s]}"></i></span></span>`}).join(''):'<span class="note">Niente da confrontare.</span>';
+ <td class="n">${m?fmtN(r.q.x,m.src):'—'}</td><td><div class="acts"><button class="mini" data-dup="${r.i}" aria-label="Duplica" title="Duplica">⧉</button><button class="mini" data-del="${r.i}" aria-label="Togli" title="Togli">✕</button></div></td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="empty">Piano vuoto: parti da «Voglio fare…», dallo Studio, dallo storyboard o dal listino.</td></tr></tbody>';
+ $('#planFigs').innerHTML=`<div><b>${usd(sm.us)}</b><span>totale in dollari${sm.manca?' (più i crediti HeyGen)':''}</span></div>`+Object.keys(sm.per).map(s=>`<div><b>${fmtN(sm.per[s],s)}</b><span>${esc(W[s].nome)}</span></div>`).join('');
+ const sg=suggestions(),tot=sg.reduce((a,x)=>a+x.best.save,0);
+ $('#optim').innerHTML=`<h3>Ottimizzatore</h3>`+(sg.length?`<p class="note">Puoi risparmiare circa <b class="ok">${usd(tot)}</b> cambiando ${sg.length} ${sg.length>1?'righe':'riga'} con un modello dello stesso tipo. Guarda la qualità prima di applicare.</p><div class="list">${sg.map((x,j)=>`<div class="it" style="grid-template-columns:minmax(0,1fr) max-content max-content"><div class="nm">${esc(x.r.l.fase||x.r.m.n)}<small>${esc(x.r.m.n)} → ${tag(x.best.m.src)}${esc(x.best.m.n)}</small></div><div class="val ok">− ${usd(x.best.save)}<small>${fmtN(x.r.q.x,x.r.m.src)} → ${fmtN(x.best.q.x,x.best.m.src)}</small></div><div class="acts"><button class="mini" data-opt="${j}">Applica</button></div></div>`).join('')}</div><p><button class="btn" data-optall="1" type="button">Applica tutti</button></p>`:S.plan.length?'<p class="note">Nessun risparmio sensibile: ogni riga usa già il modello più economico del suo tipo, oppure il confronto richiede il valore del credito HeyGen (impostalo in Tariffe e saldi).</p>':'<p class="note">Quando il piano avrà delle righe, qui compariranno i cambi che fanno risparmiare.</p>');
+ $('#tanks').innerHTML=Object.keys(sm.per).length?Object.keys(sm.per).map(s=>{const sl=saldo(s);if(sl==null)return `<span>${tag(s)}</span><span>${fmtN(sm.per[s],s)}</span>`;const pct=sm.per[s]/sl*100;return `<span style="grid-column:1/-1">${tag(s)}<span class="${pct>100?'no':'ok'}">${nf(pct,1)}% di ${nf(sl,0)}</span><span class="stack" style="display:flex;margin-top:4px"><i style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--bad)':COL[s]}"></i></span></span>`}).join(''):'<span class="note">Niente da confrontare.</span>';
  const csv=[['fase','modello','servizio','quantita','durata_s','caratteri','costo','unita','usd']].concat(R.map(r=>[r.l.fase||'',r.m?r.m.n:r.l.key,r.m?W[r.m.src].nome:'',r.l.p.qty,r.l.p.dur,r.l.p.ch,r.q.x!=null?r.q.x.toFixed(3):'',r.m?unitOf(r.m.src):'',r.q.usd!=null?r.q.usd.toFixed(3):'']));
  $('#csv').value=csv.map(a=>a.map(v=>/[",;\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n');
  const ks=Object.keys(S.scen);
  $('#scenari').innerHTML=ks.length?'<label>Scenari salvati</label>'+ks.map(k=>`<div class="it" style="grid-template-columns:minmax(0,1fr) max-content"><div class="nm">${esc(k)}<small>${S.scen[k].length} voci</small></div><div class="acts"><button class="mini" data-load="${esc(k)}">Apri</button><button class="mini" data-sdel="${esc(k)}">Elimina</button></div></div>`).join(''):'<p class="note">Nessuno scenario salvato.</p>';
 }
 
-/* ---------- Confronta, Tariffe, Catalogo ---------- */
+/* ================= Confronta, Scadenze, Tariffe, Catalogo, Storico ================= */
 function renderCmp(){
- $('#nCmp').textContent=S.cmp.length?'('+S.cmp.length+')':'';
+ const c=$('#cnt-confronta');c.hidden=!S.cmp.length;c.textContent=S.cmp.length;
  const C=S.cmp.map(byKey).filter(Boolean);
  if(!C.length){$('#tCmp').innerHTML='<tbody><tr><td class="empty">Nessun modello scelto: usa «Confronta» nel listino o nel catalogo.</td></tr></tbody>';return}
  const p=P(),Q=C.map(m=>quote(m,{...p,qty:1}));
- const R=[['Servizio',m=>W[m.src].nome],['Tipo',m=>m.t],['Fornitore',m=>m.p],['Uso',m=>m.u],['Tariffa',m=>m.per&&PER[m.per]?fmtN(m.costo,m.src)+' '+PER[m.per]:m.cc||(m.pr||'').slice(0,160)||'—'],['Fonte',m=>m.fonte||(m.src==='hf'?'stima gratuita del connettore':'listino API pubblico')],
-  ['Una unità',(m,i)=>fmtN(Q[i].x,m.src)+' '+altQ(Q[i],m.src)],['Per '+st.qty+' unità',m=>fmtN(quote(m,p).x,m.src)],
-  ['Unità col saldo',(m,i)=>saldo(m.src)&&Q[i].x?nf(Math.floor(saldo(m.src)/Q[i].x),0):'—'],['Parametri',m=>m.k||'—']];
+ const R=[['Servizio',m=>W[m.src].nome],['Tipo',m=>m.t],['Fornitore',m=>m.p],['Uso',m=>m.u],['Tariffa',m=>m.per&&PER[m.per]&&m.costo!=null?fmtN(m.costo,m.src)+' '+PER[m.per]:m.cc||(m.pr||'').slice(0,160)||'—'],['Fonte',m=>m.fonte||(m.src==='hf'?'stima gratuita del connettore':'listino API pubblico')],
+  ['Una unità',(m,i)=>fmtN(Q[i].x,m.src)+' '+altQ(Q[i],m.src)],['Per '+st.qty+' unità',m=>fmtN(quote(m,p).x,m.src)],['Unità col saldo',(m,i)=>saldo(m.src)&&Q[i].x?nf(Math.floor(saldo(m.src)/Q[i].x),0):'—'],['Parametri',m=>m.k||'—']];
  $('#tCmp').innerHTML=`<thead><tr><th></th>${C.map(m=>`<th style="color:var(--ink);font-size:15px">${esc(m.n)}<div class="acts" style="margin-top:6px"><button class="mini" data-cmp="${esc(m.key)}">Togli</button><button class="mini" data-add="${esc(m.key)}">Al piano</button></div></th>`).join('')}</tr></thead><tbody>`+R.map(r=>`<tr><td>${esc(r[0])}</td>${C.map((m,i)=>`<td>${esc(r[1](m,i))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+function esempiSaldo(s,sl){const ex=M.filter(m=>m.src===s&&!isTool(m)).map(m=>({m,q:quote(m,{qty:1,dur:8,res:'720p',ch:1000})})).filter(o=>o.q.x>0);
+ const pick=t=>ex.filter(o=>o.m.t===t).sort((a,b)=>a.q.x-b.q.x)[0];
+ return ['immagine','video','audio'].map(t=>{const o=pick(t);return o?`${nf(Math.floor(sl/o.q.x),0)} × ${esc(o.m.n)}${t==='video'&&o.m.per!=='video'?' da 8 s':''}`:null}).filter(Boolean).join(' · ')||'—'}
+function renderScad(){
+ $('#scad').innerHTML=Object.keys(W).filter(s=>saldo(s)!=null).map(s=>{const w=W[s],sl=saldo(s);
+  let days=null;if(w.rinnovo){const [y,mo,d]=w.rinnovo.split('-').map(Number);days=Math.max(0,Math.round((new Date(y,mo-1,d)-today())/864e5))}
+  const frac=days==null?1:Math.min(1,days/30),R=40,C=2*Math.PI*R;
+  const exp=/hg1|hg2/.test(s)?'I crediti del piano HeyGen non usati scadono al rinnovo.':s==='el'?'Al rinnovo il conteggio mensile riparte da zero.':'Rinnovo non indicato dal connettore.';
+  return `<article class="opt"><div class="ring"><svg viewBox="0 0 100 100" role="img" aria-label="${days==null?'nessuna scadenza nota':days+' giorni al rinnovo'}"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--mist)" stroke-width="12"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${COL[s]}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor" font-family="Space Grotesk">${days==null?'—':days}</text><text x="50" y="68" text-anchor="middle" font-size="11" fill="currentColor">${days==null?'':'giorni'}</text></svg>
+  <div><h3>${esc(w.nome)}</h3><p class="note">${w.rinnovo?'rinnovo '+dIt(w.rinnovo):'nessun rinnovo noto'}</p></div></div>
+  <div class="figs" style="margin:4px 0"><div><b>${nf(sl,0)}</b><span>${w.unita==='$'?'dollari':'crediti'} oggi</span></div><div><b>${days?nf(sl/days,sl/days<10?1:0):'—'}</b><span>al giorno fino al rinnovo</span></div></div>
+  <p class="note">${exp}${days!=null&&days<=7&&sl>0?' <b class="no">Mancano '+days+' giorni: conviene usarli adesso.</b>':''}</p>
+  <p class="note">Con questo saldo: ${esempiSaldo(s,sl)}</p></article>`}).join('');
 }
 function tariffaDi(m){const q=quote(m,{qty:1,dur:5,res:'720p',ch:1000});
  if(m.src==='hf')return[m.c==null?'—':nf(m.c)+' cr',m.cc||'',m.c1080!=null?nf(m.c1080)+' cr a 1080p':''];
  if(m.src==='hfapi')return[m.min==null?'—':'da '+usd(m.min)+(m.per==='s'?' al secondo':m.per==='img'?' a immagine':''),(m.pr||'').slice(0,140),''];
  return[fmtN(m.costo,m.src)+' '+(PER[m.per]||''),m.fonte||'',q.usd!=null&&unitOf(m.src)!=='$'?'≈ '+usd(q.usd/(m.per==='s'?5:1))+' '+(PER[m.per]||''):''];}
 function renderWallets(){
- $('#wallets').innerHTML=Object.keys(W).filter(s=>saldo(s)!=null).map(s=>`<div style="border-color:${COL[s]}"><b>${nf(saldo(s),0)}</b>${esc(W[s].nome)}</div>`).join('');
+ $('#wal').innerHTML=Object.keys(W).filter(s=>saldo(s)!=null).map(s=>{const top=s==='el'?1029147:null;const pct=top?Math.min(100,saldo(s)/top*100):100;return `<div><b><span>${esc(W[s].nome)}</span><span>${nf(saldo(s),0)}</span></b><i><span style="width:${pct}%;background:${COL[s]}${top?'':';opacity:.55'}"></span></i></div>`}).join('');
  $('#svcPick').innerHTML='<span style="font-size:14px;font-weight:600">Servizi da usare:</span>'+Object.keys(W).map(s=>`<label><input type="checkbox" data-svc="${s}"${S.svc[s]!==0?' checked':''}> ${esc(W[s].nome)}</label>`).join('');
+}
+function renderTariffe(){
  $('#svcards').innerHTML=Object.keys(W).map(s=>{const w=W[s],L=M.filter(m=>m.src===s);
   return `<article class="svcard" style="border-left-color:${COL[s]}"><div><h3>${esc(w.nome)}</h3><p class="note">${esc(w.canale)}</p>
   ${w.saldo!=null?`<div class="big">${nf(saldo(s),2)} ${w.unita==='$'?'$':'crediti'}</div>${w.rinnovo?`<p class="note">rinnovo ${dIt(w.rinnovo)}</p>`:''}
@@ -433,31 +696,56 @@ function renderCat(){
  const key={n:o=>o.m.n,t:o=>o.m.t,s:o=>o.m.src,c:o=>sortVal(o.q)}[cs.k];L.sort((a,b)=>{const x=key(a),y=key(b);return(x<y?-1:x>y?1:0)*cs.d});
  $('#cCount').textContent=L.length+' voci. Prezzo di una unità: 5 s a 720p per i video, 1.000 caratteri o 5 s per l\'audio.';
  const h=(k,l)=>`<th data-s="${k}">${l}${cs.k===k?(cs.d>0?' ↑':' ↓'):''}</th>`;
- $('#tCat').innerHTML=`<thead><tr>${h('t','Tipo')}${h('n','Modello')}${h('s','Servizio')}<th>Uso</th>${h('c','Prezzo')}<th></th></tr></thead><tbody>`+L.map(o=>`<tr><td>${esc(o.m.t)}</td><td>${esc(o.m.n)}<div class="note">${esc(o.m.p)}</div></td><td>${tag(o.m.src)}</td><td>${esc(o.m.u)}</td><td class="n">${fmtN(o.q.x,o.m.src)}<div class="note">${esc(altQ(o.q,o.m.src))}</div></td><td><div class="acts"><button class="mini ${S.cmp.includes(o.m.key)?'on':''}" data-cmp="${esc(o.m.key)}">Confronta</button>${o.q.x!=null?`<button class="mini" data-add="${esc(o.m.key)}">Al piano</button>`:''}</div></td></tr>`).join('')+'</tbody>';
+ $('#tCat').innerHTML=`<thead><tr><th></th>${h('t','Tipo')}${h('n','Modello')}${h('s','Servizio')}<th>Uso</th>${h('c','Prezzo')}<th></th></tr></thead><tbody>`+L.map(o=>`<tr><td>${starBtn(o.m.key)}</td><td>${esc(o.m.t)}</td><td>${esc(o.m.n)}<div class="note">${esc(o.m.p)}</div></td><td>${tag(o.m.src)}</td><td>${esc(o.m.u)}</td><td class="n">${fmtN(o.q.x,o.m.src)}<div class="note">${esc(altQ(o.q,o.m.src))}</div></td><td><div class="acts"><button class="mini ${S.cmp.includes(o.m.key)?'on':''}" data-cmp="${esc(o.m.key)}">Confronta</button>${o.q.x!=null?`<button class="mini" data-add="${esc(o.m.key)}">Al piano</button>`:''}</div></td></tr>`).join('')+'</tbody>';
 }
-function all(){renderWallets();renderSim();renderPlan();renderCmp();if(!$('#v-catalogo').hidden)renderCat();if(lastPlan)renderOpts(lastPlan,lastFromClaude);save()}
-function route(){const v=(location.hash||'#voglio').slice(1),V=['voglio','listino','piano','confronta','tariffe','catalogo'],ok=V.includes(v)?v:'voglio';
- document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='v-'+ok);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));if(ok==='catalogo')renderCat()}
-addEventListener('hashchange',route);
+function renderHist(){
+ const c=$('#cnt-storico');c.hidden=!S.hist.length;c.textContent=S.hist.length;
+ $('#hist').innerHTML=S.hist.length?S.hist.map((h,i)=>{const C=buildC(h.res);const cheap=C.length?Math.min(...C.map(c=>c.us)):null;return `<div class="it" style="grid-template-columns:minmax(0,1fr) max-content"><div class="nm">${esc(h.desc.slice(0,110))}${h.desc.length>110?'…':''}<small>${new Date(h.t).toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'})} · ${h.claude?'Claude':'analisi veloce'} · ${C.length} combinazioni${cheap!=null?' · da '+usd(cheap):''}</small></div><div class="acts"><button class="mini" data-hopen="${i}">Riapri</button><button class="mini" data-hdel="${i}">Elimina</button></div></div>`}).join(''):'<p class="empty">Nessuna analisi ancora: falle da «Voglio fare…».</p>';
+ const F=S.fav.map(byKey).filter(Boolean);
+ $('#favs').innerHTML=F.length?F.map(m=>{const q=quote(m,{qty:1,dur:8,res:'720p',ch:1000});return `<div class="it" style="grid-template-columns:minmax(0,1fr) max-content max-content"><div class="nm">${tag(m.src)}${esc(m.n)}<small>${esc(m.u)}</small></div><div class="val">${fmtN(q.x,m.src)}<small>8 s o 1 unità</small></div><div class="acts">${starBtn(m.key)}<button class="mini" data-add="${esc(m.key)}">Al piano</button></div></div>`}).join(''):'<p class="empty">Nessun preferito: tocca la stella nel listino o nel catalogo.</p>';
+}
 
+/* ================= Navigazione ed eventi ================= */
+const cur=()=>{const v=(location.hash||'#voglio').slice(1);return VIEWS.some(x=>x[1]===v)?v:'voglio'};
+const VR={catalogo:renderCat,tariffe:renderTariffe,scadenze:renderScad,budget:renderBudget,story:renderStory,studio:renderStudio,storico:renderHist};
+function all(){renderWallets();renderSim();renderPlan();renderCmp();renderHist();renderOpts();(VR[cur()]||(()=>{}))();save()}
+function route(){const ok=cur();
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='v-'+ok);document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
+ (VR[ok]||(()=>{}))();scrollTo(0,0);document.querySelector('.nav a.on')?.scrollIntoView?.({block:'nearest',inline:'nearest'})}
+addEventListener('hashchange',route);
 function addPlan(key){const m=byKey(key);if(!m)return;S.plan.push({key,fase:'',p:{...P()}});all();toast(m.n+' nel piano')}
 function togCmp(key){const i=S.cmp.indexOf(key);if(i>=0)S.cmp.splice(i,1);else{if(S.cmp.length>=4){toast('Massimo quattro: togline uno');return}S.cmp.push(key)}all()}
-document.addEventListener('click',async e=>{const b=e.target.closest('button,th[data-s]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button,th[data-s],[data-sbfocus]');if(!b)return;const d=b.dataset;
  if(d.t){st.tipo=d.t;if(d.t==='audio'&&st.dur<30){st.dur=60;$('#sDur').value=60}renderSim()}else if(d.g){st.gen=d.g;renderSim()}
  else if(d.add)addPlan(d.add);else if(d.cmp)togCmp(d.cmp);
+ else if(d.fav){const i=S.fav.indexOf(d.fav);if(i>=0)S.fav.splice(i,1);else S.fav.push(d.fav);all()}
  else if(d.ex){$('#desc').value=ESEMPI[+d.ex];$('#desc').focus()}
- else if(d.copy!=null){try{await navigator.clipboard.writeText(d.copy);toast('Copiato')}catch(x){toast('Copia non riuscita: seleziona il testo')}}
+ else if(d.copy!=null)copyTxt(d.copy);
  else if(d.toplan){const o=lastPlan._C[+d.toplan];o.passi.forEach(x=>S.plan.push({key:x.m.key,fase:x.s.fase||'',p:x.p}));all();toast('«'+o.c.nome+'» nel piano: '+o.passi.length+' voci')}
+ else if(d.tostudio)toStudio(lastPlan._C[+d.tostudio]);
+ else if(d.sk){S.st[d.sk]=d.sv;studioChanged(true)}
+ else if(d.pt){ptab=d.pt;renderStudio()}
+ else if(b.id==='stReset'){S.st={...DEF_ST};studioChanged(true)}
+ else if(d.sbfocus!=null){const r=document.getElementById('sb-'+d.sbfocus);r?.scrollIntoView({behavior:'smooth',block:'center'});r?.querySelector('textarea')?.focus({preventScroll:true})}
+ else if(d.sbup){const i=+d.sbup;if(i>0){[S.sb[i-1],S.sb[i]]=[S.sb[i],S.sb[i-1]];save();renderStory()}}
+ else if(d.sbdup){S.sb.splice(+d.sbdup+1,0,{...S.sb[+d.sbdup]});save();renderStory()}
+ else if(d.sbdel){S.sb.splice(+d.sbdel,1);save();renderStory()}
+ else if(d.bj){bj.job=d.bj;renderBudget()}
+ else if(d.bpct){bj.amt=+((saldo(bj.src)??10)*d.bpct/100).toFixed(2);$('#bAmt').value=bj.amt;renderBudget()}
+ else if(d.opt!=null){const x=suggestions()[+d.opt];if(x){S.plan[x.r.i].key=x.best.m.key;all();toast('Cambiato con '+x.best.m.n)}}
+ else if(d.optall){suggestions().forEach(x=>S.plan[x.r.i].key=x.best.m.key);all();toast('Ottimizzazioni applicate')}
  else if(d.del){S.plan.splice(+d.del,1);all()}else if(d.dup){S.plan.splice(+d.dup+1,0,JSON.parse(JSON.stringify(S.plan[+d.dup])));all()}
  else if(d.load){S.plan=JSON.parse(JSON.stringify(S.scen[d.load]));all();toast('Scenario aperto')}
  else if(d.sdel){delete S.scen[d.sdel];all()}
+ else if(d.hopen){const h=S.hist[+d.hopen];$('#desc').value=h.desc;lastPlan=JSON.parse(JSON.stringify(h.res));renderOpts();$('#status').textContent='Analisi riaperta dallo storico ('+(h.claude?'Claude':'veloce')+'), con i prezzi di oggi.';location.hash='#voglio'}
+ else if(d.hdel){S.hist.splice(+d.hdel,1);save();renderHist()}
  else if(d.s){cs=cs.k===d.s?{k:d.s,d:-cs.d}:{k:d.s,d:1};renderCat()}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.svc){S.svc[d.svc]=t.checked?1:0;save();renderSim()}
  else if(d.sal){S.saldi[d.sal]=Math.max(0,+t.value||0);all()}
  else if(d.rate){S.rates[d.rate]=t.value===''?null:Math.max(0,+t.value);all()}
  else if(d.pi!=null){S.plan[+d.pi].p[d.f]=Math.max(1,+t.value||1);all()}});
-$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#csv').value);toast('CSV copiato')}catch(e){$('#csv').select();toast('Selezionato: copialo a mano')}};
+$('#bCopy').onclick=()=>copyTxt($('#csv').value);
 $('#bSvuota').onclick=()=>$('#confSvuota').hidden=false;$('#bSvuotaNo').onclick=()=>$('#confSvuota').hidden=true;
 $('#bSvuotaOk').onclick=()=>{S.plan=[];$('#confSvuota').hidden=true;all()};
 $('#bSave').onclick=()=>{const n=$('#nScen').value.trim()||'Scenario '+(Object.keys(S.scen).length+1);S.scen[n]=JSON.parse(JSON.stringify(S.plan));$('#nScen').value='';all();toast('Salvato: '+n)};
@@ -475,10 +763,12 @@ Promise.all(['connettore.json','api.json','servizi.json'].map(f=>fetch(f).then(r
  $('#lettiIl').textContent=`Saldi letti il ${dIt(sv.letto_il)}. Se nel frattempo hai speso o ricaricato, correggili qui: restano salvati in questo browser.`;
  $('#fonte').textContent=`Fonti: ${c.modelli.length} modelli Higgsfield letti con le stime gratuite; ${a.length} voci del listino API pubblico Higgsfield; ${sv.voci.length} voci HeyGen, ElevenLabs e OpenAI dai registri dei lavori fatti, con la fonte su ciascuna.`;
  load();
+ if(!byKey(S.st.img))S.st.img=DEF_ST.img;if(!byKey(S.st.vid))S.st.vid=DEF_ST.vid;
  if(!S.cmp.length)S.cmp=['hf:seedance_2_5','hg1:image_to_video','el:seedance_mini'].filter(k=>byKey(k));
- route();renderWallets();renderSim();renderPlan();renderCmp();
- renderOpts(localPlan($('#desc').value),false);
- $('#status').textContent='Esempio di analisi veloce sulla descrizione qui sopra. Scrivi il tuo lavoro e premi «Analizza e proponi»: lo legge Claude e ti prepara prompt su misura.';
+ if(!S.fav.length)S.fav=['hf:gpt_image_2_6','hf:seedance_2_5','hg1:avatar','el:tts_v4'].filter(k=>byKey(k));
+ renderWallets();renderSim();renderPlan();renderCmp();
+ lastPlan=localPlan($('#desc').value);renderOpts();renderHist();route();
+ $('#status').textContent='Esempio di analisi veloce sulla descrizione qui sopra. Scrivi il tuo lavoro e premi «Analizza e proponi»: lo legge Claude. Poi «Apri nello Studio» per rifinire il prompt.';
 }).catch(e=>{$('#status').textContent='Non riesco a leggere i listini: '+e.message});
 }
 </script>
