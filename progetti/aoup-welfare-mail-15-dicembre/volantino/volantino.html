@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:800;src:url(../../strumenti/leggende/font/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../../strumenti/leggende/font/montserrat-latin-900-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--v:#007a3a;--vs:#00462a;--g:#ffcc00;--n:#14161a;--r:#d62828;--b:#1b3a8c}
+body{width:210mm;height:297mm;font-family:Inter,'Inter',sans-serif;color:var(--n);background:#fff;overflow:hidden}
+.pag{position:relative;width:210mm;height:297mm;background:linear-gradient(180deg,#0b1a46 0%,#1b3a8c 48%,#0b1a46 100%);overflow:hidden}
+.alto{display:flex;justify-content:space-between;align-items:center;padding:9mm 10mm 0}
+.logo{background:#fff;border-radius:4mm;padding:2.5mm 4mm}
+.logo img{height:20mm;display:block}
+.pill{font-family:M;font-weight:900;font-size:11pt;background:var(--n);color:var(--g);padding:2.5mm 5mm;border-radius:10mm;letter-spacing:.5px}
+.hero{position:relative;margin:6mm 10mm 0;height:84mm;border-radius:6mm;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;transform:scaleX(-1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,70,.92) 0%,rgba(11,26,70,.6) 45%,rgba(11,26,70,0) 62%)}
+.hero .t{position:absolute;left:8mm;top:8mm;z-index:2;color:#fff;width:112mm}
+.data{display:inline-block;font-family:M;font-weight:900;font-size:15pt;background:var(--g);color:var(--n);padding:2mm 4mm;border-radius:2mm;transform:rotate(-2deg)}
+h1{font-family:M;font-weight:900;font-size:29pt;line-height:1.02;margin-top:5mm;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--g)}
+.euro{position:absolute;left:8mm;bottom:7mm;z-index:2;font-family:M;font-weight:900;font-size:34pt;color:var(--n);background:var(--g);padding:0 5mm;border-radius:4mm;transform:rotate(4deg);box-shadow:0 3mm 6mm rgba(0,0,0,.35)}
+.mail{margin:5mm 10mm 0;background:#fff;border-radius:5mm;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 3mm 8mm rgba(0,0,0,.3)}
+.mail div{padding:3.5mm 6mm}
+.mail small{display:block;font-size:9.5pt;color:#78808a;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+.mail b{display:block;font-family:M;font-weight:900;font-size:14.5pt;margin-top:1mm}
+.mail .da b{color:var(--v)}
+.spam{grid-column:1/3;background:#ffecec;color:var(--r);font-family:M;font-weight:900;font-size:12.5pt;padding:3mm 6mm!important}
+.spam span{color:var(--n);font-family:Inter;font-weight:600}
+.griglia{margin:5mm 10mm 0;display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.c{background:rgba(255,255,255,.1);border:.4mm solid rgba(255,255,255,.22);border-radius:5mm;padding:3.5mm 5mm;color:#fff}
+.c .n{font-family:M;font-weight:900;font-size:11pt;color:var(--g);letter-spacing:.5px}
+.c p{font-size:10.5pt;line-height:1.32;margin-top:1.5mm}
+.c p b{font-weight:800}
+.foto{position:relative;padding:0;overflow:hidden;min-height:30mm}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.foto .cap{position:absolute;left:4mm;bottom:4mm;font-family:M;font-weight:900;font-size:11pt;background:var(--v);color:#fff;padding:1.5mm 3mm;border-radius:2mm}
+.timbro{display:inline-block;font-family:M;font-weight:900;color:var(--r);border:.8mm solid var(--r);background:#fff;border-radius:2mm;padding:.5mm 2.5mm;font-size:10pt;transform:rotate(-4deg);margin-left:1mm}
+.ass{grid-column:1/3;display:flex;align-items:center;gap:6mm;background:var(--g);color:var(--n);border:none}
+.ass .n{color:var(--n)}
+.ass .tel{font-family:M;font-weight:900;font-size:24pt;white-space:nowrap}
+.ass p{margin-top:.5mm}
+.piede{position:absolute;left:0;right:0;bottom:0;background:var(--v);color:#fff;padding:4.5mm 10mm 5.5mm;display:flex;justify-content:space-between;align-items:flex-end}
+.piede .k{font-family:M;font-weight:900;font-size:10.5pt;color:var(--g)}
+.piede .r{font-size:9.5pt;opacity:.9;margin-top:1mm}
+.contatti{display:flex;gap:7mm;margin-top:2mm}
+.contatti div{font-size:9.5pt}
+.contatti b{display:block;font-family:M;font-weight:900;font-size:15pt}
+.piede .m{font-family:M;font-weight:900;font-size:12.5pt;text-align:right}
+.piede .m small{display:block;font-family:Inter;font-weight:600;font-size:9pt;opacity:.85}
+</style></head>
+<body><div class="pag">
+  <div class="alto"><div class="logo"><img src="logo.png" alt="CISL FP Padova Rovigo"></div><div class="pill">WELFARE 2026 · AOUP PADOVA</div></div>
+
+  <div class="hero"><img src="infermiera.jpg" alt="">
+    <div class="t"><span class="data">MARTEDÌ 15 DICEMBRE</span>
+      <h1>Controlla la posta:<br>arriva la mail<br>che vale <em>350&nbsp;euro</em></h1></div>
+    <div class="euro">350 €</div>
+  </div>
+
+  <div class="mail">
+    <div class="da"><small>Da</small><b>assistenza@welfare.it</b></div>
+    <div><small>Oggetto</small><b>Partenza piano welfare 2026</b></div>
+    <div class="spam">NON LA TROVI? <span>Guarda nella posta indesiderata o nello spam.</span></div>
+  </div>
+
+  <div class="griglia">
+    <div class="c"><div class="n">① TI REGISTRI</div><p>Con quella mail vedi il tuo credito: <b>350 € in buoni acquisto digitali DoubleYou</b>, su app e portale, da computer o cellulare.</p></div>
+    <div class="c"><div class="n">② LI USI A SCALARE</div><p>Non serve spenderli tutti in una volta: <b>uno o più acquisti</b>, nei negozi della tua città oppure online con le <b>gift card</b> dei marchi più noti.</p></div>
+    <div class="c foto"><img src="vetrine.jpg" alt=""><span class="cap">Hai tempo fino al 30/11/2027</span></div>
+    <div class="c"><div class="n">③ IN BUSTA PAGA</div><p>A dicembre li vedi solo in modo <span class="timbro">FIGURATIVO</span>: <b>il netto non cambia</b> e non fanno reddito. Li trovi anche nella CU 2027.</p></div>
+    <div class="c ass"><div><div class="n">ASSISTENZA</div><div class="tel">02 3045 7035</div></div>
+      <p>Dal lunedì al venerdì, <b>9–13 e 14:30–18</b>.<br>E sulla piattaforma, sempre attiva.</p></div>
+  </div>
+
+  <div class="piede">
+    <div><div class="k">UN RISULTATO DEGLI ACCORDI SINDACALI FIRMATI IN REGIONE</div>
+      <div class="r">Per ogni dubbio, noi della CISL FP ci siamo:</div>
+      <div class="contatti"><div>Achille Pagliaro<b>391 127 1018</b></div><div>Giovanna Vullo<b>389 928 5301</b></div></div></div>
+    <div class="m">cisl.fp@aopd.veneto.it<small>CISL FP Sanità · AOUP Padova</small></div>
+  </div>
+</div></body></html>

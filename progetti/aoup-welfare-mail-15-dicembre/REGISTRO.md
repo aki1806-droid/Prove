@@ -30,6 +30,9 @@
 ## Consegne
 - output/Welfare_mail_15dic.mp4 — copia d'archivio account 1: asset 5c246cfbe37f4b8c93e6db0e69d81d13
   (https://resource2.heygen.ai/video/5c246cfbe37f4b8c93e6db0e69d81d13/original.mp4)
+- Rifatto con il logo CISL FP Padova Rovigo in testata (richiesta di Achille): nuova copia d'archivio
+  asset 550f7bb5888143539827a6992902aa07 (https://resource2.heygen.ai/video/550f7bb5888143539827a6992902aa07/original.mp4)
+- Volantino A4: volantino/volantino.html -> Volantino_welfare_15dic.pdf e .png (foto Higgsfield già generate, testi di Claude)
 - Robin: non programmato (in attesa di Achille).
 
 ## Costi

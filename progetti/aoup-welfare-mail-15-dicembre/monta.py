@@ -77,17 +77,22 @@ def ombra(im, r=18, alfa=110, off=(0, 14)):
     o = o.filter(ImageFilter.GaussianBlur(r)); o.alpha_composite(im, (2 * r, 2 * r)); return o
 
 # ---------- testata fissa ----------
+_LG = Image.open(P('..', 'pdro-mobilitazione-schiavonia-14-dicembre', 'allegati', 'logo_cisl_fp_pdro.png')).convert('RGBA')
+_LG = _LG.resize((280, round(280 * _LG.height / _LG.width)), Image.LANCZOS)
+LOGO = Image.new('RGBA', (_LG.width + 40, _LG.height + 28), (0, 0, 0, 0))
+ImageDraw.Draw(LOGO).rounded_rectangle((0, 0, LOGO.width - 1, LOGO.height - 1), 18, fill=(255, 255, 255, 240))
+LOGO.alpha_composite(_LG, (20, 14))
+
 def testata(layer, t):
+    layer.alpha_composite(LOGO, (40, 48))
     d = ImageDraw.Draw(layer)
-    d.rounded_rectangle((40, 60, 330, 160), 14, fill=VERDE + (255,))
-    d.text((62, 74), 'CISL FP', font=F('m9', 38), fill=BIANCO)
-    d.text((64, 120), 'SANITÀ AOUP PADOVA', font=F('m8', 19), fill=BIANCO)
-    s = 'WELFARE 2026 · AOUP'; f = F('m9', 26); w = d.textlength(s, font=f)
-    d.rounded_rectangle((W - 60 - w - 36, 86, W - 60, 136), 25, fill=NERO + (230,))
-    d.text((W - 60 - w - 18, 111), s, font=f, fill=GIALLO, anchor='lm')
+    s = 'WELFARE 2026 · AOUP'; f = F('m9', 26); w = d.textlength(s, font=f); yc = 48 + LOGO.height / 2
+    d.rounded_rectangle((W - 60 - w - 36, yc - 25, W - 60, yc + 25), 25, fill=NERO + (230,))
+    d.text((W - 60 - w - 18, yc), s, font=f, fill=GIALLO, anchor='lm')
     # barra di avanzamento
-    d.rounded_rectangle((40, 186, W - 40, 196), 5, fill=(255, 255, 255, 90))
-    d.rounded_rectangle((40, 186, 40 + (W - 80) * min(t / DUR, 1), 196), 5, fill=GIALLO + (255,))
+    yb = 48 + LOGO.height + 18
+    d.rounded_rectangle((40, yb, W - 40, yb + 10), 5, fill=(255, 255, 255, 90))
+    d.rounded_rectangle((40, yb, 40 + (W - 80) * min(t / DUR, 1), yb + 10), 5, fill=GIALLO + (255,))
 
 # ---------- sottotitoli: il parlato, senza tag ----------
 PARLATO = [
