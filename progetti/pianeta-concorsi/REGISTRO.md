@@ -17,3 +17,11 @@ provino ElevenLabs, eleven_v4 via `create_speech`; copiata anche su Heygen 2), d
 
 ## Risultato (9/12/2026)
 `output/video-pianeta-dei-concorsi-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **69,4 s**, **28,9 MB** (x264 due passate 3,2 Mbit/s), audio −16,2 LUFS, picco −2,6 dB. Mandato ad Achille per la revisione; **non** programmato su Robin.
+
+## Programmazione su Robin
+
+Programmato il 10/12/2026 («Programma tutto»), ore 08:40 Europe/Rome, profilo provinciale.
+
+- Social (Facebook 29022 + 18051, Instagram 18045, TikTok 18053, Telegram 30474 + 30477): post **1306884**, mer 16/12. Etichette AI su Facebook, Instagram e TikTok. Due commenti (altri social + domanda nello stile del post).
+- YouTube 18260: post **1306888**, mer 16/12, con l'etichetta «contenuti alterati o sintetici» (contains_synthetic_media). Titolo senza «#shorts» finale: col suffisso superava i 100 caratteri (#Shorts resta nella descrizione).
+- Video su Robin: https://d2zf8b1xpl1udp.cloudfront.net/nsrwv21gj0gh2apz7da3fzklxj3h.mp4

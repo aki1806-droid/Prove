@@ -17,3 +17,11 @@ provino ElevenLabs, eleven_v4 via `create_speech`; copiata anche su Heygen 2), d
 
 ## Risultato (9/12/2026)
 `output/video-giada-supereroina-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **57,9 s**, **27,0 MB** (x264 due passate 3,6 Mbit/s), audio −16,1 LUFS, picco −1,8 dB. Mandato ad Achille per la revisione; **non** programmato su Robin.
+
+## Programmazione su Robin
+
+Programmato il 10/12/2026 («Programma tutto»), ore 08:40 Europe/Rome, profilo provinciale.
+
+- Social (Facebook 29022 + 18051, Instagram 18045, TikTok 18053, Telegram 30474 + 30477): post **1306885**, gio 17/12. Etichette AI su Facebook, Instagram e TikTok. Due commenti (altri social + domanda nello stile del post).
+- YouTube 18260: post **1306889**, ven 18/12 alle 08:20, con l'etichetta «contenuti alterati o sintetici» (contains_synthetic_media). Il 17/12 YouTube era pieno (limite di 5 al giorno); titolo senza «#shorts» finale per stare nei 100 caratteri.
+- Video su Robin: https://d2zf8b1xpl1udp.cloudfront.net/la5zcqa4e2kh1akg24wwy3nioiwz.mp4

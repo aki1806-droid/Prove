@@ -17,3 +17,11 @@ provino ElevenLabs, eleven_v4 via `create_speech`; copiata anche su Heygen 2), d
 
 ## Risultato (9/12/2026)
 `output/video-meteo-del-concorso-9x16.mp4` (non nel repository): 1080×1920, 30 fps, **63,1 s**, **27,8 MB** (x264 due passate 3,4 Mbit/s), audio −16,0 LUFS, picco −2,2 dB. Mandato ad Achille per la revisione; **non** programmato su Robin.
+
+## Programmazione su Robin
+
+Programmato il 10/12/2026 («Programma tutto»), ore 08:40 Europe/Rome, profilo provinciale.
+
+- Social (Facebook 29022 + 18051, Instagram 18045, TikTok 18053, Telegram 30474 + 30477): post **1306882**, mar 15/12. Etichette AI su Facebook, Instagram e TikTok. Due commenti (altri social + domanda nello stile del post).
+- YouTube 18260: post **1306883**, mar 15/12, con l'etichetta «contenuti alterati o sintetici» (contains_synthetic_media).
+- Video su Robin: https://d2zf8b1xpl1udp.cloudfront.net/t1bj4oqh2qjfh1saye3pdgz1iny4.mp4

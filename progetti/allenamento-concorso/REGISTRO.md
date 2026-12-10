@@ -24,3 +24,11 @@ Film sportivo: titoli Inter Black inclinati con ombra netta, contatori da tabell
 
 ## Risultato (9/12/2026)
 `output/video-allenamento-9x16.mp4`: 1080×1920, 30 fps, **61,6 s**, **27,3 MB** (due passate 3,4 Mbit/s), −15,5 LUFS, picco −1,3 dB. Non nel repository. Mandato ad Achille per la revisione; **non** programmato su Robin.
+
+## Programmazione su Robin
+
+Programmato il 10/12/2026 («Programma tutto»), ore 08:40 Europe/Rome, profilo provinciale.
+
+- Social (Facebook 29022 + 18051, Instagram 18045, TikTok 18053, Telegram 30474 + 30477): post **1306890**, ven 18/12. Etichette AI su Facebook, Instagram e TikTok. Due commenti (altri social + domanda nello stile del post).
+- YouTube 18260: post **1306891**, ven 18/12, con l'etichetta «contenuti alterati o sintetici» (contains_synthetic_media).
+- Video su Robin: https://d2zf8b1xpl1udp.cloudfront.net/qqpfk85xtvlcgyjywhau0k62tb0k.mp4

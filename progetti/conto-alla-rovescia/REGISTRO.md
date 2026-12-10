@@ -24,3 +24,11 @@ Thriller freddo: titoli Inter Black spaziati con bagliore, orari e contatori in 
 
 ## Risultato (9/12/2026)
 `output/video-conto-alla-rovescia-9x16.mp4`: 1080×1920, 30 fps, **57,5 s**, **26,4 MB** (due passate 3,5 Mbit/s), −16,0 LUFS, picco −1,3 dB. Non nel repository. Mandato ad Achille per la revisione; **non** programmato su Robin.
+
+## Programmazione su Robin
+
+Programmato il 10/12/2026 («Programma tutto»), ore 08:40 Europe/Rome, profilo provinciale.
+
+- Social (Facebook 29022 + 18051, Instagram 18045, TikTok 18053, Telegram 30474 + 30477): post **1306894**, dom 20/12. Etichette AI su Facebook, Instagram e TikTok. Due commenti (altri social + domanda nello stile del post).
+- YouTube 18260: post **1306895**, dom 20/12, con l'etichetta «contenuti alterati o sintetici» (contains_synthetic_media).
+- Video su Robin: https://d2zf8b1xpl1udp.cloudfront.net/o8lbippgnxva0dma4kadoq6dmo3y.mp4

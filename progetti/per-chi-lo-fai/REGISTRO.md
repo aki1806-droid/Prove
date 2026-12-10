@@ -24,3 +24,11 @@ Dramma intimo: titoli piccoli in Lora Italic bianco caldo (font copiato dal kit 
 
 ## Risultato (9/12/2026)
 `output/video-per-chi-lo-fai-9x16.mp4`: 1080×1920, 30 fps, **62,5 s**, **26,9 MB** (due passate 3,3 Mbit/s), −15,6 LUFS, picco −1,3 dB. Non nel repository. Mandato ad Achille per la revisione; **non** programmato su Robin.
+
+## Programmazione su Robin
+
+Programmato il 10/12/2026 («Programma tutto»), ore 08:40 Europe/Rome, profilo provinciale.
+
+- Social (Facebook 29022 + 18051, Instagram 18045, TikTok 18053, Telegram 30474 + 30477): post **1306892**, sab 19/12. Etichette AI su Facebook, Instagram e TikTok. Due commenti (altri social + domanda nello stile del post).
+- YouTube 18260: post **1306893**, sab 19/12, con l'etichetta «contenuti alterati o sintetici» (contains_synthetic_media).
+- Video su Robin: https://d2zf8b1xpl1udp.cloudfront.net/vwf3tao9j2mgcihnz8pf7f7rv8m8.mp4
