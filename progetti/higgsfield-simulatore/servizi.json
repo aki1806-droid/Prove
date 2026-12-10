@@ -1,0 +1,327 @@
+{
+ "letto_il": "2026-12-10",
+ "portafogli": {
+  "hf": {
+   "nome": "Higgsfield",
+   "canale": "connettore",
+   "unita": "cr",
+   "saldo": 825.27,
+   "piano": "Plus, crediti mensili; il connettore non dà il valore in denaro",
+   "rinnovo": "",
+   "usd": 0.0378,
+   "usd_fonte": "ricavato da Seedance 2.5 720p: $0,2647/s sull'API contro 7 cr/s sul connettore",
+   "listino": [
+    [
+     "Prezzi",
+     "letti per ogni modello con le stime gratuite (estimate_*_cost), nessuna generazione",
+     "connettore, 10/12"
+    ],
+    [
+     "Unlimited",
+     "alcuni modelli lo supportano, ma sul piano attuale non è disponibile",
+     "balance"
+    ]
+   ]
+  },
+  "hfapi": {
+   "nome": "Higgsfield API",
+   "canale": "API a consumo",
+   "unita": "$",
+   "saldo": null,
+   "piano": "a consumo",
+   "rinnovo": "",
+   "usd": 1,
+   "usd_fonte": "listino pubblico open.higgsfield.ai",
+   "listino": [
+    [
+     "Fatturazione",
+     "a consumo in dollari, per secondo di video o per immagine",
+     "open.higgsfield.ai"
+    ],
+    [
+     "Workflow Marketing Studio",
+     "a token: testo $5 / 1M in ingresso, $10 in uscita; immagine $8 in ingresso, $30 in uscita; esempio 1K low ~ $0,0126-0,0162",
+     "open.higgsfield.ai"
+    ],
+    [
+     "Chiave",
+     "HF_KEY nei file locali ignorati da git, mai nel repository",
+     "regola del progetto"
+    ]
+   ]
+  },
+  "hg1": {
+   "nome": "HeyGen account 1",
+   "canale": "connettore",
+   "unita": "cr",
+   "saldo": 1231,
+   "piano": "Pro",
+   "rinnovo": "2027-01-05",
+   "usd": null,
+   "usd_fonte": "il valore in dollari del credito HeyGen non è noto: impostalo se lo conosci",
+   "listino": [
+    [
+     "Piano",
+     "Pro, crediti premium mensili",
+     "get_current_user, 10/12"
+    ],
+    [
+     "Scadenza",
+     "i crediti del piano non usati scadono al rinnovo mensile",
+     "MASTER-PORTATILE"
+    ],
+    [
+     "Chiave API",
+     "stesso account, portafoglio a parte, per quando finiscono i crediti del connettore",
+     "CLAUDE.md"
+    ],
+    [
+     "Voce",
+     "solo HeyGen come passante eleven_v4, mai il TTS proprio di HeyGen",
+     "regola del progetto"
+    ]
+   ]
+  },
+  "hg2": {
+   "nome": "Heygen 2",
+   "canale": "connettore, account 2",
+   "unita": "cr",
+   "saldo": 105,
+   "piano": "Creator (0 premium + 105 aggiuntivi)",
+   "rinnovo": "2026-12-30",
+   "usd": null,
+   "usd_fonte": "il valore in dollari del credito HeyGen non è noto: impostalo se lo conosci",
+   "listino": [
+    [
+     "Piano",
+     "oggi Creator: 0 crediti premium, 105 aggiuntivi (a novembre era Pro con 2.000)",
+     "get_current_user, 10/12"
+    ],
+    [
+     "Account",
+     "separato: asset, voci e video non passano dall'account 1",
+     "HEYGEN-2.md"
+    ],
+    [
+     "Avatar",
+     "5 avatar foto di Achille; non ha «Aki with a lapel microphone»",
+     "HEYGEN-2.md"
+    ]
+   ]
+  },
+  "el": {
+   "nome": "ElevenLabs",
+   "canale": "connettore",
+   "unita": "cr",
+   "saldo": 102733,
+   "piano": "Pro",
+   "rinnovo": "2026-12-14",
+   "usd": 0.000166,
+   "usd_fonte": "misurato: 10.400 crediti di voce = $1,73 (CLAUDE.md del repo)",
+   "listino": [
+    [
+     "Piano",
+     "Pro: 1.029.147 crediti al mese, rinnovo il 14/12",
+     "account_get_usage, 10/12"
+    ],
+    [
+     "Valore del credito",
+     "10.400 crediti = $1,73, cioè ~$0,000166",
+     "misurato"
+    ],
+    [
+     "Listino API pubblico",
+     "Multilingual v2/v3 $0,10 per 1.000 caratteri; Flash/Turbo $0,05",
+     "elevenlabs.io/pricing/api, letto il 23/9/2026"
+    ],
+    [
+     "Musica (API)",
+     "$0,15 al minuto secondo la pagina ufficiale; altre fonti $0,30",
+     "elevenlabs.io/pricing/api"
+    ],
+    [
+     "Effetti sonori (API)",
+     "listini discordanti ($0,02-0,12 a generazione): verificare",
+     "fonti terze"
+    ]
+   ]
+  },
+  "oa": {
+   "nome": "OpenAI API",
+   "canale": "API a consumo (proxy)",
+   "unita": "$",
+   "saldo": null,
+   "piano": "a consumo, a token",
+   "rinnovo": "",
+   "usd": 1,
+   "usd_fonte": "prezzi a token: $8 per milione di token immagine in ingresso, $30 in uscita",
+   "listino": [
+    [
+     "Fatturazione",
+     "a token: testo $5 / 1M in ingresso; immagine $8 / 1M in ingresso, $30 / 1M in uscita; Batch a metà prezzo",
+     "listini OpenAI riportati da più fonti, settembre 2026"
+    ],
+    [
+     "Per immagine",
+     "indicativo $0,013-0,05 secondo qualità e risoluzione",
+     "fonti terze"
+    ],
+    [
+     "Chiave",
+     "segreto di rete per api.openai.com, aggiunto dal proxy: all'SDK si passa proxy-injected",
+     "CLAUDE.md"
+    ]
+   ]
+  }
+ },
+ "voci": [
+  {
+   "src": "hg1",
+   "t": "immagine",
+   "id": "create_image",
+   "n": "Immagine (gpt-image-2.6 / nano-banana)",
+   "p": "HeyGen",
+   "u": "immagine da testo, anche 9:16",
+   "per": "img",
+   "costo": 2,
+   "fonte": "misurato: 2 crediti l'una (Leggende di corsia, Nuove serie dicembre)"
+  },
+  {
+   "src": "hg1",
+   "t": "video",
+   "id": "image_to_video",
+   "n": "Clip da immagine (happywan-prime)",
+   "p": "HeyGen",
+   "u": "anima una foto: clip 5-8 s, senza audio",
+   "per": "s",
+   "costo": 6.67,
+   "fonte": "40 crediti per 6 s (10/12); a inizio dicembre risultavano ~7 crediti per 8 s 1080p: verificare",
+   "stima": true
+  },
+  {
+   "src": "hg1",
+   "t": "video",
+   "id": "avatar",
+   "n": "Avatar che parla (Aki con microfono)",
+   "p": "HeyGen",
+   "u": "avatar di Achille in labiale su una voce caricata, webm senza sfondo",
+   "per": "video",
+   "costo": 1,
+   "fonte": "misurato: 1 credito di render per lezione da ~10 minuti (modulo 7 LNV)"
+  },
+  {
+   "src": "hg1",
+   "t": "audio",
+   "id": "create_speech",
+   "n": "Voce eleven_v4 (HeyGen passante)",
+   "p": "HeyGen + ElevenLabs",
+   "u": "voce di Achille o del catalogo, modello eleven_v4, fatturata da HeyGen",
+   "per": "kchar",
+   "costo": 3.8,
+   "fonte": "misurato: 1 credito ogni 16,7 s di grezzo, ~15,7 caratteri al secondo"
+  },
+  {
+   "src": "hg2",
+   "t": "immagine",
+   "id": "h2_create_image",
+   "n": "Immagine (account 2)",
+   "p": "HeyGen",
+   "u": "immagine da testo sul secondo account",
+   "per": "img",
+   "costo": 2,
+   "fonte": "presunto uguale all'account 1: non misurato",
+   "stima": true
+  },
+  {
+   "src": "hg2",
+   "t": "video",
+   "id": "h2_image_to_video",
+   "n": "Clip da immagine (account 2)",
+   "p": "HeyGen",
+   "u": "anima una foto sul secondo account",
+   "per": "s",
+   "costo": 6.67,
+   "fonte": "presunto uguale all'account 1: non misurato",
+   "stima": true
+  },
+  {
+   "src": "hg2",
+   "t": "video",
+   "id": "h2_avatar",
+   "n": "Avatar foto (5 look di Achille)",
+   "p": "HeyGen",
+   "u": "avatar foto di Achille (maglione, giacca, cardigan, scrivania, podcast) su voce caricata",
+   "per": "video",
+   "costo": 1,
+   "fonte": "presunto come l'account 1: non misurato",
+   "stima": true
+  },
+  {
+   "src": "el",
+   "t": "audio",
+   "id": "tts_v4",
+   "n": "Voce eleven_v4 (ElevenLabs diretto)",
+   "p": "ElevenLabs",
+   "u": "voce narrante, voce di Achille o del catalogo",
+   "per": "kchar",
+   "costo": 1000,
+   "fonte": "misurato: ~1 credito per carattere (10.400 crediti per 10.400 caratteri)"
+  },
+  {
+   "src": "el",
+   "t": "audio",
+   "id": "scribe",
+   "n": "Trascrizione Scribe",
+   "p": "ElevenLabs",
+   "u": "trascrive una voce con i tempi delle parole, per i sottotitoli e i tagli",
+   "per": "min",
+   "costo": 100,
+   "fonte": "misurato: ~1.000 crediti per 10 minuti"
+  },
+  {
+   "src": "el",
+   "t": "audio",
+   "id": "music_v2",
+   "n": "Musica eleven_music",
+   "p": "ElevenLabs",
+   "u": "brano su misura fino a ~3 minuti",
+   "per": "brano",
+   "costo": 900,
+   "fonte": "misurato: 900 crediti per 170 s e per 50 s"
+  },
+  {
+   "src": "el",
+   "t": "immagine",
+   "id": "gpt_image_sunburst",
+   "n": "Immagine gpt-image-2.5-sunburst",
+   "p": "ElevenLabs + OpenAI",
+   "u": "illustrazioni curate, copertine",
+   "per": "img",
+   "costo": 190,
+   "fonte": "misurato: 190 crediti (1K); ~275 crediti a 2K 9:16"
+  },
+  {
+   "src": "el",
+   "t": "video",
+   "id": "seedance_mini",
+   "n": "Seedance 2.0 Mini 720p",
+   "p": "ElevenLabs + ByteDance",
+   "u": "clip 720p 9:16 fino a 15 s, senza audio",
+   "per": "s",
+   "costo": 916.3,
+   "fonte": "misurato: 13.744 crediti per 15 s"
+  },
+  {
+   "src": "oa",
+   "t": "immagine",
+   "id": "gpt-image-2.6-flare",
+   "n": "ChatGPT gpt-image-2.6-flare",
+   "p": "OpenAI",
+   "u": "immagini con testo leggibile, grafiche, foto; una richiesta sola",
+   "per": "img",
+   "costo": 0.03,
+   "fonte": "a token, non a immagine: circa $0,013-0,05 l'una secondo i listini terzi; verificare sul sito OpenAI",
+   "stima": true
+  }
+ ]
+}
