@@ -440,7 +440,8 @@ async function sigle() {
     ${K.slice(1).map((x, i) => `<tr><td>${cap(esc(x.nome))}</td>${nomi.slice(0, 8).map(n => `<td class="n">${T[n][x.k] == null || T[n][K[i].k] == null ? "—" : seg(T[n][x.k] - T[n][K[i].k])}</td>`).join("")}<td class="n">${seg(tot(x.k) - tot(K[i].k))}</td></tr>`).reverse().join("")}
     </table></div></div>` : ""}`;
   }
-  h += `<div class="card noprint"><h3>Inserisci o correggi un tabulato</h3><p class="sotto">Scegli il mese e scrivi una sigla per riga con il numero di iscritti (puoi incollare da Excel). Se il mese c’è già, viene sostituito.</p>
+  h += `<div class="card noprint"><h3>Inserisci o correggi un tabulato</h3><p class="sotto">Carica il PDF del tabulato: l’app legge sigle e numeri e te li propone qui sotto, tu controlli e salvi. Oppure scrivi a mano una sigla per riga con il numero di iscritti (puoi incollare da Excel). Se il mese c’è già, viene sostituito. Il PDF non viene conservato e, se contiene nomi, restano solo i totali per sigla.</p>
+  <div class="zona" id="sgz" style="padding:16px;margin-bottom:12px">Trascina qui il PDF del tabulato, oppure <button class="b p" id="sgf">scegli il file</button><input type="file" id="sgfile" accept="application/pdf,.pdf" hidden></div><div id="sgl"></div>
   <div class="barra"><select id="sgm">${MESI.slice(1).map((x, i) => `<option value="${i + 1}" ${i + 1 === am ? "selected" : ""}>${x}</option>`).join("")}</select><select id="sga">${Array.from({length: 8}, (_, i) => oggi.getFullYear() + 1 - i).map(y => `<option ${y === aa ? "selected" : ""}>${y}</option>`).join("")}</select></div>
   <textarea id="sgt" style="min-height:150px" placeholder="CISL FP 1395&#10;FP CGIL 1200&#10;UIL FPL 800&#10;NURSIND 650">${esc(S.sgt || "")}</textarea>
   <div class="barra" style="margin-top:10px"><button class="b p" id="sgs">Salva il tabulato</button><span id="sge" class="giu"></span></div>
@@ -452,6 +453,22 @@ async function sigle() {
     if (r.errore) { $("#sge").textContent = r.errore; return; }
     S.sgt = ""; S.sm = S.sa2 = null; sigle();
   };
+  const z = $("#sgz"), fi = $("#sgfile");
+  const leggiPdf = async file => {
+    if (!file) return;
+    $("#sgl").innerHTML = `<div class="avviso">${esc(file.name)}: leggo il tabulato…</div>`;
+    const fd = new FormData(); fd.append("file", file);
+    const r = await api("/api/sigle/leggi", {method: "POST", body: fd});
+    if (r.errore) { $("#sgl").innerHTML = `<div class="avviso" style="background:#3a1a14;border-color:#7a3528;color:#ffb8a8">${esc(file.name)}: ${esc(r.errore)}</div>`; return; }
+    const nc = Math.max(...r.righe.map(x => x.numeri.length)), metti = c => { $("#sgt").value = r.righe.filter(x => x.numeri[c] != null).map(x => x.sigla + " " + x.numeri[c]).join("\n"); };
+    if (r.mese) { $("#sgm").value = r.mese; if ([...$("#sga").options].some(o => +o.value === r.anno)) $("#sga").value = r.anno; }
+    $("#sgl").innerHTML = `<div class="avviso">Ho trovato ${r.righe.length} ${r.righe.length === 1 ? "sigla" : "sigle"}${r.modo === "nominativo" ? " contando le righe dell’elenco (i nomi non vengono tenuti)" : ""}${r.mese ? " per " + MESI[r.mese] + " " + r.anno : ". Non ho riconosciuto il mese: sceglilo tu"}. <b>Controlla i numeri qui sotto, correggi se serve e premi «Salva il tabulato».</b>${nc > 1 ? ` Nel tabulato ci sono più colonne di numeri: uso la <select id="sgc">${Array.from({length: nc}, (_, i) => `<option value="${i}">${i + 1}ª</option>`).join("")}</select></div>` : ""}</div>`;
+    if (nc > 1) $("#sgc").onchange = e => metti(+e.target.value);
+    metti(0);
+  };
+  $("#sgf").onclick = () => fi.click(); fi.onchange = () => leggiPdf(fi.files[0]);
+  z.ondragover = e => { e.preventDefault(); z.classList.add("sopra"); }; z.ondragleave = () => z.classList.remove("sopra");
+  z.ondrop = e => { e.preventDefault(); z.classList.remove("sopra"); leggiPdf(e.dataTransfer.files[0]); };
   m.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { const k = b.dataset.mod; S.sa2 = +k.slice(0, 4); S.sm = +k.slice(5); S.sgt = Object.keys(d.sigle).filter(n => d.sigle[n][k] != null).sort((x, y) => d.sigle[y][k] - d.sigle[x][k]).map(n => n + " " + d.sigle[n][k]).join("\n"); sigle().then(() => $("#sgt").scrollIntoView()); });
   m.querySelectorAll("[data-eli]").forEach(b => b.onclick = async () => { if (confirm(`Eliminare il tabulato di ${b.dataset.nome}?`)) { await api("/api/sigle/" + b.dataset.eli, {method: "DELETE"}); sigle(); } });
 }

@@ -123,6 +123,66 @@ def leggi(percorso):
             "somma": round(sum(r["trattenuta"] for r in righe), 2)}
 
 
+
+def _intero(t):
+    """'1.395' -> 1395; None se non è un numero intero (percentuali e importi esclusi)."""
+    return int(t.replace(".", "")) if re.fullmatch(r"\d{1,3}(\.\d{3})+|\d{1,6}", t) else None
+
+
+def leggi_tabulato(percorso):
+    """Legge il tabulato delle sigle e propone, per ogni sigla, i numeri trovati.
+
+    Due casi: un elenco nominativo con la colonna SINDACATO (si contano le righe per
+    sigla e i nomi si buttano), oppure una tabella riassuntiva «sigla … numeri».
+    -> dict(anno, mese, modo, righe=[{sigla, numeri=[...]}])
+    """
+    try:
+        d = leggi(percorso)
+        conta = {}
+        for r in d["righe"]:
+            conta[r["sindacato"] or "(SENZA SIGLA)"] = conta.get(r["sindacato"] or "(SENZA SIGLA)", 0) + 1
+        return {"anno": d["anno"], "mese": d["mese"], "modo": "nominativo",
+                "righe": [{"sigla": k, "numeri": [v]} for k, v in sorted(conta.items(), key=lambda x: -x[1])]}
+    except ErroreElenco:
+        pass
+    try:
+        testo = subprocess.run(["pdftotext", "-layout", percorso, "-"], capture_output=True, text=True, timeout=120).stdout
+    except Exception as e:
+        raise ErroreElenco("Il file non è un PDF leggibile.") from e
+    if not testo.strip():
+        raise ErroreElenco("Nel PDF non c'è testo leggibile: forse è una scansione. Inserisci i numeri a mano.")
+    anno = mese = None
+    t = re.search(r"\b(" + "|".join(MESI) + r")\s+(20\d\d)\b", testo.upper())
+    if t:
+        mese, anno = MESI.index(t.group(1)) + 1, int(t.group(2))
+    else:
+        t = re.search(r"\b(?:\d{1,2}[/.-])?(0?[1-9]|1[0-2])[/.-](20\d\d)\b", testo)
+        if t:
+            mese, anno = int(t.group(1)), int(t.group(2))
+    righe = {}
+    for riga in testo.splitlines():
+        pezzi = [x for x in re.split(r"\s{2,}|\t|\|", riga.strip()) if x.strip()]
+        if len(pezzi) < 2:
+            pezzi = riga.split()
+        nome, numeri = [], []
+        for x in pezzi:
+            x = x.strip()
+            n = None if x.endswith("%") else _intero(x)
+            if n is None and not numeri and re.search(r"[A-Za-zÀ-ÿ]", x):
+                nome.append(x)
+            elif n is not None:
+                numeri.append(n)
+        sigla = re.sub(r"\s+", " ", " ".join(nome)).strip(" .:;-").upper()
+        if not numeri or len(sigla) < 2 or re.search(r"TOTAL|PAGINA|\bPAG\b|SINDACAT|SIGLA|ORGANIZZAZ|DATA |ISCRITTI|DELEGHE", sigla):
+            continue
+        if re.search(r"\b(" + "|".join(MESI) + r")\b", sigla):
+            continue
+        righe.setdefault(sigla, numeri)
+    if not righe:
+        raise ErroreElenco("Nel PDF non ho trovato righe del tipo «sigla e numero di iscritti». Inserisci i numeri a mano.")
+    return {"anno": anno, "mese": mese, "modo": "tabella", "righe": [{"sigla": k, "numeri": v} for k, v in righe.items()]}
+
+
 if __name__ == "__main__":
     import sys
     d = leggi(sys.argv[1])

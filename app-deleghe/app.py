@@ -471,6 +471,24 @@ def sigle():
                    cisl_elenco={f"{e['anno']}-{e['mese']:02d}": e["righe"] for e in elenchi()})
 
 
+@app.route("/api/sigle/leggi", methods=["POST"])
+@protetto
+def leggi_sigle():
+    """Legge il PDF di un tabulato e propone le righe: non salva nulla, si conferma dopo."""
+    f = request.files.get("file")
+    if not f or not f.filename.lower().endswith(".pdf"):
+        return jsonify(errore="Scegli un file PDF."), 400
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
+        f.save(tmp.name)
+        try:
+            d = elenco.leggi_tabulato(tmp.name)
+        except elenco.ErroreElenco as e:
+            return jsonify(errore=str(e)), 400
+    for x in d["righe"]:
+        x["sigla"] = norm_sigla(x["sigla"])
+    return jsonify(d)
+
+
 @app.route("/api/sigle/<chiave>", methods=["DELETE"])
 @protetto
 def elimina_sigle(chiave):
