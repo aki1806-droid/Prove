@@ -21,7 +21,8 @@
   const periodo = {dal: "", al: "", per: "visualizzazioni"};
 
   // Numero accanto alla voce di menu: contenuti oltre la data prevista e non ancora usciti. Il menu viene ridisegnato a ogni cambio di pagina.
-  const segna = n => { noto = n || 0; App.conto("regia", noto); };
+  const fraseRitardo = n => n ? (n === 1 ? "Un contenuto è" : n + " contenuti sono") + " oltre la data prevista." : "";
+  const segna = n => { noto = n || 0; App.conto("regia", noto); const e = $("#rscad"); if (e) e.textContent = fraseRitardo(noto); };
   if (io.team) {
     const nav = $("#nav"); if (nav) new MutationObserver(() => App.conto("regia", noto)).observe(nav, {childList: true});
     api("/api/regia/conto").then(r => { if (r && !r.errore) segna(r.scaduti); });
@@ -64,7 +65,7 @@
   // ------------------------------------------------------------ finestra di un contenuto
   function apri(x, pre = {}) {
     const nuovo = !x; x = x || {titolo: "", tipo: "video", stato: "idea", canali: [], passi: null, data_prevista: "", data_uscita: "", serie: "", link_materiale: "", link_pubblico: "", note: "", risultati_letti: "", ...pre};
-    let passi = (x.passi || D.checklist[x.tipo] .map(t => ({testo: t, fatto: false}))).map(p => ({...p})), toccati = !nuovo;
+    let passi = (x.passi || D.checklist[x.tipo] .map(t => ({testo: t, fatto: false}))).map(p => ({...p})), toccati = passi.length > 0 && !nuovo;
     const canali = [...new Set([...D.canali, ...x.canali])];
     const apriLink = u => /^https?:\/\//i.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Apri</a>` : "";
     const c = dialogo(`<h2>${nuovo ? "Nuovo contenuto" : "Scheda del contenuto"}</h2>
@@ -260,7 +261,7 @@
     const r = await api("/api/regia");
     if (r.errore) { m.innerHTML = `<h1>Regia dei contenuti</h1><div class="avviso rosso">${esc(r.errore)}</div>`; return; }
     D = r; segna(r.scaduti);
-    m.innerHTML = `<h1>Regia dei contenuti</h1><p class="sotto">Video, lezioni, short, post e newsletter in un posto solo: dall’idea all’uscita, e poi i risultati.${r.scaduti ? ` <b>${r.scaduti === 1 ? "Un contenuto è" : r.scaduti + " contenuti sono"} oltre la data prevista.</b>` : ""}</p>
+    m.innerHTML = `<h1>Regia dei contenuti</h1><p class="sotto">Video, lezioni, short, post e newsletter in un posto solo: dall’idea all’uscita, e poi i risultati. <b id="rscad">${fraseRitardo(r.scaduti)}</b></p>
       <div class="rg-idea" style="margin-bottom:14px"><label class="c">Un’idea al volo<input type="text" id="ridea" maxlength="200" placeholder="Scrivila e premi Invio" enterkeyhint="done" autocomplete="off"></label>
         <button class="b p" id="rideab">Aggiungi idea</button><button class="b" id="rnuovo">Nuovo contenuto</button><button class="b" id="rimp">Canali e passi</button></div>
       <div class="schede" id="rschede" role="tablist" aria-label="Modi di guardare la regia">${SCHEDE.map(([k, n]) => `<button role="tab" data-s="${k}" aria-selected="${k === scheda}" class="${k === scheda ? "on" : ""}">${n}</button>`).join("")}</div>

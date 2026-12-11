@@ -161,8 +161,8 @@
           </div>
           <div class="card"><div class="barra" style="margin:0"><h2>Foglio presenze</h2><span class="spazio"></span>${d.presenze.length ? `<a class="b s" href="/api/assemblee/eventi/${e.id}/presenze.csv" download>Scarica CSV</a>` : ""}</div>
             ${pub ? `<label class="c" style="margin-top:10px">Aggiungi a mano: cerca per nome, mail o matricola<input type="search" id="as_cerca" autocomplete="off" placeholder="Scrivi almeno due lettere"></label><div id="as_trovati" class="lista" aria-live="polite"></div>` : ""}
-            <div class="lista" style="margin-top:6px">${d.presenze.length ? d.presenze.map(p => `<div><span class="avatar" aria-hidden="true">${esc(App.iniziali(p.chi))}</span><span class="cresce"><b>${esc(p.chi || "Contatto eliminato")}</b><br><small>${esc([p.uo, "ore " + (p.quando || "").slice(11, 16), MODI[p.modo] || p.modo].filter(Boolean).join(" · "))}</small></span>${pub ? `<button class="b s r" data-togli="${p.contatto_id}" aria-label="Togli ${esc(p.chi)} dal foglio">Togli</button>` : ""}</div>`).join("")
-              : vuoto("Nessuna presenza", pub ? "Mostra il QR in sala oppure aggiungi le persone a mano qui sopra." : "Le presenze si registrano quando l’evento è pubblicato.")}</div></div>
+            ${d.presenze.length ? `<div class="lista" style="margin-top:6px">` + d.presenze.map(p => `<div><span class="avatar" aria-hidden="true">${esc(App.iniziali(p.chi))}</span><span class="cresce"><b>${esc(p.chi || "Contatto eliminato")}</b><br><small>${esc([p.uo, "ore " + (p.quando || "").slice(11, 16), MODI[p.modo] || p.modo].filter(Boolean).join(" · "))}</small></span>${pub ? `<button class="b s r" data-togli="${p.contatto_id}" aria-label="Togli ${esc(p.chi)} dal foglio">Togli</button>` : ""}</div>`).join("") + `</div>`
+              : vuoto("Nessuna presenza", pub ? "Mostra il QR in sala oppure aggiungi le persone a mano qui sopra." : "Le presenze si registrano quando l’evento è pubblicato.")}</div>
         </div>
         <div class="card" style="margin-top:14px"><h2>Adesioni</h2>${d.adesioni.length ? `<div class="due" style="margin-top:10px"><div><h3>Partecipano (${si.length})</h3><div class="lista">${si.map(a => `<div><span class="cresce">${esc(a.chi || "Contatto eliminato")}${a.uo ? ` <small>· ${esc(a.uo)}</small>` : ""}</span>${presenti.has(a.contatto_id) ? pill("presente", "verde") : ""}</div>`).join("") || `<div class="mut">Nessuno per ora.</div>`}</div></div>
             <div><h3>Non partecipano (${no.length})</h3><div class="lista">${no.map(a => `<div><span class="cresce">${esc(a.chi || "Contatto eliminato")}${a.uo ? ` <small>· ${esc(a.uo)}</small>` : ""}</span></div>`).join("") || `<div class="mut">Nessuno per ora.</div>`}</div></div></div>`
@@ -204,18 +204,20 @@
   // Il QR in grande, da proiettare: si aggiorna da solo il numero dei presenti.
   function proietta(d, allaChiusura) {
     const e = d.evento;
-    const c = dialogo(`<div id="as_pro" style="background:var(--card);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:60vh">
+    const c = dialogo(`<div id="as_pro" style="background:var(--card);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px">
         <div class="barra" style="margin:0;width:100%"><span class="spazio"></span><button class="b" id="as_pieno">Schermo intero</button><button class="b" data-chiudi>Chiudi</button></div>
         <h1 style="font-size:clamp(20px,4vw,40px)">${esc(e.titolo)}</h1>
         <p style="margin:0;font-size:clamp(15px,2.2vw,24px)">Inquadra il QR con il telefono per registrare la presenza</p>
-        <img src="/api/assemblee/eventi/${e.id}/qr.svg" alt="Codice QR per registrare la presenza" style="width:min(62vh,100%);height:auto;aspect-ratio:1">
+        <img src="/api/assemblee/eventi/${e.id}/qr.svg" alt="Codice QR per registrare la presenza" id="as_proq" style="width:min(42vh,100%);height:auto;aspect-ratio:1">
         <p style="margin:0;font-size:clamp(15px,2.2vw,24px)">oppure apri «Assemblee» nella piattaforma e scrivi il codice</p>
         <div style="font-size:clamp(34px,7vw,84px);font-weight:800;letter-spacing:.14em;line-height:1.1">${esc(e.codice)}</div>
         <p class="mut" style="margin:0;font-size:clamp(14px,2vw,22px)" aria-live="polite">Presenti: <b id="as_pron">${d.presenze.length}</b></p></div>`, {largo: true});
     $("#as_pieno", c).onclick = () => { const x = $("#as_pro", c); if (document.fullscreenElement) document.exitFullscreen(); else if (x.requestFullscreen) x.requestFullscreen().catch(() => avviso("Questo dispositivo non permette lo schermo intero", "rosso")); };
+    const misura = () => { const q = $("#as_proq"); if (q) q.style.width = document.fullscreenElement ? "min(54vh,100%)" : "min(42vh,100%)"; };
+    document.addEventListener("fullscreenchange", misura);
     clearInterval(intervallo);
     intervallo = setInterval(async () => { if (!$("#as_pron")) return clearInterval(intervallo); const r = await api(`/api/assemblee/eventi/${e.id}`); if (!r.errore && $("#as_pron")) $("#as_pron").textContent = r.presenze.length; }, 5000);
-    $("#dlg").addEventListener("close", () => { clearInterval(intervallo); if (document.fullscreenElement) document.exitFullscreen(); allaChiusura(); }, {once: true});
+    $("#dlg").addEventListener("close", () => { clearInterval(intervallo); document.removeEventListener("fullscreenchange", misura); if (document.fullscreenElement) document.exitFullscreen(); allaChiusura(); }, {once: true});
   }
 
   // ------------------------------------------------------------------ team: ore dell'anno e tetto
@@ -230,7 +232,7 @@
         <div class="barra" style="margin:0"><label class="c" style="width:150px">Ore all’anno per persona<input type="text" inputmode="decimal" id="as_tetto" value="${esc(ore(d.tetto))}"></label><button class="b p" id="as_tettob" style="align-self:flex-end">Salva il tetto</button><span id="as_tettom" class="err" role="status" style="align-self:flex-end;padding-bottom:8px"></span></div></div>
       <div class="card"><div class="barra" style="margin:0 0 10px"><h2>Ore usate nel</h2><select id="as_anno" aria-label="Anno">${d.anni.map(a => `<option ${a === d.anno ? "selected" : ""}>${a}</option>`).join("")}</select><span class="spazio"></span>${d.persone.length ? `<a class="b s" href="/api/assemblee/ore.csv?anno=${d.anno}" download>Scarica CSV</a>` : ""}</div>
         ${fuori.length ? `<div class="avviso" role="status"><b>Da tenere d’occhio (${fuori.length}):</b> ${fuori.map(p => `${esc(p.cognome)} ${esc(p.nome)} (${esc(ore(p.ore))} ore, ${SITUA[p.situazione][0].toLowerCase()})`).join("; ")}. Compare qui chi ha usato almeno l’${d.soglia}% del tetto.</div>` : d.persone.length ? `<div class="avviso verde" role="status">Nessuno è vicino al tetto: tutti sotto l’${d.soglia}%.</div>` : ""}
-        ${d.persone.length ? `<div class="tw"><table><tr><th>Persona</th><th>Unità operativa</th><th class="n">Assemblee</th><th class="n">Ore usate</th><th class="n">Restano</th><th style="min-width:130px">Situazione</th></tr>${d.persone.map(p => `<tr><td><b>${esc(p.cognome)} ${esc(p.nome)}</b>${p.matricola ? `<br><small>matr. ${esc(p.matricola)}</small>` : ""}</td><td>${esc(p.uo)}</td><td class="n">${p.presenze}</td><td class="n">${esc(ore(p.ore))}</td><td class="n">${esc(ore(p.residue))}</td><td>${pill(SITUA[p.situazione][0], SITUA[p.situazione][1])}<div style="margin-top:6px">${barraOre(p.ore, d.tetto)}</div></td></tr>`).join("")}</table></div>
+        ${d.persone.length ? `<div class="tw"><table><tr><th>Persona</th><th class="n">Ore usate</th><th style="min-width:120px">Situazione</th><th class="n">Restano</th><th class="n">Assemblee</th><th>Unità operativa</th></tr>${d.persone.map(p => `<tr><td><b>${esc(p.cognome)} ${esc(p.nome)}</b>${p.matricola ? `<br><small>matr. ${esc(p.matricola)}</small>` : ""}</td><td class="n"><b>${esc(ore(p.ore))}</b></td><td>${pill(SITUA[p.situazione][0], SITUA[p.situazione][1])}<div style="margin-top:6px">${barraOre(p.ore, d.tetto)}</div></td><td class="n">${esc(ore(p.residue))}</td><td class="n">${p.presenze}</td><td>${esc(p.uo)}</td></tr>`).join("")}</table></div>
           <p class="mut" style="margin:10px 0 0;font-size:13px">Contano le ore riconosciute degli eventi di tipo «Assemblea», pubblicati o conclusi, in cui la persona è nel foglio presenze. Riunioni, incontri formativi ed eventi annullati non contano.</p>`
           : vuoto(`Nessuna presenza nel ${d.anno}`, "Le ore compaiono qui dopo la prima assemblea con il foglio presenze compilato.")}</div>`;
     legaSchede(m);

@@ -131,7 +131,7 @@
             <button class="b s r" data-via="${i}" aria-label="Togli la domanda ${i + 1}">Togli</button></div>
           <div class="campi"><label class="tutta">Testo della domanda<input type="text" name="testo" maxlength="300" value="${esc(d.testo)}" placeholder="Es. Quale turno preferisci?"></label>
             <label>Tipo di risposta<select name="tipo">${Object.entries(TIPI).map(([k, t]) => `<option value="${k}" ${k === d.tipo ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-            <label class="tutta" data-opz ${d.tipo === "singola" || d.tipo === "multipla" ? "" : "hidden"}>Risposte possibili, una per riga<textarea name="opzioni" placeholder="Mattina&#10;Pomeriggio&#10;Notte">${esc(d.opzioni)}</textarea></label></div>
+            <label class="tutta" data-opz ${d.tipo === "singola" || d.tipo === "multipla" ? "" : `hidden style="display:none"`}>Risposte possibili, una per riga<textarea name="opzioni" placeholder="Mattina&#10;Pomeriggio&#10;Notte">${esc(d.opzioni)}</textarea></label></div>
           <p class="mut" data-nota style="margin:8px 0 0;font-size:13px" ${d.tipo === "scala" || d.tipo === "testo" ? "" : "hidden"}>${d.tipo === "scala" ? "Chi vota sceglie un numero da 1 (minimo) a 5 (massimo): dillo nella domanda, per esempio «Quanto sei soddisfatto, da 1 a 5?»." : "Chi vota scrive liberamente."}</p>
           <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" name="obbligatoria" ${d.obbligatoria ? "checked" : ""}> Risposta obbligatoria</label></div>`).join("")
         : `<div class="card" style="margin-top:14px">${vuoto("Nessuna domanda", "Tocca «Aggiungi una domanda» qui sotto per scrivere la prima.")}</div>`;

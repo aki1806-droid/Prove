@@ -967,7 +967,11 @@ def lezione_audio(lezione_id):
     except Exception as e:
         return errore(f"L'audio non è stato generato: {str(e)[:200] or 'errore del servizio della voce'}. Riprova più tardi.", 502)
     if not sorgente or not os.path.isfile(str(sorgente)) or not 0 < os.path.getsize(str(sorgente)) <= MAX_VIDEO:
-        return errore("L'audio non è stato generato: controlla nelle Integrazioni che la voce sia collegata e abbia credito.", 502)
+        try:  # se le Integrazioni sanno dire perché non è riuscita, lo si riporta
+            motivo = str(importlib.import_module("moduli.integrazioni").voce_errore() or "")[:300]
+        except Exception:
+            motivo = ""
+        return errore("L'audio non è stato generato: " + (motivo or "controlla nelle Integrazioni che la voce sia collegata e abbia credito."), 502)
     os.makedirs(CARTELLA, exist_ok=True)
     nome = secrets.token_hex(16) + ".mp3"
     shutil.copyfile(str(sorgente), _percorso(nome))

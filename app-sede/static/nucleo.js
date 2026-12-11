@@ -22,7 +22,7 @@ const App = window.App = (() => {
       return j;
     } catch (e) { return {errore: "Collegamento non riuscito: riprova."}; }
   }
-  function avviso(t, tipo) { let e = $("#toast"); if (e) e.remove(); e = document.createElement("div"); e.id = "toast"; if (tipo === "rosso") e.className = "rosso"; e.textContent = t; e.setAttribute("role", "status"); document.body.append(e); setTimeout(() => e.remove(), 3500); }
+  function avviso(t, tipo) { let e = $("#toast"); if (e) e.remove(); e = document.createElement("div"); e.id = "toast"; if (tipo === "rosso") e.className = "rosso"; e.textContent = t; e.setAttribute("role", "status"); const ap = [...document.querySelectorAll("dialog[open]")].pop(); (ap || document.body).append(e); setTimeout(() => e.remove(), 3500); }
   function dialogo(html, o = {}) {
     const d = $("#dlg"); d.className = o.largo ? "largo" : ""; $("#dlgc").innerHTML = html;
     $$("[data-chiudi]", d).forEach(b => b.onclick = () => d.close());

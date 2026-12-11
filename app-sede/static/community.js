@@ -49,12 +49,12 @@
     m.innerHTML = `<h1>Ciao, ${esc(io.nome.split(" ")[0])}</h1>
       <p class="sotto">Ti diamo il benvenuto nella sede digitale di ${esc(d.sede)}. Qui trovi gli avvisi della sede, quello che scrivono i colleghi e le aree pensate per te.</p>
       ${io.team ? `<div class="avviso">Questa è la pagina che i soci vedono appena entrano. Gli annunci in evidenza sono i post che fissi in alto nella Community.</div>` : ""}
-      ${sc.length ? `<div class="griglia" style="margin-bottom:18px">${sc.map(([id, t, s]) => `<button type="button" class="card" data-vai="${id}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h3>${esc(t)} <span aria-hidden="true">→</span></h3><span class="mut">${esc(s)}</span></button>`).join("")}</div>` : ""}
+      ${sc.length ? `<div class="griglia" style="margin-bottom:18px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${sc.map(([id, t, s]) => `<button type="button" class="card" data-vai="${id}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h3>${esc(t)} <span aria-hidden="true">→</span></h3><span class="mut">${esc(s)}</span></button>`).join("")}</div>` : ""}
       <div class="due">
         <section class="card" aria-labelledby="casa_ev"><h2 id="casa_ev">In evidenza</h2>
-          <div class="lista" style="margin-top:6px">${d.fissati.length ? d.fissati.map(riga).join("") : vuoto("Nessun annuncio in evidenza", io.team ? "Apri un post nella Community e scegli «Fissa in alto»: comparirà qui." : "Quando la sede ha una comunicazione importante la trovi qui.")}</div></section>
+          ${d.fissati.length ? `<div class="lista" style="margin-top:6px">${d.fissati.map(riga).join("")}</div>` : vuoto("Nessun annuncio in evidenza", io.team ? "Apri un post nella Community e scegli «Fissa in alto»: comparirà qui." : "Quando la sede ha una comunicazione importante la trovi qui.")}</section>
         <section class="card" aria-labelledby="casa_ul"><h2 id="casa_ul">Ultimi post</h2>
-          <div class="lista" style="margin-top:6px">${d.ultimi.length ? d.ultimi.map(riga).join("") : vuoto("Ancora nessun post", d.spazi ? "Apri la Community e scrivi il primo: una domanda, una notizia dal reparto." : io.team ? "Per cominciare apri la Community e crea il primo spazio." : "La community sta per partire: torna presto.")}</div>
+          ${d.ultimi.length ? `<div class="lista" style="margin-top:6px">${d.ultimi.map(riga).join("")}</div>` : vuoto("Ancora nessun post", d.spazi ? "Apri la Community e scrivi il primo: una domanda, una notizia dal reparto." : io.team ? "Per cominciare apri la Community e crea il primo spazio." : "La community sta per partire: torna presto.")}
           ${App.viste.community ? `<div class="barra" style="margin:12px 0 0"><button class="b" data-vai="community">Vai alla Community</button></div>` : ""}</section>
       </div>`;
     $$("[data-vai]", m).forEach(b => b.onclick = () => App.vai(b.dataset.vai));
@@ -173,7 +173,7 @@
               <button class="b" type="button" id="cm_foto">Aggiungi una foto</button><input type="file" id="cm_file" accept="image/jpeg,image/png,image/webp" hidden>
               <span class="spazio"></span><button class="b p" id="cm_pub">Pubblica</button></div><div class="err" role="alert" id="cm_err"></div></div>`
           : `<div class="avviso">${qui ? "In questo spazio pubblica solo il team: tu puoi commentare e mettere «Mi piace»." : "Per ora pubblica solo il team: tu puoi commentare e mettere «Mi piace»."}</div>`}
-        <div id="cm_lista" aria-live="polite"></div><div class="barra" style="margin:16px 0 0;justify-content:center"><button class="b" id="cm_altri" hidden>Carica altri</button></div>`
+        <div id="cm_lista" aria-live="polite"></div><div class="barra" style="margin:16px 0 0;justify-content:center"><button class="b" id="cm_altri" hidden style="display:none">Carica altri</button></div>`
         : `<div class="card">${io.team ? `${vuoto("La community è pronta: manca il primo spazio", "Uno spazio è una stanza a tema. Puoi partire dai due più usati (gli annunci della sede e una bacheca libera) o crearne uno tuo.")}<div class="barra" style="justify-content:center;margin:0 0 12px"><button class="b p" id="cm_cons">Crea «Annunci» e «Bacheca»</button><button class="b" id="cm_primo">Crea uno spazio tuo</button></div>`
           : vuoto("La community sta per partire", "Il team sta preparando gli spazi: appena sono pronti li trovi qui.")}</div>`}`;
     $$("[data-spazio]", z).forEach(b => b.onclick = () => App.vai("community", b.dataset.spazio));
@@ -217,7 +217,7 @@
       adesso = r.adesso; const nuovi = [...(r.fissati || []), ...r.post]; nuovi.forEach(p => posts.set(p.id, p));
       if (!ultimo && !nuovi.length) l.innerHTML = `<div class="card" style="margin-top:14px">${vuoto("Ancora nessun post", puoScrivere ? "Rompi il ghiaccio: scrivi il primo nel riquadro qui sopra." : "Appena il team pubblica qualcosa lo trovi qui.")}</div>`;
       else l.insertAdjacentHTML("beforeend", nuovi.map(htmlPost).join(""));
-      if (r.post.length) ultimo = r.post[r.post.length - 1].id; altri.hidden = !r.altri;
+      if (r.post.length) ultimo = r.post[r.post.length - 1].id; altri.hidden = !r.altri; altri.style.display = r.altri ? "" : "none";
     }
     $("#cm_altri", z).onclick = carica;
     await carica();

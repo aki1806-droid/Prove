@@ -342,19 +342,22 @@ def _posta_al_contatto(contatto_id, a, oggetto, corpo, chi):
         _nota("posta", f"mail «{oggetto[:80]}» a {a}", False, str(e), contatto_id, chi)
 
 
+# Quando un'azione non può fare il suo lavoro solleva Errore: il nucleo lo scrive nell'esito come «errore – …»
+# e chi ha generato l'evento va avanti lo stesso.
+
 @azione("manda_mail", "Manda una mail al contatto", [
     dict(nome="oggetto", etichetta="Oggetto (puoi usare {nome} e {cognome})", tipo="testo"),
     dict(nome="testo", etichetta="Testo della mail (puoi usare {nome} e {cognome})", tipo="lungo")])
 def _az_mail(contatto_id, p, _dati):
     c = una("select nome, cognome, email from contatti where id=?", (contatto_id,))
     if not c or not EMAIL.fullmatch((c["email"] or "").strip()):
-        return "non mandata: il contatto non ha una mail"
+        raise Errore("mail non mandata: il contatto non ha una mail")
     if not _val("posta", "host") or not _val("posta", "mittente"):
         _nota("posta", f"mail a {c['email']}", False, "La posta non è collegata.", contatto_id)
-        return "non mandata: la posta non è ancora collegata"
+        raise Errore("mail non mandata: la posta non è ancora collegata (vedi «Integrazioni»)")
     oggetto, corpo = _segnaposto(p.get("oggetto"), c), _segnaposto(p.get("testo"), c)
     if not oggetto.strip() or not corpo.strip():
-        return "non mandata: mancano oggetto o testo"
+        raise Errore("mail non mandata: nell'automazione mancano oggetto o testo")
     _in_fondo(_posta_al_contatto, contatto_id, c["email"].strip(), oggetto, corpo, _chi())
     return f"in partenza per {c['email']}"
 
@@ -426,12 +429,12 @@ def _sf_aggiungi(contatto_id, c, lista, chi):
 def _az_sendfox(contatto_id, p, _dati):
     lista = str(p.get("lista") or "")
     if not lista.isdigit():
-        return "non fatto: scegli la lista nell'automazione"
+        raise Errore("non fatto: scegli la lista nell'automazione")
     c = una("select nome, cognome, email from contatti where id=?", (contatto_id,))
     if not c or not EMAIL.fullmatch((c["email"] or "").strip()):
-        return "non fatto: il contatto non ha una mail"
+        raise Errore("non fatto: il contatto non ha una mail")
     if not _val("sendfox", "token"):
-        return "non fatto: SendFox non è ancora collegato"
+        raise Errore("non fatto: SendFox non è ancora collegato (vedi «Integrazioni»)")
     _in_fondo(_sf_aggiungi, contatto_id, c, lista, _chi())
     return "in invio a SendFox"
 

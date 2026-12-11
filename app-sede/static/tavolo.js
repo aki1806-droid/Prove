@@ -49,7 +49,7 @@
       <div class="tre"><div>${d.trattative.length ? `<div class="griglia">${d.trattative.map(carta).join("")}</div>`
           : `<div class="card">${vuoto("Ancora nessuna trattativa", "Comincia da «Nuova trattativa»: basta il titolo. Poi dentro scrivi i punti che chiediamo, gli incontri e gli impegni presi.")}</div>`}</div>
         <div class="card"><h2>Scadenze</h2><p class="mut" style="margin:2px 0 6px;font-size:13px">Impegni aperti di tutte le trattative aperte: prima quelli scaduti.</p>
-          <div class="lista" id="tv_sc">${d.scadenze.length ? d.scadenze.map(i => rigaImpegno(i, true)).join("") : vuoto("Nessuna scadenza", "Quando segni un impegno con una data, compare qui.")}</div></div></div>`;
+          <div id="tv_sc">${d.scadenze.length ? `<div class="lista">${d.scadenze.map(i => rigaImpegno(i, true)).join("")}</div>` : vuoto("Nessuna scadenza", "Quando segni un impegno con una data, compare qui.")}</div></div></div>`;
     $("#tv_nuova").onclick = () => formTrattativa(null, r => App.vai("tavolo", r.trattativa.id));
     $$("[data-t]", m).forEach(c => { c.onclick = () => App.vai("tavolo", c.dataset.t); c.onkeydown = e => { if (e.key === "Enter") c.click(); }; });
     $$("#tv_sc [data-si]", m).forEach(b => b.onclick = async () => { const r = await api(`/api/tavolo/impegni/${b.closest("[data-imp]").dataset.imp}/stato`, {json: {stato: b.dataset.si}}); if (r.errore) return avviso(r.errore, "rosso"); avviso("Impegno aggiornato"); elenco(m); });
