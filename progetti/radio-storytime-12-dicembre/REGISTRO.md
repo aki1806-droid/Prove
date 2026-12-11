@@ -37,3 +37,7 @@
   - immagini ChatGPT gpt-image-2.6-flare: C_mattina (radio d'epoca in cucina), D_ascolto (donna con cuffie e libro);
   - clip Higgsfield seedance_2_5: 0fcc292b-93f1-4e57-b6e7-ee91589cbb26, 1c81c4ed-0899-4ae5-b539-b2152c2326a1;
   - montaggio `python3 monta.py oggi` → output/Promo_radio_StoryTime_oggi.mp4, 35,2 s, −14,7 LUFS.
+- Immagini dei post (`python3 post_immagini.py`): foto ChatGPT E_microfono e F_parole + copertine; tutte sabato 12/12 alle 9:00:
+  - storia (volantino 1080×1920), post 1316707: Instagram + le due pagine Facebook;
+  - carosello di 4 slide 1080×1350, post 1316708: Instagram, TikTok (foto con musica), le due pagine Facebook;
+  - quadrata 1080×1080 «Le parole giuste avvicinano le persone», post 1316709: le due pagine Facebook.
