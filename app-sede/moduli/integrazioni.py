@@ -352,6 +352,12 @@ def _az_mail(contatto_id, p, _dati):
     c = una("select nome, cognome, email from contatti where id=?", (contatto_id,))
     if not c or not EMAIL.fullmatch((c["email"] or "").strip()):
         raise Errore("mail non mandata: il contatto non ha una mail")
+    try:  # chi si è disiscritto dalle campagne non riceve nemmeno le mail automatiche
+        from moduli.campagne import disiscritto
+        if disiscritto(c["email"]):
+            return "non mandata: la persona si è disiscritta dalle mail"
+    except ImportError:
+        pass
     if not _val("posta", "host") or not _val("posta", "mittente"):
         _nota("posta", f"mail a {c['email']}", False, "La posta non è collegata.", contatto_id)
         raise Errore("mail non mandata: la posta non è ancora collegata (vedi «Integrazioni»)")

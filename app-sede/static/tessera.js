@@ -42,7 +42,7 @@
 .ts-neutra .ts-sede,.ts-neutra .ts-nome{text-shadow:none}.ts-neutra .ts-nastro{background:var(--grigio2);color:var(--mut);filter:none;box-shadow:0 0 0 1px var(--bordo) inset}
 .ts-neutra .ts-sigillo{background:linear-gradient(145deg,#fff,var(--grigio2));color:var(--mut);box-shadow:0 0 0 1px var(--bordo)}.ts-neutra .ts-luce{display:none}
 .ts-sospesa .ts-fronte{filter:grayscale(.85) brightness(.97)}
-.ts-timbro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);padding:1.4cqw 4.5cqw;border:.7cqw solid var(--rosso);color:var(--rosso);background:rgba(255,255,255,.93);border-radius:2cqw;font-weight:800;font-size:5.4cqw;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ts-timbro{position:absolute;left:66%;top:34%;transform:translate(-50%,-50%) rotate(-9deg);padding:1.4cqw 4.5cqw;border:.7cqw solid var(--rosso);color:var(--rosso);background:rgba(255,255,255,.93);border-radius:2cqw;font-weight:800;font-size:5.4cqw;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .ts-sotto{text-align:center;margin:20px auto 0;max-width:440px}.ts-sotto p{margin:8px 0 0;color:var(--mut);font-size:14px}
 .ts-azioni{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
 .ts-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -102,7 +102,7 @@
     const d = await api("/api/tessera");
     if (d.errore) { m.innerHTML = `<h1>Tessera</h1><div class="avviso rosso">${esc(d.errore)}</div>`; return; }
     const t = d.tessera, valida = t.stato === "valida", inApp = window.matchMedia("(display-mode: standalone)").matches;
-    m.innerHTML = `<h1>Tessera</h1><p class="sotto">La tua tessera digitale: mostrala quando serve. Chi la controlla inquadra il codice sul retro e vede solo se è valida, il tuo nome con l’iniziale del cognome e il tuo livello.</p>
+    m.innerHTML = `<h1>Tessera</h1><p class="sotto">${valida ? "La tua tessera digitale: mostrala quando serve. Chi la controlla inquadra il codice sul retro e vede solo se è valida, il tuo nome con l’iniziale del cognome e il tuo livello." : "La carta del tuo profilo sulla piattaforma della sede."}</p>
       ${carta(t)}
       <div class="ts-sotto">${valida ? pill("Valida", "verde") : t.stato === "sospesa" ? pill("Sospesa", "rosso") : pill("Profilo della piattaforma", "blu")}
         <p>${valida ? `Attesta ${attesta(t)}${t.attesta === "iscrizione" ? ", come risulta alla sede" : ": non è la tessera d’iscrizione al sindacato"}.`
