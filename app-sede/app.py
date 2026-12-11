@@ -207,13 +207,23 @@ def api_impostazioni():
                    registro=righe("select * from registro order by rowid desc limit 60"))
 
 
+def _scelte(p):
+    s = p.get("scelte")
+    if not callable(s):
+        return s
+    try:
+        return s()
+    except Exception:
+        return []
+
+
 @app.route("/api/automazioni/catalogo")
 @solo_team
 def api_catalogo():
     """Inneschi e azioni disponibili, dichiarati dai moduli."""
     az = []
     for a in nucleo.AZIONI.values():
-        par = [{**p, "scelte": (p["scelte"]() if callable(p.get("scelte")) else p.get("scelte"))} for p in a["parametri"]]
+        par = [{**p, "scelte": _scelte(p)} for p in a["parametri"]]
         az.append(dict(nome=a["nome"], etichetta=a["etichetta"], parametri=par))
     return jsonify(inneschi=list(nucleo.INNESCHI.values()), azioni=az)
 

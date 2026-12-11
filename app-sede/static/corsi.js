@@ -33,6 +33,7 @@
 .cz-riga:last-child{border-bottom:0}.cz-riga:hover:not(:disabled){background:var(--grigio2)}.cz-riga:disabled{cursor:default;color:var(--mut)}
 .cz-riga.ora{background:var(--verde2);border-radius:8px}.cz-riga .cresce{flex:1;min-width:0;overflow-wrap:anywhere}
 .cz-riga .cz-coda{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;color:var(--mut);font-size:13px;white-space:nowrap}
+@media(max-width:520px){.cz-riga{flex-wrap:wrap;row-gap:4px}.cz-riga .cresce{flex:1 1 calc(100% - 40px)}.cz-riga .cz-coda{padding-left:34px;justify-content:flex-start}.cz-riga .cz-coda:empty{display:none}}
 .cz-st{width:22px;height:22px;border-radius:50%;border:2px solid var(--bordo);flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--card);line-height:1}
 .cz-st.f{background:var(--verde);border-color:var(--verde)}.cz-st.c{background:var(--grigio2)}.cz-st.q{border-color:var(--oro)}
 .cz-lez{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
@@ -44,7 +45,7 @@
 label.cz-opz:hover{border-color:var(--verde)}.cz-opz.g{border-color:var(--verde);background:var(--verde2)}.cz-opz.s{border-color:var(--rosso);background:var(--rosso2)}
 div.cz-opz{cursor:default}
 .cz-voto{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.cz-spunta{display:flex;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important;font-weight:400!important}
+label.cz-spunta{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important;font-weight:400!important}
 .cz-spunta input{width:auto!important;margin:0!important;flex:none}
 .cz-fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--bordo)}.cz-fila:last-child{border-bottom:0}
 .cz-fila .cresce{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.cz-fila .barra{margin:0}

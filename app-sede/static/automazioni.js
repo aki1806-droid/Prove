@@ -134,6 +134,7 @@
       $$("[data-via]", d).forEach(x => x.onclick = () => { raccogli(); b.azioni.splice(+x.dataset.via, 1); if (!b.azioni.length) b.azioni.push({azione: "", parametri: {}}); passi(); });
     };
     condizioni(); passi();
+    d.oninput = d.onchange = () => { const e = $("#au_err", d); if (e) e.textContent = ""; };
     $("#au_inn", d).onchange = () => { raccogli(); b.condizione = {}; condizioni(); };
     $("#au_piu", d).onclick = () => { raccogli(); if (b.azioni.length >= 10) return avviso("Al massimo 10 azioni per automazione", "rosso"); b.azioni.push({azione: "", parametri: {}}); passi(); };
     $("#au_salva", d).onclick = async () => {

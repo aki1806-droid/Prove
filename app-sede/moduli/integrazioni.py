@@ -409,12 +409,20 @@ def _scelte_liste():
         return []
 
 
+def _nome_lista(lista):
+    """Il nome della lista, se l'elenco è già in memoria (non fa chiamate)."""
+    for x in (CACHE.get("sendfox_liste") or (0, []))[1]:
+        if str(x["id"]) == str(lista):
+            return f"«{x['nome']}»"
+    return str(lista)
+
+
 def _sf_persona(c, lista):
     return dict(email=c["email"].strip().lower(), first_name=(c["nome"] or "")[:60], last_name=(c["cognome"] or "")[:60], lists=[int(lista)])
 
 
 def _sf_aggiungi(contatto_id, c, lista, chi):
-    cosa = f"{c['email']} nella lista {lista}"
+    cosa = f"{c['email']} nella lista {_nome_lista(lista)}"
     try:
         j = _sf("POST", "/contacts", _sf_persona(c, lista), timeout=15)
         stato = j.get("subscription_status") if isinstance(j, dict) else None
@@ -465,7 +473,7 @@ def _da_sincronizzare(chi, etichetta):
 def _sincronizza(lavoro, persone, lista, chi):
     """Manda i contatti a SendFox: a blocchi di 1000 (POST /contacts/batch); se il piano non lo consente (402),
     uno alla volta restando sotto le 60 richieste al minuto."""
-    d = db()
+    d, nome_lista = db(), _nome_lista(lista)
 
     def avanza(fatti, stato="in corso", esito=None):
         d.execute("update integrazioni_lavori set fatti=?, stato=?, esito=?, finito=? where id=?",
@@ -507,10 +515,10 @@ def _sincronizza(lavoro, persone, lista, chi):
                     _pausa(1.1)
         esito = f"{nuovi} nuovi, {aggiornati} già presenti" + (f", {falliti} rifiutati da SendFox" if falliti else "")
         avanza(fatti, "finito", esito)
-        _nota("sendfox", f"sincronizzazione di {len(persone)} contatti nella lista {lista}", True, esito, None, chi)
+        _nota("sendfox", f"sincronizzazione di {len(persone)} contatti nella lista {nome_lista}", True, esito, None, chi)
     except Errore as e:
         avanza(fatti, "errore", str(e))
-        _nota("sendfox", f"sincronizzazione nella lista {lista}", False, f"fermata dopo {fatti} contatti: {e}", None, chi)
+        _nota("sendfox", f"sincronizzazione nella lista {nome_lista}", False, f"fermata dopo {fatti} contatti: {e}", None, chi)
     CACHE.pop("sendfox_liste", None)
 
 
