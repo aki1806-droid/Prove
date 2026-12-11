@@ -37,6 +37,11 @@ create table if not exists registro(quando text not null, chi text, cosa text no
 create table if not exists eventi(id integer primary key, quando text not null, nome text not null, contatto_id int,
   utente_id int, dati text);
 create index if not exists eventi_contatto on eventi(contatto_id, quando);
+create table if not exists livelli(id integer primary key, nome text not null, descrizione text not null default '',
+  colore text not null default 'verde', aree text not null default '[]', esterno int not null default 0,
+  predefinito int not null default 0, chiave text unique, aperto int not null default 1, ordine int not null default 0);
+create table if not exists livelli_risorse(tipo text not null, risorsa_id int not null,
+  livello_id int not null references livelli(id) on delete cascade, primary key(tipo, risorsa_id, livello_id));
 create table if not exists automazioni(id integer primary key, nome text not null, innesco text not null, condizione text,
   azioni text not null, attiva int not null default 1, creata text not null, eseguite int not null default 0, ultimo_esito text);
 """]
@@ -59,8 +64,23 @@ def db():
         if not app.config.get("SCHEMA_FATTO"):
             for s in SCHEMI:
                 g.db.executescript(s)
+            _migra(g.db)
             app.config["SCHEMA_FATTO"] = True
     return g.db
+
+
+def _migra(d):
+    """Aggiunte fatte dopo la prima versione: colonna del livello e i due livelli di partenza."""
+    if "livello_id" not in [r[1] for r in d.execute("pragma table_info(utenti)")]:
+        d.execute("alter table utenti add column livello_id int")
+    if not d.execute("select 1 from livelli").fetchone():
+        r = d.execute("select valore from impostazioni where chiave='chiave_invito'").fetchone()
+        d.execute("insert into livelli(nome, descrizione, colore, aree, predefinito, chiave, ordine) values(?,?,?,?,1,?,1)",
+                  ("Socio", "Iscritti e simpatizzanti della sede.", "verde", json.dumps(sorted(AREE)), (r and r[0]) or secrets.token_urlsafe(9)))
+        d.execute("insert into livelli(nome, descrizione, colore, aree, esterno, chiave, ordine) values(?,?,?,?,1,?,2)",
+                  ("Esterno", "Persone fuori dalla sede: community dedicata, corsi e strumenti scelti dal team.", "blu",
+                   json.dumps([a for a in ("community", "corsi", "strumenti") if a in AREE]), secrets.token_urlsafe(9)))
+    d.commit()
 
 
 @app.teardown_appcontext
@@ -136,12 +156,89 @@ def ip_cliente():
 
 
 def _entra():
-    u = session.get("uid") and una("select id, email, nome, ruolo, contatto_id from utenti where id=? and attivo=1", (session["uid"],))
+    if g.get("utente"):
+        return g.utente
+    u = session.get("uid") and una("select id, email, nome, ruolo, contatto_id, livello_id from utenti where id=? and attivo=1", (session["uid"],))
     if not u:
         session.clear()
         return None
     g.utente, g.team = u, u["ruolo"] in RUOLI_TEAM
     return u
+
+
+# ---------------------------------------------------------------- livelli di accesso
+#
+# Il team vede tutto. Ogni altro utente ha un livello, scelto dal team: il livello dice quali
+# aree (moduli) può usare. In più una singola risorsa (un corso, uno spazio della community,
+# uno strumento…) può essere riservata ad alcuni livelli con metti_livelli()/puo().
+
+AREE = {"community": "Community", "corsi": "Corsi", "sondaggi": "Sondaggi", "assemblee": "Assemblee", "documenti": "Documenti"}
+
+
+def area(nome, etichetta):
+    """Un modulo con una parte per i soci si dichiara qui: il nome è quello del modulo (/api/<nome>/…)."""
+    AREE[nome] = etichetta
+
+
+def livello(utente=None):
+    """Il livello di chi è entrato (dict, con 'aree' come lista) oppure None se è del team."""
+    u = utente or g.get("utente")
+    if not u or u.get("ruolo") in RUOLI_TEAM:
+        return None
+    if utente is None and "_livello" in g:
+        return g._livello
+    l = (u.get("livello_id") and una("select * from livelli where id=?", (u["livello_id"],))) or \
+        una("select * from livelli order by predefinito desc, ordine, id limit 1")
+    if l:
+        l["aree"] = json.loads(l["aree"] or "[]")
+    if utente is None:
+        g._livello = l
+    return l
+
+
+def ha_area(nome):
+    if g.get("team") or nome not in AREE:
+        return True
+    l = livello()
+    return bool(l and nome in l["aree"])
+
+
+def livelli_di(tipo, risorsa_id):
+    """Id dei livelli a cui la risorsa è riservata. Lista vuota = aperta a tutti i livelli che hanno l'area."""
+    return [r[0] for r in db().execute("select livello_id from livelli_risorse where tipo=? and risorsa_id=?", (tipo, risorsa_id))]
+
+
+def metti_livelli(tipo, risorsa_id, ids):
+    d = db()
+    d.execute("delete from livelli_risorse where tipo=? and risorsa_id=?", (tipo, risorsa_id))
+    validi = {r[0] for r in d.execute("select id from livelli")}
+    for i in {int(x) for x in (ids or []) if str(x).isdigit()} & validi:
+        d.execute("insert into livelli_risorse values(?,?,?)", (tipo, risorsa_id, i))
+    d.commit()
+
+
+def puo(tipo, risorsa_id):
+    """True se chi è entrato può vedere la risorsa (il team sempre)."""
+    if g.get("team"):
+        return True
+    riservata = livelli_di(tipo, risorsa_id)
+    if not riservata:
+        return True
+    l = livello()
+    return bool(l and l["id"] in riservata)
+
+
+def visibili(tipo, ids):
+    """Filtra una lista di id tenendo solo le risorse che chi è entrato può vedere."""
+    return [i for i in ids if puo(tipo, i)]
+
+
+@app.before_request
+def _controllo_area():
+    pezzi = request.path.split("/")
+    if len(pezzi) > 2 and pezzi[1] == "api" and pezzi[2] in AREE and session.get("uid"):
+        if _entra() and not g.team and not ha_area(pezzi[2]):
+            return jsonify(errore="Questa sezione non è compresa nel tuo livello."), 403
 
 
 def accesso(f):
@@ -188,7 +285,7 @@ def intestazioni(r):
     r.headers["Content-Security-Policy"] = ("default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
                                             "img-src 'self' data: blob: https:; media-src 'self' blob: https:; "
                                             "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com; "
-                                            "object-src 'self'; frame-ancestors 'self'")
+                                            "object-src 'self'; frame-ancestors 'self'; manifest-src 'self'; worker-src 'self'")
     if not request.path.startswith("/static/"):
         r.headers["Cache-Control"] = "no-store"
     return r
@@ -205,7 +302,13 @@ def robots():
 # cronologia (tabella eventi) e fa partire le automazioni attive che hanno quell'innesco.
 # Un modulo dichiara i suoi inneschi con innesco() e offre azioni con @azione().
 
-INNESCHI, AZIONI, RIQUADRI = {}, {}, []
+INNESCHI, AZIONI, RIQUADRI, ASCOLTI = {}, {}, [], []
+
+
+def ascolta(f):
+    """f(nome, contatto_id, dati) viene chiamata dopo ogni evento (per notifiche, punti, statistiche). Gli errori non fermano niente."""
+    ASCOLTI.append(f)
+    return f
 
 
 def innesco(nome, etichetta, campi=()):
@@ -233,6 +336,11 @@ def evento(nome, contatto_id=None, **dati):
     d.execute("insert into eventi(quando, nome, contatto_id, utente_id, dati) values(?,?,?,?,?)",
               (ora(), nome, contatto_id, (g.get("utente") or {}).get("id"), json.dumps(dati, ensure_ascii=False, default=str)))
     d.commit()
+    for f in ASCOLTI:
+        try:
+            f(nome, contatto_id, dati)
+        except Exception:
+            pass
     if g.get("_in_automazione", 0) >= 3:  # un'azione può generare eventi: niente catene infinite
         return
     for a in righe("select * from automazioni where attiva=1 and innesco=?", (nome,)):
@@ -282,7 +390,7 @@ create table if not exists contatti_etichette(contatto_id int not null reference
 """)
 STATI_CONTATTO = {"contatto": "Contatto", "interessato": "Interessato", "iscritto": "Iscritto", "ex": "Ex iscritto"}
 innesco("contatto_creato", "Nuovo contatto", ["fonte"])
-innesco("socio_registrato", "Un socio si è registrato sulla piattaforma")
+innesco("socio_registrato", "Una persona si è registrata sulla piattaforma", ["livello"])
 innesco("etichetta_aggiunta", "Etichetta aggiunta a un contatto", ["etichetta"])
 innesco("stato_cambiato", "Cambio di stato di un contatto", ["stato"])
 

@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{{ app_nome }}</title>
+<meta name="theme-color" content="#0f6b4a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icona-180.png">
 <link rel="stylesheet" href="/static/app.css?v={{ v }}">
+<link rel="stylesheet" href="/tema.css">
 </head>
-<body data-uid="{{ u.id }}" data-nome="{{ u.nome }}" data-ruolo="{{ u.ruolo }}" data-team="{{ 1 if team else 0 }}" data-csrf="{{ csrf }}">
+<body data-uid="{{ u.id }}" data-nome="{{ u.nome }}" data-ruolo="{{ u.ruolo }}" data-team="{{ 1 if team else 0 }}" data-csrf="{{ csrf }}" data-aree="{{ aree }}" data-tutte="{{ tutte }}" data-livello="{{ livello }}" data-esterno="{{ esterno }}">
 <div class="guscio">
   <aside class="lato">
     <div class="marca"><i>{{ app_nome[0] }}</i><div><b>{{ app_nome }}</b><small class="mut">{{ sede }}</small></div></div>
@@ -19,6 +23,7 @@
     <main id="m"></main>
   </div>
 </div>
+<div id="attrezzi" role="toolbar" aria-label="Strumenti rapidi"></div>
 <dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
 <dialog id="dlg2" style="width:min(440px,92vw)"><div class="dlg" id="dlg2c"></div></dialog>
 <script src="/static/nucleo.js?v={{ v }}"></script>

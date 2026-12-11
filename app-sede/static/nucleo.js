@@ -1,7 +1,10 @@
 // Sede digitale — nucleo del frontend. I moduli si registrano con App.registra() e usano solo questi attrezzi.
 "use strict";
 const App = window.App = (() => {
-  const B = document.body.dataset, io = {id: +B.uid, nome: B.nome, ruolo: B.ruolo, team: B.team === "1"};
+  const B = document.body.dataset, io = {id: +B.uid, nome: B.nome, ruolo: B.ruolo, team: B.team === "1", aree: JSON.parse(B.aree || "[]"), livello: B.livello || "", esterno: B.esterno === "1"};
+  const TUTTE = JSON.parse(B.tutte || "[]");
+  // Una vista è permessa se è del team, oppure se la sua area (di solito il suo id) è nel livello di chi guarda.
+  const permessa = v => io.team ? true : !v.soloTeam && (!TUTTE.includes(v.area || v.id) || io.aree.includes(v.area || v.id));
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
@@ -51,7 +54,7 @@ const App = window.App = (() => {
   const icona = id => `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONE[id] || "M12 12h.01"}"/></svg>`;
   const conti = {};
   function nav() {
-    const gruppi = {}; Object.values(viste).filter(v => !v.nascosta && (io.team || !v.soloTeam)).sort((a, b) => a.ordine - b.ordine).forEach(v => (gruppi[v.gruppo] ||= []).push(v));
+    const gruppi = {}; Object.values(viste).filter(v => !v.nascosta && permessa(v)).sort((a, b) => a.ordine - b.ordine).forEach(v => (gruppi[v.gruppo] ||= []).push(v));
     $("#nav").innerHTML = Object.entries(gruppi).map(([g, vv]) => (g ? `<h4>${esc(g)}</h4>` : "") + vv.map(v => `<button class="v ${corrente === v.id ? "on" : ""}" data-v="${v.id}">${icona(v.id)}<span>${esc(v.titolo)}</span><em data-conto="${v.id}" ${conti[v.id] ? "" : "hidden"}>${conti[v.id] || ""}</em></button>`).join("")).join("");
     $$("#nav [data-v]").forEach(b => b.onclick = () => { document.body.classList.remove("menu"); vai(b.dataset.v); });
   }
@@ -59,11 +62,18 @@ const App = window.App = (() => {
   function conto(id, n) { conti[id] = n; const e = $(`[data-conto="${id}"]`); if (e) { e.hidden = !n; e.textContent = n; } }
   async function apri() {
     const [id, ...resto] = decodeURIComponent(location.hash.slice(1)).split("/"), par = resto.join("/");
-    let v = viste[id]; if (!v || (v.soloTeam && !io.team)) v = viste[io.team ? "cruscotto" : "casa"] || Object.values(viste)[0];
+    let v = viste[id]; if (!v || !permessa(v)) v = viste[io.team ? "cruscotto" : "casa"] || Object.values(viste)[0];
     corrente = v.id; nav(); $("#titolo").textContent = v.titolo; const m = $("#m"); m.innerHTML = `<p class="mut">Carico…</p>`; window.scrollTo(0, 0);
     try { await v.disegna(m, par); } catch (e) { console.error(e); m.innerHTML = `<div class="avviso rosso">Questa pagina non si è aperta: ${esc(e.message)}</div>`; }
   }
+  // Bottoni rapidi sempre visibili (ricerca, notifiche, guida…): App.attrezzo("id", {titolo, ordine, azione})
+  const attrezzi = {};
+  function attrezzo(id, def) { attrezzi[id] = {ordine: 50, ...def, id}; const c = $("#attrezzi"); if (!c) return;
+    c.innerHTML = Object.values(attrezzi).sort((a, b) => a.ordine - b.ordine).map(a => `<button class="at" data-at="${a.id}" title="${esc(a.titolo)}" aria-label="${esc(a.titolo)}">${icona(a.id)}<em data-ac="${a.id}" ${a.n ? "" : "hidden"}>${a.n || ""}</em></button>`).join("");
+    $$("[data-at]", c).forEach(b => b.onclick = () => attrezzi[b.dataset.at].azione(b)); }
+  function contoAttrezzo(id, n) { if (attrezzi[id]) attrezzi[id].n = n; const e = $(`[data-ac="${id}"]`); if (e) { e.hidden = !n; e.textContent = n > 99 ? "99+" : n; } }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   function avvia() { $("#apri").onclick = () => document.body.classList.toggle("menu"); document.addEventListener("click", e => { if (document.body.classList.contains("menu") && !e.target.closest(".lato") && !e.target.closest("#apri")) document.body.classList.remove("menu"); });
     window.addEventListener("hashchange", apri); apri(); }
-  return {io, $, $$, esc, data, dataOra, iniziali, api, avviso, dialogo, chiudi, conferma, modulo, pill, vuoto, registra, vai, conto, avvia, viste, icona};
+  return {io, $, $$, esc, data, dataOra, iniziali, api, avviso, dialogo, chiudi, conferma, modulo, pill, vuoto, registra, vai, conto, avvia, viste, icona, icone: ICONE, permessa, attrezzo, contoAttrezzo, aree: TUTTE};
 })();

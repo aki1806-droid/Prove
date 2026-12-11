@@ -99,3 +99,42 @@ team), casi d'errore, eventi generati. Poi una prova nel browser con Playwright
 una porta propria con `SEDE_HTTP=1 SEDE_CODICE=… PORTA=<porta> python app.py`, a 390 e 1280 px:
 nessun errore JavaScript, nessuno scorrimento orizzontale, i comandi principali funzionano.
 Si ferma solo il server che si è avviato, con il suo pid. Niente commit e niente push.
+
+---
+
+## Aggiunte al nucleo (seconda fase)
+
+### Livelli di accesso
+Il team (admin, team) vede tutto. Ogni altro utente ha un **livello** (tabella `livelli`: nome, descrizione,
+colore, `aree` come lista JSON di nomi di modulo, `esterno` 0/1, `predefinito`, `chiave` del link d'invito, `aperto`, `ordine`;
+`utenti.livello_id`). All'avvio esistono «Socio» (predefinito) ed «Esterno».
+
+- `nucleo.AREE` — dict nome→etichetta delle aree che si possono dare a un livello. Un modulo con una parte
+  per i non-team si dichiara con `nucleo.area("nomemodulo", "Etichetta")`. Il nome **deve** essere quello usato
+  nelle rotte `/api/<nomemodulo>/…` e come id della vista: il nucleo risponde 403 da solo a chi non ha l'area
+  e nasconde la voce di menu. I moduli solo per il team non si dichiarano.
+- `nucleo.livello()` → dict del livello di chi è entrato (`aree` è una lista) o `None` per il team.
+- `nucleo.ha_area(nome)` → bool.
+- Risorse riservate: `nucleo.metti_livelli(tipo, risorsa_id, [id livelli])`, `nucleo.livelli_di(tipo, id)`,
+  `nucleo.puo(tipo, id)` (True per il team; True se la risorsa non è riservata; altrimenti solo ai livelli scelti),
+  `nucleo.visibili(tipo, [id])`. Tipi in uso: `corso`, `spazio`, `documento`, `strumento`.
+- Registrazione: `/invito/<chiave del livello>`; l'evento `socio_registrato` porta `livello=<nome>`.
+- Frontend: `App.io.aree`, `App.io.livello`, `App.io.esterno`, `App.permessa(vista)`, `App.aree` (tutte).
+  `App.registra(id, {area: "altro"})` se l'area non coincide con l'id.
+
+### Ascoltare gli eventi
+`@nucleo.ascolta` su `f(nome, contatto_id, dati)`: chiamata dopo **ogni** `evento()` (anche quelli degli altri moduli).
+Serve per notifiche, punti, contatori. Deve essere veloce; le eccezioni vengono ignorate.
+
+### Attrezzi rapidi
+`App.attrezzo("id", {titolo, ordine, azione(bottone)})` aggiunge un bottone sempre visibile (a sinistra sotto il nome
+su schermo largo, in alto a destra sul telefono); l'icona è `App.icone["id"] = "<path d SVG 24×24, tratto>"`.
+`App.contoAttrezzo("id", n)` mette il numerino. Per le voci di menu nuove: `App.icone["idvista"] = "…"`.
+
+### Altro
+- `App.conto` ora ricorda i numeri da solo: niente più MutationObserver.
+- `[hidden]` vale sempre; un avviso (`App.avviso`) si vede anche sopra una finestra aperta.
+- Colori: usare solo le variabili (`--verde`, `--verde2`, `--oro`, `--oro2`, …): l'amministratore può cambiarle.
+- In questa fase più persone lavorano insieme: toccare **solo** i file assegnati; se serve una modifica a un file
+  altrui o al nucleo, scriverlo nel rapporto. Niente commit. Non cancellare cartelle: per ogni giro di prova usare
+  una cartella dati nuova (nome con il numero del processo).

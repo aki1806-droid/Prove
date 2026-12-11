@@ -1,5 +1,6 @@
 """Sede digitale — accesso, registrazione dei soci, guscio dell'app e rotte comuni."""
 import importlib
+import json
 import os
 import pkgutil
 import re
@@ -74,7 +75,8 @@ def pagina_accesso():
 @app.route("/invito/<chiave>", methods=["GET", "POST"])
 def invito(chiave):
     """Registrazione dei soci: si entra solo con il link d'invito dato dal team."""
-    if not secrets.compare_digest(chiave, segreto("chiave_invito", 9)) or imp("iscrizioni_aperte") != "1":
+    liv = una("select * from livelli where chiave=? and aperto=1", (chiave,))
+    if not liv or imp("iscrizioni_aperte") != "1":
         return render_template("accesso.html", chiuso=True, app_nome=imp("nome_app"), sede=imp("nome_sede")), 404
     err, f = None, request.form
     if request.method == "POST":
@@ -95,12 +97,12 @@ def invito(chiave):
         else:
             TENTATIVI.setdefault("reg" + ip, []).append(time.time())
             cid = nucleo.contatto_per_email(email, nome, cognome, fonte="registrazione", uo=testo(f, "uo", 80), telefono=testo(f, "telefono", 30))
-            cur = db().execute("insert into utenti(email, nome, hash, ruolo, contatto_id, creato) values(?,?,?,'socio',?,?)",
-                               (email, f"{nome} {cognome}", generate_password_hash(pw), cid, ora()))
+            cur = db().execute("insert into utenti(email, nome, hash, ruolo, contatto_id, creato, livello_id) values(?,?,?,'socio',?,?,?)",
+                               (email, f"{nome} {cognome}", generate_password_hash(pw), cid, ora(), liv["id"]))
             db().commit()
             _apri_sessione(cur.lastrowid)
             g.utente = dict(id=cur.lastrowid, nome=f"{nome} {cognome}")
-            evento("socio_registrato", cid)
+            evento("socio_registrato", cid, livello=liv["nome"])
             return redirect("/")
     return render_template("accesso.html", invito=True, errore=err, d=f, app_nome=imp("nome_app"), sede=imp("nome_sede"))
 
@@ -116,15 +118,75 @@ def esci():
 def home():
     js = [m for m in MODULI if os.path.exists(os.path.join(app.static_folder, m + ".js"))]
     v = str(int(max(os.path.getmtime(os.path.join(app.static_folder, x)) for x in os.listdir(app.static_folder))))
+    liv = nucleo.livello()
     return render_template("app.html", u=g.utente, team=g.team, csrf=session["csrf"], moduli=js, v=v,
+                           aree=json.dumps(liv["aree"] if liv else []), tutte=json.dumps(sorted(nucleo.AREE)),
+                           livello=(liv or {}).get("nome", ""), esterno=(liv or {}).get("esterno", 0),
                            app_nome=imp("nome_app"), sede=imp("nome_sede"))
+
+
+def _chiave_predefinita():
+    r = una("select chiave from livelli order by predefinito desc, ordine, id limit 1")
+    return r["chiave"] if r else ""
+
+
+ESA = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+@app.route("/tema.css")
+def tema():
+    """Colori scelti nelle impostazioni: ridefiniscono le variabili di app.css."""
+    v, o, css = imp("colore_principale").strip(), imp("colore_accento").strip(), ""
+    if ESA.fullmatch(v):
+        css += f"--verde:{v};--verde2:color-mix(in srgb,{v} 12%,#fff);"
+    if ESA.fullmatch(o):
+        css += f"--oro:{o};--oro2:color-mix(in srgb,{o} 18%,#fff);"
+    return Response(":root{" + css + "}", mimetype="text/css")
+
+
+@app.route("/manifest.webmanifest")
+def manifesto():
+    v = imp("colore_principale").strip()
+    return Response(json.dumps({"name": imp("nome_app"), "short_name": imp("nome_app")[:12], "start_url": "/", "display": "standalone",
+                                "background_color": "#f4f6f4", "theme_color": v if ESA.fullmatch(v) else "#0f6b4a",
+                                "icons": [{"src": f"/icona-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)]}),
+                    mimetype="application/manifest+json")
+
+
+@app.route("/icona-<int:n>.png")
+def icona_app(n):
+    """Icona dell'app per il telefono: quadrato del colore principale con l'iniziale."""
+    if n not in (180, 192, 512):
+        return "", 404
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    v = imp("colore_principale").strip()
+    im = Image.new("RGB", (n, n), v if ESA.fullmatch(v) else "#0f6b4a")
+    dis = ImageDraw.Draw(im)
+    lettera = (imp("nome_app") or "S")[0].upper()
+    try:
+        f = ImageFont.load_default(size=int(n * .5))
+    except TypeError:
+        f = ImageFont.load_default()
+    a, b, c, d_ = dis.textbbox((0, 0), lettera, font=f)
+    dis.text(((n - (c - a)) / 2 - a, (n - (d_ - b)) / 2 - b), lettera, fill="#ffffff", font=f)
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    return Response(buf.getvalue(), mimetype="image/png")
+
+
+@app.route("/sw.js")
+def sw():
+    # serve solo a rendere l'app installabile: non mette niente in memoria, i dati restano sul server
+    return Response('self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("fetch",()=>{});', mimetype="text/javascript")
 
 
 @app.route("/api/io")
 @accesso
 def api_io():
     return jsonify(utente=g.utente, team=g.team, app_nome=imp("nome_app"), sede=imp("nome_sede"),
-                   invito=f"{nucleo.indirizzo_base()}/invito/{segreto('chiave_invito', 9)}" if g.team else None,
+                   invito=f"{nucleo.indirizzo_base()}/invito/{_chiave_predefinita()}" if g.team else None,
+                   livello=nucleo.livello(), aree=nucleo.AREE,
                    iscrizioni_aperte=imp("iscrizioni_aperte") == "1")
 
 
@@ -189,6 +251,7 @@ def api_utenti():
 
 
 IMPOSTAZIONI = {"nome_sede": "Nome della sede", "nome_app": "Nome della piattaforma", "indirizzo": "Indirizzo pubblico (https://…)",
+                "colore_principale": "Colore principale (es. #0f6b4a, vuoto = verde)", "colore_accento": "Colore d'accento (es. #e0a526, vuoto = oro)",
                 "iscrizioni_aperte": "Registrazione dei soci aperta (1 sì, 0 no)"}
 
 
@@ -201,7 +264,8 @@ def api_impostazioni():
             if k in j:
                 metti_imp(k, testo(j, k, 200))
         if j.get("rigenera_invito"):
-            metti_imp("chiave_invito", secrets.token_urlsafe(9))
+            db().execute("update livelli set chiave=? where id=(select id from livelli order by predefinito desc, ordine, id limit 1)", (secrets.token_urlsafe(9),))
+            db().commit()
         registro("impostazioni", ", ".join(j))
     return jsonify(valori={k: imp(k) for k in IMPOSTAZIONI}, etichette=IMPOSTAZIONI,
                    registro=righe("select * from registro order by rowid desc limit 60"))
