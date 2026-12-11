@@ -42,6 +42,7 @@ echo "== 3/6 codice di attivazione"
 if [ ! -f /etc/sede.env ]; then
   printf 'SEDE_DATI=%s\nSEDE_CODICE=%s\n' "$DATI" "$(head -c 9 /dev/urandom | od -An -tx1 | tr -d ' \n')" > /etc/sede.env
 fi
+grep -q "^TZ=" /etc/sede.env || echo "TZ=Europe/Rome" >> /etc/sede.env   # ore italiane
 chmod 600 /etc/sede.env
 
 echo "== 4/6 servizio"

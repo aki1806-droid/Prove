@@ -176,7 +176,7 @@ def _primo(dati, *chiavi, altrimenti=""):
 
 def _ev_registrato(cid, dati):
     chi, liv = _nome_contatto(cid), dati.get("livello")
-    _al_team("registrazione", "Nuova registrazione", f"{chi} è entrato nella piattaforma" + (f" come {liv}." if liv else "."),
+    _al_team("registrazione", "Nuova registrazione", f"{chi} ha creato il suo profilo" + (f" (livello {liv})." if liv else "."),
              f"contatti/{cid}" if cid else "contatti", _io())
 
 

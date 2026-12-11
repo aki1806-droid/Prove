@@ -363,6 +363,7 @@
     id = id || vistaCorrente();
     const passi = opz.passi || passiGiro(id);
     if (!opz.passi && App.viste[id] && vistaCorrente() !== id) { App.vai(id); await pausa(60); }
+    const tst = document.getElementById("toast"); if (tst) tst.remove();      // un avviso rimasto a schermo coprirebbe i bottoni del giro
     const velo = document.createElement("div"); velo.id = "gd_velo"; velo.innerHTML = `<div id="gd_buco" class="nullo"></div>`;
     const nuv = document.createElement("div"); nuv.id = "gd_nuvola"; nuv.tabIndex = -1; nuv.setAttribute("role", "dialog"); nuv.setAttribute("aria-modal", "true"); nuv.setAttribute("aria-labelledby", "gd_t"); nuv.setAttribute("aria-describedby", "gd_x");
     nuv.innerHTML = `<div class="gd-su"><span id="gd_n" aria-live="polite"></span><button type="button" id="gd_salta">Salta</button></div><h3 id="gd_t"></h3><p id="gd_x"></p>
