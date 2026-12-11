@@ -6,7 +6,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-
 a{color:var(--verde)}h1,h2,h3{margin:0;letter-spacing:-.01em}h1{font-size:26px;font-weight:800}h2{font-size:19px;font-weight:700}h3{font-size:15.5px;font-weight:700}
 small,.mut{color:var(--mut)}.sotto{color:var(--mut);margin:2px 0 18px;max-width:70ch}
 /* guscio */
-.guscio{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.guscio{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+.guscio>*{min-width:0}
 .lato{background:var(--card);border-right:1px solid var(--bordo);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
 .marca{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.marca i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--verde),#18a06f);display:grid;place-items:center;color:#fff;font:800 16px Inter,system-ui;font-style:normal}
 .marca b{display:block;line-height:1.15}.marca small{font-size:12px}
@@ -17,7 +18,7 @@ small,.mut{color:var(--mut)}.sotto{color:var(--mut);margin:2px 0 18px;max-width:
 .lato .io{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--bordo);font-size:13.5px}.lato .io a{display:inline-block;margin-top:2px;margin-right:10px}
 main{padding:26px 30px 60px;min-width:0;max-width:1280px;width:100%}
 .testa{display:none}
-@media(max-width:900px){.guscio{grid-template-columns:1fr}.lato{position:fixed;inset:0 30% 0 0;z-index:30;height:auto;transform:translateX(-105%);transition:transform .2s;box-shadow:var(--ombra)}
+@media(max-width:900px){.guscio{grid-template-columns:minmax(0,1fr)}.lato{position:fixed;inset:0 30% 0 0;z-index:30;height:auto;transform:translateX(-105%);transition:transform .2s;box-shadow:var(--ombra)}
   body.menu .lato{transform:none}body.menu::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
   .testa{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bordo);padding:10px 16px}
   .testa b{flex:1}main{padding:18px 16px 60px}h1{font-size:22px}}

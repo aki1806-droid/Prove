@@ -40,13 +40,14 @@ const App = window.App = (() => {
 
   function registra(id, def) { viste[id] = {ordine: 50, gruppo: "", ...def, id}; }
   function vai(id, par) { const h = "#" + id + (par !== undefined && par !== "" ? "/" + par : ""); if (location.hash === h) apri(); else location.hash = h; }
+  const conti = {};
   function nav() {
     const gruppi = {}; Object.values(viste).filter(v => !v.nascosta && (io.team || !v.soloTeam)).sort((a, b) => a.ordine - b.ordine).forEach(v => (gruppi[v.gruppo] ||= []).push(v));
-    $("#nav").innerHTML = Object.entries(gruppi).map(([g, vv]) => (g ? `<h4>${esc(g)}</h4>` : "") + vv.map(v => `<button class="v ${corrente === v.id ? "on" : ""}" data-v="${v.id}">${esc(v.titolo)}<em data-conto="${v.id}" hidden></em></button>`).join("")).join("");
+    $("#nav").innerHTML = Object.entries(gruppi).map(([g, vv]) => (g ? `<h4>${esc(g)}</h4>` : "") + vv.map(v => `<button class="v ${corrente === v.id ? "on" : ""}" data-v="${v.id}">${esc(v.titolo)}<em data-conto="${v.id}" ${conti[v.id] ? "" : "hidden"}>${conti[v.id] || ""}</em></button>`).join("")).join("");
     $$("#nav [data-v]").forEach(b => b.onclick = () => { document.body.classList.remove("menu"); vai(b.dataset.v); });
   }
   // Numero accanto alla voce di menu (es. cose da fare). 0 lo nasconde.
-  function conto(id, n) { const e = $(`[data-conto="${id}"]`); if (e) { e.hidden = !n; e.textContent = n; } }
+  function conto(id, n) { conti[id] = n; const e = $(`[data-conto="${id}"]`); if (e) { e.hidden = !n; e.textContent = n; } }
   async function apri() {
     const [id, ...resto] = decodeURIComponent(location.hash.slice(1)).split("/"), par = resto.join("/");
     let v = viste[id]; if (!v || (v.soloTeam && !io.team)) v = viste[io.team ? "cruscotto" : "casa"] || Object.values(viste)[0];
