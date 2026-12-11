@@ -18,6 +18,8 @@ accesso con password e solo in HTTPS.
 - **Profili e sedi**: ripartizione e andamento nel tempo di ogni voce.
 - **Persone**: ricerca in tutto l'archivio e storia mese per mese di ciascuno.
 - **Da ricontattare**: chi è uscito o è sceso a zero nell'ultimo mese, con esito e nota.
+- **Altre sigle**: iscritti di ogni sigla mese per mese (numeri complessivi dei tabulati),
+  con quota, posizione e distacco della CISL e le variazioni messe a fianco.
 - **Archivio**: caricamento, elenchi presenti, copia di sicurezza, utenti, registro.
 
 ## Com'è fatta

@@ -6,6 +6,7 @@ solo i dati. Tutto è dietro accesso con password.
 import csv
 import io
 import os
+import re
 import secrets
 import sqlite3
 import tempfile
@@ -42,6 +43,8 @@ create table if not exists righe(elenco int not null references elenchi(id) on d
 create index if not exists righe_matricola on righe(matricola);
 create table if not exists note(matricola text primary key, esito text, testo text, aggiornata text, da text);
 create table if not exists registro(quando text not null, chi text, cosa text not null, dettaglio text);
+create table if not exists sigle(anno int not null, mese int not null, sigla text not null, iscritti int not null,
+  caricato text, da text, primary key(anno, mese, sigla));
 create table if not exists impostazioni(chiave text primary key, valore text);
 """
 
@@ -409,6 +412,60 @@ def elimina(chiave):
     db().execute("delete from elenchi where id=?", (e["id"],))
     db().commit()
     scrivi_registro("eliminato elenco", etichetta(e))
+    return jsonify(ok=True)
+
+
+def norm_sigla(x):
+    return re.sub(r"\s+", " ", str(x or "").strip().upper())[:60]
+
+
+@app.route("/api/sigle", methods=["GET", "POST"])
+@protetto
+def sigle():
+    """Iscritti per sigla sindacale, mese per mese (dati aggregati dei tabulati aziendali)."""
+    d = db()
+    if request.method == "POST":
+        j = request.get_json(force=True)
+        try:
+            anno, mese = int(j.get("anno")), int(j.get("mese"))
+        except (TypeError, ValueError):
+            anno = mese = 0
+        if not (2000 <= anno <= 2100 and 1 <= mese <= 12):
+            return jsonify(errore="Indica mese e anno del tabulato."), 400
+        righe = {}
+        for x in j.get("righe") or []:
+            try:
+                n, v = norm_sigla(x.get("sigla")), int(x.get("iscritti"))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if n and 0 <= v < 1000000:
+                righe[n] = v
+        if not righe:
+            return jsonify(errore="Non ho trovato righe valide: scrivi una sigla per riga, con il numero di iscritti."), 400
+        ora = datetime.now().isoformat(timespec="seconds")
+        d.execute("delete from sigle where anno=? and mese=?", (anno, mese))
+        d.executemany("insert into sigle values(?,?,?,?,?,?)", [(anno, mese, n, v, ora, session["utente"]) for n, v in righe.items()])
+        d.commit()
+        scrivi_registro("salvato tabulato sigle", f"{MESI[mese]} {anno}: {len(righe)} sigle")
+    mesi, tab = {}, {}
+    for x in d.execute("select * from sigle order by anno, mese"):
+        k = f"{x['anno']}-{x['mese']:02d}"
+        mesi[k] = f"{MESI[x['mese']]} {x['anno']}"
+        tab.setdefault(x["sigla"], {})[k] = x["iscritti"]
+    return jsonify(mesi=[{"k": k, "nome": n} for k, n in mesi.items()], sigle=tab,
+                   cisl_elenco={f"{e['anno']}-{e['mese']:02d}": e["righe"] for e in elenchi()})
+
+
+@app.route("/api/sigle/<chiave>", methods=["DELETE"])
+@protetto
+def elimina_sigle(chiave):
+    try:
+        anno, mese = (int(x) for x in chiave.split("-"))
+    except ValueError:
+        return jsonify(errore="Mese non valido."), 400
+    db().execute("delete from sigle where anno=? and mese=?", (anno, mese))
+    db().commit()
+    scrivi_registro("eliminato tabulato sigle", chiave)
     return jsonify(ok=True)
 
 

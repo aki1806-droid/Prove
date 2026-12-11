@@ -81,7 +81,7 @@ svg text{fill:var(--mut);font:11px system-ui}
 <dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
 <script>
 const CSRF = {{ csrf|tojson }};
-const VISTE = [["panoramica","Panoramica"],["confronto","Confronto fra due mesi"],["anni","Anno per anno"],["riparto","Profili e sedi"],["persone","Persone"],["ricontatti","Da ricontattare"],["archivio","Archivio e caricamento"]];
+const VISTE = [["panoramica","Panoramica"],["confronto","Confronto fra due mesi"],["anni","Anno per anno"],["riparto","Profili e sedi"],["persone","Persone"],["ricontatti","Da ricontattare"],["sigle","Altre sigle"],["archivio","Archivio e caricamento"]];
 const MESI = ["","gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
 const ESITI = ["","da chiamare","contattato","rientra","non rientra","pensionato / trasferito","errore dell'elenco"];
 let P = null, vista = "panoramica", S = {};
@@ -115,7 +115,7 @@ async function carica() {
   if (!P.mesi.length && vista !== "archivio") vista = "archivio";
   nav(); disegna();
 }
-function disegna() { ({panoramica, confronto, anni, riparto, persone, ricontatti, archivio})[vista](); }
+function disegna() { ({panoramica, confronto, anni, riparto, persone, ricontatti, sigle, archivio})[vista](); }
 
 /* ---------- grafici ---------- */
 function linea(punti, opz = {}) {
@@ -315,6 +315,70 @@ async function ricontatti() {
     V.map(r => `<tr class="clic" data-m="${esc(r.m)}"><td><span class="et ${r.st === "cessata" ? "cessata" : "var"}">${r.st === "cessata" ? "cessata" : "a zero"}</span></td><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.q)}</td><td>${esc(r.so)}</td><td class="n">${eur(r.to)}</td><td>${esc(r.nota ? r.nota.esito : "") || "—"}</td><td>${esc(r.nota ? r.nota.testo : "")}</td></tr>`).join("") + `</table>` : `<div class="vuoto">Nessuno in questa lista.</div>`}</div></div>`;
   m.querySelectorAll("[data-fe]").forEach(x => x.onclick = () => { S.fe = x.dataset.fe; ricontatti(); });
   m.querySelectorAll("tr[data-m]").forEach(t => t.onclick = () => scheda(t.dataset.m));
+}
+
+/* ---------- altre sigle ---------- */
+const TINTE = ["#e3b34a", "#8cc3e8", "#ff9d8a", "#7fd39a", "#c9a6f0", "#f0a6cf", "#9fb3a8"];
+function lineeMulti(mesi, serie) {
+  if (mesi.length < 2) return `<div class="vuoto">Il grafico compare quando ci sono almeno due mesi.</div>`;
+  const W = 720, H = 260, L = 52, R = 14, T = 14, B = 30, ys = serie.flatMap(s => s.v.filter(v => v != null));
+  const lo = Math.min(...ys), hi = Math.max(...ys), mar = (hi - lo || 1) * .1, a = Math.max(0, lo - mar), b = hi + mar;
+  const X = i => L + i * (W - L - R) / (mesi.length - 1), Y = v => T + (b - v) * (H - T - B) / (b - a), passo = Math.ceil(mesi.length / 12);
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = a + (b - a) * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#245443"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${num(v)}</text>`; }
+  g += mesi.map((m, i) => i % passo ? "" : `<text x="${X(i)}" y="${H - 10}" text-anchor="${i === 0 ? "start" : i === mesi.length - 1 ? "end" : "middle"}">${esc(MESI[+m.k.slice(5)] + " " + m.k.slice(2, 4))}</text>`).join("");
+  g += serie.map(s => { let d = "", su = false; s.v.forEach((v, i) => { if (v == null) { su = false; return; } d += (su ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1) + " "; su = true; });
+    return `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.forte ? 3.5 : 2}"/>` + s.v.map((v, i) => v == null ? "" : `<circle cx="${X(i)}" cy="${Y(v)}" r="${s.forte ? 4 : 3}" fill="${s.c}"><title>${esc(s.n)} — ${esc(mesi[i].nome)}: ${num(v)}</title></circle>`).join(""); }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Iscritti per sigla">${g}</svg><div class="barra" style="margin-top:8px">${serie.map(s => `<span style="font-size:13px"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${s.c};vertical-align:-1px"></i> ${esc(s.n)}</span>`).join("")}</div>`;
+}
+async function sigle() {
+  const d = await api("/api/sigle"), K = d.mesi, T = {};
+  for (const n in d.sigle) T[n] = Object.assign({}, d.sigle[n]);
+  const nomi0 = Object.keys(T), cn = nomi0.find(n => n === "CISL FP") || nomi0.find(n => /CISL/.test(n)) || "CISL FP", daElenco = [];
+  T[cn] = T[cn] || {};
+  K.forEach(x => { if (T[cn][x.k] == null && d.cisl_elenco[x.k] != null) { T[cn][x.k] = d.cisl_elenco[x.k]; daElenco.push(x.nome); } });
+  const diversi = K.filter(x => d.sigle[cn] && d.sigle[cn][x.k] != null && d.cisl_elenco[x.k] != null && d.sigle[cn][x.k] !== d.cisl_elenco[x.k]);
+  const um = P.mesi.at(-1), oggi = new Date(), am = S.sm || (um ? um.mese : oggi.getMonth() + 1), aa = S.sa2 || (um ? um.anno : oggi.getFullYear());
+  let h = `<h2>Altre sigle</h2><p class="sotto">Gli iscritti di ogni sigla, mese per mese, messi a confronto con la CISL. Sono numeri complessivi presi dai tabulati: qui non ci sono nomi.</p>`;
+  if (K.length) {
+    const u = K.at(-1).k, p = K.length > 1 ? K.at(-2).k : null, k0 = K[0].k, tot = k => Object.values(T).reduce((s, v) => s + (v[k] || 0), 0);
+    const nomi = Object.keys(T).filter(n => K.some(x => T[n][x.k] != null)).sort((a, b) => (T[b][u] || 0) - (T[a][u] || 0));
+    const q = (n, k) => tot(k) ? 100 * (T[n][k] || 0) / tot(k) : 0, pc = v => v.toFixed(1).replace(".", ",") + "%";
+    const pos = nomi.indexOf(cn) + 1, c = T[cn][u], altro = pos === 1 ? nomi[1] : nomi[0];
+    const col = n => n === cn ? TINTE[0] : TINTE[1 + nomi.filter(x => x !== cn).indexOf(n) % (TINTE.length - 1)];
+    const cresc = p ? nomi.filter(n => n !== cn && T[n][u] != null && T[n][p] != null).map(n => [n, T[n][u] - T[n][p]]).sort((a, b) => b[1] - a[1]) : [];
+    h += `${daElenco.length ? `<div class="avviso">Per ${esc(daElenco.join(", "))} il tabulato non ha la riga della CISL: ho usato il numero del tuo elenco deleghe.</div>` : ""}
+    ${diversi.length ? `<div class="avviso">Attenzione: per ${esc(diversi.map(x => `${x.nome} (tabulato ${d.sigle[cn][x.k]}, elenco ${d.cisl_elenco[x.k]})`).join(", "))} il numero CISL del tabulato è diverso da quello del tuo elenco deleghe. Nei confronti uso il tabulato.</div>` : ""}
+    <div class="kpi">
+      <div class="k"><b>${c == null ? "—" : num(c)}</b><span>${esc(cn)} · ${esc(K.at(-1).nome)}</span>${p && c != null && T[cn][p] != null ? `<br><em>${seg(c - T[cn][p])} sul mese prima</em>` : ""}</div>
+      <div class="k"><b>${c == null ? "—" : pc(q(cn, u))}</b><span>quota sugli iscritti a un sindacato</span>${p && c != null && T[cn][p] != null ? `<br><em>${seg(q(cn, u) - q(cn, p), v => v.toFixed(1).replace(".", ",") + " punti")}</em>` : ""}</div>
+      <div class="k"><b>${c == null ? "—" : pos + "ª"}</b><span>posizione su ${nomi.filter(n => T[n][u] != null).length} sigle</span></div>
+      ${c != null && altro ? `<div class="k"><b>${seg(c - (T[altro][u] || 0))}</b><span>${pos === 1 ? "sulla seconda" : "dalla prima"} (${esc(altro)})</span></div>` : ""}
+      <div class="k"><b>${num(tot(u))}</b><span>iscritti a tutte le sigle</span>${p ? `<br><em>${seg(tot(u) - tot(p))}</em>` : ""}</div>
+      ${cresc.length ? `<div class="k"><b>${seg(cresc[0][1])}</b><span>chi è cresciuta di più: ${esc(cresc[0][0])}</span></div>` : ""}
+    </div>
+    <div class="card"><h3>Andamento degli iscritti</h3>${lineeMulti(K, nomi.slice(0, 7).concat(nomi.indexOf(cn) > 6 ? [cn] : []).map(n => ({n, c: col(n), forte: n === cn, v: K.map(x => T[n][x.k] ?? null)})))}</div>
+    <div class="card"><h3>${cap(esc(K.at(-1).nome))}: tutte le sigle</h3><div class="tw"><table><tr><th>Sigla</th>${p ? `<th class="n">${esc(K.at(-2).nome)}</th>` : ""}<th class="n">${esc(K.at(-1).nome)}</th>${p ? `<th class="n">Sul mese prima</th><th class="n">Da ${esc(K[0].nome)}</th>` : ""}<th class="n">Quota</th>${p ? `<th class="n">Quota, variazione</th>` : ""}<th class="n">Rispetto alla CISL</th></tr>
+    ${nomi.map(n => { const v = T[n][u], w = p ? T[n][p] : null; return `<tr style="${n === cn ? "font-weight:700" : ""}"><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col(n)}"></i> ${esc(n)}</td>${p ? `<td class="n">${w == null ? "—" : num(w)}</td>` : ""}<td class="n">${v == null ? "—" : num(v)}</td>${p ? `<td class="n">${v == null || w == null ? "—" : seg(v - w)}</td><td class="n">${v == null || T[n][k0] == null ? "—" : seg(v - T[n][k0])}</td>` : ""}<td class="n">${v == null ? "—" : pc(q(n, u))}</td>${p ? `<td class="n">${v == null || w == null ? "—" : seg(q(n, u) - q(n, p), x => x.toFixed(1).replace(".", ","))}</td>` : ""}<td class="n">${n === cn || v == null || c == null ? "—" : seg(v - c)}</td></tr>`; }).join("")}
+    </table></div></div>
+    ${p ? `<div class="card"><h3>Chi sale e chi scende, mese per mese</h3><p class="sotto">Variazione degli iscritti rispetto al mese prima. Quando la CISL scende e un’altra sigla sale nello stesso mese può esserci un passaggio, ma i tabulati non dicono chi si è spostato: è un indizio, non una prova.</p><div class="tw"><table><tr><th>Mese</th>${nomi.slice(0, 8).map(n => `<th class="n">${esc(n)}</th>`).join("")}<th class="n">Tutte</th></tr>
+    ${K.slice(1).map((x, i) => `<tr><td>${cap(esc(x.nome))}</td>${nomi.slice(0, 8).map(n => `<td class="n">${T[n][x.k] == null || T[n][K[i].k] == null ? "—" : seg(T[n][x.k] - T[n][K[i].k])}</td>`).join("")}<td class="n">${seg(tot(x.k) - tot(K[i].k))}</td></tr>`).reverse().join("")}
+    </table></div></div>` : ""}`;
+  }
+  h += `<div class="card noprint"><h3>Inserisci o correggi un tabulato</h3><p class="sotto">Scegli il mese e scrivi una sigla per riga con il numero di iscritti (puoi incollare da Excel). Se il mese c’è già, viene sostituito.</p>
+  <div class="barra"><select id="sgm">${MESI.slice(1).map((x, i) => `<option value="${i + 1}" ${i + 1 === am ? "selected" : ""}>${x}</option>`).join("")}</select><select id="sga">${Array.from({length: 8}, (_, i) => oggi.getFullYear() + 1 - i).map(y => `<option ${y === aa ? "selected" : ""}>${y}</option>`).join("")}</select></div>
+  <textarea id="sgt" style="min-height:150px" placeholder="CISL FP 1395&#10;FP CGIL 1200&#10;UIL FPL 800&#10;NURSIND 650">${esc(S.sgt || "")}</textarea>
+  <div class="barra" style="margin-top:10px"><button class="b p" id="sgs">Salva il tabulato</button><span id="sge" class="giu"></span></div>
+  ${K.length ? `<h3 style="margin-top:14px">Tabulati in archivio</h3>${K.slice().reverse().map(x => `<div class="riga"><span class="l">${cap(esc(x.nome))}</span><span style="flex:1;color:var(--mut)">${Object.keys(d.sigle).filter(n => d.sigle[n][x.k] != null).length} sigle</span><button class="b" data-mod="${x.k}">Modifica</button><button class="b r" data-eli="${x.k}" data-nome="${esc(x.nome)}">Elimina</button></div>`).join("")}` : ""}</div>`;
+  m.innerHTML = h;
+  $("#sgs").onclick = async () => {
+    const righe = $("#sgt").value.split("\n").map(l => { const t = l.trim().match(/^(.*?)[\s;:\t,]+(\d[\d.]*)\s*$/); return t ? {sigla: t[1].replace(/[;:,\t]+$/, ""), iscritti: +t[2].replace(/\./g, "")} : null; }).filter(Boolean);
+    const r = await api("/api/sigle", {json: {anno: +$("#sga").value, mese: +$("#sgm").value, righe}});
+    if (r.errore) { $("#sge").textContent = r.errore; return; }
+    S.sgt = ""; S.sm = S.sa2 = null; sigle();
+  };
+  m.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { const k = b.dataset.mod; S.sa2 = +k.slice(0, 4); S.sm = +k.slice(5); S.sgt = Object.keys(d.sigle).filter(n => d.sigle[n][k] != null).sort((x, y) => d.sigle[y][k] - d.sigle[x][k]).map(n => n + " " + d.sigle[n][k]).join("\n"); sigle().then(() => $("#sgt").scrollIntoView()); });
+  m.querySelectorAll("[data-eli]").forEach(b => b.onclick = async () => { if (confirm(`Eliminare il tabulato di ${b.dataset.nome}?`)) { await api("/api/sigle/" + b.dataset.eli, {method: "DELETE"}); sigle(); } });
 }
 
 /* ---------- archivio ---------- */
