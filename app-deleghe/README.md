@@ -25,7 +25,18 @@ accesso con password e solo in HTTPS.
 `app.py` (Flask + SQLite), `parser.py` (lettura del PDF con `pdftotext -bbox`),
 `templates/` (una pagina, JavaScript senza librerie). Il database sta in `DELEGHE_DATI`.
 
-## Avvio sul server
+## Installazione sul server di Achille (Ubuntu con nginx già attivo)
+
+Sul server c'è già un altro sito dietro nginx, quindi l'app gira come servizio
+(`deleghe.service`, porta interna 8017) e nginx la pubblica sul suo sottodominio.
+Da root, un solo comando (lo stesso serve poi per aggiornare):
+
+    curl -fsSL https://raw.githubusercontent.com/aki1806-droid/prove/claude/relaxed-albattani-01536v/app-deleghe/installa.sh | bash
+
+Alla fine stampa l'indirizzo e il codice di attivazione. I dati stanno in
+`/var/lib/deleghe`, con una copia automatica ogni notte in `/var/lib/deleghe/copie`.
+
+## In alternativa: Docker, su un server vuoto
 
     echo "DELEGHE_DOMINIO=deleghe.esempio.it" > .env
     echo "DELEGHE_CODICE=$(openssl rand -hex 12)" >> .env
