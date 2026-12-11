@@ -19,5 +19,5 @@ Formato 9:16, 1080×1920, ~35 s.
 | 1 | clip A | studio radio, microfono, luce ON AIR che si accende; «SABATO 12 DICEMBRE · IN RADIO» | [excited] Domani, sabato dodici dicembre, mi trovi in radio! |
 | 2 | grafica | i tre libri entrano uno alla volta; «RADIO CANALE ITALIA · STORYTIME» | [warmly] Su Radio Canale Italia, nel programma StoryTime, racconto i miei libri: Il Volo delle Radici, Mappe Silenziose ed Eredità Invisibili. |
 | 3 | clip B | due persone che si parlano e si ascoltano, luce calda; «L'IMPORTANZA DELLA COMUNICAZIONE» | [thoughtfully] E parlo di una cosa che mi sta a cuore: l'importanza della comunicazione. Perché le parole giuste possono cambiare una giornata. |
-| 4 | grafica | le istruzioni in quattro passi: link, banner, regione, Play; «DALLE 10 ALLE 24» | [clearly] Mi ascolti dalle dieci a mezzanotte: vai su canale italia punto it barra radio, clicca su Ascolta Radio StoryTime, scegli la regione e premi play. |
+| 4 | grafica | le istruzioni in quattro passi: link, banner, Lombardia, Play; «DALLE 10 ALLE 24» | [clearly] Mi ascolti dalle dieci a mezzanotte: vai su canale italia punto it barra radio, clicca su Ascolta Radio StoryTime, scegli la regione Lombardia e premi play. |
 | 5 | grafica | onde sonore, firma «Achille Pagliaro» | [warmly] Ti aspetto in ascolto. E poi dimmi cosa ne pensi. |

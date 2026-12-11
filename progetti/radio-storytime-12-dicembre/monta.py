@@ -70,7 +70,7 @@ VELO = Image.fromarray(_v, 'RGBA')
 LIB = [ombra(copertina(j, 440, 320), r=14) for j in range(3)]
 ONAIR = on_air(40)
 PASSI = [('1', 'Vai su', 'canaleitalia.it/radio', 'canale'), ('2', 'Clicca su', '«Ascolta Radio StoryTime»', 'ascolta'),
-         ('3', 'Scegli', 'la tua regione', 'regione'), ('4', 'Premi', 'Play', 'play')]
+         ('3', 'Scegli la regione', 'Lombardia', 'regione'), ('4', 'Premi', 'Play', 'play')]
 def passo(n, a, b):
     im = Image.new('RGBA', (900, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, 899, 149), 28, fill=(255, 255, 255, 245))

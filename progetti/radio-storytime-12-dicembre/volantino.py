@@ -24,7 +24,7 @@ def volantino(W, H, y0, hl=340):
     d.rounded_rectangle((60, yb, W - 60, yb + 230), 26, fill=(255, 255, 255, 235))
     d.text((W / 2, yb + 48), 'Ascoltami dalle 10 alle 24', font=F('m9', 46), fill=NOTTE, anchor='mm')
     d.text((W / 2, yb + 112), 'canaleitalia.it/radio', font=F('m9', 52), fill=ROSSO, anchor='mm')
-    d.text((W / 2, yb + 180), '«Ascolta Radio StoryTime» → la tua regione → Play', font=F('im', 32), fill=(60, 66, 80), anchor='mm')
+    d.text((W / 2, yb + 180), '«Ascolta Radio StoryTime» → Lombardia → Play', font=F('im', 32), fill=(60, 66, 80), anchor='mm')
     return im.convert('RGB')
 
 volantino(1080, 1350, 350, 300).save(P('output', 'Volantino_radio_StoryTime_1080x1350.png'))

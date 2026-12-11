@@ -16,7 +16,7 @@ Perché le parole giuste possono cambiare una giornata.
 📻 Come ascoltarmi, dalle 10 alle 24:
 1. vai su https://canaleitalia.it/radio/
 2. clicca su «Ascolta Radio StoryTime»
-3. scegli la regione
+3. scegli la regione Lombardia
 4. premi Play (gli interventi sono in ordine alfabetico)
 
 Ti aspetto in ascolto, e poi dimmi cosa ne pensi 💬

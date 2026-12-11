@@ -20,3 +20,9 @@
   nuova copia d'archivio asset ed6bf5adf7284c7982580ac58487b7bf (https://resource2.heygen.ai/video/ed6bf5adf7284c7982580ac58487b7bf/original.mp4)
 - TESTO_POST.md: testo, titolo YouTube e due commenti.
 - Robin: niente finché Achille non vede volantino e video.
+
+## Correzione «Lombardia» (Achille, 11/12)
+- Nel sito va scelta la regione Lombardia. Voce: rigenerata solo la frase «scegli la regione Lombardia e premi play»
+  (stesso flow, generazione b3uHibxiI1K0JwllGRW1, 25,5 crediti) e incollata al posto della vecchia (28,19–30,25 s);
+  originale in voce-grezzo-v1.mp3 / parole-v1.json. Passo 3 della grafica, volantini e post aggiornati. Video 37,3 s.
+- Nuova copia d'archivio account 1: asset 778d831df0954943bd4c38a010a6021c (https://resource2.heygen.ai/video/778d831df0954943bd4c38a010a6021c/original.mp4)
