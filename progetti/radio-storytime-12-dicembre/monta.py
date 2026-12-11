@@ -67,7 +67,7 @@ class Clip:
 VELO = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 _v = np.zeros((H, W, 4), np.uint8); _v[..., 3] = (np.clip((np.arange(H) - 1250) / 500, 0, 1) * 170).astype(np.uint8)[:, None]
 VELO = Image.fromarray(_v, 'RGBA')
-LIB = [ombra(libro(a, b, c, 300, 420), r=14) for a, b, c in LIBRI]
+LIB = [ombra(copertina(j, 440, 320), r=14) for j in range(3)]
 ONAIR = on_air(40)
 PASSI = [('1', 'Vai su', 'canaleitalia.it/radio', 'canale'), ('2', 'Clicca su', '«Ascolta Radio StoryTime»', 'ascolta'),
          ('3', 'Scegli', 'la tua regione', 'regione'), ('4', 'Premi', 'Play', 'play')]

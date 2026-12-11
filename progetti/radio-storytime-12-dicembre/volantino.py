@@ -17,8 +17,8 @@ def volantino(W, H, y0, hl=340):
     d.text((W / 2, y0 + 240), 'ospite di StoryTime su Radio Canale Italia', font=F('im', 38), fill=CREMA, anchor='mm')
     d.text((W / 2, y0 + 320), 'I miei libri e l\'importanza della comunicazione', font=F('i', 36), fill=AMBRA, anchor='mm')
     yl = y0 + 380
-    for j, (t1, t2, col) in enumerate(LIBRI):
-        b = ombra(libro(t1, t2, col, int(hl * 0.74), hl), r=12)
+    for j in range(3):
+        b = ombra(copertina(j, hl, 290), r=12)
         im.alpha_composite(b, (int(W / 2 + (j - 1) * 320 - b.width / 2), yl))
     yb = yl + hl + 50
     d.rounded_rectangle((60, yb, W - 60, yb + 230), 26, fill=(255, 255, 255, 235))

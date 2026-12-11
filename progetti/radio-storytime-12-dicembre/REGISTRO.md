@@ -15,5 +15,8 @@
   output/Promo_radio_StoryTime.mp4, 36,3 s, 1080×1920, −14,9 LUFS.
   Copia d'archivio account 1: asset 8dbc5f805b904207a99078a7ea352b01 (https://resource2.heygen.ai/video/8dbc5f805b904207a99078a7ea352b01/original.mp4)
 - volantino.py: output/Volantino_radio_StoryTime_1080x1350.png (post) e _storia_1080x1920.png (storia).
+- Copertine originali dei tre libri prese dai caricamenti Higgsfield (96fd07fb Volo delle Radici, badadcfa Mappe
+  Silenziose, 32341583 Eredità Invisibili) al posto dei libri disegnati, su richiesta di Achille. Video rifatto:
+  nuova copia d'archivio asset ed6bf5adf7284c7982580ac58487b7bf (https://resource2.heygen.ai/video/ed6bf5adf7284c7982580ac58487b7bf/original.mp4)
 - TESTO_POST.md: testo, titolo YouTube e due commenti.
 - Robin: niente finché Achille non vede volantino e video.

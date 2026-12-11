@@ -63,3 +63,14 @@ def onde(w, h, fase=0.0, col=AMBRA):
         a = (0.25 + 0.75 * abs(math.sin(i * 0.55 + fase))) * (1 - abs(i - n / 2) / (n / 2) * 0.6) * h / 2
         d.rounded_rectangle((x - 5, h / 2 - a, x + 5, h / 2 + a), 5, fill=col + (255,))
     return im
+
+COPERTINE = ['copertina_volo_delle_radici.png', 'copertina_mappe_silenziose.png', 'copertina_eredita_invisibili.png']  # da Higgsfield
+def copertina(i, h, wmax=None):
+    """Copertina originale alta h (larghezza al massimo wmax), angoli appena smussati e bordo sottile."""
+    im = Image.open(P('img', COPERTINE[i])).convert('RGBA')
+    s = h / im.height
+    if wmax and im.width * s > wmax: s = wmax / im.width
+    im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 8, fill=255)
+    im.putalpha(m); ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 8, outline=(255, 255, 255, 90), width=2)
+    return im
