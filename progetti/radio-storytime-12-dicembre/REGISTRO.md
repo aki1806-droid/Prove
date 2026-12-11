@@ -1,0 +1,19 @@
+# Registro — promo intervista radio StoryTime (11/12/2026)
+
+## Voce
+- ElevenLabs diretto, «Achille nuovo 1» KerPEYZvLEWNATg4AARX, eleven_v4, una traccia: flow Tx9C9IFEOnjO6Su3WeX4,
+  generazione lWS0Mt2YXHwT7maKRIKG, 297,5 crediti, 33,4 s (tempi delle parole in voce/parole.json). Nessun atempo.
+
+## Immagini (ChatGPT, gpt-image-2.6-flare, 1024×1536, una richiesta ciascuna)
+- img/A_studio.png (studio radio, ON AIR), img/B_dialogo.png (due persone che parlano al bar)
+
+## Clip (Higgsfield connettore, seedance_2_5, 720p, 5 s, modo omni_reference)
+- A: 49d01d68-874b-4646-aca1-27f62ca087d2 · B: 3476a162-373f-4056-a5e5-e79d3f6a8a8e
+
+## Montaggio e consegne
+- monta.py: 5 scene sui tempi delle parole, sottotitoli, musica strumenti/oggetti/suoni/musica.mp3 con ducking.
+  output/Promo_radio_StoryTime.mp4, 36,3 s, 1080×1920, −14,9 LUFS.
+  Copia d'archivio account 1: asset 8dbc5f805b904207a99078a7ea352b01 (https://resource2.heygen.ai/video/8dbc5f805b904207a99078a7ea352b01/original.mp4)
+- volantino.py: output/Volantino_radio_StoryTime_1080x1350.png (post) e _storia_1080x1920.png (storia).
+- TESTO_POST.md: testo, titolo YouTube e due commenti.
+- Robin: niente finché Achille non vede volantino e video.
