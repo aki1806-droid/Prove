@@ -43,3 +43,5 @@
 - Voce HeyGen (API account 1): 9 tracce + 1 prova Luca.
 - Higgsfield: 3 immagini × ~0,75 + clip 56 + 35 = ~93 crediti.
 - Avatar HeyGen connettore: 15,8 s.
+- Robin, 13/12/2026 ore 9:00 (Roma): YouTube 18260 programmato, post 1312903, pubblico, etichetta «contenuto sintetico»,
+  commento unico con invito agli altri social + domanda nello stile del post.
