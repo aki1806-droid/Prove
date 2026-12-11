@@ -19,7 +19,7 @@
     const s = document.createElement("style"); s.id = "documenti-stile";
     s.textContent = `.doc-testo{font-size:15px;line-height:1.6}.doc-testo p,.doc-testo pre{margin:0 0 6px;padding:6px 8px;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
       .doc-testo pre{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
-      .doc-testo p:hover,.doc-testo pre:hover{background:var(--grigio2)}.doc-testo [aria-pressed=true]{background:var(--verde2)}
+      @media(hover:hover){.doc-testo p:hover,.doc-testo pre:hover{background:var(--grigio2)}}.doc-testo p[aria-pressed=true],.doc-testo pre[aria-pressed=true]{background:var(--verde2);box-shadow:inset 3px 0 0 var(--verde)}
       .doc-testo mark,.doc-ris mark{background:var(--oro2);color:inherit;border-radius:3px;padding:0 2px;font-weight:600}
       .doc-colpo{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;text-decoration:none;border:1px solid var(--bordo);border-radius:10px;padding:8px 10px;margin-top:8px;cursor:pointer;overflow-wrap:anywhere}
       .doc-colpo:hover,.doc-colpo.on{border-color:var(--verde)}.doc-colpo.on{background:var(--verde2)}

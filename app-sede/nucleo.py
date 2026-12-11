@@ -21,7 +21,7 @@ FILE = os.path.join(DATI, "file")
 
 app = Flask(__name__)
 app.config.update(
-    MAX_CONTENT_LENGTH=40 * 1024 * 1024,
+    MAX_CONTENT_LENGTH=41 * 1024 * 1024,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("SEDE_HTTP") != "1",
@@ -183,7 +183,7 @@ def solo_admin(f):
 def intestazioni(r):
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["X-Frame-Options"] = "SAMEORIGIN"
-    r.headers["Referrer-Policy"] = "no-referrer"
+    r.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     r.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
     r.headers["Content-Security-Policy"] = ("default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
                                             "img-src 'self' data: blob: https:; media-src 'self' blob: https:; "

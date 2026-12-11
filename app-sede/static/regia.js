@@ -184,7 +184,7 @@
     $$("[data-apri]", corpo).forEach(b => b.onclick = e => { e.stopPropagation(); apri(perId(b.dataset.apri)); });
     $$("[data-giorno]", corpo).forEach(b => b.onclick = e => { e.stopPropagation(); apri(null, {data_prevista: b.dataset.giorno, stato: "lavorazione"}); });
   }
-  telefono.addEventListener("change", () => { if (scheda === "calendario" && corpo && corpo.isConnected) calendario(); });
+  telefono.addEventListener("change", () => { if ((scheda === "calendario" || scheda === "elenco") && corpo && corpo.isConnected) disegnaCorpo(); });
 
   // ------------------------------------------------------------ elenco
   function elenco() {
@@ -202,11 +202,15 @@
         .sort((p, q) => (giornoDi(q) || "0").localeCompare(giornoDi(p) || "0") || q.id - p.id);
       $("#rfx", corpo).disabled = !Object.values(filtri).some(Boolean);
       if (!v.length) { tab.innerHTML = `<div class="card">${vuoto("Nessun contenuto con questi filtri", "Togli un filtro o cambia le parole cercate.")}</div>`; return; }
-      tab.innerHTML = `<p class="mut" style="margin:0 0 8px">${v.length === 1 ? "1 contenuto" : v.length + " contenuti"}${v.length < D.contenuti.length ? " su " + D.contenuti.length : ""}</p>
+      const quanti = `<p class="mut" style="margin:0 0 8px">${v.length === 1 ? "1 contenuto" : v.length + " contenuti"}${v.length < D.contenuti.length ? " su " + D.contenuti.length : ""}</p>`;
+      if (telefono.matches) tab.innerHTML = quanti + `<div class="card"><div class="lista">${v.map(x => `<div data-apri="${x.id}" style="cursor:pointer;flex-wrap:wrap"><span class="cresce"><button class="rg-tit" data-apri="${x.id}">${esc(x.titolo)}</button><br>
+          <small>${[x.tipo_nome, data(giornoDi(x)), x.responsabile, x.serie, x.canali.join(", "), x.passi.length ? `passi ${fatti(x)}/${x.passi.length}` : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
+          <span>${statoPill(x)}${x.in_ritardo ? " " + pill("in ritardo", "rosso") : ""}</span></div>`).join("")}</div></div>`;
+      else tab.innerHTML = quanti + `
         <div class="card"><div class="tw"><table><tr><th>Titolo</th><th>Tipo</th><th>Canali</th><th>Stato</th><th>Data</th><th>Responsabile</th><th>Serie</th><th class="n">Passi</th></tr>
         ${v.map(x => `<tr class="clic" data-apri="${x.id}"><td style="min-width:180px"><button class="rg-tit" data-apri="${x.id}">${esc(x.titolo)}</button></td><td>${esc(x.tipo_nome)}</td><td>${esc(x.canali.join(", "))}</td>
           <td>${statoPill(x)}${x.in_ritardo ? " " + pill("in ritardo", "rosso") : ""}</td><td style="white-space:nowrap">${esc(data(giornoDi(x)))}</td><td>${esc(x.responsabile || "")}</td><td>${esc(x.serie)}</td><td class="n">${x.passi.length ? fatti(x) + "/" + x.passi.length : ""}</td></tr>`).join("")}</table></div></div>`;
-      $$("tr[data-apri]", tab).forEach(r => r.onclick = () => apri(perId(r.dataset.apri)));
+      $$("tr[data-apri], .lista > [data-apri]", tab).forEach(r => r.onclick = () => apri(perId(r.dataset.apri)));
     };
     const lega = (id, k) => { $("#" + id, corpo).onchange = e => { filtri[k] = e.target.value; righe(); }; };
     lega("rfy", "tipo"); lega("rfc", "canale"); lega("rfs", "serie"); lega("rfo", "stato");
@@ -265,7 +269,7 @@
       <div class="rg-idea" style="margin-bottom:14px"><label class="c">Un’idea al volo<input type="text" id="ridea" maxlength="200" placeholder="Scrivila e premi Invio" enterkeyhint="done" autocomplete="off"></label>
         <button class="b p" id="rideab">Aggiungi idea</button><button class="b" id="rnuovo">Nuovo contenuto</button><button class="b" id="rimp">Canali e passi</button></div>
       <div class="schede" id="rschede" role="tablist" aria-label="Modi di guardare la regia">${SCHEDE.map(([k, n]) => `<button role="tab" data-s="${k}" aria-selected="${k === scheda}" class="${k === scheda ? "on" : ""}">${n}</button>`).join("")}</div>
-      <div id="rcorpo"></div>`;
+      <div id="rcorpo" role="tabpanel" aria-label="Contenuti della regia"></div>`;
     corpo = $("#rcorpo", m);
     const idea = $("#ridea", m);
     const aggiungi = async () => {
