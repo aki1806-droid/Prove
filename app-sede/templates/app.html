@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ app_nome }}</title>
+<link rel="stylesheet" href="/static/app.css?v={{ v }}">
+</head>
+<body data-uid="{{ u.id }}" data-nome="{{ u.nome }}" data-ruolo="{{ u.ruolo }}" data-team="{{ 1 if team else 0 }}" data-csrf="{{ csrf }}">
+<div class="guscio">
+  <aside class="lato">
+    <div class="marca"><i>{{ app_nome[0] }}</i><div><b>{{ app_nome }}</b><small class="mut">{{ sede }}</small></div></div>
+    <nav id="nav" aria-label="Sezioni"></nav>
+    <div class="io"><b>{{ u.nome }}</b><br><a href="#profilo">Profilo</a><a href="/esci">Esci</a></div>
+  </aside>
+  <div>
+    <div class="testa"><button class="b" id="apri" aria-label="Apri il menu">☰</button><b id="titolo"></b></div>
+    <main id="m"></main>
+  </div>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+<dialog id="dlg2" style="width:min(440px,92vw)"><div class="dlg" id="dlg2c"></div></dialog>
+<script src="/static/nucleo.js?v={{ v }}"></script>
+{% for m in moduli %}<script src="/static/{{ m }}.js?v={{ v }}"></script>
+{% endfor %}<script src="/static/zz_avvio.js?v={{ v }}"></script>
+</body>
+</html>

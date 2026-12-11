@@ -1,0 +1,7 @@
+dati/
+__pycache__/
+*.sqlite*
+*.pdf
+*.png
+*.jpg
+.env

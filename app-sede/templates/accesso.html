@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ app_nome }} — {{ 'registrazione' if invito else 'accesso' }}</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>body{display:grid;place-items:center;padding:20px}.scatola{width:min(440px,100%)}.scatola .marca{padding:0 0 18px}.scatola label{margin-top:12px}.trappola{position:absolute;left:-9999px}</style>
+</head>
+<body>
+<main class="scatola" style="padding:0">
+  <div class="marca"><i>{{ app_nome[0] }}</i><div><b>{{ app_nome }}</b><small class="mut">{{ sede }}</small></div></div>
+  <div class="card">
+  {% if chiuso %}<h1>Link non valido</h1><p class="sotto">Questo link d’invito non è più attivo. Chiedine uno nuovo alla sede.</p><a class="b" href="/accesso">Vai all’accesso</a>
+  {% elif invito %}<h1>Entra nella community</h1><p class="sotto">Crea il tuo profilo: corsi, sondaggi, assemblee e uno spazio per parlarsi.</p>
+    {% if errore %}<div class="avviso rosso" role="alert">{{ errore }}</div>{% endif %}
+    <form method="post" novalidate>
+      <div class="trappola" aria-hidden="true"><label>Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+      <div class="due"><label class="c">Nome<input type="text" name="nome" value="{{ d.get('nome','') }}" autocomplete="given-name" required></label><label class="c">Cognome<input type="text" name="cognome" value="{{ d.get('cognome','') }}" autocomplete="family-name" required></label></div>
+      <label class="c">Mail<input type="email" name="email" value="{{ d.get('email','') }}" autocomplete="email" required></label>
+      <label class="c">Unità operativa o servizio (facoltativo)<input type="text" name="uo" value="{{ d.get('uo','') }}"></label>
+      <label class="c">Telefono (facoltativo)<input type="tel" name="telefono" value="{{ d.get('telefono','') }}" autocomplete="tel"></label>
+      <label class="c">Password (almeno 10 caratteri)<input type="password" name="password" autocomplete="new-password" required></label>
+      <label style="display:block;margin:14px 0;font-size:13.5px"><input type="checkbox" name="consenso" value="1"> Accetto che {{ sede }} usi questi dati per gestire il mio profilo e tenermi informato.</label>
+      <button class="b p" style="width:100%;justify-content:center">Crea il profilo</button>
+    </form><p class="sotto" style="margin:14px 0 0">Hai già un profilo? <a href="/accesso">Entra</a></p>
+  {% else %}<h1>{{ 'Primo accesso' if primo else 'Accedi' }}</h1><p class="sotto">{{ 'Crea il profilo di amministratore con il codice di attivazione.' if primo else 'Con la tua mail e la tua password.' }}</p>
+    {% if errore %}<div class="avviso rosso" role="alert">{{ errore }}</div>{% endif %}
+    <form method="post" novalidate>
+      {% if primo %}<label class="c">Codice di attivazione<input type="text" name="codice" autocomplete="off" required></label><label class="c">Il tuo nome<input type="text" name="nome" autocomplete="name" required></label>{% endif %}
+      <label class="c">Mail<input type="email" name="email" autocomplete="username" required autofocus></label>
+      <label class="c">Password<input type="password" name="password" autocomplete="{{ 'new-password' if primo else 'current-password' }}" required></label>
+      {% if primo %}<label class="c">Ripeti la password<input type="password" name="password2" autocomplete="new-password" required></label>{% endif %}
+      <button class="b p" style="width:100%;justify-content:center;margin-top:16px">{{ 'Crea e entra' if primo else 'Entra' }}</button>
+    </form>{% endif %}
+  </div>
+</main>
+</body>
+</html>
