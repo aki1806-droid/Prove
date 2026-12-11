@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Permessi sindacali — accesso</title>
+<style>
+:root{--bg:#0d2a20;--card:#123528;--ink:#f2efe6;--mut:#a9bcb1;--oro:#e3b34a;--bordo:#245443;--err:#ff9d8a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+form{width:100%;max-width:380px;background:var(--card);border:1px solid var(--bordo);border-radius:16px;padding:28px}
+h1{font:700 24px/1.2 Georgia,serif;margin:0 0 4px}
+p{color:var(--mut);margin:0 0 18px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--bordo);background:#0b241b;color:var(--ink);font:inherit}
+input:focus{outline:2px solid var(--oro);outline-offset:1px}
+button{margin-top:22px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--oro);color:#1d1603;font:700 16px system-ui;cursor:pointer}
+.err{background:#3a1a14;border:1px solid #7a3528;color:var(--err);padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<form method="post" autocomplete="on">
+  <h1>Permessi sindacali</h1>
+  {% if primo %}
+  <p>Primo accesso: scegli il tuo nome utente e la tua password. Serve il codice di attivazione che hai ricevuto.</p>
+  {% else %}
+  <p>Gestionale riservato al team. Entra con il tuo nome utente e la tua password.</p>
+  {% endif %}
+  {% if errore %}<div class="err">{{ errore }}</div>{% endif %}
+  {% if primo %}
+  <label for="codice">Codice di attivazione</label>
+  <input id="codice" name="codice" required autocomplete="off">
+  {% endif %}
+  <label for="nome">Nome utente</label>
+  <input id="nome" name="nome" required autocomplete="username" autocapitalize="none">
+  <label for="password">Password{% if primo %} (almeno 10 caratteri){% endif %}</label>
+  <input id="password" name="password" type="password" required autocomplete="{{ 'new-password' if primo else 'current-password' }}">
+  {% if primo %}
+  <label for="password2">Ripeti la password</label>
+  <input id="password2" name="password2" type="password" required autocomplete="new-password">
+  {% endif %}
+  <button>{{ 'Crea l’accesso' if primo else 'Entra' }}</button>
+</form>
+</body>
+</html>

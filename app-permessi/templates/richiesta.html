@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Richiesta permesso sindacale</title>
+<style>
+:root{--bg:#0d2a20;--card:#123528;--ink:#f2efe6;--mut:#a9bcb1;--oro:#e3b34a;--bordo:#245443;--err:#ff9d8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+main{max-width:640px;margin:0 auto}
+h1{font:700 26px/1.2 Georgia,serif;margin:14px 0 4px}
+.sotto{color:var(--mut);margin:0 0 18px}
+fieldset{border:1px solid var(--bordo);background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+legend{font-weight:700;padding:0 8px;color:var(--oro)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+label:first-of-type{margin-top:0}
+input[type=text],input[type=email],input[type=time],input[type=number],select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--bordo);background:#0b241b;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tre{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+@media(max-width:480px){.tre{grid-template-columns:1fr 1fr}.tre>:first-child{grid-column:1/3}}
+.sc{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--bordo);border-radius:10px;margin:8px 0 0;color:var(--ink);font-size:15px;cursor:pointer;background:#0b241b}
+.sc input{margin-top:4px;accent-color:var(--oro);flex:none}
+.sc:has(input:checked){border-color:var(--oro)}
+.aiuto{font-size:13px;color:var(--mut);margin:4px 0 0}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--oro);color:#1d1603;font:700 17px system-ui;cursor:pointer}
+.err{background:#3a1a14;border:1px solid #7a3528;color:var(--err);padding:12px 14px;border-radius:12px;margin-bottom:14px}
+.err ul{margin:0;padding-left:18px}
+.trappola{position:absolute;left:-9999px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:14px 0 30px}
+</style>
+</head>
+<body>
+<main>
+<h1>Richiesta di permesso sindacale</h1>
+<p class="sotto">{{ os_nome }} · Azienda Ospedaliera di Padova. Compila il modulo: il team valuta la richiesta e ti risponde per e-mail con il permesso firmato.</p>
+{% if errori %}<div class="err" role="alert"><ul>{% for e in errori %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" autocomplete="on" novalidate>
+  <div class="trappola" aria-hidden="true"><label>Sito <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset><legend>Cosa chiedi</legend>
+    <div class="due">
+      <label class="sc"><input type="radio" name="azione" value="richiede" {{ 'checked' if d.get('azione') != 'revoca' }}> Chiedo un permesso</label>
+      <label class="sc"><input type="radio" name="azione" value="revoca" {{ 'checked' if d.get('azione') == 'revoca' }}> Revoco un permesso già chiesto</label>
+    </div>
+    <label style="margin-top:14px">Tipo di permesso</label>
+    {% for k, t in tipi.items() %}
+    <label class="sc"><input type="radio" name="tipo" value="{{ k }}" {{ 'checked' if d.get('tipo') == k }} required> {{ t }}</label>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset><legend>Chi sei</legend>
+    <label for="nome">Cognome e nome</label>
+    <input id="nome" name="nome" type="text" value="{{ d.get('nome', '') }}" required maxlength="80" autocomplete="name">
+    <div class="due">
+      <div><label for="matricola">Matricola</label><input id="matricola" name="matricola" type="text" inputmode="numeric" value="{{ d.get('matricola', '') }}" required maxlength="8"></div>
+      <div><label for="categoria">Categoria / area</label><input id="categoria" name="categoria" type="text" value="{{ d.get('categoria', '') }}" maxlength="20"></div>
+    </div>
+    <label for="cf">Codice fiscale</label>
+    <input id="cf" name="cf" type="text" value="{{ d.get('cf', '') }}" required maxlength="16" autocapitalize="characters" style="text-transform:uppercase">
+    <label for="uo">Unità Operativa in cui lavori</label>
+    <input id="uo" name="uo" type="text" value="{{ d.get('uo', '') }}" required maxlength="70">
+    <p class="aiuto">Il permesso è indirizzato al Responsabile di questa Unità Operativa.</p>
+    <label for="email">La tua e-mail</label>
+    <input id="email" name="email" type="email" value="{{ d.get('email', '') }}" required maxlength="120" autocomplete="email">
+    <p class="aiuto">Qui ricevi la risposta e il permesso firmato.</p>
+  </fieldset>
+
+  <fieldset><legend>Quando</legend>
+    <div class="tre">
+      <div><label for="giorni">Giorno o giorni</label><input id="giorni" name="giorni" type="text" inputmode="numeric" value="{{ d.get('giorni', '') }}" required placeholder="es. 24 oppure 24, 25"></div>
+      <div><label for="mese">Mese</label><select id="mese" name="mese">{% for i in range(1, 13) %}<option value="{{ i }}" {{ 'selected' if (d.get('mese') or oggi.month)|int == i }}>{{ mesi[i] }}</option>{% endfor %}</select></div>
+      <div><label for="anno">Anno</label><select id="anno" name="anno">{% for a in anni %}<option {{ 'selected' if (d.get('anno') or oggi.year)|int == a }}>{{ a }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="due">
+      <div><label for="dalle">Dalle ore (facoltativo)</label><input id="dalle" name="dalle" type="time" value="{{ d.get('dalle', '') }}"></div>
+      <div><label for="alle">Alle ore (facoltativo)</label><input id="alle" name="alle" type="time" value="{{ d.get('alle', '') }}"></div>
+    </div>
+    <div class="due">
+      <div><label for="ore">Totale ore</label><input id="ore" name="ore" type="number" min="0" max="400" value="{{ d.get('ore', '') }}" required></div>
+      <div><label for="minuti">e minuti</label><select id="minuti" name="minuti">{% for m in (0, 15, 30, 45) %}<option value="{{ m }}" {{ 'selected' if d.get('minuti')|string == m|string }}>{{ '%02d'|format(m) }}</option>{% endfor %}</select></div>
+    </div>
+    <p class="aiuto">Se i giorni sono più di uno, scrivi il totale di tutte le ore.</p>
+    <label for="note">Nota per il team (facoltativa)</label>
+    <textarea id="note" name="note" rows="3" maxlength="500" placeholder="Per esempio: riunione del direttivo provinciale">{{ d.get('note', '') }}</textarea>
+  </fieldset>
+
+  <label class="sc" style="margin-bottom:14px"><input type="checkbox" name="consenso" value="1" required> Confermo che i dati sono corretti e accetto che siano usati da {{ os_nome }} per gestire il permesso e comunicarlo all’Azienda.</label>
+  <button>Invia la richiesta</button>
+</form>
+<footer>I dati servono solo a gestire i permessi sindacali.</footer>
+</main>
+<script>
+// se ci sono gli orari e un solo giorno, propone il totale
+const q = s => document.querySelector(s);
+function totale() {
+  const a = q("#dalle").value, b = q("#alle").value, g = (q("#giorni").value.match(/\d+/g) || []).length;
+  if (!a || !b || g > 1) return;
+  const m = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), d = m(b) - m(a);
+  if (d <= 0) return;
+  q("#ore").value = Math.floor(d / 60);
+  const mm = Math.round(d % 60 / 15) * 15 % 60;
+  q("#minuti").value = mm;
+}
+q("#dalle").onchange = q("#alle").onchange = totale;
+</script>
+</body>
+</html>

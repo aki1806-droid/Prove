@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Permessi sindacali</title>
+<style>
+:root{--bg:#0d2a20;--card:#123528;--card2:#0f2e23;--ink:#f2efe6;--mut:#a9bcb1;--oro:#e3b34a;--bordo:#245443;--su:#7fd39a;--giu:#ff9d8a;--blu:#8cc3e8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0a2219;border-bottom:1px solid var(--bordo)}
+.testa{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1240px;margin:auto}
+.testa h1{font:700 19px Georgia,serif;margin:0;flex:1}
+.testa small{color:var(--mut)}.testa a{color:var(--oro);text-decoration:none;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px;max-width:1240px;margin:auto;scrollbar-width:none}
+nav button{white-space:nowrap;background:none;border:1px solid transparent;color:var(--mut);padding:7px 12px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on{background:var(--oro);color:#1d1603;font-weight:700}
+nav button b{background:var(--giu);color:#2a0d07;border-radius:999px;padding:0 7px;margin-left:4px;font-size:12px}
+main{max-width:1240px;margin:auto;padding:16px}
+h2{font:700 22px Georgia,serif;margin:6px 0 4px}h3{font:700 16px system-ui;margin:0 0 8px}
+.sotto{color:var(--mut);margin:0 0 14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 18px}
+.k{background:var(--card);border:1px solid var(--bordo);border-radius:14px;padding:12px 14px}
+.k b{display:block;font:700 24px Georgia,serif}.k span{color:var(--mut);font-size:13px}.k em{font-style:normal;font-size:13px}
+.su{color:var(--su)}.giu{color:var(--giu)}.oro{color:var(--oro)}
+.card{background:var(--card);border:1px solid var(--bordo);border-radius:14px;padding:14px;margin-bottom:16px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:16px}.due>*{min-width:0}
+@media(max-width:820px){.due{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--bordo);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.clic{cursor:pointer}tr.clic:hover td{background:#173f30}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+select,input[type=text],input[type=search],input[type=password],input[type=email],input[type=number],input[type=time],textarea{background:#0b241b;color:var(--ink);border:1px solid var(--bordo);border-radius:10px;padding:8px 10px;font:inherit;min-width:0;max-width:100%}
+textarea{width:100%;min-height:70px}
+.b{background:var(--card2);color:var(--ink);border:1px solid var(--bordo);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.b:hover{border-color:var(--oro)}.b.p{background:var(--oro);color:#1d1603;border-color:var(--oro);font-weight:700}
+.b.on{border-color:var(--oro);color:var(--oro)}.b.r{color:var(--giu)}.b.v{background:#1f6b41;border-color:#2f8a56;font-weight:700}
+.et{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--bordo);white-space:nowrap}
+.et.approvata{color:var(--su);border-color:#2f6e49}.et.respinta,.et.annullata{color:var(--giu);border-color:#7a3528}.et.attesa{color:var(--oro);border-color:#6b5520}
+.avviso{background:#3a2c10;border:1px solid #6b5520;color:#f3d48a;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.avviso.rosso{background:#3a1a14;border-color:#7a3528;color:#ffb8a8}.avviso.verde{background:#143a26;border-color:#2f6e49;color:#bfe8cc}
+.vuoto{color:var(--mut);padding:26px;text-align:center}
+.prog{height:14px;background:#0b241b;border-radius:8px;overflow:hidden;margin:8px 0;display:flex}
+.prog i{display:block;height:100%;background:var(--oro)}.prog i.att{background:#8a6f2a;opacity:.7}.prog i.rosso{background:var(--giu)}
+.riga{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13.5px}
+.riga .l{width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.riga .t{flex:1;height:10px;background:#0b241b;border-radius:6px;overflow:hidden}.riga .t i{display:block;height:100%;background:var(--oro)}
+.riga .v{width:96px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.riga .l{width:120px}}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.campi label{display:block;font-size:13px;color:var(--mut)}.campi input,.campi select{width:100%;margin-top:3px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}dt{color:var(--mut)}dd{margin:0}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--bordo);border-radius:16px;padding:0;width:min(760px,95vw);max-height:92vh}
+dialog::backdrop{background:#000a}.dlg{padding:18px}.dlg .x{float:right}
+svg{max-width:760px;display:block}svg text{fill:var(--mut);font:11px system-ui}
+.av{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.av i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
+.av.alto i{background:var(--giu)}.av.medio i{background:var(--oro)}
+body.lettore .sg{display:none!important}
+.riservato{font-size:12.5px;color:var(--mut);text-align:center;padding:18px}
+@media print{header,nav,.barra,.noprint{display:none!important}body{background:#fff;color:#000}.card,.k{border-color:#bbb;background:#fff}}
+</style>
+</head>
+<body class="{{ ruolo }}">
+<header>
+  <div class="testa"><h1>Permessi sindacali</h1><small>{{ utente }}</small><a href="/esci">Esci</a></div>
+  <nav id="nav"></nav>
+</header>
+<main id="m"></main>
+<div class="riservato">Gestionale riservato al team: contiene dati personali. Non condividere schermate né file esportati.</div>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+<script>
+const CSRF = {{ csrf|tojson }}, TIPI = {{ tipi|tojson }}, TIPI_L = {{ tipi_lunghi|tojson }}, RUOLO = {{ ruolo|tojson }}, IO = {{ utente|tojson }};
+const MESI = ["", "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const VISTE = [["richieste", "Richieste"], ["nuovo", "Inserisci un permesso"], ["rendiconto", "Rendiconto ore"], ["impostazioni", "Impostazioni"]];
+const NOMI_STATO = {attesa: "in attesa", approvata: "approvata", respinta: "respinta", annullata: "annullata"};
+let ST = null, vista = "richieste", S = {};
+const $ = s => document.querySelector(s), m = $("#m");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const ore = n => n == null ? "—" : (n < 0 ? "−" : "") + Math.floor(Math.abs(n) / 60) + " h" + (Math.abs(n) % 60 ? " " + String(Math.abs(n) % 60).padStart(2, "0") : "");
+const gg = s => s ? s.slice(0, 10).split("-").reverse().join("/") : "";
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+async function api(url, opt = {}) {
+  opt.headers = Object.assign({"X-Permessi": CSRF}, opt.headers || {});
+  if (opt.json) { opt.method = opt.method || "POST"; opt.body = JSON.stringify(opt.json); opt.headers["Content-Type"] = "application/json"; }
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = "/accesso"; throw new Error("sessione"); }
+  const j = await r.json().catch(() => ({errore: "Risposta non leggibile dal server."}));
+  j._stato = r.status;
+  return j;
+}
+function nav() {
+  const n = ST && ST.conta.attesa;
+  $("#nav").innerHTML = VISTE.filter(([k]) => RUOLO === "gestore" || k !== "nuovo").map(([k, t]) => `<button data-v="${k}" class="${k === vista ? "on" : ""}">${t}${k === "richieste" && n ? `<b>${n}</b>` : ""}</button>`).join("");
+}
+$("#nav").onclick = e => { const b = e.target.closest("button"); if (b) vai(b.dataset.v); };
+function vai(v) { vista = v; nav(); disegna(); scrollTo(0, 0); }
+async function carica() { ST = await api("/api/stato"); S.anno = S.anno || ST.anni.find(a => a === new Date().getFullYear()) || ST.anni[0]; nav(); disegna(); }
+function disegna() { ({richieste, nuovo, rendiconto, impostazioni})[vista](); }
+const selAnno = () => `<select id="anno">${ST.anni.map(a => `<option ${a === S.anno ? "selected" : ""}>${a}</option>`).join("")}</select>`;
+
+/* ---------- richieste ---------- */
+async function richieste() {
+  S.fs = S.fs || "attesa";
+  const d = await api("/api/richieste" + (S.fs === "tutte" ? "" : "?stato=" + S.fs)), R = d.richieste;
+  const manca = [];
+  if (!ST.firma) manca.push("manca la firma: i moduli escono senza");
+  if (!ST.posta) manca.push("la posta non è configurata: i permessi non vengono spediti");
+  else if (!ST.team) manca.push("mancano gli indirizzi del team a cui mandare copia");
+  m.innerHTML = `<h2>Richieste</h2>
+  ${manca.length ? `<div class="avviso">Da sistemare in «Impostazioni»: ${esc(manca.join("; "))}.</div>` : ""}
+  <div class="card noprint"><b>Link del modulo da dare ai delegati</b><div class="barra" style="margin:8px 0 0"><input type="text" readonly value="${esc(ST.link)}" style="flex:1" onclick="this.select()"><button class="b" id="copia">Copia</button><a class="b" href="${esc(ST.link)}" target="_blank" rel="noopener">Apri</a></div></div>
+  <div class="barra">${[["attesa", "Da valutare"], ["approvata", "Approvate"], ["respinta", "Respinte"], ["annullata", "Annullate"], ["tutte", "Tutte"]].map(([k, t]) => `<button class="b ${S.fs === k ? "on" : ""}" data-fs="${k}">${t}${k !== "tutte" && ST.conta[k] ? " (" + ST.conta[k] + ")" : ""}</button>`).join("")}</div>
+  <div class="card"><div class="tw">${R.length ? `<table><tr><th>Stato</th><th>Dipendente</th><th>Tipo</th><th>Giorno/i</th><th class="n">Ore</th><th>U.O.</th><th>Chiesta il</th><th>Rif.</th></tr>` +
+    R.map(r => `<tr class="clic" data-id="${r.id}"><td><span class="et ${r.stato}">${NOMI_STATO[r.stato]}</span>${r.azione === "revoca" ? ` <span class="et">revoca</span>` : ""}</td><td>${esc(r.nome)}<br><small class="sotto">matr. ${esc(r.matricola)}</small></td><td>${esc(r.tipo_nome)}</td><td>${esc(r.quando)}</td><td class="n">${r.azione === "revoca" ? "−" : ""}${esc(r.ore)}</td><td>${esc(r.uo)}</td><td>${gg(r.creata)}</td><td>${esc(r.protocollo || "")}</td></tr>`).join("") + `</table>` : `<div class="vuoto">${S.fs === "attesa" ? "Nessuna richiesta da valutare." : "Nessuna richiesta in questa lista."}</div>`}</div></div>`;
+  $("#copia").onclick = async () => { try { await navigator.clipboard.writeText(ST.link); } catch (e) {} $("#copia").textContent = "Copiato"; };
+  m.querySelectorAll("[data-fs]").forEach(b => b.onclick = () => { S.fs = b.dataset.fs; richieste(); });
+  m.querySelectorAll("tr[data-id]").forEach(t => t.onclick = () => dettaglio(+t.dataset.id));
+}
+async function dettaglio(id) {
+  const d = await api("/api/richiesta/" + id), r = d.r, c = d.conto, attesa = r.stato === "attesa", g = RUOLO === "gestore";
+  const dopo = c.montante == null ? null : c.residuo - (r.azione === "revoca" ? -r.minuti : r.minuti);
+  $("#dlgc").innerHTML = `<button class="b x" id="chiudi">Chiudi</button>
+  <span class="et ${r.stato}">${NOMI_STATO[r.stato]}</span>${r.origine === "team" ? ` <span class="et">inserita dal team</span>` : ""}
+  <h2>${r.azione === "revoca" ? "Revoca" : "Permesso"} · ${esc(r.nome)}</h2>
+  ${d.doppie.length && attesa ? `<div class="avviso">Attenzione: per questa persona c’è già un’altra richiesta negli stessi giorni.</div>` : ""}
+  ${attesa && !d.firma ? `<div class="avviso">Non c’è la firma caricata: il modulo uscirebbe senza firma.</div>` : ""}
+  <dl><dt>Tipo</dt><dd>${esc(TIPI_L[r.tipo])}</dd><dt>Giorno/i</dt><dd>${esc(r.quando)}${r.dalle || r.alle ? ` · dalle ${esc(r.dalle || "—")} alle ${esc(r.alle || "—")}` : ""}</dd><dt>Totale ore</dt><dd><b>${esc(r.ore)}</b></dd>
+  <dt>Matricola</dt><dd>${esc(r.matricola)}</dd><dt>Categoria</dt><dd>${esc(r.categoria || "—")}</dd><dt>Codice fiscale</dt><dd>${esc(r.cf)}</dd><dt>U.O.</dt><dd>${esc(r.uo)}</dd><dt>E-mail</dt><dd>${esc(r.email || "—")}</dd>
+  ${r.note ? `<dt>Nota</dt><dd>${esc(r.note)}</dd>` : ""}<dt>Chiesta il</dt><dd>${gg(r.creata)}</dd>
+  ${r.decisa ? `<dt>Decisa</dt><dd>${gg(r.decisa)} da ${esc(r.decisa_da)}${r.protocollo ? " · rif. " + esc(r.protocollo) : ""}</dd>` : ""}${r.motivo ? `<dt>Motivo</dt><dd>${esc(r.motivo)}</dd>` : ""}${r.mail_stato ? `<dt>E-mail</dt><dd>${esc(r.mail_stato)}</dd>` : ""}</dl>
+  ${r.tipo !== "a15" ? `<div class="card" style="background:var(--card2)"><b>${esc(c.nome)} · ${r.anno}</b><br>${c.montante == null ? `Montante non ancora inserito. Usate finora: ${ore(c.usati)}.` : `Montante ${ore(c.montante)} · usate ${ore(c.usati)} · <b>residuo ${ore(c.residuo)}</b>${attesa ? ` → dopo questa ${r.azione === "revoca" ? "revoca" : "richiesta"}: <b class="${dopo < 0 ? "giu" : "su"}">${ore(dopo)}</b>` : ""}`}</div>` : `<p class="sotto">I permessi non retribuiti (art. 15) non scalano il montante.</p>`}
+  <div class="barra"><a class="b" href="/api/richiesta/${r.id}/modulo.pdf" target="_blank" rel="noopener">${r.stato === "approvata" ? "Apri il modulo firmato" : "Anteprima del modulo"}</a>
+  ${r.stato === "approvata" ? `<button class="b sg" id="rim">Rispedisci per e-mail</button><button class="b r sg" id="ann">Annulla il permesso</button>` : ""}</div>
+  ${attesa && g ? `<div class="barra"><button class="b v" id="si">Approva, firma e spedisci</button><button class="b r" id="no">Respingi</button></div><div id="mot" hidden><textarea id="motivo" placeholder="Motivo: viene scritto nella mail a chi ha chiesto"></textarea><div class="barra" style="margin-top:8px"><button class="b r" id="no2">Conferma: respingi</button></div></div>` : ""}
+  <span id="de" class="giu"></span>
+  ${d.altri.length ? `<h3 style="margin-top:14px">Altre richieste della stessa persona</h3><div class="tw"><table>${d.altri.map(x => `<tr><td><span class="et ${x.stato}">${NOMI_STATO[x.stato]}</span></td><td>${esc(x.tipo_nome)}</td><td>${esc(x.quando)}</td><td class="n">${esc(x.ore)}</td></tr>`).join("")}</table></div>` : ""}`;
+  $("#chiudi").onclick = () => $("#dlg").close();
+  const fatto = async r2 => { if (r2.errore) { $("#de").textContent = r2.errore; return; } $("#dlg").close(); await carica(); };
+  if (attesa && g) {
+    $("#si").onclick = async () => { $("#si").disabled = true; $("#si").textContent = "Preparo il modulo…"; fatto(await api(`/api/richiesta/${id}/decidi`, {json: {esito: "approva"}})); };
+    $("#no").onclick = () => { $("#mot").hidden = false; $("#motivo").focus(); };
+    $("#no2").onclick = async () => fatto(await api(`/api/richiesta/${id}/decidi`, {json: {esito: "respingi", motivo: $("#motivo").value}}));
+  }
+  if (r.stato === "approvata" && g) {
+    $("#rim").onclick = async () => { const x = await api(`/api/richiesta/${id}/rimanda`, {json: {}}); $("#de").className = x.ok ? "su" : "giu"; $("#de").textContent = x.ok ? "Spedizione avviata." : x.errore; };
+    $("#ann").onclick = async () => { const mo = prompt("Perché annulli questo permesso? Le ore tornano nel montante."); if (mo !== null) fatto(await api(`/api/richiesta/${id}/annulla`, {json: {motivo: mo}})); };
+  }
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+
+/* ---------- inserimento dal team ---------- */
+async function nuovo() {
+  const y = new Date().getFullYear(), an = await api("/api/anagrafica");
+  m.innerHTML = `<h2>Inserisci un permesso</h2><p class="sotto">Per i permessi che non passano dal modulo, o per registrare le ore già usate prima di cominciare con l’app. Il permesso entra già approvato e scala il montante.</p>
+  <div class="card"><div class="campi">
+    <label>Persona già vista<select id="chi"><option value="">— nuova —</option>${an.persone.map((p, i) => `<option value="${i}">${esc(p.nome)} (${esc(p.matricola)})</option>`).join("")}</select></label>
+    <label>Richiede o revoca<select id="f_azione"><option value="richiede">richiede</option><option value="revoca">revoca</option></select></label>
+    <label style="grid-column:1/-1">Tipo<select id="f_tipo">${Object.entries(TIPI_L).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join("")}</select></label>
+    <label>Cognome e nome<input type="text" id="f_nome"></label><label>Matricola<input type="text" id="f_matricola" inputmode="numeric"></label>
+    <label>Categoria<input type="text" id="f_categoria"></label><label>Codice fiscale<input type="text" id="f_cf" maxlength="16"></label>
+    <label>Unità Operativa<input type="text" id="f_uo"></label><label>E-mail (facoltativa)<input type="email" id="f_email"></label>
+    <label>Giorno o giorni<input type="text" id="f_giorni" placeholder="24 oppure 24, 25"></label>
+    <label>Mese<select id="f_mese">${MESI.slice(1).map((x, i) => `<option value="${i + 1}" ${i === new Date().getMonth() ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+    <label>Anno<select id="f_anno">${[y - 1, y, y + 1].map(a => `<option ${a === y ? "selected" : ""}>${a}</option>`).join("")}</select></label>
+    <label>Dalle ore<input type="time" id="f_dalle"></label><label>Alle ore<input type="time" id="f_alle"></label>
+    <label>Totale ore<input type="number" id="f_ore" min="0"></label><label>e minuti<select id="f_minuti"><option>0</option><option>15</option><option>30</option><option>45</option></select></label>
+    <label style="grid-column:1/-1">Nota<input type="text" id="f_note"></label>
+  </div>
+  <label style="display:block;margin:12px 0"><input type="checkbox" id="f_manda"> Spedisci il modulo firmato per e-mail alla persona e al team</label>
+  <div class="barra"><button class="b p" id="salva">Registra il permesso</button><span id="ne" class="giu"></span></div></div>`;
+  const C = ["azione", "tipo", "nome", "matricola", "categoria", "cf", "uo", "email", "giorni", "mese", "anno", "dalle", "alle", "ore", "minuti", "note"];
+  $("#chi").onchange = e => { const p = an.persone[e.target.value]; if (p) ["nome", "matricola", "categoria", "cf", "uo", "email"].forEach(k => $("#f_" + k).value = p[k] || ""); };
+  $("#salva").onclick = async () => {
+    const j = {manda: $("#f_manda").checked}; C.forEach(k => j[k] = $("#f_" + k).value);
+    const r = await api("/api/richiesta", {json: j});
+    if (r.errore) { $("#ne").textContent = r.errore; return; }
+    await carica(); S.fs = "approvata"; vai("richieste"); dettaglio(r.id);
+  };
+}
+
+/* ---------- rendiconto ---------- */
+function colonneMesi(d) {
+  const W = 720, H = 220, L = 40, B = 28, T = 12, tot = Array.from({length: 12}, (_, i) => Object.values(d.mesi).reduce((s, v) => s + v[i], 0));
+  const mx = Math.max(60, ...tot), w = (W - L) / 12, Y = v => T + (mx - v) * (H - T - B) / mx, col = {a10d: "#e3b34a", a10r: "#8cc3e8", a13: "#7fd39a", a15: "#c9a6f0"};
+  let g = `<line x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="#245443"/><text x="${L - 4}" y="${T + 8}" text-anchor="end">${Math.round(mx / 60)} h</text>`;
+  for (let i = 0; i < 12; i++) { let y = H - B; for (const k in d.mesi) { const v = Math.max(0, d.mesi[k][i]); if (!v) continue; const h = v * (H - T - B) / mx; y -= h; g += `<rect x="${L + w * i + 6}" y="${y}" width="${w - 12}" height="${h}" fill="${col[k]}"><title>${MESI[i + 1]} · ${TIPI[k]}: ${ore(d.mesi[k][i])}</title></rect>`; }
+    g += `<text x="${L + w * i + w / 2}" y="${H - 10}" text-anchor="middle">${MESI[i + 1].slice(0, 3)}</text>` + (tot[i] ? `<text x="${L + w * i + w / 2}" y="${Y(tot[i]) - 4}" text-anchor="middle">${ore(tot[i]).replace(" h", "h")}</text>` : ""); }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ore per mese">${g}</svg><div class="barra" style="margin-top:8px">${Object.keys(d.mesi).map(k => `<span style="font-size:13px"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${col[k]};vertical-align:-1px"></i> ${esc(TIPI[k])}</span>`).join("")}</div>`;
+}
+async function rendiconto() {
+  const d = await api("/api/rendiconto?anno=" + S.anno), g = RUOLO === "gestore";
+  const totU = d.tipi.reduce((s, t) => s + t.usati, 0), totP = d.tipi.reduce((s, t) => s + t.permessi, 0), mxP = Math.max(1, ...d.persone.map(p => p.totale)), mxU = Math.max(1, ...d.uo.map(u => u.totale));
+  m.innerHTML = `<h2>Rendiconto ore</h2><div class="barra">Anno ${selAnno()}<a class="b" href="/api/esporta.csv?anno=${S.anno}">Scarica il registro (CSV)</a><button class="b" onclick="print()">Stampa</button></div>
+  ${d.avvisi.length ? `<div class="card"><h3>Da guardare</h3>${d.avvisi.map(a => `<div class="av ${a.g}"><i></i><span>${esc(a.t)}</span></div>`).join("")}</div>` : ""}
+  <div class="due">${d.tipi.map(t => { const con = t.tipo !== "a15", pu = t.montante ? Math.min(100, 100 * Math.max(0, t.usati) / t.montante) : 0, pa = t.montante ? Math.min(100 - pu, 100 * t.attesa / t.montante) : 0;
+    return `<div class="card"><h3>${esc(t.nome)}</h3>${con ? (t.montante == null ? `<p class="sotto">Montante ${d.anno} non ancora inserito.</p>` : `<div class="prog"><i class="${t.residuo < 0 ? "rosso" : ""}" style="width:${pu}%"></i><i class="att" style="width:${pa}%"></i></div>`) : `<p class="sotto">Non retribuiti: si registrano ma non scalano un montante.</p>`}
+    <dl>${con ? `<dt>Montante</dt><dd>${ore(t.montante)}</dd>` : ""}<dt>Usate</dt><dd>${ore(t.usati)} in ${t.permessi} ${t.permessi === 1 ? "permesso" : "permessi"}</dd>${t.attesa ? `<dt>In attesa</dt><dd>${ore(t.attesa)}</dd>` : ""}
+    ${con && t.montante != null ? `<dt>Residuo</dt><dd><b class="${t.residuo < 0 ? "giu" : "su"}">${ore(t.residuo)}</b> (${t.montante ? Math.round(100 * t.residuo / t.montante) : 0}%)</dd>${t.ritmo ? `<dt>Ritmo</dt><dd>${ore(t.ritmo)} al mese</dd>` : ""}${t.fine_anno != null && t.usati ? `<dt>A fine anno</dt><dd>a questo ritmo ${t.fine_anno >= 0 ? "avanzano " + ore(t.fine_anno) : `<span class="giu">mancano ${ore(-t.fine_anno)}</span>`}</dd>` : ""}` : ""}</dl>
+    ${con ? `<div class="barra sg"><input type="number" min="0" placeholder="ore" style="width:90px" data-mo="${t.tipo}" value="${t.montante == null ? "" : Math.floor(t.montante / 60)}"><select data-mm="${t.tipo}">${[0, 15, 30, 45].map(x => `<option ${t.montante != null && t.montante % 60 === x ? "selected" : ""}>${x}</option>`).join("")}</select><button class="b" data-ms="${t.tipo}">Salva il montante ${d.anno}</button></div>` : ""}</div>`; }).join("")}</div>
+  <div class="kpi"><div class="k"><b>${ore(totU)}</b><span>ore usate nel ${d.anno}</span></div><div class="k"><b>${totP}</b><span>permessi approvati</span></div><div class="k"><b>${d.persone.length}</b><span>persone che li hanno usati</span></div><div class="k"><b>${totP ? ore(Math.round(totU / totP)) : "—"}</b><span>durata media di un permesso</span></div><div class="k"><b>${d.persone.length ? ore(Math.round(totU / d.persone.length)) : "—"}</b><span>ore medie a persona</span></div></div>
+  <div class="card"><h3>Ore per mese</h3>${colonneMesi(d)}</div>
+  <div class="card"><h3>Per persona</h3>${d.persone.length ? `<div class="tw"><table><tr><th>Dipendente</th><th>U.O.</th>${Object.keys(TIPI).map(k => `<th class="n">${esc(TIPI[k].replace("Art. ", ""))}</th>`).join("")}<th class="n">Totale</th><th class="n">Permessi</th><th class="n">Quota</th></tr>${d.persone.map(p => `<tr><td>${esc(p.nome)}<br><small class="sotto">matr. ${esc(p.matricola)}</small></td><td>${esc(p.uo)}</td>${Object.keys(TIPI).map(k => `<td class="n">${p.tipi[k] ? ore(p.tipi[k]) : "—"}</td>`).join("")}<td class="n"><b>${ore(p.totale)}</b></td><td class="n">${p.permessi}</td><td class="n">${totU > 0 ? Math.round(100 * p.totale / totU) : 0}%</td></tr>`).join("")}</table></div>` : `<div class="vuoto">Ancora nessun permesso approvato nel ${d.anno}.</div>`}</div>
+  <div class="due"><div class="card"><h3>Chi usa più ore</h3>${d.persone.slice(0, 12).map(p => `<div class="riga"><span class="l">${esc(p.nome)}</span><span class="t"><i style="width:${100 * Math.max(0, p.totale) / mxP}%"></i></span><span class="v">${ore(p.totale)}</span></div>`).join("") || `<div class="vuoto">—</div>`}</div>
+  <div class="card"><h3>Per Unità Operativa</h3>${d.uo.slice(0, 12).map(u => `<div class="riga"><span class="l" title="${esc(u.uo)}">${esc(u.uo)}</span><span class="t"><i style="width:${100 * Math.max(0, u.totale) / mxU}%"></i></span><span class="v">${ore(u.totale)}</span></div>`).join("") || `<div class="vuoto">—</div>`}</div></div>`;
+  $("#anno").onchange = e => { S.anno = +e.target.value; rendiconto(); };
+  m.querySelectorAll("[data-ms]").forEach(b => b.onclick = async () => { const k = b.dataset.ms, r = await api("/api/montante", {json: {anno: S.anno, tipo: k, ore: m.querySelector(`[data-mo=${k}]`).value, minuti: m.querySelector(`[data-mm=${k}]`).value}}); if (r.errore) alert(r.errore); else { await carica(); } });
+}
+
+/* ---------- impostazioni ---------- */
+async function impostazioni() {
+  const v = await api("/api/impostazioni"), g = RUOLO === "gestore";
+  m.innerHTML = `<h2>Impostazioni</h2>
+  <div class="due">
+  <div class="card"><h3>Firma sul modulo</h3><p class="sotto">L’immagine della firma che compare sui permessi approvati. Sta solo su questo server.</p>
+    <div style="background:#fff;border-radius:10px;padding:10px;min-height:70px;margin-bottom:10px;text-align:center">${ST.firma ? `<img src="/api/firma?${Date.now()}" alt="Firma" style="max-width:100%;max-height:120px">` : `<span style="color:#555">Nessuna firma caricata</span>`}</div>
+    <div class="barra sg"><input type="file" id="ff" accept="image/png,image/jpeg" hidden><button class="b p" id="fc">${ST.firma ? "Sostituisci" : "Carica la firma"}</button>${ST.firma ? `<button class="b r" id="ft">Togli</button>` : ""}<span id="fe" class="giu"></span></div>
+    <p class="sotto" style="margin:0">Va bene una foto o una scansione della firma su foglio bianco: lo sfondo viene tolto da solo.</p></div>
+  <div class="card"><h3>Dati sul modulo</h3><div class="campi"><label>Organizzazione sindacale<input type="text" id="i_os_nome" value="${esc(v.os_nome)}"></label><label>Chi firma<input type="text" id="i_firmatario" value="${esc(v.firmatario)}"></label><label>Luogo<input type="text" id="i_luogo" value="${esc(v.luogo)}"></label></div>
+    <h3 style="margin-top:14px">Link del modulo</h3><p class="sotto">Chi ha questo link può mandare una richiesta. Se finisce in mani sbagliate, rigeneralo: quello vecchio smette di funzionare.</p><div class="barra"><input type="text" readonly value="${esc(ST.link)}" style="flex:1" onclick="this.select()"><button class="b r sg" id="rig">Rigenera</button></div></div>
+  </div>
+  <div class="card"><h3>Posta</h3><p class="sotto">Serve una casella da cui spedire (per esempio quella della segreteria). I dati te li dà chi gestisce la casella. Stato: ${ST.posta ? `<span class="su">configurata</span>` : `<span class="giu">non configurata</span>`}.</p>
+    <div class="campi"><label style="grid-column:1/-1">Indirizzi del team che ricevono copia (separati da virgola)<input type="text" id="i_mail_team" value="${esc(v.mail_team)}"></label>
+    <label>Indirizzo mittente<input type="email" id="i_smtp_mittente" value="${esc(v.smtp_mittente)}"></label><label>Server di invio (SMTP)<input type="text" id="i_smtp_host" value="${esc(v.smtp_host)}" placeholder="smtp.esempio.it"></label>
+    <label>Porta<input type="text" id="i_smtp_porta" value="${esc(v.smtp_porta)}"></label><label>Sicurezza<select id="i_smtp_sicurezza">${[["starttls", "STARTTLS (porta 587)"], ["ssl", "SSL (porta 465)"], ["nessuna", "nessuna"]].map(([k, t]) => `<option value="${k}" ${v.smtp_sicurezza === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+    <label>Nome utente<input type="text" id="i_smtp_utente" value="${esc(v.smtp_utente)}" autocomplete="off"></label><label>Password ${v.smtp_password_presente ? "(già salvata: lascia vuoto per tenerla)" : ""}<input type="password" id="i_smtp_password" autocomplete="new-password"></label>
+    <label style="grid-column:1/-1">Indirizzo pubblico del gestionale (per i link nelle mail)<input type="text" id="i_indirizzo" value="${esc(v.indirizzo)}" placeholder="https://permessi.achillepagliaro.cloud"></label></div>
+    <div class="barra sg" style="margin-top:12px"><button class="b p" id="is">Salva le impostazioni</button><input type="email" id="pa" placeholder="indirizzo per la prova"><button class="b" id="pp">Manda una mail di prova</button><span id="ie"></span></div></div>
+  <div class="due">
+    <div class="card"><h3>Chi può entrare</h3><div id="ut"></div><div class="barra sg" style="margin-top:10px"><input type="text" id="un" placeholder="Nuovo nome utente" autocapitalize="none"><input type="password" id="up" placeholder="Password (almeno 10)" autocomplete="new-password"><select id="ur"><option value="gestore">Può decidere</option><option value="lettore">Solo consultazione</option></select><button class="b" id="ua">Aggiungi</button></div><span id="um" class="giu"></span>
+      <h3 style="margin-top:14px">Cambia la tua password</h3><div class="barra"><input type="password" id="pv" placeholder="Password attuale" autocomplete="current-password"><input type="password" id="pn" placeholder="Nuova (almeno 10)" autocomplete="new-password"><button class="b" id="pc">Cambia</button></div><span id="pm"></span>
+      <h3 style="margin-top:14px" class="sg">Copia di sicurezza</h3><a class="b sg" href="/api/copia">Scarica l’archivio</a></div>
+    <div class="card"><h3>Registro delle operazioni</h3><div class="tw" style="max-height:420px" id="rg"></div></div>
+  </div>`;
+  if (g) {
+    $("#fc").onclick = () => $("#ff").click();
+    $("#ff").onchange = async () => { const fd = new FormData(); fd.append("file", $("#ff").files[0]); const r = await api("/api/firma", {method: "POST", body: fd}); if (r.errore) $("#fe").textContent = r.errore; else carica(); };
+    if (ST.firma) $("#ft").onclick = async () => { if (confirm("Togliere la firma? I prossimi moduli usciranno senza.")) { await api("/api/firma", {method: "DELETE"}); carica(); } };
+    $("#rig").onclick = async () => { if (confirm("Rigenerare il link? Quello vecchio smette di funzionare e va ridato a tutti.")) { await api("/api/chiave", {json: {}}); carica(); } };
+    $("#is").onclick = async () => { const j = {}; ["os_nome", "firmatario", "luogo", "mail_team", "smtp_mittente", "smtp_host", "smtp_porta", "smtp_sicurezza", "smtp_utente", "smtp_password", "indirizzo"].forEach(k => j[k] = $("#i_" + k).value); if (!j.smtp_password) delete j.smtp_password; await api("/api/impostazioni", {json: j}); await carica(); $("#ie").className = "su"; $("#ie").textContent = "Salvate."; };
+    $("#pp").onclick = async () => { $("#ie").className = ""; $("#ie").textContent = "Spedisco…"; const r = await api("/api/posta/prova", {json: {a: $("#pa").value}}); $("#ie").className = r.ok ? "su" : "giu"; $("#ie").textContent = r.ok ? "Mail di prova spedita." : "Non spedita: " + r.errore; };
+  }
+  $("#pc").onclick = async () => { const r = await api("/api/password", {json: {vecchia: $("#pv").value, nuova: $("#pn").value}}); $("#pm").className = r.ok ? "su" : "giu"; $("#pm").textContent = r.ok ? "Password cambiata." : r.errore; };
+  const ut = d => { $("#ut").innerHTML = d.utenti.map(u => `<div class="riga"><span class="l">${esc(u.nome)}</span><span style="flex:1;color:var(--mut)">${u.ruolo === "lettore" ? "solo consultazione" : "può decidere"}</span>${u.nome === IO ? "" : `<button class="b r sg" data-u="${esc(u.nome)}">Togli</button>`}</div>`).join("");
+    $("#ut").querySelectorAll("[data-u]").forEach(b => b.onclick = async () => { if (confirm("Togliere l’accesso a " + b.dataset.u + "?")) ut(await api("/api/utenti", {json: {nome: b.dataset.u, elimina: true}})); }); };
+  $("#ua").onclick = async () => { const r = await api("/api/utenti", {json: {nome: $("#un").value, password: $("#up").value, ruolo: $("#ur").value}}); $("#um").textContent = r.errore || ""; if (!r.errore) { $("#un").value = $("#up").value = ""; ut(r); } };
+  api("/api/utenti").then(ut);
+  api("/api/registro").then(d => $("#rg").innerHTML = `<table>` + d.voci.map(x => `<tr><td style="white-space:nowrap">${esc(x.quando.replace("T", " ").slice(0, 16))}</td><td>${esc(x.chi)}</td><td>${esc(x.cosa)}</td><td>${esc(x.dettaglio)}</td></tr>`).join("") + `</table>`);
+}
+carica();
+</script>
+</body>
+</html>
