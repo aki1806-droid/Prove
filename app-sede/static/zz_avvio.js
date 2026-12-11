@@ -3,11 +3,28 @@
 (() => {
   const {$, $$, esc, api, io, dataOra, avviso, modulo, pill, conferma} = App;
   App.registra("cruscotto", {titolo: "Cruscotto", ordine: 1, soloTeam: true, async disegna(m) {
-    const d = await api("/api/cruscotto");
-    m.innerHTML = `<h1>Buongiorno, ${esc(io.nome.split(" ")[0])}</h1><p class="sotto">La situazione di oggi, da tutte le sezioni.</p>
-      <div class="kpi">${d.riquadri.map(k => `<div class="k ${esc(k.tono || "")}" ${k.vista ? `data-vista="${esc(k.vista)}" tabindex="0"` : ""}><span>${esc(k.titolo)}</span><b>${esc(k.valore)}</b><small class="mut">${esc(k.nota || "")}</small></div>`).join("")}</div>
-      <div class="card"><h2>Ultimi movimenti</h2><div class="lista" style="margin-top:8px">${d.eventi.length ? d.eventi.map(e => `<div><span class="cresce">${esc(e.etichetta)}${e.chi ? ` · <b>${esc(e.chi)}</b>` : ""}</span><small>${dataOra(e.quando)}</small></div>`).join("") : App.vuoto("Ancora nessun movimento", "Qui compare quello che succede: nuovi contatti, iscrizioni ai corsi, voti, presenze.")}</div></div>`;
-    $$("[data-vista]", m).forEach(k => k.onclick = () => App.vai(k.dataset.vista));
+    const d = await api("/api/cruscotto"), V = App.viste;
+    const ora = new Date().getHours(), saluto = ora < 13 ? "Buongiorno" : ora < 18 ? "Buon pomeriggio" : "Buonasera";
+    const oggi = new Date().toLocaleDateString("it-IT", {weekday: "long", day: "numeric", month: "long"});
+    // i riquadri si raggruppano per la sezione a cui portano
+    const gruppi = {};
+    d.riquadri.forEach(k => { const v = (k.vista || "").split("/")[0]; (gruppi[v] = gruppi[v] || []).push(k); });
+    const ordine = Object.keys(gruppi).sort((a, b) => ((V[a] || {}).ordine || 90) - ((V[b] || {}).ordine || 90));
+    const allerta = d.riquadri.filter(k => k.tono === "attenzione");
+    const vuota = d.eventi.length < 10;
+    const passi = [["profilo", "Invita i soci", "Copia il link d’invito e mandalo a chi vuoi far entrare."], ["contatti", "Porta dentro i contatti", "Aggiungili a mano o importa un file da Excel."],
+      ["corsi", "Crea il primo corso", "Moduli, lezioni video, quiz e certificato."], ["community", "Apri la community", "Crea gli spazi «Annunci» e «Bacheca» con un clic."],
+      ["automazioni", "Accendi una ricetta", "Esempio: quando un socio si registra, dagli il benvenuto."], ["integrazioni", "Collega posta e newsletter", "Posta, SendFox, ElevenLabs, HeyGen."]].filter(p => V[p[0]]);
+    m.innerHTML = `<section class="eroe"><div><small>${esc(oggi)}</small><h1>${saluto}, ${esc(io.nome.split(" ")[0])}</h1>
+        <p>${allerta.length ? `Ci ${allerta.length === 1 ? "è una cosa" : "sono " + allerta.length + " cose"} da guardare oggi.` : vuota ? "La sede è pronta. Comincia dai passi qui sotto." : "Tutto in ordine. Ecco la situazione, sezione per sezione."}</p></div>
+        <div class="eroe-n">${allerta.map(k => `<button class="b oro" data-vista="${esc(k.vista || "")}">${esc(k.titolo)}: <b>${esc(k.valore)}</b></button>`).join("")}</div></section>
+      ${vuota ? `<h2 class="tit">Per cominciare</h2><div class="passi">${passi.map((p, i) => `<button class="passo" data-vista="${p[0]}"><i>${i + 1}</i><span><b>${esc(p[1])}</b><small>${esc(p[2])}</small></span>${App.icona(p[0])}</button>`).join("")}</div>` : ""}
+      <h2 class="tit">La situazione</h2>
+      <div class="sezioni">${ordine.map(v => `<div class="sez" ${v && V[v] ? `data-vista="${esc(v)}" tabindex="0" role="link"` : ""}><h3>${App.icona(v)}<span>${esc((V[v] || {}).titolo || "Altro")}</span></h3>
+        ${gruppi[v].map(k => `<div class="riga ${esc(k.tono || "")}"><span>${esc(k.titolo)}${k.nota ? `<small>${esc(k.nota)}</small>` : ""}</span><b>${esc(k.valore)}</b></div>`).join("")}</div>`).join("")}</div>
+      <div class="card"><h2>Ultimi movimenti</h2><div class="lista" style="margin-top:8px">${d.eventi.map(e => `<div><span class="cresce">${esc(e.etichetta)}${e.chi ? ` · <b>${esc(e.chi)}</b>` : ""}</span><small>${dataOra(e.quando)}</small></div>`).join("")}</div>
+        ${d.eventi.length ? "" : App.vuoto("Ancora nessun movimento", "Qui compare quello che succede: nuovi contatti, iscrizioni ai corsi, voti, presenze.")}</div>`;
+    $$("[data-vista]", m).forEach(k => { const va = () => k.dataset.vista && App.vai(k.dataset.vista); k.onclick = va; k.onkeydown = e => { if (e.key === "Enter") va(); }; });
   }});
   App.registra("profilo", {titolo: "Profilo e impostazioni", ordine: 99, gruppo: "Altro", async disegna(m) {
     const info = await api("/api/io"), admin = io.ruolo === "admin";
