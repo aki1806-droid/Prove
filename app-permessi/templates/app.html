@@ -127,18 +127,22 @@ const testoMail = (d, link) => `Buongiorno,\n${d.r.azione === "revoca" ? "la rev
 const mailto = d => `mailto:${encodeURIComponent(d.r.email || "")}?${d.team.length ? "cc=" + d.team.map(encodeURIComponent).join(",") + "&" : ""}subject=${encodeURIComponent(oggetto(d))}&body=${encodeURIComponent(testoMail(d, true))}`;
 async function dettaglio(id) {
   const d = await api("/api/richiesta/" + id), r = d.r, c = d.conto, attesa = r.stato === "attesa", g = RUOLO === "gestore";
-  const dopo = c.montante == null ? null : c.residuo - (r.azione === "revoca" ? -r.minuti : r.minuti);
+  const conto = t => { const c = d.conti[t];
+    if (!t) return `<div class="avviso">Scegli il tipo di permesso: da lì dipende quale montante viene scalato.</div>`;
+    if (t === "a15") return `<p class="sotto">I permessi non retribuiti (art. 15) non scalano il montante.</p>`;
+    const dopo = c.montante == null ? null : c.residuo - (r.azione === "revoca" ? -r.minuti : r.minuti);
+    return `<div class="card" style="background:var(--card2)"><b>${esc(c.nome)} · ${r.anno}</b><br>${c.montante == null ? `Montante non ancora inserito. Usate finora: ${ore(c.usati)}.` : `Montante ${ore(c.montante)} · usate ${ore(c.usati)} · <b>residuo ${ore(c.residuo)}</b>${attesa ? ` → dopo questa ${r.azione === "revoca" ? "revoca" : "richiesta"}: <b class="${dopo < 0 ? "giu" : "su"}">${ore(dopo)}</b>` : ""}`}</div>`; };
   $("#dlgc").innerHTML = `<button class="b x" id="chiudi">Chiudi</button>
   <span class="et ${r.stato}">${NOMI_STATO[r.stato]}</span>${r.origine === "team" ? ` <span class="et">inserita dal team</span>` : ""}
   <h2>${r.azione === "revoca" ? "Revoca" : "Permesso"} · ${esc(r.nome)}</h2>
   ${d.doppie.length && attesa ? `<div class="avviso">Attenzione: per questa persona c’è già un’altra richiesta negli stessi giorni.</div>` : ""}
   ${attesa && !d.firma ? `<div class="avviso">Non c’è la firma caricata: il modulo uscirebbe senza firma.</div>` : ""}
-  <dl><dt>Tipo</dt><dd>${esc(TIPI_L[r.tipo])}</dd><dt>Giorno/i</dt><dd>${esc(r.quando)}${r.dalle || r.alle ? ` · dalle ${esc(r.dalle || "—")} alle ${esc(r.alle || "—")}` : ""}</dd><dt>Totale ore</dt><dd><b>${esc(r.ore)}</b></dd>
+  <dl><dt>Tipo</dt><dd>${attesa && g ? `<select id="tipo" style="width:100%"><option value="">— scegli il tipo —</option>${Object.entries(TIPI_L).map(([k, t]) => `<option value="${k}" ${k === r.tipo ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : esc(TIPI_L[r.tipo] || "Da decidere")}</dd><dt>Giorno/i</dt><dd>${esc(r.quando)}${r.dalle || r.alle ? ` · dalle ${esc(r.dalle || "—")} alle ${esc(r.alle || "—")}` : ""}</dd><dt>Totale ore</dt><dd><b>${esc(r.ore)}</b></dd>
   <dt>Matricola</dt><dd>${esc(r.matricola)}</dd><dt>Categoria</dt><dd>${esc(r.categoria || "—")}</dd><dt>Codice fiscale</dt><dd>${esc(r.cf)}</dd><dt>U.O.</dt><dd>${esc(r.uo)}</dd><dt>E-mail</dt><dd>${esc(r.email || "—")}</dd>
   ${r.note ? `<dt>Nota</dt><dd>${esc(r.note)}</dd>` : ""}<dt>Chiesta il</dt><dd>${gg(r.creata)}</dd>
   ${r.decisa ? `<dt>Decisa</dt><dd>${gg(r.decisa)} da ${esc(r.decisa_da)}${r.protocollo ? " · rif. " + esc(r.protocollo) : ""}</dd>` : ""}${r.motivo ? `<dt>Motivo</dt><dd>${esc(r.motivo)}</dd>` : ""}${r.mail_stato ? `<dt>E-mail</dt><dd>${esc(r.mail_stato)}</dd>` : ""}</dl>
-  ${r.tipo !== "a15" ? `<div class="card" style="background:var(--card2)"><b>${esc(c.nome)} · ${r.anno}</b><br>${c.montante == null ? `Montante non ancora inserito. Usate finora: ${ore(c.usati)}.` : `Montante ${ore(c.montante)} · usate ${ore(c.usati)} · <b>residuo ${ore(c.residuo)}</b>${attesa ? ` → dopo questa ${r.azione === "revoca" ? "revoca" : "richiesta"}: <b class="${dopo < 0 ? "giu" : "su"}">${ore(dopo)}</b>` : ""}`}</div>` : `<p class="sotto">I permessi non retribuiti (art. 15) non scalano il montante.</p>`}
-  <div class="barra"><a class="b" href="/api/richiesta/${r.id}/modulo.pdf" target="_blank" rel="noopener">${r.stato === "approvata" ? "Apri il modulo firmato" : "Anteprima del modulo"}</a>
+  <div id="conto">${conto(r.tipo)}</div>
+  <div class="barra"><a class="b" id="ant" href="/api/richiesta/${r.id}/modulo.pdf${r.tipo ? "?tipo=" + r.tipo : ""}" target="_blank" rel="noopener">${r.stato === "approvata" ? "Apri il modulo firmato" : "Anteprima del modulo"}</a>
   ${r.stato === "approvata" ? `<a class="b" id="mia" href="${esc(mailto(d))}">Invia dalla mia mail</a><button class="b" id="cond">Condividi il PDF</button><button class="b sg" id="rim">Rispedisci per e-mail</button><button class="b r sg" id="ann">Annulla il permesso</button>` : ""}</div>
   ${r.stato === "approvata" ? `<p class="sotto" style="margin:-4px 0 10px">«Invia dalla mia mail» apre la tua posta con destinatario e testo pronti e il link per scaricare il modulo. «Condividi il PDF» allega il file: scegli Gmail o WhatsApp, l’indirizzo è già copiato e basta incollarlo.</p>` : ""}
   ${attesa && g ? `<div class="barra"><button class="b v" id="si">Approva, firma e spedisci</button><button class="b r" id="no">Respingi</button></div><div id="mot" hidden><textarea id="motivo" placeholder="Motivo: viene scritto nella mail a chi ha chiesto"></textarea><div class="barra" style="margin-top:8px"><button class="b r" id="no2">Conferma: respingi</button></div></div>` : ""}
@@ -147,7 +151,8 @@ async function dettaglio(id) {
   $("#chiudi").onclick = () => $("#dlg").close();
   const fatto = async r2 => { if (r2.errore) { $("#de").textContent = r2.errore; return; } $("#dlg").close(); await carica(); };
   if (attesa && g) {
-    $("#si").onclick = async () => { $("#si").disabled = true; $("#si").textContent = "Preparo il modulo…"; const x = await api(`/api/richiesta/${id}/decidi`, {json: {esito: "approva"}}); if (x.errore) return fatto(x); await carica(); dettaglio(id); };
+    $("#tipo").onchange = () => { const t = $("#tipo").value; $("#conto").innerHTML = conto(t); $("#ant").href = `/api/richiesta/${id}/modulo.pdf` + (t ? "?tipo=" + t : ""); $("#de").textContent = ""; };
+    $("#si").onclick = async () => { $("#si").disabled = true; $("#si").textContent = "Preparo il modulo…"; const x = await api(`/api/richiesta/${id}/decidi`, {json: {esito: "approva", tipo: $("#tipo").value}}); if (x.errore) { $("#si").disabled = false; $("#si").textContent = "Approva, firma e spedisci"; return fatto(x); } await carica(); dettaglio(id); };
     $("#no").onclick = () => { $("#mot").hidden = false; $("#motivo").focus(); };
     $("#no2").onclick = async () => fatto(await api(`/api/richiesta/${id}/decidi`, {json: {esito: "respingi", motivo: $("#motivo").value}}));
   }
@@ -185,12 +190,14 @@ async function nuovo() {
     <label>Mese<select id="f_mese">${MESI.slice(1).map((x, i) => `<option value="${i + 1}" ${i === new Date().getMonth() ? "selected" : ""}>${x}</option>`).join("")}</select></label>
     <label>Anno<select id="f_anno">${[y - 1, y, y + 1].map(a => `<option ${a === y ? "selected" : ""}>${a}</option>`).join("")}</select></label>
     <label>Dalle ore<input type="time" id="f_dalle"></label><label>Alle ore<input type="time" id="f_alle"></label>
-    <label>Totale ore<input type="number" id="f_ore" min="0"></label><label>e minuti<select id="f_minuti"><option>0</option><option>15</option><option>30</option><option>45</option></select></label>
+    <label>Durata di ogni giornata<select id="f_durata"><option value="432">7 ore e 12 minuti</option><option value="360">6 ore</option><option value="">altro totale…</option></select></label>
+    <label class="alt" hidden>Totale ore<input type="number" id="f_ore" min="0"></label><label class="alt" hidden>e minuti<input type="number" id="f_minuti" min="0" max="59" value="0"></label>
     <label style="grid-column:1/-1">Nota<input type="text" id="f_note"></label>
   </div>
   <label style="display:block;margin:12px 0"><input type="checkbox" id="f_manda"> Spedisci il modulo firmato per e-mail alla persona e al team</label>
   <div class="barra"><button class="b p" id="salva">Registra il permesso</button><span id="ne" class="giu"></span></div></div>`;
-  const C = ["azione", "tipo", "nome", "matricola", "categoria", "cf", "uo", "email", "giorni", "mese", "anno", "dalle", "alle", "ore", "minuti", "note"];
+  const C = ["azione", "tipo", "nome", "matricola", "categoria", "cf", "uo", "email", "giorni", "mese", "anno", "dalle", "alle", "durata", "ore", "minuti", "note"];
+  $("#f_durata").onchange = () => m.querySelectorAll(".alt").forEach(x => x.hidden = $("#f_durata").value !== "");
   $("#chi").onchange = e => { const p = an.persone[e.target.value]; if (p) ["nome", "matricola", "categoria", "cf", "uo", "email"].forEach(k => $("#f_" + k).value = p[k] || ""); };
   $("#salva").onclick = async () => {
     const j = {manda: $("#f_manda").checked}; C.forEach(k => j[k] = $("#f_" + k).value);

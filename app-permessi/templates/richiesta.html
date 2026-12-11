@@ -45,10 +45,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:14px 0 30px}
       <label class="sc"><input type="radio" name="azione" value="richiede" {{ 'checked' if d.get('azione') != 'revoca' }}> Chiedo un permesso</label>
       <label class="sc"><input type="radio" name="azione" value="revoca" {{ 'checked' if d.get('azione') == 'revoca' }}> Revoco un permesso già chiesto</label>
     </div>
-    <label style="margin-top:14px">Tipo di permesso</label>
-    {% for k, t in tipi.items() %}
-    <label class="sc"><input type="radio" name="tipo" value="{{ k }}" {{ 'checked' if d.get('tipo') == k }} required> {{ t }}</label>
-    {% endfor %}
+    <p class="aiuto">Il tipo di permesso (art. 10, art. 13…) lo sceglie il team quando valuta la richiesta.</p>
   </fieldset>
 
   <fieldset><legend>Chi sei</legend>
@@ -74,15 +71,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:14px 0 30px}
       <div><label for="mese">Mese</label><select id="mese" name="mese">{% for i in range(1, 13) %}<option value="{{ i }}" {{ 'selected' if (d.get('mese') or oggi.month)|int == i }}>{{ mesi[i] }}</option>{% endfor %}</select></div>
       <div><label for="anno">Anno</label><select id="anno" name="anno">{% for a in anni %}<option {{ 'selected' if (d.get('anno') or oggi.year)|int == a }}>{{ a }}</option>{% endfor %}</select></div>
     </div>
+    <label>Durata del permesso</label>
+    <div class="due">
+      <label class="sc"><input type="radio" name="durata" value="432" {{ 'checked' if d.get('durata')|string == '432' }} required> 7 ore e 12 minuti</label>
+      <label class="sc"><input type="radio" name="durata" value="360" {{ 'checked' if d.get('durata')|string == '360' }}> 6 ore</label>
+    </div>
+    <p class="aiuto">È la durata di ogni giornata: se i giorni sono più di uno, il totale lo calcoliamo noi.</p>
     <div class="due">
       <div><label for="dalle">Dalle ore (facoltativo)</label><input id="dalle" name="dalle" type="time" value="{{ d.get('dalle', '') }}"></div>
       <div><label for="alle">Alle ore (facoltativo)</label><input id="alle" name="alle" type="time" value="{{ d.get('alle', '') }}"></div>
     </div>
-    <div class="due">
-      <div><label for="ore">Totale ore</label><input id="ore" name="ore" type="number" min="0" max="400" value="{{ d.get('ore', '') }}" required></div>
-      <div><label for="minuti">e minuti</label><select id="minuti" name="minuti">{% for m in (0, 15, 30, 45) %}<option value="{{ m }}" {{ 'selected' if d.get('minuti')|string == m|string }}>{{ '%02d'|format(m) }}</option>{% endfor %}</select></div>
-    </div>
-    <p class="aiuto">Se i giorni sono più di uno, scrivi il totale di tutte le ore.</p>
     <label for="note">Nota per il team (facoltativa)</label>
     <textarea id="note" name="note" rows="3" maxlength="500" placeholder="Per esempio: riunione del direttivo provinciale">{{ d.get('note', '') }}</textarea>
   </fieldset>
@@ -93,18 +91,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:14px 0 30px}
 <footer>I dati servono solo a gestire i permessi sindacali.</footer>
 </main>
 <script>
-// se ci sono gli orari e un solo giorno, propone il totale
+// con l'ora di inizio e la durata, propone l'ora di fine
 const q = s => document.querySelector(s);
-function totale() {
-  const a = q("#dalle").value, b = q("#alle").value, g = (q("#giorni").value.match(/\d+/g) || []).length;
-  if (!a || !b || g > 1) return;
-  const m = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), d = m(b) - m(a);
-  if (d <= 0) return;
-  q("#ore").value = Math.floor(d / 60);
-  const mm = Math.round(d % 60 / 15) * 15 % 60;
-  q("#minuti").value = mm;
+function fine() {
+  const a = q("#dalle").value, d = document.querySelector("input[name=durata]:checked");
+  if (!a || !d) return;
+  const f = +a.slice(0, 2) * 60 + +a.slice(3, 5) + +d.value;
+  if (f < 1440) q("#alle").value = String(Math.floor(f / 60)).padStart(2, "0") + ":" + String(f % 60).padStart(2, "0");
 }
-q("#dalle").onchange = q("#alle").onchange = totale;
+q("#dalle").onchange = fine;
+document.querySelectorAll("input[name=durata]").forEach(x => x.onchange = fine);
 </script>
 </body>
 </html>

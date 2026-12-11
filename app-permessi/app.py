@@ -224,13 +224,22 @@ def home():
 
 # ---------------------------------------------------------------- richieste: regole comuni
 
-def leggi_richiesta(src, serve_email=True):
-    """Controlla i dati di una richiesta. -> (dati, errori)"""
+DURATE = (432, 360)  # minuti di una giornata di permesso: 7 ore e 12 oppure 6 ore
+
+
+def nome_tipo(t):
+    return TIPI_BREVI.get(t, "Tipo da decidere")
+
+
+def leggi_richiesta(src, serve_email=True, dal_team=False):
+    """Controlla i dati di una richiesta. -> (dati, errori)
+    Dal modulo pubblico il tipo non si sceglie (lo decide il team) e la durata è 7.12 o 6 ore a giornata;
+    il team può anche scrivere un totale libero, per registrare le ore usate prima dell'app."""
     v = lambda k, n=120: re.sub(r"\s+", " ", str(src.get(k) or "")).strip()[:n]
     e, d = [], {}
     d["azione"] = "revoca" if v("azione") == "revoca" else "richiede"
-    d["tipo"] = v("tipo")
-    if d["tipo"] not in TIPI:
+    d["tipo"] = v("tipo") if dal_team else ""
+    if dal_team and d["tipo"] not in TIPI:
         e.append("Scegli il tipo di permesso.")
     d["nome"] = v("nome", 80).upper()
     if len(d["nome"]) < 5 or " " not in d["nome"]:
@@ -265,12 +274,23 @@ def leggi_richiesta(src, serve_email=True):
         if d[k] and not re.fullmatch(r"([01]?\d|2[0-3])[:.][0-5]\d", d[k]):
             e.append("Gli orari vanno scritti come 08:00.")
         d[k] = d[k].replace(".", ":")
-    try:
-        d["minuti"] = int(v("ore") or 0) * 60 + int(v("minuti") or 0)
-        assert 0 < d["minuti"] <= 400 * 60 and 0 <= int(v("minuti") or 0) < 60
-    except (ValueError, AssertionError):
+    durata = int(v("durata")) if v("durata").isdigit() else 0
+    if durata in DURATE:
+        d["minuti"] = durata * max(1, len(giorni))
+        if d["dalle"] and not d["alle"] and len(giorni) == 1 and not e:
+            fine = int(d["dalle"].split(":")[0]) * 60 + int(d["dalle"].split(":")[1]) + durata
+            if fine < 24 * 60:
+                d["alle"] = f"{fine // 60:02d}:{fine % 60:02d}"
+    elif dal_team:
+        try:
+            d["minuti"] = int(v("ore") or 0) * 60 + int(v("minuti") or 0)
+            assert 0 < d["minuti"] <= 400 * 60 and 0 <= int(v("minuti") or 0) < 60
+        except (ValueError, AssertionError):
+            d["minuti"] = 0
+            e.append("Indica il totale delle ore.")
+    else:
         d["minuti"] = 0
-        e.append("Indica il totale delle ore.")
+        e.append("Scegli la durata: 7 ore e 12 minuti oppure 6 ore.")
     d["note"] = v("note", 500)
     return d, e
 
@@ -390,10 +410,10 @@ def modulo_pubblico(chiave):
                                  dati["cf"], dati["uo"], dati["email"], dati["giorni"], dati["mese"], dati["anno"], dati["dalle"],
                                  dati["alle"], dati["minuti"], dati["note"]))
                 d.commit()
-                scrivi_registro("nuova richiesta", f"{dati['nome']}: {dati['azione']} {TIPI_BREVI[dati['tipo']]}, {quando_dice(dati)}, {ore_testo(dati['minuti'])}", chi="modulo")
+                scrivi_registro("nuova richiesta", f"{dati['nome']}: {dati['azione']}, {quando_dice(dati)}, {ore_testo(dati['minuti'])}", chi="modulo")
                 base, c = indirizzo_base(), configurazione_posta()
                 cosa = f"{'Revoca' if dati['azione'] == 'revoca' else 'Richiesta'} di permesso sindacale"
-                righe = (f"{dati['nome']} (matricola {dati['matricola']})\n{TIPI_BREVI[dati['tipo']]}\n"
+                righe = (f"{dati['nome']} (matricola {dati['matricola']})\n"
                          f"Giorno/i: {quando_dice(dati)}\nTotale ore: {modulo.hmm(dati['minuti'])}\nU.O.: {dati['uo']}")
                 spedisci_dopo(None, [dati["email"]], [], f"{cosa} ricevuta",
                               f"Abbiamo ricevuto la tua richiesta. Il team la valuta e ti risponde a questo indirizzo.\n\n{righe}\n\n"
@@ -403,7 +423,7 @@ def modulo_pubblico(chiave):
                                   f"È arrivata una richiesta da valutare.\n\n{righe}\n" + (f"Nota: {dati['note']}\n" if dati["note"] else "")
                                   + f"\nApri il gestionale per approvarla o respingerla:\n{base}/" + FIRMA_MAIL.format(os_nome=c["os_nome"]))
                 return redirect(f"/stato/{token}")
-    return render_template("richiesta.html", tipi=TIPI, mesi=MESI, oggi=oggi, errori=errori, d=dati,
+    return render_template("richiesta.html", mesi=MESI, oggi=oggi, errori=errori, d=dati,
                            os_nome=imp("os_nome"), anni=[oggi.year, oggi.year + 1])
 
 
@@ -417,7 +437,7 @@ def per_token(token):
 @app.route("/stato/<token>")
 def stato(token):
     r = per_token(token)
-    return render_template("stato.html", r=r, tipo=TIPI_BREVI[r["tipo"]], quando=quando_dice(r), ore=modulo.hmm(r["minuti"]),
+    return render_template("stato.html", r=r, tipo=nome_tipo(r["tipo"]) if r["tipo"] else "Lo decide il team", quando=quando_dice(r), ore=modulo.hmm(r["minuti"]),
                            os_nome=imp("os_nome"), pdf=r["stato"] == "approvata" and os.path.exists(percorso_pdf(r)))
 
 
@@ -438,7 +458,7 @@ def nome_file(r):
 def riga(r):
     d = dict(r)
     d.pop("token", None)
-    d.update(tipo_nome=TIPI_BREVI[r["tipo"]], quando=quando_dice(r), ore=modulo.hmm(r["minuti"]), ore_testo=ore_testo(r["minuti"]))
+    d.update(tipo_nome=nome_tipo(r["tipo"]), quando=quando_dice(r), ore=modulo.hmm(r["minuti"]), ore_testo=ore_testo(r["minuti"]))
     return d
 
 
@@ -452,6 +472,8 @@ def conti(anno):
     for x in d.execute("select tipo, stato, azione, sum(minuti) m, count(*) n from richieste where anno=? and stato in ('approvata','attesa') "
                        "group by tipo, stato, azione", (anno,)):
         segno = -1 if x["azione"] == "revoca" else 1
+        if x["tipo"] not in out:  # in attesa, tipo non ancora deciso dal team
+            continue
         if x["stato"] == "approvata":
             out[x["tipo"]]["usati"] += segno * x["m"]
             out[x["tipo"]]["permessi"] += x["n"] if segno > 0 else 0
@@ -495,11 +517,12 @@ def trova(rid):
 @protetto
 def api_richiesta(rid):
     r = trova(rid)
-    c = conti(r["anno"])[r["tipo"]]
+    tutti = conti(r["anno"])
+    c = tutti.get(r["tipo"])
     altri = [riga(x) for x in db().execute("select * from richieste where matricola=? and id<>? order by anno desc, mese desc limit 12", (r["matricola"], rid))]
     doppie = [x for x in altri if x["anno"] == r["anno"] and x["mese"] == r["mese"] and x["stato"] in ("attesa", "approvata")
               and set(x["giorni"].split(", ")) & set(r["giorni"].split(", "))]
-    return jsonify(r=riga(r), conto=c, altri=altri, doppie=[x["id"] for x in doppie], firma=os.path.exists(FIRMA),
+    return jsonify(r=riga(r), conto=c, conti=tutti, altri=altri, doppie=[x["id"] for x in doppie], firma=os.path.exists(FIRMA),
                    pubblico=f"{indirizzo_base()}/stato/{r['token']}", team=configurazione_posta()["team"],
                    os_nome=imp("os_nome"), file=nome_file(r))
 
@@ -510,7 +533,10 @@ def api_pdf(rid):
     r = trova(rid)
     if r["stato"] == "approvata" and os.path.exists(percorso_pdf(r)):
         return send_file(percorso_pdf(r), mimetype="application/pdf", download_name=nome_file(r))
-    dati = modulo.crea(dati_modulo(r), FIRMA if os.path.exists(FIRMA) and r["stato"] == "attesa" else None)
+    dm = dati_modulo(r)
+    if r["stato"] == "attesa" and request.args.get("tipo") in TIPI:
+        dm["tipo"] = request.args["tipo"]
+    dati = modulo.crea(dm, FIRMA if os.path.exists(FIRMA) and r["stato"] == "attesa" else None)
     return Response(dati, mimetype="application/pdf", headers={"Content-Disposition": "inline; filename=anteprima.pdf"})
 
 
@@ -555,6 +581,13 @@ def api_decidi(rid):
     if r["stato"] != "attesa":
         return jsonify(errore="Questa richiesta è già stata decisa."), 409
     if j.get("esito") == "approva":
+        tipo = j.get("tipo") or r["tipo"]
+        if tipo not in TIPI:
+            return jsonify(errore="Scegli il tipo di permesso prima di approvare."), 400
+        if tipo != r["tipo"]:
+            db().execute("update richieste set tipo=? where id=?", (tipo, rid))
+            db().commit()
+            r = trova(rid)
         return jsonify(ok=True, protocollo=approva(r))
     if j.get("esito") == "respingi":
         motivo = re.sub(r"\s+", " ", str(j.get("motivo") or "")).strip()[:400]
@@ -566,7 +599,7 @@ def api_decidi(rid):
         scrivi_registro("respinta", f"{r['nome']}: {quando_dice(r)} – {motivo}")
         c = configurazione_posta()
         spedisci_dopo(rid, [r["email"]] if r["email"] else [], c["team"], f"Richiesta di permesso non approvata – {r['nome']} – {quando_dice(r)}",
-                      f"La richiesta non è stata approvata.\n\n{r['nome']} (matricola {r['matricola']})\n{TIPI_BREVI[r['tipo']]}\n"
+                      f"La richiesta non è stata approvata.\n\n{r['nome']} (matricola {r['matricola']})\n"
                       f"Giorno/i: {quando_dice(r)}\nTotale ore: {modulo.hmm(r['minuti'])}\n\nMotivo: {motivo}" + FIRMA_MAIL.format(os_nome=c["os_nome"]))
         return jsonify(ok=True)
     return jsonify(errore="Esito non valido."), 400
@@ -603,7 +636,7 @@ def api_rimanda(rid):
 def api_nuova():
     """Permesso inserito dal team: è già approvato. Serve anche a registrare le ore usate prima dell'app."""
     j = request.get_json(force=True)
-    dati, errori = leggi_richiesta(j, serve_email=False)
+    dati, errori = leggi_richiesta(j, serve_email=False, dal_team=True)
     if errori:
         return jsonify(errore=" ".join(errori)), 400
     d = db()
@@ -667,6 +700,9 @@ def api_rendiconto():
             avvisi.append({"g": "alto", "t": f"{v['nome']}: resta meno del 15% del montante ({ore_testo(v['residuo'])})."})
         if v["attesa"] and v["residuo"] - v["attesa"] < 0 <= v["residuo"]:
             avvisi.append({"g": "medio", "t": f"{v['nome']}: le richieste in attesa ({ore_testo(v['attesa'])}) superano il residuo."})
+    senza = d.execute("select coalesce(sum(minuti), 0) m, count(*) n from richieste where anno=? and stato='attesa' and tipo=''", (anno,)).fetchone()
+    if senza["n"]:
+        avvisi.append({"g": "medio", "t": f"Richieste in attesa senza tipo: {senza['n']} ({ore_testo(senza['m'])}). Entrano nei conti quando le approvi."})
     for u in uo.values():
         u["persone"] = len(u["persone"])
     return jsonify(anno=anno, tipi=list(c.values()), mesi=mesi, avvisi=avvisi, trascorsi=trascorsi,
@@ -698,7 +734,7 @@ def api_esporta():
     w.writerow(["Rif.", "Stato", "Richiede/revoca", "Tipo", "Cognome e nome", "Matricola", "Categoria", "U.O.", "Giorni", "Mese", "Anno",
                 "Dalle", "Alle", "Ore (h.mm)", "Ore decimali", "Richiesta il", "Decisa il", "Decisa da", "Motivo", "Origine"])
     for x in db().execute("select * from richieste where anno=? order by mese, giorni, id", (anno,)):
-        w.writerow([x["protocollo"] or "", x["stato"], x["azione"], TIPI_BREVI[x["tipo"]], x["nome"], x["matricola"], x["categoria"], x["uo"],
+        w.writerow([x["protocollo"] or "", x["stato"], x["azione"], nome_tipo(x["tipo"]) if x["tipo"] else "", x["nome"], x["matricola"], x["categoria"], x["uo"],
                     x["giorni"], MESI[x["mese"]], x["anno"], x["dalle"], x["alle"], modulo.hmm(x["minuti"]),
                     f"{x['minuti'] / 60:.2f}".replace(".", ","), x["creata"][:10], (x["decisa"] or "")[:10], x["decisa_da"] or "",
                     x["motivo"] or "", x["origine"]])
