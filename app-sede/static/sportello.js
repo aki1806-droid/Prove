@@ -214,7 +214,7 @@
     let nota = "";
     if (file.length) { const falliti = await caricaFile(rid, r.id, file, t => st.textContent = t); if (falliti.length) nota = (falliti.length === 1 ? "Il messaggio è partito, ma un allegato non è stato caricato: " : "Il messaggio è partito, ma alcuni allegati non sono stati caricati: ") + falliti[0]; r = await api(base); if (r.errore) return App.vai("sportello", rid); }
     fatto(r);
-    if (nota) { avviso(nota, "rosso"); const e2 = $("#sp_e"); if (e2) e2.textContent = nota; }
+    if (nota) { const e2 = $("#sp_e"); if (e2) e2.textContent = nota; else avviso(nota, "rosso"); }
   }
 
   // ------------------------------------------------------------------ team: casella

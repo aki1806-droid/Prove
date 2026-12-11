@@ -60,11 +60,12 @@ const App = window.App = (() => {
   }
   // Numero accanto alla voce di menu (es. cose da fare). 0 lo nasconde.
   function conto(id, n) { conti[id] = n; const e = $(`[data-conto="${id}"]`); if (e) { e.hidden = !n; e.textContent = n; } }
+  let giri = 0;
   async function apri() {
     const [id, ...resto] = decodeURIComponent(location.hash.slice(1)).split("/"), par = resto.join("/");
     let v = viste[id]; if (!v || !permessa(v)) v = viste[io.team ? "cruscotto" : "casa"] || Object.values(viste)[0];
-    corrente = v.id; nav(); $("#titolo").textContent = v.titolo; const m = $("#m"); m.innerHTML = `<p class="mut">Carico…</p>`; window.scrollTo(0, 0);
-    try { await v.disegna(m, par); } catch (e) { console.error(e); m.innerHTML = `<div class="avviso rosso">Questa pagina non si è aperta: ${esc(e.message)}</div>`; }
+    corrente = v.id; nav(); $("#titolo").textContent = v.titolo; const giro = ++giri, m = $("#m"); m.innerHTML = `<p class="mut">Carico…</p>`; window.scrollTo(0, 0);
+    try { await v.disegna(m, par); } catch (e) { if (giro !== giri) return; console.error(e); m.innerHTML = `<div class="avviso rosso">Questa pagina non si è aperta: ${esc(e.message)}</div>`; }
   }
   // Bottoni rapidi sempre visibili (ricerca, notifiche, guida…): App.attrezzo("id", {titolo, ordine, azione})
   const attrezzi = {};
