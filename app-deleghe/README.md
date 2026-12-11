@@ -1,0 +1,40 @@
+# Deleghe CISL FP
+
+Archivio mensile degli elenchi delle deleghe sindacali, con statistiche comparative.
+Ogni mese si carica il PDF dell'elenco: l'app lo legge, controlla che la somma delle
+righe coincida con il totale scritto nel PDF, salva i dati nel database e butta il file.
+
+**Dati sensibili.** L'archivio contiene nomi e adesione sindacale. In questo repository
+c'è solo il codice: mai PDF, mai il database, mai esportazioni. L'app si usa solo dietro
+accesso con password e solo in HTTPS.
+
+## Cosa fa
+
+- **Panoramica**: deleghe attive, trattenute, nuove, cessate e a zero, mese per mese.
+- **Confronto fra due mesi** qualunque (mese prima, stesso mese dell'anno prima, da inizio
+  anno): nuove, cessate, cambi di sede, di profilo e di trattenuta, con ricerca, CSV e stampa.
+- **Anno per anno**: saldo, entrate e uscite, media, trattenute dell'anno, e lo stesso
+  mese messo a confronto negli anni.
+- **Profili e sedi**: ripartizione e andamento nel tempo di ogni voce.
+- **Persone**: ricerca in tutto l'archivio e storia mese per mese di ciascuno.
+- **Da ricontattare**: chi è uscito o è sceso a zero nell'ultimo mese, con esito e nota.
+- **Archivio**: caricamento, elenchi presenti, copia di sicurezza, utenti, registro.
+
+## Com'è fatta
+
+`app.py` (Flask + SQLite), `parser.py` (lettura del PDF con `pdftotext -bbox`),
+`templates/` (una pagina, JavaScript senza librerie). Il database sta in `DELEGHE_DATI`.
+
+## Avvio sul server
+
+    echo "DELEGHE_DOMINIO=deleghe.esempio.it" > .env
+    echo "DELEGHE_CODICE=$(openssl rand -hex 12)" >> .env
+    docker compose up -d --build
+
+Il dominio deve già puntare al server. Al primo accesso l'app chiede il codice di
+attivazione e fa scegliere nome utente e password; dopo, il codice non serve più.
+
+## Prova in locale
+
+    pip install -r requirements.txt     # serve anche poppler-utils
+    DELEGHE_CODICE=prova DELEGHE_HTTP=1 python app.py

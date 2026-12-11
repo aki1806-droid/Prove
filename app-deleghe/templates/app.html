@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deleghe CISL FP</title>
+<style>
+:root{--bg:#0d2a20;--card:#123528;--card2:#0f2e23;--ink:#f2efe6;--mut:#a9bcb1;--oro:#e3b34a;--bordo:#245443;--su:#7fd39a;--giu:#ff9d8a;--blu:#8cc3e8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0a2219;border-bottom:1px solid var(--bordo)}
+.testa{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1240px;margin:auto}
+.testa h1{font:700 19px Georgia,serif;margin:0;flex:1}
+.testa small{color:var(--mut)}
+.testa a{color:var(--oro);text-decoration:none;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px;max-width:1240px;margin:auto;scrollbar-width:none}
+nav button{white-space:nowrap;background:none;border:1px solid transparent;color:var(--mut);padding:7px 12px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on{background:var(--oro);color:#1d1603;font-weight:700}
+main{max-width:1240px;margin:auto;padding:16px}
+h2{font:700 22px Georgia,serif;margin:6px 0 4px}
+h3{font:700 16px system-ui;margin:0 0 8px}
+.sotto{color:var(--mut);margin:0 0 14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 18px}
+.k{background:var(--card);border:1px solid var(--bordo);border-radius:14px;padding:12px 14px}
+.k b{display:block;font:700 26px Georgia,serif}
+.k span{color:var(--mut);font-size:13px}
+.k em{font-style:normal;font-size:13px}
+.su{color:var(--su)}.giu{color:var(--giu)}.oro{color:var(--oro)}
+.card{background:var(--card);border:1px solid var(--bordo);border-radius:14px;padding:14px;margin-bottom:16px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:16px}.due>*{min-width:0}
+svg{max-width:760px;display:block}a.b{text-decoration:none;display:inline-block}
+.barra input{min-width:0;max-width:100%;flex:1 1 150px}
+@media(max-width:820px){.due{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--bordo);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;position:sticky;top:0;background:var(--card)}
+th[data-o]{cursor:pointer}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.clic{cursor:pointer}
+tr.clic:hover td{background:#173f30}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+select,input[type=text],input[type=search],input[type=password],textarea{background:#0b241b;color:var(--ink);border:1px solid var(--bordo);border-radius:10px;padding:8px 10px;font:inherit}
+input[type=search]{flex:1;min-width:180px}
+textarea{width:100%;min-height:70px}
+.b{background:var(--card2);color:var(--ink);border:1px solid var(--bordo);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+.b:hover{border-color:var(--oro)}
+.b.p{background:var(--oro);color:#1d1603;border-color:var(--oro);font-weight:700}
+.b.on{border-color:var(--oro);color:var(--oro)}
+.b.r{color:var(--giu)}
+.et{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--bordo);white-space:nowrap}
+.et.nuova{color:var(--su);border-color:#2f6e49}.et.cessata{color:var(--giu);border-color:#7a3528}.et.var{color:var(--oro);border-color:#6b5520}
+.avviso{background:#3a2c10;border:1px solid #6b5520;color:#f3d48a;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.vuoto{color:var(--mut);padding:26px;text-align:center}
+.zona{border:2px dashed var(--bordo);border-radius:14px;padding:26px;text-align:center;color:var(--mut)}
+.zona.sopra{border-color:var(--oro);color:var(--ink)}
+.riga{display:flex;gap:8px;align-items:center;margin:3px 0;font-size:13.5px}
+.riga .l{width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.riga .t{flex:1;height:10px;background:#0b241b;border-radius:6px;overflow:hidden}
+.riga .t i{display:block;height:100%;background:var(--oro)}
+.riga .v{width:86px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.riga .l{width:120px}}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--bordo);border-radius:16px;padding:0;width:min(680px,94vw);max-height:90vh}
+dialog::backdrop{background:#000a}
+.dlg{padding:18px}
+.dlg .x{float:right}
+svg text{fill:var(--mut);font:11px system-ui}
+.riservato{font-size:12.5px;color:var(--mut);text-align:center;padding:18px}
+@media print{header,nav,.barra,.noprint{display:none!important}body{background:#fff;color:#000}.card,.k{border-color:#bbb;background:#fff}th{background:#fff;color:#333}}
+</style>
+</head>
+<body>
+<header>
+  <div class="testa"><h1>Deleghe CISL FP <small id="ult"></small></h1><small>{{ utente }}</small><a href="/esci">Esci</a></div>
+  <nav id="nav"></nav>
+</header>
+<main id="m"></main>
+<div class="riservato">Archivio riservato: contiene dati personali sull’adesione sindacale. Non condividere schermate né file esportati.</div>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+<script>
+const CSRF = {{ csrf|tojson }};
+const VISTE = [["panoramica","Panoramica"],["confronto","Confronto fra due mesi"],["anni","Anno per anno"],["riparto","Profili e sedi"],["persone","Persone"],["ricontatti","Da ricontattare"],["archivio","Archivio e caricamento"]];
+const MESI = ["","gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const ESITI = ["","da chiamare","contattato","rientra","non rientra","pensionato / trasferito","errore dell'elenco"];
+let P = null, vista = "panoramica", S = {};
+const $ = s => document.querySelector(s), m = $("#m");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const eur = n => n == null ? "—" : (n < 0 ? "−" : "") + num(Math.floor(Math.abs(n) + 1e-9)) + "," + String(Math.round((Math.abs(n) % 1) * 100 + 1e-7) % 100).padStart(2, "0") + " €";
+const seg = (n, f = num) => n == null ? "—" : `<span class="${n > 0 ? "su" : n < 0 ? "giu" : ""}">${n > 0 ? "+" : n < 0 ? "−" : ""}${f(Math.abs(n))}</span>`;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+async function api(url, opt = {}) {
+  opt.headers = Object.assign({"X-Deleghe": CSRF}, opt.headers || {});
+  if (opt.json) { opt.method = opt.method || "POST"; opt.body = JSON.stringify(opt.json); opt.headers["Content-Type"] = "application/json"; }
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = "/accesso"; throw new Error("sessione"); }
+  const j = await r.json().catch(() => ({errore: "Risposta non leggibile dal server."}));
+  j._stato = r.status;
+  return j;
+}
+
+function nav() {
+  $("#nav").innerHTML = VISTE.map(([k, t]) => `<button data-v="${k}" class="${k === vista ? "on" : ""}">${t}</button>`).join("");
+}
+$("#nav").onclick = e => { const b = e.target.closest("button"); if (b) vai(b.dataset.v); };
+function vai(v) { vista = v; nav(); disegna(); scrollTo(0, 0); }
+
+async function carica() {
+  P = await api("/api/panoramica");
+  const u = P.mesi.at(-1);
+  $("#ult").textContent = u ? "· " + u.nome : "";
+  if (!P.mesi.length && vista !== "archivio") vista = "archivio";
+  nav(); disegna();
+}
+function disegna() { ({panoramica, confronto, anni, riparto, persone, ricontatti, archivio})[vista](); }
+
+/* ---------- grafici ---------- */
+function linea(punti, opz = {}) {
+  if (punti.length < 2) return `<div class="vuoto">Il grafico compare quando ci sono almeno due mesi.</div>`;
+  const W = 720, H = 220, L = 52, R = 14, T = 14, B = 30;
+  const ys = punti.map(p => p.y), lo = Math.min(...ys), hi = Math.max(...ys), mar = (hi - lo || 1) * .15;
+  const a = lo - mar, b = hi + mar, X = i => L + i * (W - L - R) / (punti.length - 1), Y = v => T + (b - v) * (H - T - B) / (b - a);
+  const f = opz.f || num, passo = Math.ceil(punti.length / 12);
+  let g = "", ult;
+  for (let i = 0; i <= 3; i++) { const v = a + (b - a) * i / 3; g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#245443"/>${f(v) === ult ? "" : `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${ult = f(v)}</text>`}`; }
+  const d = punti.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.y).toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opz.titolo || "")}">${g}<path d="${d}" fill="none" stroke="#e3b34a" stroke-width="2.5"/>` +
+    punti.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.5" fill="#e3b34a"><title>${esc(p.x)}: ${f(p.y)}</title></circle>` + (i % passo === 0 ? `<text x="${X(i)}" y="${H - 10}" text-anchor="${i === 0 ? "start" : i === punti.length - 1 ? "end" : "middle"}">${esc(p.e)}</text>` : "")).join("") + `</svg>`;
+}
+function colonne(dati) {
+  if (!dati.length) return `<div class="vuoto">Servono almeno due mesi consecutivi.</div>`;
+  const W = 720, H = 200, L = 30, B = 30, T = 12, mx = Math.max(1, ...dati.flatMap(d => [d.a, d.b])), w = (W - L) / dati.length, bw = Math.min(22, w / 2 - 3);
+  const Y = v => T + (mx - v) * (H - T - B) / mx, passo = Math.ceil(dati.length / 12);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Nuove e cessate per mese"><line x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="#245443"/><text x="${L - 4}" y="${T + 8}" text-anchor="end">${mx}</text>` +
+    dati.map((d, i) => { const c = L + w * i + w / 2; return `<rect x="${c - bw - 1}" y="${Y(d.a)}" width="${bw}" height="${H - B - Y(d.a)}" fill="#7fd39a" rx="2"><title>${esc(d.x)}: ${d.a} nuove</title></rect><rect x="${c + 1}" y="${Y(d.b)}" width="${bw}" height="${H - B - Y(d.b)}" fill="#ff9d8a" rx="2"><title>${esc(d.x)}: ${d.b} cessate</title></rect>` + (i % passo === 0 ? `<text x="${c}" y="${H - 10}" text-anchor="middle">${esc(d.e)}</text>` : ""); }).join("") + `</svg>`;
+}
+const etm = x => MESI[x.mese] + " " + String(x.anno).slice(2);
+
+/* ---------- panoramica ---------- */
+function panoramica() {
+  const M = P.mesi, u = M.at(-1), p = M.at(-2);
+  if (!u) return archivio();
+  const annoFa = M.find(x => x.anno === u.anno - 1 && x.mese === u.mese), inizio = M.find(x => x.anno === u.anno);
+  const buchi = M.filter((x, i) => i && !x.consecutivo).map(x => x.nome);
+  m.innerHTML = `<h2>${cap(u.nome)}</h2><p class="sotto">Ultimo elenco in archivio su ${M.length} ${M.length === 1 ? "mese caricato" : "mesi caricati"}.</p>
+  ${buchi.length ? `<div class="avviso">Mancano dei mesi prima di: ${esc(buchi.join(", "))}. Per questi il conto di nuove e cessate copre più di un mese.</div>` : ""}
+  <div class="kpi">
+    <div class="k"><b>${num(u.righe)}</b><span>deleghe attive</span>${p ? `<br><em>${seg(u.righe - p.righe)} su ${esc(p.nome)}</em>` : ""}</div>
+    <div class="k"><b>${eur(u.somma)}</b><span>trattenute del mese</span>${p ? `<br><em>${seg(u.somma - p.somma, eur)}</em>` : ""}</div>
+    <div class="k"><b class="su">${u.nuove ?? "—"}</b><span>nuove deleghe</span></div>
+    <div class="k"><b class="giu">${u.cessate ?? "—"}</b><span>deleghe cessate</span></div>
+    <div class="k"><b>${u.zero}</b><span>con trattenuta a zero</span></div>
+    <div class="k"><b>${eur(u.somma / u.righe)}</b><span>trattenuta media</span></div>
+    ${annoFa ? `<div class="k"><b>${seg(u.righe - annoFa.righe)}</b><span>rispetto a ${esc(annoFa.nome)}</span></div>` : ""}
+    ${inizio && inizio !== u ? `<div class="k"><b>${seg(u.righe - inizio.righe)}</b><span>da ${esc(inizio.nome)}</span></div>` : ""}
+  </div>
+  <div class="due">
+    <div class="card"><h3>Deleghe attive, mese per mese</h3>${linea(M.map(x => ({x: x.nome, e: etm(x), y: x.righe})), {titolo: "Deleghe attive"})}</div>
+    <div class="card"><h3>Trattenute del mese</h3>${linea(M.map(x => ({x: x.nome, e: etm(x), y: x.somma})), {titolo: "Trattenute", f: v => num(v) + " €"})}</div>
+  </div>
+  <div class="card"><h3><span class="su">Nuove</span> e <span class="giu">cessate</span> per mese</h3>${colonne(M.filter(x => x.nuove != null).map(x => ({x: x.nome, e: etm(x), a: x.nuove, b: x.cessate})))}</div>
+  <div class="card"><h3>Tutti i mesi</h3><div class="tw"><table><tr><th>Mese</th><th class="n">Deleghe</th><th class="n">Saldo</th><th class="n">Nuove</th><th class="n">Cessate</th><th class="n">A zero</th><th class="n">Trattenute</th><th class="n">Media</th><th></th></tr>
+  ${M.slice().reverse().map((x, i, a) => { const pr = a[i + 1]; return `<tr><td>${cap(esc(x.nome))}</td><td class="n">${num(x.righe)}</td><td class="n">${pr ? seg(x.righe - pr.righe) : "—"}</td><td class="n">${x.nuove ?? "—"}</td><td class="n">${x.cessate ?? "—"}</td><td class="n">${x.zero}</td><td class="n">${eur(x.somma)}</td><td class="n">${eur(x.somma / x.righe)}</td><td>${pr ? `<button class="b" data-cf="${pr.k}|${x.k}">Confronta</button>` : ""}</td></tr>`; }).join("")}
+  </table></div></div>`;
+  m.querySelectorAll("[data-cf]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.cf.split("|"); S.a = a; S.b = c; vai("confronto"); });
+}
+
+/* ---------- confronto ---------- */
+const SOTTO = [["nuova","Nuove"],["cessata","Cessate"],["sede","Cambi di sede"],["trattenuta","Trattenute variate"],["profilo","Cambi di profilo"],["tutti","Elenco completo"]];
+async function confronto() {
+  const M = P.mesi;
+  if (M.length < 2) { m.innerHTML = `<h2>Confronto fra due mesi</h2><div class="card vuoto">Servono almeno due elenchi. Caricane un altro dalla scheda «Archivio e caricamento».</div>`; return; }
+  S.b = S.b && M.some(x => x.k === S.b) ? S.b : M.at(-1).k;
+  S.a = S.a && M.some(x => x.k === S.a) ? S.a : M.at(-2).k;
+  S.sv = S.sv || "nuova";
+  const opt = sel => M.slice().reverse().map(x => `<option value="${x.k}" ${x.k === sel ? "selected" : ""}>${cap(esc(x.nome))}</option>`).join("");
+  m.innerHTML = `<h2>Confronto fra due mesi</h2>
+  <div class="barra"><label>Da <select id="sa">${opt(S.a)}</select></label><label>a <select id="sb">${opt(S.b)}</select></label>
+  <button class="b" data-r="prec">Mese prima</button><button class="b" data-r="anno">Stesso mese, un anno prima</button><button class="b" data-r="inizio">Da inizio anno</button></div><div id="cf"><div class="vuoto">Carico…</div></div>`;
+  $("#sa").onchange = e => { S.a = e.target.value; confronto(); };
+  $("#sb").onchange = e => { S.b = e.target.value; confronto(); };
+  m.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+    const i = M.findIndex(x => x.k === S.b), x = M[i]; let t;
+    if (b.dataset.r === "prec") t = M[i - 1];
+    if (b.dataset.r === "anno") t = M.find(y => y.anno === x.anno - 1 && y.mese === x.mese);
+    if (b.dataset.r === "inizio") t = M.find(y => y.anno === x.anno);
+    if (!t || t.k === S.b) return alert("Quel mese non è in archivio.");
+    S.a = t.k; confronto();
+  });
+  if (S.a === S.b) { $("#cf").innerHTML = `<div class="card vuoto">Scegli due mesi diversi.</div>`; return; }
+  if (S.a > S.b) [S.a, S.b] = [S.b, S.a];
+  const d = await api(`/api/confronto?a=${S.a}&b=${S.b}`);
+  if (d.errore) { $("#cf").innerHTML = `<div class="avviso">${esc(d.errore)}</div>`; return; }
+  S.cf = d;
+  const R = d.righe, n = k => R.filter(r => k === "tutti" ? true : k === "nuova" || k === "cessata" ? r.st === k : r.v.includes(k)).length;
+  const eN = R.filter(r => r.st === "nuova").reduce((s, r) => s + r.tn, 0), eC = R.filter(r => r.st === "cessata").reduce((s, r) => s + r.to, 0);
+  const eV = R.filter(r => r.v.includes("trattenuta")).reduce((s, r) => s + r.tn - r.to, 0);
+  $("#cf").innerHTML = `<div class="kpi">
+    <div class="k"><b>${num(d.a.righe)} → ${num(d.b.righe)}</b><span>deleghe</span><br><em>${seg(d.b.righe - d.a.righe)}</em></div>
+    <div class="k"><b class="su">+${n("nuova")}</b><span>nuove</span><br><em>${seg(eN, eur)}</em></div>
+    <div class="k"><b class="giu">−${n("cessata")}</b><span>cessate</span><br><em>${seg(-eC, eur)}</em></div>
+    <div class="k"><b>${n("sede")}</b><span>cambi di sede</span></div>
+    <div class="k"><b>${n("trattenuta")}</b><span>trattenute variate</span><br><em>${seg(eV, eur)}</em></div>
+    <div class="k"><b>${seg(d.b.somma - d.a.somma, eur)}</b><span>differenza delle trattenute</span><br><em>${eur(d.a.somma)} → ${eur(d.b.somma)}</em></div>
+  </div>
+  <div class="barra">${SOTTO.map(([k, t]) => `<button class="b ${S.sv === k ? "on" : ""}" data-sv="${k}">${t} (${n(k)})</button>`).join("")}</div>
+  <div class="barra"><input type="search" id="q" placeholder="Cerca nome, matricola, sede, profilo…" value="${esc(S.q || "")}"><button class="b" id="csv">Scarica CSV</button><button class="b" onclick="print()">Stampa</button></div>
+  <div class="card"><div class="tw" id="tb"></div></div>`;
+  m.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => { S.sv = b.dataset.sv; confronto(); });
+  $("#q").oninput = e => { S.q = e.target.value; tabCf(); };
+  $("#csv").onclick = () => location.href = `/api/esporta.csv?a=${S.a}&b=${S.b}&vista=${S.sv}`;
+  tabCf();
+}
+function filtra(R) {
+  const k = S.sv, q = (S.q || "").toUpperCase().split(/\s+/).filter(Boolean);
+  return R.filter(r => (k === "tutti" || (k === "nuova" || k === "cessata" ? r.st === k : r.v.includes(k))) &&
+    q.every(p => [r.m, r.c, r.n, r.q, r.so, r.sn].join(" ").toUpperCase().includes(p)));
+}
+function tabCf() {
+  const d = S.cf, R = filtra(d.righe), o = S.ord;
+  if (o) R.sort((x, y) => { const a = x[o.k] ?? "", b = y[o.k] ?? ""; return (typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), "it", {numeric: true})) * o.d; });
+  const c = [["m", "Matr."], ["c", "Cognome"], ["n", "Nome"], ["q", "Profilo"], ["so", "Sede " + d.a.nome], ["sn", "Sede " + d.b.nome], ["to", "Tratt. prima", 1], ["tn", "Tratt. dopo", 1]];
+  $("#tb").innerHTML = R.length ? `<table><tr><th>Stato</th>${c.map(([k, t, nn]) => `<th data-o="${k}" class="${nn ? "n" : ""}">${esc(t)}${o && o.k === k ? (o.d > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>` +
+    R.slice(0, 600).map(r => `<tr class="clic" data-m="${esc(r.m)}"><td><span class="et ${r.st}">${r.st}</span>${r.v.map(v => ` <span class="et var">${v}</span>`).join("")}${r.nota && r.nota.esito ? ` <span class="et">${esc(r.nota.esito)}</span>` : ""}</td><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.q)}</td><td>${esc(r.so ?? "—")}</td><td>${esc(r.sn ?? "—")}</td><td class="n">${eur(r.to)}</td><td class="n">${eur(r.tn)}</td></tr>`).join("") +
+    `</table>${R.length > 600 ? `<p class="sotto">Mostro le prime 600 righe su ${num(R.length)}: usa la ricerca o scarica il CSV.</p>` : ""}` : `<div class="vuoto">Nessuna riga.</div>`;
+  $("#tb").querySelectorAll("th[data-o]").forEach(h => h.onclick = () => { S.ord = {k: h.dataset.o, d: S.ord && S.ord.k === h.dataset.o ? -S.ord.d : 1}; tabCf(); });
+  $("#tb").querySelectorAll("tr[data-m]").forEach(t => t.onclick = () => scheda(t.dataset.m));
+}
+
+/* ---------- anni ---------- */
+function anni() {
+  const A = P.anni, M = P.mesi, ys = A.map(a => a.anno);
+  m.innerHTML = `<h2>Anno per anno</h2><p class="sotto">Ogni anno conta solo i mesi caricati: se ne mancano, i totali sono parziali.</p>
+  <div class="card"><div class="tw"><table><tr><th>Anno</th><th class="n">Mesi caricati</th><th class="n">Inizio</th><th class="n">Fine</th><th class="n">Saldo</th><th class="n">Nuove</th><th class="n">Cessate</th><th class="n">Media deleghe</th><th class="n">Minimo</th><th class="n">Massimo</th><th class="n">Trattenute dell’anno</th><th class="n">Media al mese</th></tr>
+  ${A.slice().reverse().map(a => `<tr><td><b>${a.anno}</b>${a.mesi < 12 ? ` <span class="et var">parziale</span>` : ""}</td><td class="n">${a.mesi}</td><td class="n">${num(a.inizio)}</td><td class="n">${num(a.fine)}</td><td class="n">${seg(a.fine - a.inizio)}</td><td class="n su">${a.nuove}</td><td class="n giu">${a.cessate}</td><td class="n">${num(a.media)}</td><td class="n">${num(a.min)}</td><td class="n">${num(a.max)}</td><td class="n">${eur(a.incasso)}</td><td class="n">${eur(a.media_incasso)}</td></tr>`).join("")}
+  </table></div></div>
+  <div class="card"><h3>Stesso mese, anni diversi — deleghe attive</h3><div class="tw"><table><tr><th>Mese</th>${ys.map(y => `<th class="n">${y}</th>`).join("")}${ys.length > 1 ? `<th class="n">Ultima variazione</th>` : ""}</tr>
+  ${Array.from({length: 12}, (_, i) => i + 1).map(me => { const v = ys.map(y => M.find(x => x.anno === y && x.mese === me)); if (!v.some(Boolean)) return ""; const pres = v.filter(Boolean), d = pres.length > 1 ? pres.at(-1).righe - pres.at(-2).righe : null;
+    return `<tr><td>${cap(v.find(Boolean).nome.split(" ")[0])}</td>${v.map(x => `<td class="n">${x ? num(x.righe) : "—"}</td>`).join("")}${ys.length > 1 ? `<td class="n">${seg(d)}</td>` : ""}</tr>`; }).join("")}
+  </table></div></div>
+  <div class="card"><h3>Stesso mese, anni diversi — trattenute</h3><div class="tw"><table><tr><th>Mese</th>${ys.map(y => `<th class="n">${y}</th>`).join("")}</tr>
+  ${Array.from({length: 12}, (_, i) => i + 1).map(me => { const v = ys.map(y => M.find(x => x.anno === y && x.mese === me)); if (!v.some(Boolean)) return ""; return `<tr><td>${cap(v.find(Boolean).nome.split(" ")[0])}</td>${v.map(x => `<td class="n">${x ? eur(x.somma) : "—"}</td>`).join("")}</tr>`; }).join("")}
+  </table></div></div>`;
+}
+
+/* ---------- profili e sedi ---------- */
+async function riparto() {
+  S.per = S.per || "profilo";
+  m.innerHTML = `<h2>Profili e sedi</h2><div class="barra"><button class="b ${S.per === "profilo" ? "on" : ""}" data-p="profilo">Per profilo</button><button class="b ${S.per === "sede" ? "on" : ""}" data-p="sede">Per sede</button>
+  <input type="search" id="qr" placeholder="Filtra…"></div><div id="rp"><div class="vuoto">Carico…</div></div>`;
+  m.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.per = b.dataset.p; S.rsel = null; riparto(); });
+  const d = await api("/api/ripartizione?per=" + S.per), n = d.mesi.length;
+  if (!n) { $("#rp").innerHTML = `<div class="card vuoto">Nessun elenco in archivio.</div>`; return; }
+  const dis = () => {
+    const q = $("#qr").value.toUpperCase(), V = d.voci.filter(v => v.k.toUpperCase().includes(q)), mx = Math.max(1, ...V.map(v => v.n[n - 1]));
+    const sel = S.rsel && d.voci.find(v => v.k === S.rsel);
+    $("#rp").innerHTML = `${sel ? `<div class="card"><h3>${esc(sel.k)} — andamento</h3>${linea(d.mesi.map((x, i) => ({x: x.nome, e: MESI[+x.k.slice(5)] + " " + x.k.slice(2, 4), y: sel.n[i]})))}</div>` : ""}
+    <div class="card"><h3>${cap(esc(d.mesi[n - 1].nome))}</h3>${V.slice(0, 40).map(v => `<div class="riga"><span class="l" title="${esc(v.k)}">${esc(v.k)}</span><span class="t"><i style="width:${100 * v.n[n - 1] / mx}%"></i></span><span class="v">${num(v.n[n - 1])}</span></div>`).join("")}${V.length > 40 ? `<p class="sotto">Prime 40 voci: la tabella sotto le ha tutte.</p>` : ""}</div>
+    <div class="card"><div class="tw"><table><tr><th>${S.per === "sede" ? "Sede" : "Profilo"}</th>${n > 1 ? `<th class="n">${esc(d.mesi[0].nome)}</th><th class="n">${esc(d.mesi[n - 2].nome)}</th>` : ""}<th class="n">${esc(d.mesi[n - 1].nome)}</th>${n > 1 ? `<th class="n">Sul mese prima</th><th class="n">Dal primo mese</th>` : ""}<th class="n">Trattenute</th><th class="n">Quota</th></tr>
+    ${V.map(v => `<tr class="clic" data-k="${esc(v.k)}"><td>${esc(v.k)}</td>${n > 1 ? `<td class="n">${num(v.n[0])}</td><td class="n">${num(v.n[n - 2])}</td>` : ""}<td class="n"><b>${num(v.n[n - 1])}</b></td>${n > 1 ? `<td class="n">${seg(v.n[n - 1] - v.n[n - 2])}</td><td class="n">${seg(v.n[n - 1] - v.n[0])}</td>` : ""}<td class="n">${eur(v.s[n - 1])}</td><td class="n">${(100 * v.n[n - 1] / Math.max(1, d.voci.reduce((s, x) => s + x.n[n - 1], 0))).toFixed(1).replace(".", ",")}%</td></tr>`).join("")}
+    </table></div><p class="sotto">Tocca una riga per vederne l’andamento nel tempo.</p></div>`;
+    $("#rp").querySelectorAll("tr[data-k]").forEach(t => t.onclick = () => { S.rsel = t.dataset.k; dis(); scrollTo(0, 0); });
+  };
+  $("#qr").oninput = dis; dis();
+}
+
+/* ---------- persone ---------- */
+function persone() {
+  m.innerHTML = `<h2>Persone</h2><p class="sotto">Cerca in tutto l’archivio, anche fra chi non è più in elenco: ${num(P.persone)} persone in totale.</p>
+  <div class="barra"><input type="search" id="qp" placeholder="Cognome, nome, matricola o sede" value="${esc(S.qp || "")}" autofocus></div><div class="card"><div class="tw" id="rp2"><div class="vuoto">Scrivi almeno due lettere.</div></div></div>`;
+  let t;
+  const go = async () => {
+    S.qp = $("#qp").value;
+    if (S.qp.trim().length < 2) return;
+    const d = await api("/api/cerca?q=" + encodeURIComponent(S.qp));
+    $("#rp2").innerHTML = d.persone.length ? `<table><tr><th>Matr.</th><th>Cognome</th><th>Nome</th><th>Profilo</th><th>Sede</th><th>Stato</th><th class="n">Mesi in elenco</th></tr>` +
+      d.persone.map(p => `<tr class="clic" data-m="${esc(p.matricola)}"><td>${esc(p.matricola)}</td><td>${esc(p.cognome)}</td><td>${esc(p.nome)}</td><td>${esc(p.profilo)}</td><td>${esc(p.sede)}</td><td>${p.attiva ? `<span class="et nuova">attiva</span>` : `<span class="et cessata">fino a ${esc(p.ultimo)}</span>`}</td><td class="n">${p.mesi}</td></tr>`).join("") + `</table>` : `<div class="vuoto">Nessuno trovato.</div>`;
+    $("#rp2").querySelectorAll("tr[data-m]").forEach(r => r.onclick = () => scheda(r.dataset.m));
+  };
+  $("#qp").oninput = () => { clearTimeout(t); t = setTimeout(go, 250); };
+  if (S.qp) go();
+}
+async function scheda(matr) {
+  const d = await api("/api/persona/" + encodeURIComponent(matr));
+  if (d.errore) return alert(d.errore);
+  const pres = d.storia.filter(s => s.presente);
+  $("#dlgc").innerHTML = `<button class="b x" id="chiudi">Chiudi</button><h2>${esc(d.cognome)} ${esc(d.nome)}</h2>
+  <p class="sotto">Matricola ${esc(d.matricola)} · ${esc(d.qualifica)}<br>In elenco per ${pres.length} ${pres.length === 1 ? "mese" : "mesi"} su ${d.storia.length} caricati · trattenute in archivio: ${eur(d.versato)}</p>
+  <div class="tw" style="max-height:38vh"><table><tr><th>Mese</th><th>In elenco</th><th>Sede</th><th>Profilo</th><th class="n">Trattenuta</th></tr>
+  ${d.storia.slice().reverse().map(s => `<tr><td>${cap(esc(s.nome))}</td><td>${s.presente ? `<span class="et nuova">sì</span>` : `<span class="et cessata">no</span>`}</td><td>${esc(s.sede ?? "—")}</td><td>${esc(s.profilo ?? "—")}</td><td class="n">${eur(s.trattenuta)}</td></tr>`).join("")}</table></div>
+  <h3 style="margin-top:14px">Nota di contatto</h3>
+  <div class="barra"><select id="es">${ESITI.map(e => `<option ${d.nota && d.nota.esito === e ? "selected" : ""} value="${esc(e)}">${e ? esc(cap(e)) : "— nessun esito —"}</option>`).join("")}</select>
+  <small class="sotto">${d.nota ? "Aggiornata il " + esc(d.nota.aggiornata.slice(0, 10).split("-").reverse().join("/")) + " da " + esc(d.nota.da) : ""}</small></div>
+  <textarea id="nt" placeholder="Appunti: quando l’hai sentito, cosa ha detto…">${esc(d.nota ? d.nota.testo : "")}</textarea>
+  <div class="barra" style="margin-top:10px"><button class="b p" id="salva">Salva la nota</button><span id="ok" class="su"></span></div>`;
+  $("#chiudi").onclick = () => $("#dlg").close();
+  $("#salva").onclick = async () => { const r = await api("/api/nota", {json: {matricola: d.matricola, esito: $("#es").value, testo: $("#nt").value}}); $("#ok").textContent = r.ok ? "Salvata." : r.errore; if (r.ok && (vista === "ricontatti" || vista === "confronto")) disegna(); };
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+
+/* ---------- da ricontattare ---------- */
+async function ricontatti() {
+  const M = P.mesi;
+  if (M.length < 2) { m.innerHTML = `<h2>Da ricontattare</h2><div class="card vuoto">Servono almeno due elenchi.</div>`; return; }
+  const a = M.at(-2), b = M.at(-1), d = await api(`/api/confronto?a=${a.k}&b=${b.k}`);
+  const L = d.righe.filter(r => r.st === "cessata" || (r.to > 0 && r.tn === 0));
+  S.fe = S.fe ?? "aperti";
+  const V = L.filter(r => { const e = r.nota ? r.nota.esito : ""; return S.fe === "tutti" || (S.fe === "aperti" ? !e || e === "da chiamare" : e && e !== "da chiamare"); });
+  m.innerHTML = `<h2>Da ricontattare</h2><p class="sotto">Chi era in elenco a ${esc(a.nome)} e a ${esc(b.nome)} non c’è più, o ha la trattenuta scesa a zero. Tocca una riga per scrivere com’è andata.</p>
+  <div class="barra">${[["aperti", "Ancora da sentire"], ["chiusi", "Già sentiti"], ["tutti", "Tutti"]].map(([k, t]) => `<button class="b ${S.fe === k ? "on" : ""}" data-fe="${k}">${t}</button>`).join("")}<button class="b" onclick="print()">Stampa</button></div>
+  <div class="card"><div class="tw">${V.length ? `<table><tr><th>Motivo</th><th>Matr.</th><th>Cognome</th><th>Nome</th><th>Profilo</th><th>Sede</th><th class="n">Trattenuta persa</th><th>Esito</th><th>Nota</th></tr>` +
+    V.map(r => `<tr class="clic" data-m="${esc(r.m)}"><td><span class="et ${r.st === "cessata" ? "cessata" : "var"}">${r.st === "cessata" ? "cessata" : "a zero"}</span></td><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.q)}</td><td>${esc(r.so)}</td><td class="n">${eur(r.to)}</td><td>${esc(r.nota ? r.nota.esito : "") || "—"}</td><td>${esc(r.nota ? r.nota.testo : "")}</td></tr>`).join("") + `</table>` : `<div class="vuoto">Nessuno in questa lista.</div>`}</div></div>`;
+  m.querySelectorAll("[data-fe]").forEach(x => x.onclick = () => { S.fe = x.dataset.fe; ricontatti(); });
+  m.querySelectorAll("tr[data-m]").forEach(t => t.onclick = () => scheda(t.dataset.m));
+}
+
+/* ---------- archivio ---------- */
+async function archivio() {
+  const M = P.mesi;
+  m.innerHTML = `<h2>Archivio e caricamento</h2>
+  <div class="card"><h3>Carica un elenco</h3>
+    <div class="zona" id="zona">Trascina qui il PDF dell’elenco mensile, oppure <button class="b p" id="scegli">scegli il file</button><input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+    <p style="margin:10px 0 0;font-size:13px">Il mese lo leggo dall’intestazione del PDF. Il file non viene conservato: restano solo i dati.</p></div>
+    <div id="esiti" style="margin-top:10px"></div></div>
+  <div class="card"><h3>Elenchi in archivio</h3><div class="tw">${M.length ? `<table><tr><th>Mese</th><th class="n">Deleghe</th><th class="n">Somma righe</th><th class="n">Totale nel PDF</th><th>Controllo</th><th>Caricato</th><th></th></tr>` +
+    M.slice().reverse().map(x => `<tr><td>${cap(esc(x.nome))}</td><td class="n">${num(x.righe)}</td><td class="n">${eur(x.somma)}</td><td class="n">${eur(x.dichiarato)}</td><td>${x.dichiarato == null ? `<span class="et var">senza totale</span>` : Math.abs(x.dichiarato - x.somma) < .005 ? `<span class="et nuova">torna</span>` : `<span class="et cessata">non torna</span>`}</td><td>${esc(x.caricato.slice(0, 10).split("-").reverse().join("/"))} · ${esc(x.da)}</td><td><button class="b r" data-del="${x.k}" data-nome="${esc(x.nome)}">Elimina</button></td></tr>`).join("") + `</table>` : `<div class="vuoto">Ancora nessun elenco: carica il primo qui sopra.</div>`}</div></div>
+  <div class="due">
+    <div class="card"><h3>Copia di sicurezza</h3><p class="sotto">Scarica tutto l’archivio in un solo file. Tienilo in un posto sicuro: contiene dati personali.</p><a class="b" href="/api/copia">Scarica la copia</a></div>
+    <div class="card"><h3>Cambia la tua password</h3><div class="barra"><input type="password" id="pv" placeholder="Password attuale" autocomplete="current-password"><input type="password" id="pn" placeholder="Nuova (almeno 10 caratteri)" autocomplete="new-password"><button class="b" id="pc">Cambia</button></div><span id="pm"></span></div>
+  </div>
+  <div class="due">
+    <div class="card"><h3>Chi può entrare</h3><div id="ut"></div><div class="barra" style="margin-top:10px"><input type="text" id="un" placeholder="Nuovo nome utente" autocapitalize="none"><input type="password" id="up" placeholder="Password (almeno 10)" autocomplete="new-password"><button class="b" id="ua">Aggiungi</button></div><span id="um" class="giu"></span></div>
+    <div class="card"><h3>Registro delle operazioni</h3><div class="tw" style="max-height:300px" id="rg"></div></div>
+  </div>`;
+  const z = $("#zona"), f = $("#file");
+  $("#scegli").onclick = () => f.click();
+  f.onchange = () => invia([...f.files]);
+  z.ondragover = e => { e.preventDefault(); z.classList.add("sopra"); };
+  z.ondragleave = () => z.classList.remove("sopra");
+  z.ondrop = e => { e.preventDefault(); z.classList.remove("sopra"); invia([...e.dataTransfer.files]); };
+  m.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm(`Eliminare l’elenco di ${b.dataset.nome}? I dati di quel mese vengono tolti dall’archivio.`)) return;
+    await api("/api/elenco/" + b.dataset.del, {method: "DELETE"}); await carica();
+  });
+  $("#pc").onclick = async () => { const r = await api("/api/password", {json: {vecchia: $("#pv").value, nuova: $("#pn").value}}); $("#pm").className = r.ok ? "su" : "giu"; $("#pm").textContent = r.ok ? "Password cambiata." : r.errore; };
+  const ut = d => { $("#ut").innerHTML = d.utenti.map(u => `<div class="riga"><span class="l">${esc(u.nome)}</span><span style="flex:1;color:var(--mut)">dal ${esc(u.creato.slice(0, 10).split("-").reverse().join("/"))}</span>${u.nome === {{ utente|tojson }} ? "" : `<button class="b r" data-u="${esc(u.nome)}">Togli</button>`}</div>`).join("");
+    $("#ut").querySelectorAll("[data-u]").forEach(b => b.onclick = async () => { if (confirm("Togliere l’accesso a " + b.dataset.u + "?")) ut(await api("/api/utenti", {json: {nome: b.dataset.u, elimina: true}})); }); };
+  $("#ua").onclick = async () => { const r = await api("/api/utenti", {json: {nome: $("#un").value, password: $("#up").value}}); $("#um").textContent = r.errore || ""; if (!r.errore) { $("#un").value = $("#up").value = ""; ut(r); } };
+  api("/api/utenti").then(ut);
+  api("/api/registro").then(d => $("#rg").innerHTML = `<table>` + d.voci.map(v => `<tr><td style="white-space:nowrap">${esc(v.quando.replace("T", " ").slice(0, 16))}</td><td>${esc(v.chi)}</td><td>${esc(v.cosa)}</td><td>${esc(v.dettaglio)}</td></tr>`).join("") + `</table>`);
+}
+async function invia(files) {
+  const out = $("#esiti");
+  for (const file of files) {
+    const riga = document.createElement("div"); riga.className = "avviso"; riga.textContent = `${file.name}: leggo l’elenco…`; out.append(riga);
+    let extra = {};
+    for (let giro = 0; giro < 3; giro++) {
+      const fd = new FormData(); fd.append("file", file); for (const k in extra) fd.append(k, extra[k]);
+      const r = await api("/api/carica", {method: "POST", body: fd});
+      if (r.ok) { riga.style.cssText = "background:#143a26;border-color:#2f6e49;color:#bfe8cc"; riga.innerHTML = `<b>${cap(esc(r.nome))}</b> ${r.sostituito ? "sostituito" : "caricato"}: ${num(r.righe)} deleghe, ${eur(r.somma)}${r.dichiarato != null && Math.abs(r.dichiarato - r.somma) < .005 ? " — la somma coincide con il totale scritto nel PDF." : ""}${r.avvisi.map(a => `<br>⚠ ${esc(a)}`).join("")}`; break; }
+      if (r.gia_presente && confirm(`${r.errore}\nIl nuovo file ha ${r.righe} deleghe. Vuoi sostituirlo?`)) { extra.sostituisci = "1"; continue; }
+      if (r.serve_mese) { const t = prompt(`${file.name}: non ho riconosciuto il mese. Scrivilo come MM/AAAA (per esempio 11/2026).`); const mm = t && t.match(/^(\d{1,2})\D+(\d{4})$/); if (mm) { extra.mese = mm[1]; extra.anno = mm[2]; continue; } }
+      riga.style.cssText = "background:#3a1a14;border-color:#7a3528;color:#ffb8a8"; riga.textContent = `${file.name}: ${r.gia_presente ? "non sostituito." : r.errore}`; break;
+    }
+  }
+  const tieni = out.innerHTML; await carica(); if (vista === "archivio") $("#esiti").innerHTML = tieni;
+}
+carica();
+</script>
+</body>
+</html>

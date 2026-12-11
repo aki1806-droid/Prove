@@ -1,0 +1,5 @@
+dati/
+__pycache__/
+*.sqlite*
+*.pdf
+.env

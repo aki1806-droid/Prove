@@ -1,0 +1,26 @@
+# Deleghe CISL FP: l'app e, davanti, Caddy che fa l'HTTPS da solo.
+# Servono due variabili (file .env accanto a questo, mai nel repository):
+#   DELEGHE_DOMINIO  es. deleghe.achillepagliaro.cloud
+#   DELEGHE_CODICE   codice di attivazione per creare il primo utente
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DELEGHE_CODICE: ${DELEGHE_CODICE:?manca il codice di attivazione}
+    volumes:
+      - dati:/dati
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DELEGHE_DOMINIO:?manca il dominio} --to app:8000
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy:/data
+    depends_on:
+      - app
+volumes:
+  dati:
+  caddy:
