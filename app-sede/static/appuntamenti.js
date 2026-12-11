@@ -24,7 +24,7 @@
 .ap-chi{display:flex;flex-wrap:wrap;gap:8px}
 .ap-chi button{display:inline-flex;gap:8px;align-items:center;font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--bordo);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;min-height:44px}
 .ap-chi button .avatar{width:32px;height:32px;font-size:12px}.ap-chi button[aria-checked=true]{border-color:var(--verde);background:var(--verde2);color:var(--verde)}
-.ap-g{border-top:1px solid var(--bordo);padding:12px 0 4px}.ap-g:first-child{border-top:0;padding-top:0}.ap-g h3{margin:0 0 8px;text-transform:capitalize}.ap-g h3 small{font-weight:500;text-transform:none}
+.ap-g{border-top:1px solid var(--bordo);padding:12px 0 4px}.ap-g:first-child{border-top:0;padding-top:0}.ap-g h3{margin:0 0 8px}.ap-g h3::first-letter{text-transform:uppercase}.ap-g h3 small{font-weight:500;text-transform:none}
 .ap-ore{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .ap-ore button{font:inherit;font-weight:700;font-variant-numeric:tabular-nums;background:var(--card);color:var(--verde);border:1px solid var(--verde);border-radius:10px;padding:10px 4px;cursor:pointer;min-height:44px}
 .ap-ore button:hover{background:var(--verde);color:var(--card)}.ap-ore button small{display:block;font-weight:500;font-size:11px;color:inherit;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -78,7 +78,7 @@
           <h3 style="margin:18px 0 8px">Quando?</h3><div id="ap_posti" aria-live="polite"><p class="mut">Cerco i posti liberi…</p></div>
           <p class="mut" style="margin:12px 0 0;font-size:12.5px">${r.max_mese ? `Si possono prenotare al massimo ${r.max_mese} appuntamenti al mese. ` : ""}Puoi spostare o annullare fino a ${r.disdetta_ore} ore prima.</p></div>`
         : `<div class="card">${vuoto("Per ora non si prenota da qui", "Nessun delegato ha ancora aperto la sua agenda. Per parlare con la sede scrivi allo Sportello oppure telefona.")}</div>`}
-      ${d.passati.length ? `<h2 style="margin:22px 0 10px">Passati e annullati</h2><div class="card"><div class="lista">${d.passati.map(a => `<div><span class="cresce">${esc(maiuscola(giorno(a.data)))} alle ${esc(a.ora)} · ${esc(a.delegato)}${a.categoria ? `<br><small>${esc(a.categoria)}</small>` : ""}</span>${pill(...(a.stato === "prenotato" ? ["Passato", ""] : STATI[a.stato]))}</div>`).join("")}</div></div>` : ""}`;
+      ${d.passati.length ? `<h2 style="margin:22px 0 10px">Passati e annullati</h2><div class="card"><div class="lista">${d.passati.map(a => `<div><span class="cresce">${esc(maiuscola(giorno(a.data)))} alle ${esc(a.ora)} · ${esc(a.delegato)}${a.categoria ? `<br><small>${esc(a.categoria)}</small>` : ""}${a.stato === "annullato" && a.annullato_da === "team" ? `<br><small>Annullato dalla sede${a.motivo ? ": " + esc(a.motivo) : ""}</small>` : ""}</span>${pill(...(a.stato === "prenotato" ? ["Passato", ""] : STATI[a.stato]))}</div>`).join("")}</div></div>` : ""}`;
     if ($("#ap_nosp")) $("#ap_nosp").onclick = () => { S.sposta = null; soci(m); };
     $$("[data-sposta]", m).forEach(b => b.onclick = async () => { S.sposta = +b.dataset.sposta; await soci(m); $("#ap_pren").scrollIntoView({block: "start"}); $("#ap_pren").focus({preventScroll: true}); });
     $$("[data-annulla]", m).forEach(b => b.onclick = async () => {

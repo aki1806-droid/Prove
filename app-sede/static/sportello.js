@@ -43,7 +43,7 @@
 .sp-msg .chi{font-size:12.5px;color:var(--mut);margin-bottom:2px}.sp-msg .tx{white-space:pre-wrap;overflow-wrap:anywhere}
 .sp-comp textarea{min-height:96px}.sp-comp.int textarea{background:var(--oro2)}
 .sp-lato dt{font-size:12.5px}.sp-lato label.c{margin-top:10px}.sp-lato h3{margin:16px 0 6px}
-.sp-q td.n i{display:inline-block;min-width:34px;padding:2px 6px;border-radius:6px;font-style:normal}.sp-q td.h{color:var(--mut)}
+.sp-q th.n,.sp-q td.n{padding-left:3px;padding-right:3px}.sp-q th.n{letter-spacing:0}.sp-q td.n i{display:inline-block;min-width:28px;padding:2px 4px;border-radius:6px;font-style:normal;text-align:center}.sp-q td.h{color:var(--mut)}
 .sp-q th:first-child,.sp-q td:first-child{position:sticky;left:0;background:var(--card);max-width:46vw}
 .sp-ce{display:flex;gap:6px;align-items:center;margin-bottom:6px}.sp-ce input[type=text]{flex:1;min-width:0}
 @media(max-width:600px){.sp-riga .dx{max-width:none;text-align:left}.sp-riga{flex-wrap:wrap}.sp-msg{max-width:96%}}`;
@@ -132,6 +132,7 @@
           <div class="barra" style="margin:12px 0 0;justify-content:flex-end"><button class="b p" id="sp_av">Avanti</button></div>`;
         $("#sp_av").onclick = () => { raccogli(); if (b.testo.trim().length < 10) { $("#sp_e").textContent = "Scrivi almeno una riga su che cosa è successo."; $("#sp_tx").focus(); return; }
           if (b.data_dal && b.data_al && b.data_al < b.data_dal) { $("#sp_e").textContent = "La data di fine viene prima di quella di inizio."; return; } b.passo = 3; disegna(); };
+        $("#sp_tx").oninput = () => { $("#sp_e").textContent = ""; };
         $("#sp_tx").focus(); return;
       } else {
         c.innerHTML = `<h2>Vuoi allegare qualcosa?</h2><p class="mut" style="margin:4px 0 12px;font-size:13.5px">Facoltativo: una foto del turno, la busta paga, la lettera che hai ricevuto. PDF, JPG o PNG, fino a ${d.max_allegati} file da ${d.max_mb} MB l’uno.</p>
@@ -210,8 +211,10 @@
     if (!json.testo.trim()) json.testo = file.length === 1 ? "Ti mando un allegato." : "Ti mando alcuni allegati.";
     let r = await api(base + "/messaggi", {json});
     if (r.errore) { bt.disabled = false; st.textContent = ""; e.textContent = r.errore; return; }
-    if (file.length) { const falliti = await caricaFile(rid, r.id, file, t => st.textContent = t); if (falliti.length) avviso("Un allegato non è stato caricato: " + falliti[0], "rosso"); r = await api(base); if (r.errore) return App.vai("sportello", rid); }
+    let nota = "";
+    if (file.length) { const falliti = await caricaFile(rid, r.id, file, t => st.textContent = t); if (falliti.length) nota = (falliti.length === 1 ? "Il messaggio è partito, ma un allegato non è stato caricato: " : "Il messaggio è partito, ma alcuni allegati non sono stati caricati: ") + falliti[0]; r = await api(base); if (r.errore) return App.vai("sportello", rid); }
     fatto(r);
+    if (nota) { avviso(nota, "rosso"); const e2 = $("#sp_e"); if (e2) e2.textContent = nota; }
   }
 
   // ------------------------------------------------------------------ team: casella
