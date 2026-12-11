@@ -3,7 +3,9 @@
 Piattaforma unica per la sede: contatti e percorso (CRM), attività, corsi con quiz e
 certificato, community, sondaggi, assemblee e presenze, agenda del tavolo, archivio
 documenti con ricerca, regia dei contenuti, automazioni e integrazioni
-(posta, SendFox, ElevenLabs, HeyGen, Higgsfield).
+(posta, SendFox, ElevenLabs, HeyGen, Higgsfield), livelli di accesso (anche per esterni),
+statistiche, guida interattiva, ricerca, notifiche, sportello, appuntamenti, moduli online,
+campagne mail, traguardi, tessera digitale, strumenti personalizzabili.
 
 - **Installare o aggiornare** (da root sul server): `bash installa.sh [dominio]`.
   Si può rilanciare: aggiorna il codice, non tocca i dati (`/var/lib/sede`).

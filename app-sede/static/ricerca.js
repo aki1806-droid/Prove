@@ -136,6 +136,7 @@ button.rc-tasto{cursor:pointer}button.rc-tasto:hover{color:var(--ink)}
     else if (e.key === "Home" && voci.length && !campo.value) { e.preventDefault(); segna(0, true); }
     else if (e.key === "End" && voci.length && !campo.value) { e.preventDefault(); segna(voci.length - 1, true); }
     else if (e.key === "Enter") { e.preventDefault(); if (voci.length) scegli(scelta); }
+    else if (e.key === "Escape") { e.preventDefault(); dlg.close(); }      // in un campo di ricerca il browser, al primo Esc, svuoterebbe solo il testo
   }
   function segna(n, scorri) {
     scelta = n; $$(".rc-v", lista).forEach(v => v.setAttribute("aria-selected", +v.dataset.n === n));

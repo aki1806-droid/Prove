@@ -37,8 +37,6 @@ create table if not exists registro(quando text not null, chi text, cosa text no
 create table if not exists eventi(id integer primary key, quando text not null, nome text not null, contatto_id int,
   utente_id int, dati text);
 create index if not exists eventi_contatto on eventi(contatto_id, quando);
-create index if not exists eventi_quando on eventi(quando);
-create index if not exists eventi_utente on eventi(utente_id, quando);
 create table if not exists livelli(id integer primary key, nome text not null, descrizione text not null default '',
   colore text not null default 'verde', aree text not null default '[]', esterno int not null default 0,
   predefinito int not null default 0, chiave text unique, aperto int not null default 1, ordine int not null default 0);

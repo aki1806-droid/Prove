@@ -188,7 +188,7 @@
       come: {team: ["Per ogni servizio scrivi i dati richiesti e premi «Salva» (le chiavi le imposta l’amministratore).", "Premi «Prova il collegamento» per controllare che funzioni.", "Collegata la posta, le automazioni possono mandare mail.", "In «Ultime operazioni» vedi che cosa è stato mandato o generato."]},
       giro: {team: [
         {el: "#in_posta", t: "La posta", x: "I dati della casella da cui partono le mail della sede. Senza, le automazioni non possono scrivere."},
-        {el: "#in_posta [data-salva]", t: "Salva e prova", x: "Dopo aver salvato premi «Prova il collegamento»: ti dice subito se va."},
+        {per: "admin", el: "#in_posta [data-salva]", t: "Salva e prova", x: "Dopo aver salvato premi «Prova il collegamento»: ti dice subito se va."},
         {el: "#in_sendfox", t: "La newsletter", x: "Collega SendFox per mandare i contatti in una lista e scrivere a tutti."},
         {el: "#in_elevenlabs", t: "Voce e video", x: "ElevenLabs legge le lezioni ad alta voce; HeyGen crea i video. Servono solo se li usi."}]}},
     profilo: {
@@ -197,11 +197,11 @@
         socio: ["Scrivi la password attuale e quella nuova (almeno 10 caratteri).", "Premi «Cambia»: dalla prossima volta entri con quella nuova."]},
       giro: {tutti: [
         {el: "#pw", t: "Cambia password", x: "Scrivi quella attuale e quella nuova, di almeno 10 caratteri, poi premi «Cambia»."},
-        {el: "#inv", t: "Il link d’invito", x: "Mandalo ai soci per mail o in chat: chi lo apre crea da solo il suo profilo."},
-        {el: "#ut", t: "Chi entra", x: "Tutti i profili della piattaforma. Da qui cambi il ruolo o sospendi un accesso."},
-        {el: "#nu", t: "Aggiungi un collega", x: "Crea il profilo di chi lavora con te: «Team» vede tutto, «Amministratore» può anche cambiare le impostazioni."},
-        {el: "#im", t: "Impostazioni generali", x: "Nome della sede, indirizzo pubblico, colori. Valgono per tutti."},
-        {el: "#rg", t: "Il registro", x: "Le operazioni importanti, con data e autore."}]}},
+        {per: "team", el: "#inv", t: "Il link d’invito", x: "Mandalo ai soci per mail o in chat: chi lo apre crea da solo il suo profilo."},
+        {per: "admin", el: "#ut", t: "Chi entra", x: "Tutti i profili della piattaforma. Da qui cambi il ruolo o sospendi un accesso."},
+        {per: "admin", el: "#nu", t: "Aggiungi un collega", x: "Crea il profilo di chi lavora con te: «Team» vede tutto, «Amministratore» può anche cambiare le impostazioni."},
+        {per: "admin", el: "#im", t: "Impostazioni generali", x: "Nome della sede, indirizzo pubblico, colori. Valgono per tutti."},
+        {per: "admin", el: "#rg", t: "Il registro", x: "Le operazioni importanti, con data e autore."}]}},
     // ---- le sezioni della seconda fase: testo dalla loro descrizione, giro generico che funziona con qualunque pagina
     livelli: {generico: 1, a: "I livelli di accesso decidono chi vede che cosa: ogni livello (Socio, Esterno, o quelli che crei tu) apre alcune aree e ha il suo link d’invito.",
       come: {team: ["Apri un livello per scegliere le aree che vede: community, corsi, sondaggi, documenti…", "Crea un livello nuovo per un gruppo particolare, per esempio i delegati.", "Ogni livello ha il suo link d’invito: chi si registra da lì entra con quel livello.", "Una singola risorsa (un corso, uno spazio, un documento) si può riservare ad alcuni livelli."]}},
@@ -232,9 +232,9 @@
     guida: {a: "La guida raccoglie le spiegazioni di ogni pagina e i giri guidati. Il punto di domanda la apre sulla pagina in cui sei.",
       come: {tutti: ["Tocca il punto di domanda in qualunque pagina per sapere a cosa serve.", "Premi «Fammi vedere» per un giro guidato: Avanti, Indietro, Salta.", "Dalla tastiera: frecce ← → per muoverti, Esc per uscire.", "Qui nella pagina Guida cerchi tra tutte le spiegazioni."]},
       giro: {tutti: [{el: "#gd_q", t: "Cerca nella guida", x: "Scrivi una parola, per esempio «invito» o «presenze»: restano solo le spiegazioni che ne parlano."},
-        {el: "#gd_passi", t: "Primi passi", x: "La lista si spunta da sola man mano che usi la piattaforma. La barra dice a che punto sei."},
+        {per: "team", el: "#gd_passi", t: "Primi passi", x: "La lista si spunta da sola man mano che usi la piattaforma. La barra dice a che punto sei."},
         {el: "#gd_elenco .gd-voce", t: "Una pagina, una spiegazione", x: "Apri una voce per leggere a cosa serve e come si fa. «Fammi vedere» ti porta lì e ti accompagna."},
-        {el: "#gd_msg", t: "Messaggio di benvenuto", x: "È il saluto che i soci leggono la prima volta che entrano. Puoi riscriverlo."},
+        {per: "admin", el: "#gd_msg", t: "Messaggio di benvenuto", x: "È il saluto che i soci leggono la prima volta che entrano. Puoi riscriverlo."},
         {el: '[data-at="guida"]', t: "Sempre a portata di mano", x: "Il punto di domanda è in ogni pagina e spiega quella in cui sei."}]}},
   };
   const GENERICO = v => [
@@ -361,7 +361,8 @@
     if (G_) await ferma("interrotto");
     $$("dialog[open]").forEach(d => d.close());
     id = id || vistaCorrente();
-    const passi = opz.passi || passiGiro(id);
+    // un passo può essere «per: "team"» o «per: "admin"»: gli altri non lo vedono e il conto dei passi torna giusto
+    const passi = (opz.passi || passiGiro(id)).filter(p => !p.per || (p.per === "team" ? io.team : io.ruolo === "admin"));
     if (!opz.passi && App.viste[id] && vistaCorrente() !== id) { App.vai(id); await pausa(60); }
     const tst = document.getElementById("toast"); if (tst) tst.remove();      // un avviso rimasto a schermo coprirebbe i bottoni del giro
     const velo = document.createElement("div"); velo.id = "gd_velo"; velo.innerHTML = `<div id="gd_buco" class="nullo"></div>`;
@@ -413,7 +414,8 @@
         if (ok && p.el) {
           document.body.classList.toggle("menu", !!p.menu && window.innerWidth <= 900);
           if (p.menu && window.innerWidth <= 900) await pausa(fermo() ? 30 : 240);
-          el = await aspetta(p.el, p.vai || p.apri || verso < 0 ? 5000 : 1400);
+          // sulla pagina già disegnata (stesso indirizzo del passo mostrato) un bersaglio che manca si salta quasi subito
+          el = await aspetta(p.el, p.vai || p.apri || verso < 0 ? 5000 : g.i >= 0 && g.hash[g.i] === location.hash ? 350 : 1400);
           if (!el) ok = false;
         }
         if (G_ !== g) return;
@@ -427,11 +429,15 @@
   const vistaNon = ([v, par]) => { const [a, ...r] = decodeURIComponent(location.hash.slice(1)).split("/"); return a !== v || (par !== undefined && r.join("/") !== par) || (par === undefined && r.length > 0 && r.join("/") !== ""); };
 
   function mostra() {
-    const g = G_, p = g.passi[g.i], nuv = g.nuv, ultimo = !g.passi.slice(g.i + 1).length;
+    const g = G_, p = g.passi[g.i], nuv = g.nuv;
+    // il conto non tiene dentro i passi saltati né quelli che su questa pagina, per questa persona, non hanno bersaglio
+    const n = g.hash.slice(0, g.i).filter(h => h !== undefined).length + 1; let mancano = 0, k = g.i + 1;
+    for (; k < g.passi.length; k++) { const q = g.passi[k]; if (q.vai || q.apri) break; if (q.el && !trova(q.el)) mancano++; }
+    const totale = Math.max(n, g.passi.length - (g.i + 1 - n) - mancano), ultimo = n === totale && k >= g.passi.length;
     if (!p.menu) document.body.classList.remove("menu");
     g.mostrati++;
     $("#gd_t", nuv).textContent = p.t; $("#gd_x", nuv).textContent = p.x;
-    $("#gd_n", nuv).textContent = `Passo ${g.i + 1} di ${g.passi.length}`; $("#gd_pi", nuv).style.width = Math.round(100 * (g.i + 1) / g.passi.length) + "%";
+    $("#gd_n", nuv).textContent = `Passo ${n} di ${totale}`; $("#gd_pi", nuv).style.width = Math.round(100 * n / totale) + "%";
     $("#gd_ind", nuv).disabled = !g.hash.slice(0, g.i).some(h => h !== undefined); $("#gd_av", nuv).textContent = ultimo ? "Fine" : "Avanti"; $("#gd_salta", nuv).hidden = ultimo;
     g.buco.classList.toggle("nullo", !g.el); g.ultimo = "";
     if (g.el && !nelMenu(g.el) && !fisso(g.el)) {      // porta il bersaglio in vista, lasciando posto alla nuvola (sotto o sopra)
