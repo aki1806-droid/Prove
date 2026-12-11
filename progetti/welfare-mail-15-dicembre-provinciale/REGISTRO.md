@@ -15,5 +15,6 @@
   di AOUP, ULSS 6, ULSS 5 e IOV + fp.padova.rovigo@cisl.it, coda di 4 s. 75,8 s, 1080×1920.
 
 ## Consegne
-- output/Welfare_mail_15dic_provinciale.mp4
+- output/Welfare_mail_15dic_provinciale.mp4 (75,8 s, −14,5 LUFS) — copia d'archivio account 1: asset f9151d69c88646f08fccfd5bd1ca7fc0
+  (https://resource2.heygen.ai/video/f9151d69c88646f08fccfd5bd1ca7fc0/original.mp4)
 - Robin: niente finché Achille non lo vede.
