@@ -88,11 +88,13 @@ label.cz-spunta{display:flex!important;align-items:center;gap:8px;color:var(--in
     return "";
   }
 
-  // Numero accanto alla voce di menu, per i soci: i corsi in corso. Il menu si ridisegna a ogni cambio pagina: lo si rimette.
+  // Numero accanto alla voce di menu, per chi studia: i corsi in corso (il nucleo lo ricorda tra una pagina e l'altra).
   let inCorso = 0;
   const mostraConto = () => App.conto("corsi", inCorso);
   async function aggiornaConto() { if (io.team) return; const r = await api("/api/corsi/conto"); if (!r.errore) { inCorso = r.n; mostraConto(); } }
-  if (!io.team && $("#nav")) { new MutationObserver(mostraConto).observe($("#nav"), {childList: true}); aggiornaConto(); }
+  if (!io.team && App.permessa({id: "corsi"})) aggiornaConto();
+  // «Riservato ai livelli»: il campo e le etichette li offre il modulo Livelli (se c'è).
+  const Liv = () => App.livelli || {elenco: async () => [], campo: () => "", letti: () => undefined, pillole: () => ""};
 
   function festa(corso, codice) {
     const d = dialogo(`<div class="cz-festa"><div class="cz-st f">✓</div><h2>Complimenti, hai completato il corso!</h2><p class="sotto" style="margin:6px auto 16px">${esc(corso.titolo)}</p>
@@ -106,7 +108,7 @@ label.cz-spunta{display:flex!important;align-items:center;gap:8px;color:var(--in
   async function catalogo(m, miei) {
     const d = await api("/api/corsi");
     if (d.errore) { m.innerHTML = `<h1>Corsi</h1><div class="avviso rosso">${esc(d.errore)}</div>`; return; }
-    if (io.team) return catalogoTeam(m, d.corsi);
+    if (io.team) return catalogoTeam(m, d.corsi, await Liv().elenco());
     const tutti = d.corsi, seguiti = tutti.filter(c => c.iscritto).sort((a, b) => !!a.completato - !!b.completato);
     inCorso = seguiti.filter(c => !c.completato).length; mostraConto();
     const lista = miei ? seguiti : tutti;
@@ -129,8 +131,8 @@ label.cz-spunta{display:flex!important;align-items:center;gap:8px;color:var(--in
     $$("[data-c]", m).forEach(a => { a.onclick = () => va("c/" + a.dataset.c); a.onkeydown = e => { if (e.key === "Enter" && e.target === a) va("c/" + a.dataset.c); }; });
   }
 
-  function catalogoTeam(m, corsi) {
-    const carta = c => `<article class="card cz-carta" data-c="${c.id}" tabindex="0" aria-label="${esc(c.titolo)}">${copertina(c, (c.stato === "pubblicato" ? pill("Pubblicato", "verde") : pill("Bozza", "oro")) + (c.accesso === "iscritti" ? pill("Solo iscritti dal team", "blu") : ""))}
+  function catalogoTeam(m, corsi, livelli) {
+    const carta = c => `<article class="card cz-carta" data-c="${c.id}" tabindex="0" aria-label="${esc(c.titolo)}">${copertina(c, (c.stato === "pubblicato" ? pill("Pubblicato", "verde") : pill("Bozza", "oro")) + (c.accesso === "iscritti" ? pill("Solo iscritti dal team", "blu") : "") + Liv().pillole(c.livelli, livelli))}
       <div class="cz-corpo"><h3>${esc(c.titolo)}</h3>${c.descrizione ? `<p>${esc(c.descrizione)}</p>` : ""}<div class="cz-meta">${esc(riassunto(c))}</div>
       <div class="cz-meta">${quanti(c.iscritti, "iscritto", "iscritti")}${c.iscritti ? ` · ${c.completati} ${c.completati === 1 ? "ha" : "hanno"} completato` : ""}</div>
       <div class="cz-piede"><button class="b" data-vai="c/${c.id}">Gestisci</button>${c.iscritti ? `<button class="b g" data-vai="c/${c.id}/andamento">Andamento</button>` : ""}</div></div></article>`;
@@ -270,12 +272,12 @@ label.cz-spunta{display:flex!important;align-items:center;gap:8px;color:var(--in
 
   // ------------------------------------------------------------ gestione del corso (team)
   async function gestione(m, id, scheda) {
-    const d = await api("/api/corsi/" + id);
+    const [d, livelli] = await Promise.all([api("/api/corsi/" + id), Liv().elenco()]);
     if (d.errore) return erroreDi(m, d);
     const c = d.corso, ridisegna = () => gestione(m, id, scheda);
     m.innerHTML = `${indietro("Tutti i corsi", "")}
       <h1 style="overflow-wrap:anywhere">${esc(c.titolo)}</h1>
-      <p class="sotto" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${c.stato === "pubblicato" ? pill("Pubblicato", "verde") : pill("Bozza", "oro")}${pill(c.accesso === "iscritti" ? "Solo iscritti dal team" : "Aperto a tutti i soci", "blu")}${c.in_ordine ? pill("Lezioni in ordine") : ""}${c.certificato ? pill("Con certificato") : ""}
+      <p class="sotto" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${c.stato === "pubblicato" ? pill("Pubblicato", "verde") : pill("Bozza", "oro")}${pill(c.accesso === "iscritti" ? "Solo iscritti dal team" : "Ci si iscrive da soli", "blu")}${Liv().pillole(c.livelli, livelli) || pill("Per tutti i livelli con i Corsi")}${c.in_ordine ? pill("Lezioni in ordine") : ""}${c.certificato ? pill("Con certificato") : ""}
         <span>${esc([quanti(d.totale, "lezione", "lezioni"), durata(d.minuti), quanti(d.iscritti, "iscritto", "iscritti")].filter(Boolean).join(" · "))}</span></p>
       <div class="schede"><button data-vai="c/${c.id}" class="${scheda === "andamento" ? "" : "on"}">Struttura</button><button data-vai="c/${c.id}/andamento" class="${scheda === "andamento" ? "on" : ""}">Iscritti e andamento</button></div><div id="cz_s"></div>`;
     $("[data-destra]", m).innerHTML = `<button class="b s" data-vai="c/${c.id}/anteprima">Vedi come un socio</button><button class="b s" id="cz_imp">Impostazioni</button><button class="b s ${c.stato === "bozza" ? "p" : ""}" id="cz_pub">${c.stato === "bozza" ? "Pubblica" : "Riporta in bozza"}</button>`;
@@ -284,25 +286,26 @@ label.cz-spunta{display:flex!important;align-items:center;gap:8px;color:var(--in
       if (c.stato === "pubblicato" && !await conferma("Riportare il corso in bozza? I soci non lo vedranno più finché non lo ripubblichi. Iscrizioni e progressi restano.", "Riporta in bozza", false)) return;
       const r = await api("/api/corsi", {json: {id: c.id, stato: c.stato === "bozza" ? "pubblicato" : "bozza"}}); if (r.errore) return avviso(r.errore, "rosso");
       avviso(c.stato === "bozza" ? "Corso pubblicato: ora i soci lo vedono" : "Corso riportato in bozza"); ridisegna(); };
-    $("#cz_imp", m).onclick = () => impostazioni(c, d.iscritti, ridisegna);
+    $("#cz_imp", m).onclick = () => impostazioni(c, d.iscritti, ridisegna, livelli);
     if (scheda === "andamento") return schedaAndamento($("#cz_s", m), c, ridisegna);
     schedaStruttura($("#cz_s", m), d, ridisegna);
   }
 
-  function impostazioni(c, iscritti, ridisegna) {
+  function impostazioni(c, iscritti, ridisegna, livelli) {
     const d = dialogo(`<h2>Impostazioni del corso</h2><div class="campi" style="margin-top:12px">
       <label class="tutta">Titolo<input type="text" name="titolo" maxlength="120" value="${esc(c.titolo)}"></label>
       <label class="tutta">Descrizione<textarea name="descrizione" maxlength="2000">${esc(c.descrizione)}</textarea></label>
-      <label>Chi può seguirlo<select name="accesso"><option value="tutti" ${c.accesso === "tutti" ? "selected" : ""}>Tutti i soci (si iscrivono da soli)</option><option value="iscritti" ${c.accesso === "iscritti" ? "selected" : ""}>Solo chi viene iscritto dal team</option></select></label>
+      <label>Chi può seguirlo<select name="accesso"><option value="tutti" ${c.accesso === "tutti" ? "selected" : ""}>Chi lo vede si iscrive da solo</option><option value="iscritti" ${c.accesso === "iscritti" ? "selected" : ""}>Solo chi viene iscritto dal team</option></select></label>
       <label>Soglia dei quiz (% di risposte giuste)<input type="number" name="soglia" min="1" max="100" value="${c.soglia}"></label>
       <label class="tutta cz-spunta"><input type="checkbox" name="in_ordine" ${c.in_ordine ? "checked" : ""}>Le lezioni si aprono in ordine, una dopo l’altra</label>
       <label class="tutta cz-spunta"><input type="checkbox" name="certificato" ${c.certificato ? "checked" : ""}>Chi completa il corso riceve il certificato in PDF</label></div>
+      ${Liv().campo(livelli, c.livelli || [], "la sezione Corsi")}
       <h3 style="margin:18px 0 8px">Copertina</h3>
       <div class="cz-fila" style="border:0;padding:0;align-items:flex-start"><div style="width:160px;flex:none">${copertina(c).replace('class="cz-cop', 'style="border-radius:10px" class="cz-cop')}</div>
         <div class="cresce"><input type="file" id="cz_cf" accept="image/jpeg,image/png,image/webp" aria-label="Scegli l’immagine di copertina"><div class="barra" style="margin:8px 0 0"><button class="b s" id="cz_cc">Carica la copertina</button>${c.cover ? `<button class="b s r" id="cz_ct">Togli</button>` : ""}</div><small class="mut">JPG, PNG o WebP, meglio orizzontale (16:9).</small></div></div>
       <div class="barra" style="margin:18px 0 0"><button class="b p" id="cz_is">Salva</button><button class="b" data-chiudi>Chiudi</button><span class="err" id="cz_ie" role="alert"></span><span class="spazio"></span><button class="b r" id="cz_del">Elimina il corso</button></div>`);
     const err = t => $("#cz_ie", d).textContent = t || "";
-    $("#cz_is", d).onclick = async () => { const r = await api("/api/corsi", {json: {id: c.id, ...modulo($(".campi", d))}}); if (r.errore) return err(r.errore); chiudi(); avviso("Impostazioni salvate"); ridisegna(); };
+    $("#cz_is", d).onclick = async () => { const liv = Liv().letti(d); const r = await api("/api/corsi", {json: {id: c.id, ...modulo($(".campi", d)), ...(liv === undefined ? {} : {livelli: liv})}}); if (r.errore) return err(r.errore); chiudi(); avviso("Impostazioni salvate"); ridisegna(); };
     $("#cz_cc", d).onclick = async () => { const f = $("#cz_cf", d).files[0]; if (!f) return err("Scegli prima un’immagine.");
       const fd = new FormData(); fd.append("file", f); $("#cz_cc", d).disabled = true; const r = await api(`/api/corsi/${c.id}/cover`, {body: fd}); $("#cz_cc", d).disabled = false;
       if (r.errore) return err(r.errore); chiudi(); avviso("Copertina caricata"); ridisegna(); };

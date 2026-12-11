@@ -1,8 +1,9 @@
 """Archivio contratti e accordi: si carica un PDF (o .txt, .docx), il testo viene letto pagina per pagina
 e indicizzato, così la ricerca dice «pagina 12» e mostra il brano trovato.
 
-Il team carica, modifica, sostituisce ed elimina. I soci vedono solo i documenti segnati «visibile ai soci»
-(scheda, testo, ricerca e file): per tutti gli altri la risposta è «non trovato».
+Il team carica, modifica, sostituisce ed elimina. Chi non è del team vede solo i documenti segnati
+«visibile ai soci» e non riservati a un livello diverso dal suo (scheda, testo, ricerca e file): per tutti gli
+altri la risposta è «non trovato», e non compaiono in elenchi, conteggi e ricerche.
 """
 import json
 import os
@@ -16,6 +17,7 @@ from xml.etree import ElementTree
 
 from flask import Blueprint, g, jsonify, request, send_file
 
+import nucleo
 from nucleo import (FILE, accesso, db, errore, evento, imp, innesco, metti_imp, ora, registro, righe, riquadro,
                     schema, solo_team, testo, una)
 
@@ -234,8 +236,22 @@ ANNO = "substr(coalesce(nullif(d.data_doc,''), d.creato), 1, 4)"
 
 
 def _per_chi():
-    """Pezzo di where: il team vede tutto, i soci solo ciò che è stato reso visibile."""
-    return "1=1" if g.team else "d.visibile_soci=1"
+    """Pezzo di where: il team vede tutto; gli altri solo ciò che è stato reso visibile e non è riservato
+    a livelli diversi dal loro. Tutte le rotte (elenco, ricerca, scheda, pagine, file) passano da qui."""
+    if g.team:
+        return "1=1"
+    if "_documenti_nascosti" not in g:
+        riservati = [r["risorsa_id"] for r in righe("select distinct risorsa_id from livelli_risorse where tipo='documento'")]
+        g._documenti_nascosti = [int(i) for i in riservati if not nucleo.puo("documento", i)]
+    via = g._documenti_nascosti
+    return "d.visibile_soci=1" + (f" and d.id not in ({','.join(str(i) for i in via)})" if via else "")
+
+
+def _livelli_richiesti(v):
+    """La scelta «Riservato ai livelli» arriva come lista (JSON) o come testo «1,2» (modulo con file)."""
+    if isinstance(v, str):
+        v = [x for x in re.split(r"[,\s]+", v) if x]
+    return v if isinstance(v, list) else []
 
 
 def _rifinisci(x):
@@ -244,6 +260,8 @@ def _rifinisci(x):
     if not g.team:
         x.pop("creato_da", None)
         x.pop("note", None)
+    else:
+        x["livelli"] = nucleo.livelli_di("documento", x["id"])  # vuoto = tutti i livelli che hanno la sezione Documenti
     return x
 
 
@@ -356,6 +374,7 @@ def carica():
                ora(), g.utente["nome"]))
     _indicizza(doc_id, titolo, x["pagine"] if x["stato"] == "ok" else [])
     d.commit()
+    nucleo.metti_livelli("documento", doc_id, _livelli_richiesti(f.get("livelli")))
     registro("caricato documento", titolo)
     evento("documento_caricato", None, categoria=cat, titolo=titolo, documento_id=doc_id)
     return jsonify(ok=True, documento=_documento(doc_id))
@@ -388,6 +407,7 @@ def scheda(doc_id):
         d.execute("delete from documenti_versioni where documento_id=?", (doc_id,))
         d.execute("delete from documenti where id=?", (doc_id,))
         d.commit()
+        nucleo.metti_livelli("documento", doc_id, [])
         for n in nomi:
             _togli_file(n)
         registro("eliminato documento", doc["titolo"])
@@ -408,6 +428,8 @@ def scheda(doc_id):
         if titolo != doc["titolo"]:
             _indicizza(doc_id, titolo)
         d.commit()
+        if "livelli" in j:
+            nucleo.metti_livelli("documento", doc_id, _livelli_richiesti(j["livelli"]))
         registro("modificato documento", titolo)
         doc = _documento(doc_id)
     versioni = righe("select id, numero, nome_originale, tipo, dimensione, pagine, stato_testo, caricato, caricato_da, nota, corrente "

@@ -14,6 +14,10 @@
   const urlFile = (d, n) => `/api/documenti/${d.id}/file` + (d.tipo === "pdf" && n ? `#page=${n}` : "");
   const stretto = () => window.matchMedia("(max-width: 820px)").matches;
   const meta = d => [data(d.data_doc), d.ente, quante(d)].filter(Boolean).map(esc).join(" · ");
+  // «Riservato ai livelli»: il campo e le etichette li offre il modulo Livelli (se c'è).
+  const Liv = () => App.livelli || {elenco: async () => [], campo: () => "", letti: () => undefined, pillole: () => ""};
+  let livelli = [];
+  const chiVede = d => d.visibile_soci ? (Liv().pillole(d.livelli, livelli) || pill("Visibile ai soci", "verde")) : pill("Solo team");
 
   if (!$("#documenti-stile")) {
     const s = document.createElement("style"); s.id = "documenti-stile";
@@ -52,14 +56,15 @@
 
   function campi(d, categorie, conFile) {
     const cat = [...new Set([...categorie, d.categoria].filter(Boolean))];
-    return `<div class="campi">
+    return `<div class="campi" data-scheda>
       ${conFile ? `<label class="tutta">File (PDF, .txt o .docx, massimo 40 MB)<input type="file" name="file" accept=".pdf,.txt,.docx,application/pdf,text/plain"></label>` : ""}
       <label class="tutta">Titolo<input type="text" name="titolo" maxlength="200" value="${esc(d.titolo || "")}" placeholder="Es. CCNL Sanità 2019-2021"></label>
       <label>Categoria<select name="categoria">${cat.map(c => `<option ${c === d.categoria ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
       <label>Data del documento<input type="date" name="data_doc" value="${esc(d.data_doc || "")}"></label>
       <label>Ente o fonte<input type="text" name="ente" maxlength="120" value="${esc(d.ente || "")}" placeholder="Es. ARAN, Azienda ospedaliera"></label>
-      <label>Chi lo vede<select name="visibile_soci"><option value="0">Solo il team</option><option value="1" ${d.visibile_soci ? "selected" : ""}>Anche i soci</option></select></label>
-      <label class="tutta">Note<textarea name="note" maxlength="2000" placeholder="Facoltative: a cosa serve, cosa sostituisce…">${esc(d.note || "")}</textarea></label></div>`;
+      <label>Chi lo vede<select name="visibile_soci"><option value="0">Solo il team</option><option value="1" ${d.visibile_soci ? "selected" : ""}>Anche chi non è del team</option></select></label>
+      <label class="tutta">Note<textarea name="note" maxlength="2000" placeholder="Facoltative: a cosa serve, cosa sostituisce…">${esc(d.note || "")}</textarea></label></div>
+      <div data-riserva ${d.visibile_soci ? "" : "hidden"}>${Liv().campo(livelli, d.livelli || [], "la sezione Documenti")}</div>`;
   }
   const fileGiusto = (f, e) => {
     if (!f) { e.textContent = "Scegli il file da caricare."; return false; }
@@ -73,12 +78,14 @@
       ${campi({categoria: categorie[0]}, categorie, true)}
       <div class="barra" style="margin:14px 0 0"><button class="b p" id="dsalva">Carica</button><button class="b" data-chiudi>Annulla</button><span class="err" id="derr" role="alert"></span></div>`);
     const file = $("[name=file]", c), tit = $("[name=titolo]", c), err = $("#derr", c);
+    $("[name=visibile_soci]", c).onchange = e => { $("[data-riserva]", c).hidden = e.target.value !== "1"; };
     file.onchange = () => { const f = file.files[0]; if (f && !tit.value.trim()) tit.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim(); err.textContent = ""; if (f) fileGiusto(f, err); };
     $("#dsalva", c).onclick = async e => {
       err.className = "err";
       if (!fileGiusto(file.files[0], err)) return;
       if (tit.value.trim().length < 3) { err.textContent = "Dai un titolo al documento."; tit.focus(); return; }
       const fd = new FormData(); Object.entries(modulo(c)).forEach(([k, v]) => { if (k !== "file") fd.append(k, v); }); fd.append("file", file.files[0]);
+      const liv = Liv().letti(c); if (liv !== undefined) fd.append("livelli", liv.join(","));
       e.target.disabled = true; err.className = "mut"; err.textContent = "Carico e leggo il testo…";
       const r = await api("/api/documenti", {body: fd});
       e.target.disabled = false;
@@ -102,6 +109,7 @@
   async function archivio(m) {
     const base = await api("/api/documenti");
     if (base.errore) { m.innerHTML = `<h1>Documenti</h1><div class="avviso rosso">${esc(base.errore)}</div>`; return; }
+    if (io.team) livelli = await Liv().elenco();
     if (cerca.categoria && !base.categorie.includes(cerca.categoria)) cerca.categoria = "";
     if (cerca.anno && !base.anni.includes(cerca.anno)) cerca.anno = "";
     m.innerHTML = `<h1>Documenti</h1><p class="sotto">Contratti, accordi, circolari e regolamenti in un posto solo. Scrivi una parola: la ricerca guarda dentro al testo e ti dice a che pagina si trova.</p>
@@ -125,7 +133,7 @@
       if (!r.documenti.length) { ris.innerHTML = `<div class="card">${vuoto("Nessun documento con questi filtri", "Cambia categoria o anno per vederne altri.")}</div>`; return; }
       ris.innerHTML = `<p class="mut" style="margin:0 0 8px">${r.documenti.length === 1 ? "1 documento" : r.documenti.length + " documenti"}${filtrato() ? " con questi filtri" : " in archivio"}</p>
         <div class="card"><div class="lista">${r.documenti.map(d => `<div class="doc-riga"><div class="cresce"><a href="#documenti/${d.id}"><b>${esc(d.titolo)}</b></a><br><small>${meta(d)}</small></div>
-          <span>${pill(d.categoria, "blu")} ${d.stato_testo !== "ok" ? pill("Senza testo", "oro") : ""} ${io.team ? (d.visibile_soci ? pill("Visibile ai soci", "verde") : pill("Solo team")) : ""}</span></div>`).join("")}</div></div>`;
+          <span>${pill(d.categoria, "blu")} ${d.stato_testo !== "ok" ? pill("Senza testo", "oro") : ""} ${io.team ? chiVede(d) : ""}</span></div>`).join("")}</div></div>`;
     }
 
     function risultati(r) {
@@ -179,6 +187,7 @@
   // ------------------------------------------------------------ scheda di un documento
   async function scheda(m, id, pag) {
     const r = await api("/api/documenti/" + id);
+    if (io.team && !r.errore) livelli = await Liv().elenco();
     if (r.errore) { m.innerHTML = `<div class="barra"><a class="b s" href="#documenti">← Archivio</a></div><div class="card">${vuoto("Documento non trovato", "Forse è stato eliminato, oppure non è tra quelli che puoi vedere.")}</div>`; return; }
     const d = r.documento, U = unita(d), leggibile = d.stato_testo === "ok" && d.pagine > 0;
     m.innerHTML = `<div class="barra"><a class="b s" href="#documenti">← Archivio</a></div>
@@ -201,7 +210,7 @@
             <dt>Data</dt><dd>${d.data_doc ? esc(data(d.data_doc)) : `<span class="mut">non indicata</span>`}</dd>
             <dt>Ente o fonte</dt><dd>${d.ente ? esc(d.ente) : `<span class="mut">non indicato</span>`}</dd>
             <dt>File</dt><dd>${TIPO[d.tipo]}${d.tipo === "pdf" ? ", " + quante(d) : ""} · ${peso(d.dimensione)}</dd>
-            ${io.team ? `<dt>Chi lo vede</dt><dd>${d.visibile_soci ? pill("Team e soci", "verde") : pill("Solo il team")}</dd><dt>Caricato</dt><dd>${esc(dataOra(d.creato))}${d.creato_da ? " da " + esc(d.creato_da) : ""}</dd>` : `<dt>Aggiornato</dt><dd>${esc(data(d.caricato))}</dd>`}
+            ${io.team ? `<dt>Chi lo vede</dt><dd>${d.visibile_soci ? (Liv().pillole(d.livelli, livelli) || pill("Team e tutti i livelli con i Documenti", "verde")) : pill("Solo il team")}</dd><dt>Caricato</dt><dd>${esc(dataOra(d.creato))}${d.creato_da ? " da " + esc(d.creato_da) : ""}</dd>` : `<dt>Aggiornato</dt><dd>${esc(data(d.caricato))}</dd>`}
             ${io.team && d.note ? `<dt>Note</dt><dd style="white-space:pre-wrap">${esc(d.note)}</dd>` : ""}</dl>
             <div class="barra" style="margin:14px 0 0"><a class="b" target="_blank" rel="noopener" href="${urlFile(d)}">${d.tipo === "docx" ? "Scarica il file" : "Apri il file"}</a>
               ${io.team ? `<button class="b" id="dmod">Modifica</button><button class="b" id="dsost">Sostituisci il file</button><button class="b r" id="delim">Elimina</button>` : ""}</div></div>
@@ -243,7 +252,8 @@
     if (!io.team) return;
     $("#dmod", m).onclick = () => {
       const c = dialogo(`<h2>Modifica la scheda</h2>${campi(d, r.categorie, false)}<div class="barra" style="margin:14px 0 0"><button class="b p" id="dms">Salva</button><button class="b" data-chiudi>Annulla</button><span class="err" id="dme" role="alert"></span></div>`);
-      $("#dms", c).onclick = async () => { const x = await api("/api/documenti/" + d.id, {json: modulo(c)}); if (x.errore) { $("#dme", c).textContent = x.errore; return; } chiudi(); avviso("Scheda salvata"); App.vai("documenti", d.id); };
+      $("[name=visibile_soci]", c).onchange = e => { $("[data-riserva]", c).hidden = e.target.value !== "1"; };
+      $("#dms", c).onclick = async () => { const liv = Liv().letti(c); const x = await api("/api/documenti/" + d.id, {json: {...modulo($("[data-scheda]", c)), ...(liv === undefined ? {} : {livelli: liv})}}); if (x.errore) { $("#dme", c).textContent = x.errore; return; } chiudi(); avviso("Scheda salvata"); App.vai("documenti", d.id); };
     };
     $("#dsost", m).onclick = () => {
       const c = dialogo(`<h2>Sostituisci il file</h2><p class="sotto">Il nuovo file diventa quello che si apre e in cui si cerca. Quello di adesso resta nell’elenco delle versioni.</p>

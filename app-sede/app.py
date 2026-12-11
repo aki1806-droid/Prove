@@ -7,7 +7,7 @@ import re
 import secrets
 import time
 
-from flask import jsonify, redirect, render_template, request, send_from_directory, session
+from flask import jsonify, redirect, render_template, request, send_from_directory, session, Response
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import moduli

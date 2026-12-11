@@ -6,7 +6,7 @@
   // Per i soci: quanti sondaggi aspettano il loro voto, accanto alla voce di menu (il menu si ridisegna a ogni pagina).
   let daVotare = 0;
   const mettiConto = n => { if (n !== undefined) daVotare = n || 0; App.conto("sondaggi", io.team ? 0 : daVotare); };
-  const aggiornaConto = () => api("/api/sondaggi/conto").then(r => mettiConto(r.da_votare));
+  const aggiornaConto = () => (App.io.team || App.io.aree.includes("sondaggi")) && api("/api/sondaggi/conto").then(r => mettiConto(r.da_votare));
   if (!io.team) {
     const nav = document.getElementById("nav");
     if (nav) new MutationObserver(() => mettiConto()).observe(nav, {childList: true});

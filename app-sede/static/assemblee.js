@@ -19,7 +19,7 @@
   const nav = $("#nav");
   if (nav) new MutationObserver(() => { const e = $('[data-conto="assemblee"]'); if (e && nMenu && e.hidden) App.conto("assemblee", nMenu); }).observe(nav, {childList: true});
   // All'apertura: se la persona ha inquadrato il QR prima di entrare, la riporto alla pagina della presenza.
-  api("/api/assemblee/avvio").then(r => { if (r.presenza) location.href = "/presenza/" + encodeURIComponent(r.presenza); else if (!r.errore) conto(r.n); });
+  if (App.io.team || App.io.aree.includes("assemblee")) api("/api/assemblee/avvio").then(r => { if (r.presenza) location.href = "/presenza/" + encodeURIComponent(r.presenza); else if (!r.errore) conto(r.n); });
 
   App.registra("assemblee", {titolo: "Assemblee", gruppo: "Sindacale", ordine: 50, soloTeam: false,
     async disegna(m, par) {

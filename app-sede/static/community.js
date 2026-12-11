@@ -3,15 +3,12 @@
 (() => {
   const {$, $$, esc, api, io, data, dataOra, iniziali, avviso, dialogo, chiudi, conferma, modulo, pill, vuoto} = App;
 
-  // Numero delle segnalazioni aperte accanto alla voce di menu (solo team). Il menu viene ridisegnato a ogni
-  // cambio di pagina, quindi il numero va rimesso ogni volta.
+  // Numero delle segnalazioni aperte accanto alla voce di menu (solo team). Il nucleo lo ricorda tra una pagina e l'altra.
   let aperte = 0;
   const mettiConto = n => { if (n !== undefined) aperte = n || 0; App.conto("community", io.team ? aperte : 0); };
-  if (io.team) {
-    const nav = document.getElementById("nav");
-    if (nav) new MutationObserver(() => mettiConto()).observe(nav, {childList: true});
-    api("/api/community/conto").then(r => mettiConto(r.segnalazioni));
-  }
+  if (io.team) api("/api/community/conto").then(r => mettiConto(r.segnalazioni));
+  // «Riservato ai livelli»: il campo e le etichette li offre il modulo Livelli (se c'è).
+  const Liv = () => App.livelli || {elenco: async () => [], campo: () => "", letti: () => undefined, pillole: () => ""};
 
   // «5 min fa», «ieri», poi la data. adesso = l'ora del server, così non contano i fusi di chi guarda.
   function quando(t, adesso) {
@@ -32,31 +29,55 @@
   const chi = x => `<b>${esc(x.autore)}</b>${x.del_team ? " " + pill("Team", "verde") : ""}`;
 
   // ---------------------------------------------------------------- Casa
+  // La pagina d'ingresso di tutti: funziona con qualunque livello. Mostra solo le sezioni che la persona può aprire
+  // (App.permessa) e chiede i post solo a chi ha la community.
   const SCORCIATOIE = [
-    ["community", "Community", "Chiedi, racconta, confrontati con i colleghi."],
-    ["corsi", "Corsi", "Segui i corsi della sede quando vuoi, anche dal telefono."],
-    ["sondaggi", "Sondaggi", "Di’ la tua: bastano due minuti."],
-    ["assemblee", "Assemblee", "Date, convocazioni e documenti delle assemblee."]];
+    ["community", "Chiedi, racconta, confrontati con gli altri."],
+    ["corsi", "Segui i corsi quando vuoi, anche dal telefono."],
+    ["strumenti", "Guide, moduli da scaricare e calcolatrici."],
+    ["sondaggi", "Di’ la tua: bastano due minuti."],
+    ["assemblee", "Date, convocazioni e documenti delle assemblee."],
+    ["documenti", "Contratti e accordi, con la ricerca dentro al testo."],
+    ["sportello", "Fai una domanda alla sede e segui la risposta."],
+    ["appuntamenti", "Prenota un incontro con un delegato."],
+    ["traguardi", "I tuoi progressi e i riconoscimenti ottenuti."],
+    ["tessera", "La tua tessera, sempre con te."]];
+  if (!$("#casa-stile")) {
+    const st = document.createElement("style"); st.id = "casa-stile";
+    st.textContent = `.casa-vie{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+      .casa-via{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;cursor:pointer;margin:0!important;transition:transform .12s,box-shadow .12s,border-color .12s}
+      .casa-via:hover,.casa-via:focus-visible{border-color:var(--verde);transform:translateY(-2px);box-shadow:var(--ombra)}
+      .casa-via .ic{flex:none;width:38px;height:38px;padding:9px;border-radius:11px;background:var(--verde2);color:var(--verde)}
+      .casa-via span{flex:1;min-width:0}.casa-via b{display:block}.casa-via small{display:block;color:var(--mut);line-height:1.35}
+      .casa-riga{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;cursor:pointer}`;
+    document.head.append(st);
+  }
 
   App.registra("casa", {titolo: "Casa", gruppo: "", ordine: 2, async disegna(m) {
-    const d = await api("/api/community/casa");
+    const V = App.viste, aperta = id => V[id] && !V[id].nascosta && App.permessa(V[id]);
+    const haCommunity = aperta("community");
+    const d = haCommunity ? await api("/api/community/casa") : await api("/api/io");
     if (d.errore) { m.innerHTML = `<h1>Casa</h1><div class="avviso rosso">${esc(d.errore)}</div>`; return; }
-    const sc = SCORCIATOIE.filter(([id]) => { const v = App.viste[id]; return v && !v.nascosta && (io.team || !v.soloTeam); });
-    const riga = p => `<button type="button" data-apri="${p.id}" style="width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;cursor:pointer">
+    const sc = SCORCIATOIE.filter(([id]) => aperta(id));
+    const riga = p => `<button type="button" class="casa-riga" data-apri="${p.id}">
         <span class="avatar" aria-hidden="true">${esc(iniziali(p.autore))}</span>
         <span class="cresce"><span style="display:block;overflow-wrap:anywhere">${esc(taglia(p.testo, 140)) || "<i>Foto</i>"}</span>
         <small class="mut">${esc(p.autore)} · ${esc(p.spazio)} · ${quando(p.creato, d.adesso)}${p.n_commenti ? ` · ${p.n_commenti} ${p.n_commenti === 1 ? "commento" : "commenti"}` : ""}</small></span></button>`;
-    m.innerHTML = `<h1>Ciao, ${esc(io.nome.split(" ")[0])}</h1>
-      <p class="sotto">Ti diamo il benvenuto nella sede digitale di ${esc(d.sede)}. Qui trovi gli avvisi della sede, quello che scrivono i colleghi e le aree pensate per te.</p>
-      ${io.team ? `<div class="avviso">Questa è la pagina che i soci vedono appena entrano. Gli annunci in evidenza sono i post che fissi in alto nella Community.</div>` : ""}
-      ${sc.length ? `<div class="griglia" style="margin-bottom:18px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${sc.map(([id, t, s]) => `<button type="button" class="card" data-vai="${id}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h3>${esc(t)} <span aria-hidden="true">→</span></h3><span class="mut">${esc(s)}</span></button>`).join("")}</div>` : ""}
-      <div class="due">
+    const saluto = io.team ? `Questa è la pagina d’ingresso di ${esc(d.sede)}: ognuno ci trova gli avvisi e le sezioni del suo livello.`
+      : io.esterno ? `Ti diamo il benvenuto nello spazio che ${esc(d.sede)} apre anche a chi non fa parte della sede. Qui sotto trovi quello che è stato preparato per te.`
+      : `Ti diamo il benvenuto nella sede digitale di ${esc(d.sede)}. Qui trovi gli avvisi della sede, quello che scrivono i colleghi e le aree pensate per te.`;
+    m.innerHTML = `<h1>Ciao, ${esc(io.nome.split(" ")[0])} ${io.livello && !io.team ? `<span class="pill livello" style="vertical-align:middle" title="Il tuo livello di accesso">${esc(io.livello)}</span>` : ""}</h1>
+      <p class="sotto">${saluto}</p>
+      ${io.team ? `<div class="avviso">Tu vedi tutto perché sei del team. Gli altri vedono solo le sezioni del loro livello (si decide in «Livelli») e, se hanno la community, gli annunci che fissi in alto.</div>` : ""}
+      ${sc.length ? `<nav class="casa-vie" aria-label="Le tue sezioni">${sc.map(([id, s]) => `<button type="button" class="card casa-via" data-vai="${id}">${App.icona(id)}<span><b>${esc(V[id].titolo)}</b><small>${esc(s)}</small></span></button>`).join("")}</nav>`
+        : `<div class="card">${vuoto("Per ora non ci sono sezioni aperte per te", "Appena la sede ne apre una per il tuo livello la trovi qui e nel menu. Se pensi che manchi qualcosa, scrivi alla sede.")}</div>`}
+      ${haCommunity ? `<div class="due">
         <section class="card" aria-labelledby="casa_ev"><h2 id="casa_ev">In evidenza</h2>
           ${d.fissati.length ? `<div class="lista" style="margin-top:6px">${d.fissati.map(riga).join("")}</div>` : vuoto("Nessun annuncio in evidenza", io.team ? "Apri un post nella Community e scegli «Fissa in alto»: comparirà qui." : "Quando la sede ha una comunicazione importante la trovi qui.")}</section>
         <section class="card" aria-labelledby="casa_ul"><h2 id="casa_ul">Ultimi post</h2>
-          ${d.ultimi.length ? `<div class="lista" style="margin-top:6px">${d.ultimi.map(riga).join("")}</div>` : vuoto("Ancora nessun post", d.spazi ? "Apri la Community e scrivi il primo: una domanda, una notizia dal reparto." : io.team ? "Per cominciare apri la Community e crea il primo spazio." : "La community sta per partire: torna presto.")}
-          ${App.viste.community ? `<div class="barra" style="margin:12px 0 0"><button class="b" data-vai="community">Vai alla Community</button></div>` : ""}</section>
-      </div>`;
+          ${d.ultimi.length ? `<div class="lista" style="margin-top:6px">${d.ultimi.map(riga).join("")}</div>` : vuoto("Ancora nessun post", d.spazi ? "Apri la Community e scrivi il primo: una domanda, una notizia, un’informazione utile." : io.team ? "Per cominciare apri la Community e crea il primo spazio." : "La community sta per partire: torna presto.")}
+          <div class="barra" style="margin:12px 0 0"><button class="b" data-vai="community">Vai alla Community</button></div></section>
+      </div>` : ""}`;
     $$("[data-vai]", m).forEach(b => b.onclick = () => App.vai(b.dataset.vai));
     $$("[data-apri]", m).forEach(b => b.onclick = () => App.vai("community", "p" + b.dataset.apri));
   }});
@@ -67,6 +88,7 @@
     const unico = /^p\d+$/.test(par) ? +par.slice(1) : 0, spazio = /^\d+$/.test(par) ? +par : 0;
     const rs = await api("/api/community/spazi");
     if (rs.errore) { m.innerHTML = `<h1>Community</h1><div class="avviso rosso">${esc(rs.errore)}</div>`; return; }
+    const livelli = io.team ? await Liv().elenco() : [];
     let spazi = rs.spazi, adesso = "", ultimo = 0, spaziCambiati = false, ascolto = false;
     const qui = spazi.find(s => s.id === spazio), posts = new Map();
     const scrivibili = () => spazi.filter(s => io.team || !s.solo_team);
@@ -162,10 +184,10 @@
     // --- pagina con gli spazi e l'elenco dei post
     const scr = scrivibili();
     const puoScrivere = qui ? (io.team || !qui.solo_team) : scr.length > 0;
-    z.innerHTML = `<h1>Community</h1><p class="sotto">Lo spazio dei soci: domande, notizie dai reparti, avvisi della sede. Dei colleghi vedi solo il nome.</p>
+    z.innerHTML = `<h1>Community</h1><p class="sotto">${io.esterno ? "Uno spazio per fare domande, leggere gli avvisi e confrontarsi. Delle altre persone vedi solo il nome." : "Lo spazio dei soci: domande, notizie dai reparti, avvisi della sede. Dei colleghi vedi solo il nome."}</p>
       ${io.team ? `<div class="barra"><button class="b" id="cm_spazi">Gestisci gli spazi</button><button class="b ${aperte ? "oro" : ""}" id="cm_segn">Segnalazioni${aperte ? " · " + aperte : ""}</button></div>` : ""}
       ${spazi.length ? `<div class="schede" role="tablist" aria-label="Spazi della community"><button role="tab" aria-selected="${!qui}" class="${qui ? "" : "on"}" data-spazio="">Tutti</button>${spazi.map(s => `<button role="tab" aria-selected="${qui === s}" class="${qui === s ? "on" : ""}" data-spazio="${s.id}">${esc(s.nome)}</button>`).join("")}</div>
-        ${qui ? `<p class="mut" style="margin:-6px 0 14px">${esc(qui.descrizione)}${qui.solo_team ? ` ${pill("Pubblica solo il team", "blu")}` : ""}</p>` : ""}
+        ${qui ? `<p class="mut" style="margin:-6px 0 14px">${esc(qui.descrizione)}${qui.solo_team ? ` ${pill("Pubblica solo il team", "blu")}` : ""}${io.team ? " " + Liv().pillole(qui.livelli, livelli) : ""}</p>` : ""}
         ${puoScrivere ? `<div class="card" id="cm_nuovo"><label class="c">${qui ? `Scrivi in «${esc(qui.nome)}»` : "Scrivi alla community"}<textarea name="testo" maxlength="4000" placeholder="Una domanda, una notizia dal reparto, un’informazione utile ai colleghi…"></textarea></label>
             <div id="cm_ant" hidden style="margin-top:8px"></div>
             <div class="barra" style="margin:10px 0 0">
@@ -226,12 +248,13 @@
     function gestisci(inModifica) {
       const s0 = inModifica || {};
       const d = dialogo(`<h2>Spazi della community</h2><p class="sotto" style="margin-bottom:10px">Ogni spazio è una stanza a tema. In uno spazio per gli annunci conviene far pubblicare solo il team: i soci possono comunque commentare.</p>
-        ${spazi.length ? `<div class="lista" style="margin-bottom:14px">${spazi.map(s => `<div><span class="cresce"><b>${esc(s.nome)}</b> ${s.solo_team ? pill("Pubblica solo il team", "blu") : ""}<br><small class="mut">${esc(s.descrizione || "Senza descrizione")} · ${s.post} post</small></span>
+        ${spazi.length ? `<div class="lista" style="margin-bottom:14px">${spazi.map(s => `<div><span class="cresce"><b>${esc(s.nome)}</b> ${s.solo_team ? pill("Pubblica solo il team", "blu") : ""} ${Liv().pillole(s.livelli, livelli)}<br><small class="mut">${esc(s.descrizione || "Senza descrizione")} · ${s.post} post</small></span>
           <button class="b s" data-m="${s.id}" aria-label="Modifica lo spazio ${esc(s.nome)}">Modifica</button><button class="b s r" data-e="${s.id}" aria-label="Elimina lo spazio ${esc(s.nome)}">Elimina</button></div>`).join("")}</div>` : ""}
         <h3>${s0.id ? `Modifica «${esc(s0.nome)}»` : "Nuovo spazio"}</h3>
         <div class="campi" style="margin-top:8px"><label>Nome<input type="text" name="nome" maxlength="60" value="${esc(s0.nome || "")}" placeholder="Es. Bacheca"></label>
           <label>A cosa serve<input type="text" name="descrizione" maxlength="240" value="${esc(s0.descrizione || "")}" placeholder="Una riga che lo spiega ai soci"></label></div>
-        <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" name="solo_team" ${s0.solo_team ? "checked" : ""}> Solo il team può pubblicare (i soci commentano)</label>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" name="solo_team" ${s0.solo_team ? "checked" : ""}> Solo il team può pubblicare (gli altri commentano)</label>
+        ${Liv().campo(livelli, s0.livelli || [], "la community")}
         <div class="err" role="alert"></div><div class="barra" style="margin:14px 0 0;justify-content:flex-end"><button class="b" data-chiudi>Chiudi</button>${s0.id ? `<button class="b" id="cm_ann">Annulla la modifica</button>` : ""}<button class="b p" id="cm_ok">${s0.id ? "Salva" : "Crea lo spazio"}</button></div>`);
       if (!ascolto) { ascolto = true; d.closest("dialog").addEventListener("close", () => { ascolto = false; if (spaziCambiati) App.vai("community", par); }, {once: true}); }
       const dopo = x => { if (x.errore) { $(".err", d).textContent = x.errore; return false; } spazi = x.spazi; spaziCambiati = true; return true; };
@@ -240,7 +263,7 @@
       $$("[data-e]", d).forEach(b => b.onclick = async () => { const s = spazi.find(x => x.id === +b.dataset.e);
         if (!await conferma(s.post ? `Eliminare lo spazio «${s.nome}» con i suoi ${s.post} post e tutti i commenti? Non si può recuperare.` : `Eliminare lo spazio «${s.nome}»?`, "Elimina")) return;
         if (dopo(await api(`/api/community/spazi/${s.id}`, {method: "DELETE"}))) gestisci(); });
-      $("#cm_ok", d).onclick = async () => { const j = modulo(d); if (s0.id) j.id = s0.id; if (dopo(await api("/api/community/spazi", {json: j}))) { avviso(s0.id ? "Spazio aggiornato." : "Spazio creato."); gestisci(); } };
+      $("#cm_ok", d).onclick = async () => { const j = modulo(d), liv = Liv().letti(d); if (liv !== undefined) j.livelli = liv; if (s0.id) j.id = s0.id; if (dopo(await api("/api/community/spazi", {json: j}))) { avviso(s0.id ? "Spazio aggiornato." : "Spazio creato."); gestisci(); } };
     }
   }});
 

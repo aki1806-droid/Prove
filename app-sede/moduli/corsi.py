@@ -88,11 +88,15 @@ def _iscrizione(corso_id, contatto_id):
 
 
 def _corso(corso_id):
-    """Il corso, se chi chiede può vederlo: il team sempre; un socio solo se è pubblicato e aperto a lui."""
+    """Il corso, se chi chiede può vederlo: il team sempre; gli altri solo se è pubblicato, aperto a loro
+    e non riservato a livelli diversi dal loro. Ogni rotta che mostra il corso o un suo pezzo (lezioni, video,
+    allegati, quiz, certificato) passa da qui: per chi non può, il corso non esiste."""
     c = una("select * from corsi where id=?", (corso_id,))
     if not c or g.team:
         return c
-    if c["stato"] != "pubblicato" or (c["accesso"] == "iscritti" and not _iscrizione(corso_id, _chi())):
+    if c["stato"] != "pubblicato" or not nucleo.puo("corso", corso_id):
+        return None
+    if c["accesso"] == "iscritti" and not _iscrizione(corso_id, _chi()):
         return None
     return c
 
@@ -293,9 +297,12 @@ def _ore(minuti):
 
 
 def _pubblico(c):
-    return dict(id=c["id"], titolo=c["titolo"], descrizione=c["descrizione"], cover=bool(c["cover"]), stato=c["stato"],
-                accesso=c["accesso"], certificato=bool(c["certificato"]), soglia=c["soglia"], in_ordine=bool(c["in_ordine"]),
-                aggiornato=c["aggiornato"])
+    x = dict(id=c["id"], titolo=c["titolo"], descrizione=c["descrizione"], cover=bool(c["cover"]), stato=c["stato"],
+             accesso=c["accesso"], certificato=bool(c["certificato"]), soglia=c["soglia"], in_ordine=bool(c["in_ordine"]),
+             aggiornato=c["aggiornato"])
+    if g.get("team"):
+        x["livelli"] = nucleo.livelli_di("corso", c["id"])  # a quali livelli è riservato (vuoto = a tutti quelli che hanno i corsi)
+    return x
 
 
 # ---------------------------------------------------------------- catalogo e pagina del corso
@@ -329,9 +336,9 @@ def conto():
     """Quanti corsi ha in corso chi chiede (per il numero accanto alla voce di menu)."""
     if g.team or not _chi():
         return jsonify(n=0)
-    r = una("select count(*) n from corsi_iscrizioni i join corsi c on c.id=i.corso_id "
-            "where i.contatto_id=? and i.completato is null and c.stato='pubblicato'", (_chi(),))
-    return jsonify(n=r["n"])
+    rr = righe("select c.id from corsi_iscrizioni i join corsi c on c.id=i.corso_id "
+               "where i.contatto_id=? and i.completato is null and c.stato='pubblicato'", (_chi(),))
+    return jsonify(n=len(nucleo.visibili("corso", [r["id"] for r in rr])))
 
 
 @bp.route("/api/corsi/<int:corso_id>")
@@ -648,8 +655,8 @@ def file_video(lezione_id):
 @accesso
 def file_allegato(allegato_id):
     a = una("select * from corsi_allegati where id=?", (allegato_id,))
-    if not a:
-        return errore("Questo allegato non c'è più.", 404)
+    if not a:  # stessa risposta di un allegato che c'è ma non si può vedere
+        return errore("Questa lezione non c'è, oppure il corso non è ancora aperto.", 404)
     r, msg, codice = _lezione(a["lezione_id"])
     if not r:
         return errore(msg, codice)
@@ -701,6 +708,11 @@ def corso_salva():
     d.execute("update corsi set titolo=?, descrizione=?, accesso=?, certificato=?, in_ordine=?, soglia=?, stato=?, aggiornato=? where id=?",
               (n["titolo"], n["descrizione"], n["accesso"], n["certificato"], n["in_ordine"], n["soglia"], n["stato"], ora(), c["id"]))
     d.commit()
+    if "livelli" in j:  # «Riservato ai livelli»: lista vuota = lo vede chiunque abbia la sezione Corsi
+        prima = sorted(nucleo.livelli_di("corso", c["id"]))
+        nucleo.metti_livelli("corso", c["id"], j["livelli"] if isinstance(j["livelli"], list) else [])
+        if sorted(nucleo.livelli_di("corso", c["id"])) != prima:
+            registro("corso: cambiati i livelli che lo vedono", n["titolo"])
     if n["stato"] != c["stato"]:
         registro("corso pubblicato" if n["stato"] == "pubblicato" else "corso riportato in bozza", n["titolo"])
     return jsonify(ok=True, id=c["id"])
@@ -714,6 +726,7 @@ def corso_elimina(corso_id):
         return errore("Corso non trovato.", 404)
     da_buttare = [c["cover"]] + [l["video_rif"] for l in righe("select video_rif from corsi_lezioni where corso_id=? and video_tipo='file'", (corso_id,))]
     da_buttare += [a["file"] for a in righe("select a.file from corsi_allegati a join corsi_lezioni l on l.id=a.lezione_id where l.corso_id=?", (corso_id,))]
+    nucleo.metti_livelli("corso", corso_id, [])
     db().execute("delete from corsi where id=?", (corso_id,))
     db().commit()
     for f in da_buttare:

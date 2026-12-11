@@ -1,6 +1,8 @@
 """Community dei soci: spazi, post con una foto, commenti, «Mi piace», segnalazioni. E i dati della pagina «Casa».
 
 Dei soci escono solo i nomi: nessuna rotta restituisce mail, telefoni o altri dati personali.
+Uno spazio può essere riservato ad alcuni livelli: per chi non è di quei livelli lo spazio, i suoi post,
+i commenti e le foto non esistono (non compaiono in elenchi e conteggi, e ogni rotta risponde «non trovato»).
 """
 import io
 import os
@@ -10,6 +12,7 @@ from datetime import datetime, timedelta
 
 from flask import Blueprint, g, jsonify, request, send_file
 
+import nucleo
 from nucleo import (FILE, accesso, azione, db, errore, evento, imp, innesco, ora, registro, righe, riquadro, schema,
                     solo_team, testo, una)
 
@@ -113,6 +116,26 @@ def _togli_file(nome):
             pass
 
 
+def _nascosti():
+    """Gli spazi riservati a livelli che non sono quello di chi guarda (per il team: nessuno)."""
+    if g.team:
+        return set()
+    if "_spazi_nascosti" not in g:
+        riservati = [r["risorsa_id"] for r in righe("select distinct risorsa_id from livelli_risorse where tipo='spazio'")]
+        g._spazi_nascosti = {int(i) for i in riservati if not nucleo.puo("spazio", i)}
+    return g._spazi_nascosti
+
+
+def _vede_spazio(sid):
+    return sid not in _nascosti()
+
+
+def _vede_post(pid):
+    """Il post esiste e sta in uno spazio che chi guarda può vedere."""
+    r = una("select spazio_id from community_post where id=?", (pid,))
+    return bool(r) and _vede_spazio(r["spazio_id"])
+
+
 SQL_POST = """select p.id, p.spazio_id, s.nome spazio, p.utente_id, p.testo, p.immagine, p.fissato, p.creato, p.modificato,
   u.nome autore, u.ruolo ruolo,
   (select count(*) from community_reazioni r where r.post_id=p.id) n_piace,
@@ -131,6 +154,9 @@ def _vista_post(r):
 
 
 def _posts(dove="", par=None, coda="order by p.id desc"):
+    via = _nascosti()
+    if via:  # numeri interi presi dal database, mai dall'utente
+        dove = f"{dove or 'where 1=1'} and p.spazio_id not in ({','.join(str(i) for i in sorted(via))})"
     return [_vista_post(r) for r in righe(f"{SQL_POST} {dove} {coda}", {"io": g.utente["id"], **(par or {})})]
 
 
@@ -152,8 +178,14 @@ def _commenti(pid):
 
 
 def _spazi():
-    return righe("select s.id, s.nome, s.descrizione, s.solo_team, "
-                 "(select count(*) from community_post p where p.spazio_id=s.id) post from community_spazi s order by s.ordine, s.id")
+    via = _nascosti()
+    out = [s for s in righe("select s.id, s.nome, s.descrizione, s.solo_team, "
+                            "(select count(*) from community_post p where p.spazio_id=s.id) post from community_spazi s order by s.ordine, s.id")
+           if s["id"] not in via]
+    if g.team:
+        for s in out:
+            s["livelli"] = nucleo.livelli_di("spazio", s["id"])  # vuoto = tutti i livelli che hanno la community
+    return out
 
 
 def _aperte():
@@ -188,7 +220,7 @@ def _elimina_commento(cid, esito="rimosso"):
 @accesso
 def api_casa():
     """Quello che serve alla pagina d'ingresso dei soci: annunci in evidenza e ultimi post."""
-    return jsonify(sede=imp("nome_sede"), adesso=ora(), spazi=una("select count(*) n from community_spazi")["n"],
+    return jsonify(sede=imp("nome_sede"), adesso=ora(), spazi=len(_spazi()),
                    fissati=_posts("where p.fissato=1", coda="order by p.id desc limit 5"),
                    ultimi=_posts("where p.fissato=0", coda="order by p.id desc limit 5"))
 
@@ -218,12 +250,15 @@ def api_spazi():
             if doppio and doppio["id"] != int(j["id"]):
                 return errore("C'è già uno spazio con questo nome: scegline un altro.")
             db().execute("update community_spazi set nome=?, descrizione=?, solo_team=? where id=?", (nome, descr, solo, j["id"]))
+            sid = int(j["id"])
         else:
             if doppio:
                 return errore("C'è già uno spazio con questo nome: scegline un altro.")
-            db().execute("insert into community_spazi(nome, descrizione, solo_team, ordine, creato) "
-                         "values(?,?,?,(select coalesce(max(ordine),0)+1 from community_spazi),?)", (nome, descr, solo, ora()))
+            sid = db().execute("insert into community_spazi(nome, descrizione, solo_team, ordine, creato) "
+                               "values(?,?,?,(select coalesce(max(ordine),0)+1 from community_spazi),?)", (nome, descr, solo, ora())).lastrowid
         db().commit()
+        if "livelli" in j:  # «Riservato ai livelli»: lista vuota = lo vede chiunque abbia la community
+            nucleo.metti_livelli("spazio", sid, j["livelli"] if isinstance(j["livelli"], list) else [])
         registro("community: spazio salvato", nome)
     return jsonify(spazi=_spazi())
 
@@ -236,6 +271,7 @@ def api_spazio_elimina(sid):
         return errore("Questo spazio non esiste più: ricarica la pagina.", 404)
     for p in righe("select id from community_post where spazio_id=?", (sid,)):
         _elimina_post(p["id"])
+    nucleo.metti_livelli("spazio", sid, [])
     db().execute("delete from community_spazi where id=?", (sid,))
     db().commit()
     registro("community: spazio eliminato", s["nome"])
@@ -254,7 +290,7 @@ def api_post():
         except ValueError:
             sid = 0
         s = una("select * from community_spazi where id=?", (sid,))
-        if not s:
+        if not s or not _vede_spazio(sid):
             return errore("Scegli in quale spazio pubblicare.")
         if s["solo_team"] and not g.team:
             return errore("In questo spazio pubblica solo il team: puoi commentare o scrivere in un altro spazio.", 403)
@@ -294,7 +330,7 @@ def api_post():
 @accesso
 def api_un_post(pid):
     r = una("select * from community_post where id=?", (pid,))
-    if not r:
+    if not r or not _vede_spazio(r["spazio_id"]):
         return errore("Questo post non c'è più: forse è stato eliminato.", 404)
     mio = r["utente_id"] == g.utente["id"]
     if request.method == "DELETE":
@@ -343,7 +379,7 @@ def api_fissa(pid):
 @accesso
 def api_reazione(pid):
     """«Mi piace»: un tocco lo mette, un altro lo toglie."""
-    if not una("select 1 from community_post where id=?", (pid,)):
+    if not _vede_post(pid):
         return errore("Questo post non c'è più: forse è stato eliminato.", 404)
     d, chi = db(), g.utente["id"]
     if not d.execute("delete from community_reazioni where post_id=? and utente_id=?", (pid, chi)).rowcount:
@@ -356,8 +392,8 @@ def api_reazione(pid):
 @bp.route("/api/community/immagine/<int:pid>")
 @accesso
 def api_immagine(pid):
-    r = una("select immagine from community_post where id=?", (pid,))
-    nome = r and r["immagine"]
+    r = una("select immagine, spazio_id from community_post where id=?", (pid,))
+    nome = r and _vede_spazio(r["spazio_id"]) and r["immagine"]
     if not nome or not re.fullmatch(r"[0-9a-f]{32}\.(jpg|png|webp)", nome) or not os.path.exists(os.path.join(CARTELLA, nome)):
         return errore("Foto non trovata.", 404)
     return send_file(os.path.join(CARTELLA, nome), mimetype=TIPI[nome.rsplit(".", 1)[1]])
@@ -369,7 +405,7 @@ def api_immagine(pid):
 @accesso
 def api_commenti(pid):
     p = una("select p.id, s.nome spazio, p.spazio_id from community_post p join community_spazi s on s.id=p.spazio_id where p.id=?", (pid,))
-    if not p:
+    if not p or not _vede_spazio(p["spazio_id"]):
         return errore("Questo post non c'è più: forse è stato eliminato.", 404)
     if request.method == "POST":
         t = _lungo(request.get_json(silent=True) or {}, "testo", 1500)
@@ -385,7 +421,7 @@ def api_commenti(pid):
 @accesso
 def api_un_commento(cid):
     c = una("select * from community_commenti where id=?", (cid,))
-    if not c:
+    if not c or not _vede_post(c["post_id"]):
         return errore("Questo commento non c'è più.", 404)
     mio = c["utente_id"] == g.utente["id"]
     if request.method == "DELETE":
@@ -422,7 +458,7 @@ def api_segnala():
         o = una("select post_id, utente_id from community_commenti where id=?", (oid,))
     else:
         return errore("Richiesta non valida: ricarica la pagina.")
-    if not o:
+    if not o or not _vede_post(o["post_id"]):
         return errore("Questo contenuto non c'è più: forse è già stato tolto.", 404)
     if o["utente_id"] == g.utente["id"]:
         return errore("È un contenuto tuo: se non va bene puoi modificarlo o eliminarlo.")
