@@ -122,6 +122,9 @@ async function richieste() {
   m.querySelectorAll("[data-fs]").forEach(b => b.onclick = () => { S.fs = b.dataset.fs; richieste(); });
   m.querySelectorAll("tr[data-id]").forEach(t => t.onclick = () => dettaglio(+t.dataset.id));
 }
+const oggetto = d => `Permesso sindacale ${d.r.azione === "revoca" ? "revocato" : "approvato"} · ${d.r.nome} · ${d.r.quando}`;
+const testoMail = (d, link) => `Buongiorno,\n${d.r.azione === "revoca" ? "la revoca del permesso" : "il permesso sindacale"} per ${d.r.nome} (${d.r.quando}${d.r.dalle && d.r.alle ? `, dalle ${d.r.dalle} alle ${d.r.alle}` : ""}, totale ore ${d.r.ore}) è ${d.r.azione === "revoca" ? "stata registrata" : "stato approvato"}${d.r.protocollo ? " con rif. " + d.r.protocollo : ""}.\n${link ? `\nIl modulo firmato si scarica da qui:\n${d.pubblico}\n` : "\nIn allegato il modulo firmato.\n"}\n${d.os_nome}`;
+const mailto = d => `mailto:${encodeURIComponent(d.r.email || "")}?${d.team.length ? "cc=" + d.team.map(encodeURIComponent).join(",") + "&" : ""}subject=${encodeURIComponent(oggetto(d))}&body=${encodeURIComponent(testoMail(d, true))}`;
 async function dettaglio(id) {
   const d = await api("/api/richiesta/" + id), r = d.r, c = d.conto, attesa = r.stato === "attesa", g = RUOLO === "gestore";
   const dopo = c.montante == null ? null : c.residuo - (r.azione === "revoca" ? -r.minuti : r.minuti);
@@ -136,16 +139,29 @@ async function dettaglio(id) {
   ${r.decisa ? `<dt>Decisa</dt><dd>${gg(r.decisa)} da ${esc(r.decisa_da)}${r.protocollo ? " · rif. " + esc(r.protocollo) : ""}</dd>` : ""}${r.motivo ? `<dt>Motivo</dt><dd>${esc(r.motivo)}</dd>` : ""}${r.mail_stato ? `<dt>E-mail</dt><dd>${esc(r.mail_stato)}</dd>` : ""}</dl>
   ${r.tipo !== "a15" ? `<div class="card" style="background:var(--card2)"><b>${esc(c.nome)} · ${r.anno}</b><br>${c.montante == null ? `Montante non ancora inserito. Usate finora: ${ore(c.usati)}.` : `Montante ${ore(c.montante)} · usate ${ore(c.usati)} · <b>residuo ${ore(c.residuo)}</b>${attesa ? ` → dopo questa ${r.azione === "revoca" ? "revoca" : "richiesta"}: <b class="${dopo < 0 ? "giu" : "su"}">${ore(dopo)}</b>` : ""}`}</div>` : `<p class="sotto">I permessi non retribuiti (art. 15) non scalano il montante.</p>`}
   <div class="barra"><a class="b" href="/api/richiesta/${r.id}/modulo.pdf" target="_blank" rel="noopener">${r.stato === "approvata" ? "Apri il modulo firmato" : "Anteprima del modulo"}</a>
-  ${r.stato === "approvata" ? `<button class="b sg" id="rim">Rispedisci per e-mail</button><button class="b r sg" id="ann">Annulla il permesso</button>` : ""}</div>
+  ${r.stato === "approvata" ? `<a class="b" id="mia" href="${esc(mailto(d))}">Invia dalla mia mail</a><button class="b" id="cond">Condividi il PDF</button><button class="b sg" id="rim">Rispedisci per e-mail</button><button class="b r sg" id="ann">Annulla il permesso</button>` : ""}</div>
+  ${r.stato === "approvata" ? `<p class="sotto" style="margin:-4px 0 10px">«Invia dalla mia mail» apre la tua posta con destinatario e testo pronti e il link per scaricare il modulo. «Condividi il PDF» allega il file: scegli Gmail o WhatsApp, l’indirizzo è già copiato e basta incollarlo.</p>` : ""}
   ${attesa && g ? `<div class="barra"><button class="b v" id="si">Approva, firma e spedisci</button><button class="b r" id="no">Respingi</button></div><div id="mot" hidden><textarea id="motivo" placeholder="Motivo: viene scritto nella mail a chi ha chiesto"></textarea><div class="barra" style="margin-top:8px"><button class="b r" id="no2">Conferma: respingi</button></div></div>` : ""}
   <span id="de" class="giu"></span>
   ${d.altri.length ? `<h3 style="margin-top:14px">Altre richieste della stessa persona</h3><div class="tw"><table>${d.altri.map(x => `<tr><td><span class="et ${x.stato}">${NOMI_STATO[x.stato]}</span></td><td>${esc(x.tipo_nome)}</td><td>${esc(x.quando)}</td><td class="n">${esc(x.ore)}</td></tr>`).join("")}</table></div>` : ""}`;
   $("#chiudi").onclick = () => $("#dlg").close();
   const fatto = async r2 => { if (r2.errore) { $("#de").textContent = r2.errore; return; } $("#dlg").close(); await carica(); };
   if (attesa && g) {
-    $("#si").onclick = async () => { $("#si").disabled = true; $("#si").textContent = "Preparo il modulo…"; fatto(await api(`/api/richiesta/${id}/decidi`, {json: {esito: "approva"}})); };
+    $("#si").onclick = async () => { $("#si").disabled = true; $("#si").textContent = "Preparo il modulo…"; const x = await api(`/api/richiesta/${id}/decidi`, {json: {esito: "approva"}}); if (x.errore) return fatto(x); await carica(); dettaglio(id); };
     $("#no").onclick = () => { $("#mot").hidden = false; $("#motivo").focus(); };
     $("#no2").onclick = async () => fatto(await api(`/api/richiesta/${id}/decidi`, {json: {esito: "respingi", motivo: $("#motivo").value}}));
+  }
+  if (r.stato === "approvata") {
+    let pdf = null;
+    fetch(`/api/richiesta/${id}/modulo.pdf`).then(x => x.ok ? x.blob() : null).then(x => { if (x) pdf = new File([x], d.file || "permesso.pdf", {type: "application/pdf"}); }).catch(() => {});
+    $("#cond").onclick = async () => {
+      const dice = (t, ok) => { $("#de").className = ok ? "su" : "giu"; $("#de").textContent = t; };
+      if (!pdf) return dice("Il modulo si sta ancora caricando: riprova fra un momento.");
+      if (!navigator.canShare || !navigator.canShare({files: [pdf]})) return dice("Da questo dispositivo la condivisione non è possibile: usa «Apri il modulo firmato», scaricalo e allegalo a mano.");
+      const a = [r.email, ...d.team].filter(Boolean).join(", ");
+      try { if (a) await navigator.clipboard.writeText(a); } catch (e) {}
+      try { await navigator.share({files: [pdf], title: oggetto(d), text: testoMail(d, false)}); dice(a ? "Indirizzi copiati: " + a : "", true); } catch (e) { if (e.name !== "AbortError") dice("Condivisione non riuscita: " + e.message); }
+    };
   }
   if (r.stato === "approvata" && g) {
     $("#rim").onclick = async () => { const x = await api(`/api/richiesta/${id}/rimanda`, {json: {}}); $("#de").className = x.ok ? "su" : "giu"; $("#de").textContent = x.ok ? "Spedizione avviata." : x.errore; };

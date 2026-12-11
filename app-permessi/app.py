@@ -500,7 +500,8 @@ def api_richiesta(rid):
     doppie = [x for x in altri if x["anno"] == r["anno"] and x["mese"] == r["mese"] and x["stato"] in ("attesa", "approvata")
               and set(x["giorni"].split(", ")) & set(r["giorni"].split(", "))]
     return jsonify(r=riga(r), conto=c, altri=altri, doppie=[x["id"] for x in doppie], firma=os.path.exists(FIRMA),
-                   pubblico=f"{indirizzo_base()}/stato/{r['token']}")
+                   pubblico=f"{indirizzo_base()}/stato/{r['token']}", team=configurazione_posta()["team"],
+                   os_nome=imp("os_nome"), file=nome_file(r))
 
 
 @app.route("/api/richiesta/<int:rid>/modulo.pdf")
