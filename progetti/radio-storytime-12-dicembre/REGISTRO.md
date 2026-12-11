@@ -41,3 +41,5 @@
   - storia (volantino 1080×1920), post 1316707: Instagram + le due pagine Facebook;
   - carosello di 4 slide 1080×1350, post 1316708: Instagram, TikTok (foto con musica), le due pagine Facebook;
   - quadrata 1080×1080 «Le parole giuste avvicinano le persone», post 1316709: le due pagine Facebook.
+- Orari distribuiti nella mattina del 12/12 (richiesta di Achille): video «oggi» 9:00, volantino 9:45, storia 10:00,
+  carosello 11:00, quadrata 12:30.
