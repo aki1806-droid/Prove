@@ -1,16 +1,19 @@
 """Video promo radio StoryTime, 9:16 1080×1920: clip Higgsfield + grafica PIL + voce ElevenLabs + musica.
-    python3 monta.py [anteprima]  ->  output/Promo_radio_StoryTime.mp4"""
+    python3 monta.py [anteprima] [oggi]  ->  output/Promo_radio_StoryTime[_oggi].mp4"""
 import json, math, subprocess, sys
 import numpy as np
 from grafica import *
 W, H, FPS = 1080, 1920, 30
 ANTE = 'anteprima' in sys.argv
+OGGI = 'oggi' in sys.argv   # variante «oggi sono in radio» per sabato mattina
+SUF = '_oggi' if OGGI else ''
+VOCE = P('voce', 'oggi-grezzo.mp3' if OGGI else 'voce-grezzo.mp3')
 INTRO, CODA = 0.3, 2.6
 dur = lambda p: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
-PAROLE = json.load(open(P('voce', 'parole.json')))
+PAROLE = json.load(open(P('voce', 'parole_oggi.json' if OGGI else 'parole.json')))
 def T(parola, dopo=0.0):
     return INTRO + next(w['start'] for w in PAROLE if w['text'].strip('.,:!?«»').lower() == parola.lower() and w['start'] >= dopo)
-DUR = INTRO + dur(P('voce', 'voce-grezzo.mp3')) + CODA
+DUR = INTRO + dur(VOCE) + CODA
 TAG = [w for w in PAROLE if w['text'].startswith('[')]
 CAMBI = [INTRO + w['start'] for w in PAROLE if w['text'] in ('[warmly]', '[thoughtfully]', '[clearly]')]
 SC = [0] + CAMBI + [DUR]          # 5 scene
@@ -80,10 +83,10 @@ def passo(n, a, b):
 PASSI_IM = [passo(n, a, b) for n, a, b, _ in PASSI]
 
 def main():
-    out = P('lavoro', 'video_muto.mp4')
+    out = P('lavoro', f'video_muto{SUF}.mp4')
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', f'{FPS}', '-i', '-',
                             '-c:v', 'libx264', '-preset', 'veryfast' if ANTE else 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-    cA, cB = Clip(P('clip', 'A_studio.mp4'), SC[1] - SC[0]), Clip(P('clip', 'B_dialogo.mp4'), SC[3] - SC[2])
+    cA, cB = Clip(P('clip', 'C_mattina.mp4' if OGGI else 'A_studio.mp4'), SC[1] - SC[0]), Clip(P('clip', 'D_ascolto.mp4' if OGGI else 'B_dialogo.mp4'), SC[3] - SC[2])
     tSab, tRad = T('sabato'), T('radio!'.strip('!'), 2.5)
     tLib = [T('Volo'), T('Mappe'), T('Eredità')]; tCom = T("l'importanza"); tPar = T('parole')
     tOre = T('dieci'); tPassi = [T('canale', 20), T('Ascolta', 20), T('regione', 20), T('play', 20)]
@@ -92,7 +95,7 @@ def main():
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         if sc == 0:
             fondo = cA.frame(); L.alpha_composite(VELO)
-            incolla(L, etichetta('SABATO 12 DICEMBRE', 70, rot=-3), W / 2, 1180, pop(t, tSab))
+            incolla(L, etichetta('OGGI · SABATO 12/12' if OGGI else 'SABATO 12 DICEMBRE', 70, rot=-3), W / 2, 1180, pop(t, tSab))
             incolla(L, etichetta('IN RADIO', 110, fg=BIANCO, bg=ROSSO, rot=2, padx=44), W / 2, 1380, pop(t, tRad))
         elif sc == 1:
             fondo = G.copy()
@@ -108,17 +111,17 @@ def main():
             incolla(L, etichetta('le parole giuste', 46, fg=NOTTE, bg=CREMA, rot=-1), W / 2, 1480, pop(t, tPar))
         elif sc == 3:
             fondo = G.copy()
-            incolla(L, etichetta('SABATO 12/12', 52, rot=-2), W / 2, 300, pop(t, SC[3] + 0.1))
+            incolla(L, etichetta('OGGI, SABATO 12/12' if OGGI else 'SABATO 12/12', 52, rot=-2), W / 2, 300, pop(t, SC[3] + 0.1))
             incolla(L, etichetta('DALLE 10 ALLE 24', 76, fg=BIANCO, bg=ROSSO, rot=2), W / 2, 430, pop(t, tOre))
             for j, (im, tt) in enumerate(zip(PASSI_IM, tPassi)):
                 incolla(L, ombra(im, r=10), W / 2, 680 + j * 200, pop(t, tt - 0.15))
         else:
             fondo = G.copy()
             incolla(L, onde(860, 300, fase=t * 5), W / 2, 640, k(t, SC[4]))
-            incolla(L, scritta('Ti aspetto', F('m9', 110), BIANCO), W / 2, 930, pop(t, SC[4] + 0.1))
-            incolla(L, scritta('in ascolto', F('m9', 110), AMBRA), W / 2, 1060, pop(t, SC[4] + 0.5))
+            incolla(L, scritta('Accendi la radio' if OGGI else 'Ti aspetto', F('m9', 96 if OGGI else 110), BIANCO), W / 2, 930, pop(t, SC[4] + 0.1))
+            incolla(L, scritta('ti aspetto!' if OGGI else 'in ascolto', F('m9', 110), AMBRA), W / 2, 1060, pop(t, SC[4] + 0.5))
             incolla(L, scritta('Achille Pagliaro', F('m9', 60), CREMA), W / 2, 1260, k(t, SC[4] + 1.0, 0.5))
-            incolla(L, scritta('StoryTime · Radio Canale Italia · sabato 12/12, 10–24', F('im', 34), (200, 205, 220)), W / 2, 1340, k(t, SC[4] + 1.3, 0.5))
+            incolla(L, scritta(('StoryTime · Radio Canale Italia · oggi, 10–24' if OGGI else 'StoryTime · Radio Canale Italia · sabato 12/12, 10–24'), F('im', 34), (200, 205, 220)), W / 2, 1340, k(t, SC[4] + 1.3, 0.5))
         L.alpha_composite(ONAIR, (50, 60))
         sottotitolo(L, t)
         fr = fondo.convert('RGBA'); fr.alpha_composite(L)
@@ -127,12 +130,12 @@ def main():
         enc.stdin.write(fr.convert('RGB').tobytes())
     enc.stdin.close(); enc.wait(); cA.chiudi(); cB.chiudi()
     # audio: voce + musica sotto (ducking) e -14 LUFS
-    fin = P('output', 'Promo_radio_StoryTime.mp4')
+    fin = P('output', f'Promo_radio_StoryTime{SUF}.mp4')
     fc = (f'[1:a]aresample=48000,adelay={int(INTRO * 1000)}:all=1,apad,asplit=2[v][k];'
           f'[2:a]aresample=48000,atrim=0:{DUR},volume=0.30,afade=t=in:d=0.8,afade=t=out:st={DUR - 2.2}:d=2.2[m];'
           '[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
           f'[v][md]amix=inputs=2:normalize=0,atrim=0:{DUR},loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89[out]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-i', P('voce', 'voce-grezzo.mp3'), '-stream_loop', '-1', '-i',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-i', VOCE, '-stream_loop', '-1', '-i',
                     P('..', 'strumenti', 'oggetti', 'suoni', 'musica.mp3'), '-filter_complex', fc, '-map', '0:v', '-map', '[out]',
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{DUR}', fin], check=True)
     print('ok', fin, round(DUR, 1))
