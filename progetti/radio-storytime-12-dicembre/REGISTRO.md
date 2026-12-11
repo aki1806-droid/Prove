@@ -26,3 +26,14 @@
   (stesso flow, generazione b3uHibxiI1K0JwllGRW1, 25,5 crediti) e incollata al posto della vecchia (28,19–30,25 s);
   originale in voce-grezzo-v1.mp3 / parole-v1.json. Passo 3 della grafica, volantini e post aggiornati. Video 37,3 s.
 - Nuova copia d'archivio account 1: asset 778d831df0954943bd4c38a010a6021c (https://resource2.heygen.ai/video/778d831df0954943bd4c38a010a6021c/original.mp4)
+
+## 11/12 sera: programmazione su Robin e secondo video «Oggi sono in radio»
+- Video «domani sono in radio» (post 1316597): stasera 11/12 alle 22:15 su TikTok Cartografi dell'Anima, Instagram
+  cartografidellanima (Reel), Facebook Achille Pagliaro e La Rotta Giusta. YouTube Achille Pagliaro escluso: Robin dà il
+  limite di 5 video al giorno già raggiunto sia l'11 sia il 12/12.
+- Volantino (post 1316598): sabato 12/12 alle 9:00, Instagram + le due pagine Facebook.
+- Nuovo video «Oggi sono in radio» (post 1316694): sabato 12/12 alle 9:00, stessi quattro profili del primo.
+  - voce ElevenLabs diretto, «Achille nuovo 1», eleven_v4, generazione iqc6xie7bgMqg4gZOEBn, 284 crediti, 32,2 s;
+  - immagini ChatGPT gpt-image-2.6-flare: C_mattina (radio d'epoca in cucina), D_ascolto (donna con cuffie e libro);
+  - clip Higgsfield seedance_2_5: 0fcc292b-93f1-4e57-b6e7-ee91589cbb26, 1c81c4ed-0899-4ae5-b539-b2152c2326a1;
+  - montaggio `python3 monta.py oggi` → output/Promo_radio_StoryTime_oggi.mp4, 35,2 s, −14,7 LUFS.

@@ -29,3 +29,32 @@ Facebook (Achille Pagliaro) 📲
 
 **Commento 2 (stile del post)**
 Qual è la frase giusta, detta al momento giusto, che ti ha cambiato una giornata? Raccontamela qui sotto 👇
+
+---
+
+# Secondo video «Oggi sono in radio» (sabato 12/12 alle 9)
+
+> Testi scritti da Claude, da approvare.
+
+**Testo**
+
+📻 Oggi sono in radio, dalle 10 a mezzanotte!
+
+Su Radio Canale Italia, nel programma StoryTime, ti racconto i miei libri, Il Volo delle Radici, Mappe Silenziose
+ed Eredità Invisibili, e parlo di una cosa in cui credo: l'importanza della comunicazione.
+Perché le parole giuste avvicinano le persone.
+
+Come ascoltarmi:
+1. vai su https://canaleitalia.it/radio/
+2. clicca su «Ascolta Radio StoryTime»
+3. scegli la regione Lombardia
+4. premi Play (gli interventi sono in ordine alfabetico)
+
+Accendi la radio: ti aspetto! 🎙️
+
+#StoryTime #RadioCanaleItalia #AchillePagliaro #Libri #Comunicazione #EreditàInvisibili #MappeSilenziose #IlVoloDelleRadici
+
+**Commento 1 (altri social)**: come sopra.
+
+**Commento 2 (stile del post)**
+Mi ascolti oggi? Scrivimi qui sotto da dove ti colleghi e con chi 👇
