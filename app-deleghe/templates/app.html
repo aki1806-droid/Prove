@@ -68,10 +68,14 @@ dialog::backdrop{background:#000a}
 .dlg .x{float:right}
 svg text{fill:var(--mut);font:11px system-ui}
 .riservato{font-size:12.5px;color:var(--mut);text-align:center;padding:18px}
+body.lettore .zona,body.lettore [data-del],body.lettore #ua,body.lettore #un,body.lettore #up,body.lettore #ur,body.lettore [data-u],body.lettore #sgs,body.lettore #sgt,body.lettore #sgm,body.lettore #sga,body.lettore [data-mod],body.lettore [data-eli],body.lettore #salva,body.lettore a[href="/api/copia"],body.lettore #obf{display:none}
+.av{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bordo)}.av:last-child{border:0}
+.av i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}.av.alto i{background:var(--giu)}.av.medio i{background:var(--oro)}.av.basso i{background:var(--blu)}
+.av span{flex:1}.prog{height:14px;background:#0b241b;border-radius:8px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--oro)}
 @media print{header,nav,.barra,.noprint{display:none!important}body{background:#fff;color:#000}.card,.k{border-color:#bbb;background:#fff}th{background:#fff;color:#333}}
 </style>
 </head>
-<body>
+<body class="{{ ruolo }}">
 <header>
   <div class="testa"><h1>Deleghe CISL FP <small id="ult"></small></h1><small>{{ utente }}</small><a href="/esci">Esci</a></div>
   <nav id="nav"></nav>
@@ -81,9 +85,9 @@ svg text{fill:var(--mut);font:11px system-ui}
 <dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
 <script>
 const CSRF = {{ csrf|tojson }};
-const VISTE = [["panoramica","Panoramica"],["confronto","Confronto fra due mesi"],["anni","Anno per anno"],["riparto","Profili e sedi"],["persone","Persone"],["ricontatti","Da ricontattare"],["sigle","Altre sigle"],["archivio","Archivio e caricamento"]];
+const VISTE = [["panoramica","Panoramica"],["confronto","Confronto fra due mesi"],["anni","Anno per anno"],["riparto","Profili e sedi"],["persone","Persone"],["ricontatti","Da ricontattare e da accogliere"],["fedelta","Fedeltà e rientri"],["sigle","Altre sigle"],["archivio","Archivio e caricamento"]];
 const MESI = ["","gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
-const ESITI = ["","da chiamare","contattato","rientra","non rientra","pensionato / trasferito","errore dell'elenco"];
+const ESITI = ["","da chiamare","contattato","rientra","non rientra","pensionato / trasferito","errore dell'elenco","benvenuto dato"];
 let P = null, vista = "panoramica", S = {};
 const $ = s => document.querySelector(s), m = $("#m");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -115,7 +119,7 @@ async function carica() {
   if (!P.mesi.length && vista !== "archivio") vista = "archivio";
   nav(); disegna();
 }
-function disegna() { ({panoramica, confronto, anni, riparto, persone, ricontatti, sigle, archivio})[vista](); }
+function disegna() { ({panoramica, confronto, anni, riparto, persone, ricontatti, fedelta, sigle, archivio})[vista](); }
 
 /* ---------- grafici ---------- */
 function linea(punti, opz = {}) {
@@ -145,7 +149,7 @@ function panoramica() {
   if (!u) return archivio();
   const annoFa = M.find(x => x.anno === u.anno - 1 && x.mese === u.mese), inizio = M.find(x => x.anno === u.anno);
   const buchi = M.filter((x, i) => i && !x.consecutivo).map(x => x.nome);
-  m.innerHTML = `<h2>${cap(u.nome)}</h2><p class="sotto">Ultimo elenco in archivio su ${M.length} ${M.length === 1 ? "mese caricato" : "mesi caricati"}.</p>
+  m.innerHTML = `<div class="barra noprint" style="float:right"><button class="b" id="riep">Riepilogo da copiare</button></div><h2>${cap(u.nome)}</h2><p class="sotto">Ultimo elenco in archivio su ${M.length} ${M.length === 1 ? "mese caricato" : "mesi caricati"}.</p>
   ${buchi.length ? `<div class="avviso">Mancano dei mesi prima di: ${esc(buchi.join(", "))}. Per questi il conto di nuove e cessate copre più di un mese.</div>` : ""}
   <div class="kpi">
     <div class="k"><b>${num(u.righe)}</b><span>deleghe attive</span>${p ? `<br><em>${seg(u.righe - p.righe)} su ${esc(p.nome)}</em>` : ""}</div>
@@ -157,6 +161,7 @@ function panoramica() {
     ${annoFa ? `<div class="k"><b>${seg(u.righe - annoFa.righe)}</b><span>rispetto a ${esc(annoFa.nome)}</span></div>` : ""}
     ${inizio && inizio !== u ? `<div class="k"><b>${seg(u.righe - inizio.righe)}</b><span>da ${esc(inizio.nome)}</span></div>` : ""}
   </div>
+  <div class="due"><div class="card"><h3>Da guardare</h3><div id="avv"><div class="vuoto">Controllo…</div></div></div><div class="card" id="ob"></div></div>
   <div class="due">
     <div class="card"><h3>Deleghe attive, mese per mese</h3>${linea(M.map(x => ({x: x.nome, e: etm(x), y: x.righe})), {titolo: "Deleghe attive"})}</div>
     <div class="card"><h3>Trattenute del mese</h3>${linea(M.map(x => ({x: x.nome, e: etm(x), y: x.somma})), {titolo: "Trattenute", f: v => num(v) + " €"})}</div>
@@ -166,6 +171,50 @@ function panoramica() {
   ${M.slice().reverse().map((x, i, a) => { const pr = a[i + 1]; return `<tr><td>${cap(esc(x.nome))}</td><td class="n">${num(x.righe)}</td><td class="n">${pr ? seg(x.righe - pr.righe) : "—"}</td><td class="n">${x.nuove ?? "—"}</td><td class="n">${x.cessate ?? "—"}</td><td class="n">${x.zero}</td><td class="n">${eur(x.somma)}</td><td class="n">${eur(x.somma / x.righe)}</td><td>${pr ? `<button class="b" data-cf="${pr.k}|${x.k}">Confronta</button>` : ""}</td></tr>`; }).join("")}
   </table></div></div>`;
   m.querySelectorAll("[data-cf]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.cf.split("|"); S.a = a; S.b = c; vai("confronto"); });
+  $("#riep").onclick = riepilogo; avvisiCard(); obiettivoCard();
+}
+async function avvisiCard() {
+  const d = await api("/api/avvisi"), el = $("#avv"); if (!el) return;
+  el.innerHTML = d.avvisi.length ? d.avvisi.map((a, i) => `<div class="av ${a.g}"><i></i><span>${esc(a.t)}</span>${a.p ? `<button class="b" data-av="${i}">Vedi</button>` : ""}</div>`).join("") : `<div class="vuoto">Niente da segnalare.</div>`;
+  el.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { const a = d.avvisi[b.dataset.av];
+    $("#dlgc").innerHTML = `<button class="b x" id="chiudi">Chiudi</button><h3>${esc(a.t)}</h3><div class="tw" style="max-height:60vh"><table>${a.p.map(x => `<tr class="clic" data-m="${esc(x.m)}"><td>${esc(x.m)}</td><td>${esc(x.c)} ${esc(x.n)}</td><td>${esc(x.x)}</td></tr>`).join("")}</table></div>`;
+    $("#chiudi").onclick = () => $("#dlg").close(); $("#dlgc").querySelectorAll("tr[data-m]").forEach(t => t.onclick = () => scheda(t.dataset.m)); $("#dlg").showModal(); });
+}
+function ritmo() {
+  const a = P.mesi.slice(-7), v = a.slice(1).map((x, i) => (x.righe - a[i].righe) / ((x.anno * 12 + x.mese) - (a[i].anno * 12 + a[i].mese)));
+  return v.length ? {n: v.length, v: v.reduce((s, x) => s + x, 0) / v.length} : null;
+}
+const dec = v => Math.abs(v).toFixed(1).replace(".", ",");
+function testoObiettivo() {
+  const o = P.obiettivo, u = P.mesi.at(-1); if (!o) return "";
+  const manca = o.numero - u.righe, mesi = (o.anno * 12 + o.mese) - (u.anno * 12 + u.mese), rt = ritmo(), quando = MESI[o.mese] + " " + o.anno;
+  if (manca <= 0) return `Obiettivo raggiunto: ${num(u.righe)} deleghe su ${num(o.numero)}.`;
+  let t = `Mancano ${num(manca)} deleghe per arrivare a ${num(o.numero)} entro ${quando}.`;
+  if (mesi <= 0) return t + " La scadenza è passata.";
+  t += ` Servono in media +${dec(manca / mesi)} al mese per ${mesi} ${mesi === 1 ? "mese" : "mesi"}.`;
+  if (rt) t += ` Al ritmo ${rt.n === 1 ? "dell’ultimo mese" : "degli ultimi " + rt.n + " mesi"} (${rt.v >= 0 ? "+" : "−"}${dec(rt.v)} al mese) a ${quando} saresti a circa ${num(u.righe + rt.v * mesi)}.`;
+  return t;
+}
+function obiettivoCard() {
+  const o = P.obiettivo, u = P.mesi.at(-1), el = $("#ob"), y = new Date().getFullYear(); if (!el) return;
+  el.innerHTML = `<h3>Obiettivo</h3>${o ? `<div class="prog"><i style="width:${Math.min(100, 100 * u.righe / o.numero)}%"></i></div><p style="margin:0 0 10px">${esc(testoObiettivo())}</p>` : `<p class="sotto">Nessun obiettivo impostato. Scegli un numero di deleghe e una scadenza: l’app ti dice quanto manca e dove arrivi al ritmo attuale.</p>`}
+  <div class="barra" id="obf"><input type="text" id="obn" inputmode="numeric" placeholder="Deleghe" value="${o ? o.numero : ""}" style="max-width:110px"> entro <select id="obm">${MESI.slice(1).map((x, i) => `<option value="${i + 1}" ${o ? (o.mese === i + 1 ? "selected" : "") : i === 11 ? "selected" : ""}>${x}</option>`).join("")}</select><select id="oba">${Array.from({length: 6}, (_, i) => y + i).map(a => `<option ${o && o.anno === a ? "selected" : ""}>${a}</option>`).join("")}</select><button class="b" id="obs">Salva</button>${o ? `<button class="b r" id="obt">Togli</button>` : ""}<span id="obe" class="giu"></span></div>`;
+  $("#obs").onclick = async () => { const r = await api("/api/obiettivo", {json: {numero: $("#obn").value.replace(/\D/g, ""), mese: $("#obm").value, anno: $("#oba").value}}); if (r.errore) $("#obe").textContent = r.errore; else carica(); };
+  if (o) $("#obt").onclick = async () => { await api("/api/obiettivo", {json: {togli: true}}); carica(); };
+}
+async function riepilogo() {
+  const M = P.mesi, u = M.at(-1), p = M.at(-2), inizio = M.find(x => x.anno === u.anno), sg = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + num(Math.abs(n));
+  const t = [`Deleghe CISL FP — ${u.nome}`, "", `Deleghe attive: ${num(u.righe)}` + (p ? ` (${sg(u.righe - p.righe)} su ${p.nome})` : "")];
+  if (u.nuove != null) t.push(`Nuove: ${u.nuove} · Cessate: ${u.cessate}`);
+  t.push(`Trattenute del mese: ${eur(u.somma)}` + (p ? ` (${u.somma - p.somma > 0 ? "+" : ""}${eur(u.somma - p.somma)})` : ""), `Con trattenuta a zero: ${u.zero}`);
+  if (inizio && inizio !== u) t.push(`Da ${inizio.nome}: ${sg(u.righe - inizio.righe)} deleghe`);
+  if (p) { const d = await api("/api/ripartizione?per=profilo"), n = d.mesi.length, mov = d.voci.map(v => [v.k, v.n[n - 1] - v.n[n - 2]]).filter(x => x[1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 5);
+    if (mov.length) t.push("Profili che si muovono di più: " + mov.map(([k, x]) => `${k} ${sg(x)}`).join(", ")); }
+  if (P.obiettivo) t.push("", testoObiettivo());
+  $("#dlgc").innerHTML = `<button class="b x" id="chiudi">Chiudi</button><h3>Riepilogo del mese</h3><p class="sotto">Solo numeri, nessun nome: puoi incollarlo in un messaggio o in una mail.</p><textarea id="rt" style="min-height:230px" readonly>${esc(t.join("\n"))}</textarea><div class="barra" style="margin-top:10px"><button class="b p" id="rc">Copia</button><span id="rk" class="su"></span></div>`;
+  $("#chiudi").onclick = () => $("#dlg").close();
+  $("#rc").onclick = async () => { try { await navigator.clipboard.writeText($("#rt").value); } catch (e) { $("#rt").select(); document.execCommand("copy"); } $("#rk").textContent = "Copiato."; };
+  $("#dlg").showModal();
 }
 
 /* ---------- confronto ---------- */
@@ -301,19 +350,45 @@ async function scheda(matr) {
   if (!$("#dlg").open) $("#dlg").showModal();
 }
 
-/* ---------- da ricontattare ---------- */
+/* ---------- da ricontattare e da accogliere ---------- */
 async function ricontatti() {
   const M = P.mesi;
-  if (M.length < 2) { m.innerHTML = `<h2>Da ricontattare</h2><div class="card vuoto">Servono almeno due elenchi.</div>`; return; }
+  if (M.length < 2) { m.innerHTML = `<h2>Da ricontattare e da accogliere</h2><div class="card vuoto">Servono almeno due elenchi.</div>`; return; }
   const a = M.at(-2), b = M.at(-1), d = await api(`/api/confronto?a=${a.k}&b=${b.k}`);
-  const L = d.righe.filter(r => r.st === "cessata" || (r.to > 0 && r.tn === 0));
-  S.fe = S.fe ?? "aperti";
+  S.rc = S.rc || "usciti"; S.fe = S.fe ?? "aperti";
+  const nuovi = S.rc === "nuovi", L = d.righe.filter(r => nuovi ? r.st === "nuova" : r.st === "cessata" || (r.to > 0 && r.tn === 0));
   const V = L.filter(r => { const e = r.nota ? r.nota.esito : ""; return S.fe === "tutti" || (S.fe === "aperti" ? !e || e === "da chiamare" : e && e !== "da chiamare"); });
-  m.innerHTML = `<h2>Da ricontattare</h2><p class="sotto">Chi era in elenco a ${esc(a.nome)} e a ${esc(b.nome)} non c’è più, o ha la trattenuta scesa a zero. Tocca una riga per scrivere com’è andata.</p>
+  m.innerHTML = `<h2>Da ricontattare e da accogliere</h2>
+  <div class="barra"><button class="b ${nuovi ? "" : "on"}" data-rc="usciti">Usciti o scesi a zero</button><button class="b ${nuovi ? "on" : ""}" data-rc="nuovi">Nuovi iscritti da accogliere</button></div>
+  <p class="sotto">${nuovi ? `Chi compare per la prima volta a ${esc(b.nome)}: una telefonata di benvenuto vale molto. Tocca una riga e segna «Benvenuto dato».` : `Chi era in elenco a ${esc(a.nome)} e a ${esc(b.nome)} non c’è più, o ha la trattenuta scesa a zero. Tocca una riga per scrivere com’è andata.`}</p>
   <div class="barra">${[["aperti", "Ancora da sentire"], ["chiusi", "Già sentiti"], ["tutti", "Tutti"]].map(([k, t]) => `<button class="b ${S.fe === k ? "on" : ""}" data-fe="${k}">${t}</button>`).join("")}<button class="b" onclick="print()">Stampa</button></div>
-  <div class="card"><div class="tw">${V.length ? `<table><tr><th>Motivo</th><th>Matr.</th><th>Cognome</th><th>Nome</th><th>Profilo</th><th>Sede</th><th class="n">Trattenuta persa</th><th>Esito</th><th>Nota</th></tr>` +
-    V.map(r => `<tr class="clic" data-m="${esc(r.m)}"><td><span class="et ${r.st === "cessata" ? "cessata" : "var"}">${r.st === "cessata" ? "cessata" : "a zero"}</span></td><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.q)}</td><td>${esc(r.so)}</td><td class="n">${eur(r.to)}</td><td>${esc(r.nota ? r.nota.esito : "") || "—"}</td><td>${esc(r.nota ? r.nota.testo : "")}</td></tr>`).join("") + `</table>` : `<div class="vuoto">Nessuno in questa lista.</div>`}</div></div>`;
+  <div class="card"><div class="tw">${V.length ? `<table><tr><th>Motivo</th><th>Matr.</th><th>Cognome</th><th>Nome</th><th>Profilo</th><th>Sede</th><th class="n">${nuovi ? "Trattenuta" : "Trattenuta persa"}</th><th>Esito</th><th>Nota</th></tr>` +
+    V.map(r => `<tr class="clic" data-m="${esc(r.m)}"><td><span class="et ${r.st === "cessata" ? "cessata" : r.st === "nuova" ? "nuova" : "var"}">${r.st === "cessata" ? "cessata" : r.st === "nuova" ? "nuova" : "a zero"}</span></td><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.q)}</td><td>${esc(nuovi ? r.sn : r.so)}</td><td class="n">${eur(nuovi ? r.tn : r.to)}</td><td>${esc(r.nota ? r.nota.esito : "") || "—"}</td><td>${esc(r.nota ? r.nota.testo : "")}</td></tr>`).join("") + `</table>` : `<div class="vuoto">Nessuno in questa lista.</div>`}</div></div>`;
+  m.querySelectorAll("[data-rc]").forEach(x => x.onclick = () => { S.rc = x.dataset.rc; ricontatti(); });
   m.querySelectorAll("[data-fe]").forEach(x => x.onclick = () => { S.fe = x.dataset.fe; ricontatti(); });
+  m.querySelectorAll("tr[data-m]").forEach(t => t.onclick = () => scheda(t.dataset.m));
+}
+
+/* ---------- fedeltà ---------- */
+async function fedelta() {
+  const d = await api("/api/fedelta");
+  if (d.mesi < 2) { m.innerHTML = `<h2>Fedeltà e rientri</h2><div class="card vuoto">Servono almeno due elenchi.</div>`; return; }
+  const t0 = d.tenuta[0], mx = Math.max(1, ...d.fasce.map(f => f[1])), pc = v => v == null ? "—" : String(v).replace(".", ",") + "%";
+  const tab = (R, col) => R.length ? `<div class="tw"><table><tr><th>Matr.</th><th>Cognome</th><th>Nome</th><th>Profilo</th><th>Sede</th>${col.map(c => `<th>${c[0]}</th>`).join("")}</tr>${R.map(r => `<tr class="clic" data-m="${esc(r.m)}"><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.q)}</td><td>${esc(r.s)}</td>${col.map(c => `<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</table></div>` : `<div class="vuoto">Nessuno, per ora.</div>`;
+  m.innerHTML = `<h2>Fedeltà e rientri</h2><p class="sotto">Quanto restano gli iscritti, da ${esc(d.primo)} a ${esc(d.ultimo)} (${d.mesi} mesi caricati). Più mesi carichi, più questi numeri diventano affidabili.</p>
+  <div class="kpi">
+    <div class="k"><b>${pc(t0.pct)}</b><span>tenuta: iscritti di ${esc(d.primo)} ancora presenti</span><br><em>${num(t0.rimasti)} su ${num(t0.iniziali)}</em></div>
+    <div class="k"><b>${num(d.sempre)}</b><span>presenti in tutti i mesi caricati</span></div>
+    <div class="k"><b class="su">${d.rientri.length}</b><span>rientri dopo un’uscita</span></div>
+    <div class="k"><b class="giu">${d.presto.length}</b><span>usciti entro 3 mesi dall’iscrizione</span></div>
+    <div class="k"><b>${d.durata_media == null ? "—" : String(d.durata_media).replace(".", ",")}</b><span>mesi in elenco, in media, per chi è uscito (${d.usciti})</span></div>
+  </div>
+  <div class="due">
+    <div class="card"><h3>Da quanto sono in elenco gli iscritti di oggi</h3>${d.fasce.map(f => `<div class="riga"><span class="l">${esc(f[0])}</span><span class="t"><i style="width:${100 * f[1] / mx}%"></i></span><span class="v">${num(f[1])}</span></div>`).join("")}<p class="sotto" style="margin-top:8px">Conta i mesi di fila fino a oggi, a partire dal primo elenco caricato.</p></div>
+    <div class="card"><h3>Tenuta per periodo</h3><div class="tw"><table><tr><th>Periodo</th><th class="n">All’inizio</th><th class="n">Rimasti</th><th class="n">Persi</th><th class="n">Tenuta</th></tr>${d.tenuta.map(t => `<tr><td>${esc(cap(t.periodo))}</td><td class="n">${num(t.iniziali)}</td><td class="n">${num(t.rimasti)}</td><td class="n">${num(t.persi)}</td><td class="n">${pc(t.pct)}</td></tr>`).join("")}</table></div></div>
+  </div>
+  <div class="card"><h3>Rientri</h3><p class="sotto">Chi è uscito dall’elenco e poi è tornato.</p>${tab(d.rientri, [["Uscita", r => esc(r.uscita)], ["Rientro", r => esc(r.rientro)], ["Mesi fuori", r => r.fuori], ["Oggi", r => r.attiva ? `<span class="et nuova">attiva</span>` : `<span class="et cessata">uscita</span>`]])}</div>
+  <div class="card"><h3>Usciti presto</h3><p class="sotto">Iscritti durante il periodo in archivio e usciti entro tre mesi: sono i casi da capire meglio.</p>${tab(d.presto, [["Entrata", r => esc(r.entrata)], ["Uscita", r => esc(r.uscita)], ["Mesi", r => r.mesi]])}</div>`;
   m.querySelectorAll("tr[data-m]").forEach(t => t.onclick = () => scheda(t.dataset.m));
 }
 
@@ -396,7 +471,7 @@ async function archivio() {
     <div class="card"><h3>Cambia la tua password</h3><div class="barra"><input type="password" id="pv" placeholder="Password attuale" autocomplete="current-password"><input type="password" id="pn" placeholder="Nuova (almeno 10 caratteri)" autocomplete="new-password"><button class="b" id="pc">Cambia</button></div><span id="pm"></span></div>
   </div>
   <div class="due">
-    <div class="card"><h3>Chi può entrare</h3><div id="ut"></div><div class="barra" style="margin-top:10px"><input type="text" id="un" placeholder="Nuovo nome utente" autocapitalize="none"><input type="password" id="up" placeholder="Password (almeno 10)" autocomplete="new-password"><button class="b" id="ua">Aggiungi</button></div><span id="um" class="giu"></span></div>
+    <div class="card"><h3>Chi può entrare</h3><div id="ut"></div><div class="barra" style="margin-top:10px"><input type="text" id="un" placeholder="Nuovo nome utente" autocapitalize="none"><input type="password" id="up" placeholder="Password (almeno 10)" autocomplete="new-password"><select id="ur"><option value="gestore">Può modificare</option><option value="lettore">Solo consultazione</option></select><button class="b" id="ua">Aggiungi</button></div><span id="um" class="giu"></span></div>
     <div class="card"><h3>Registro delle operazioni</h3><div class="tw" style="max-height:300px" id="rg"></div></div>
   </div>`;
   const z = $("#zona"), f = $("#file");
@@ -410,9 +485,9 @@ async function archivio() {
     await api("/api/elenco/" + b.dataset.del, {method: "DELETE"}); await carica();
   });
   $("#pc").onclick = async () => { const r = await api("/api/password", {json: {vecchia: $("#pv").value, nuova: $("#pn").value}}); $("#pm").className = r.ok ? "su" : "giu"; $("#pm").textContent = r.ok ? "Password cambiata." : r.errore; };
-  const ut = d => { $("#ut").innerHTML = d.utenti.map(u => `<div class="riga"><span class="l">${esc(u.nome)}</span><span style="flex:1;color:var(--mut)">dal ${esc(u.creato.slice(0, 10).split("-").reverse().join("/"))}</span>${u.nome === {{ utente|tojson }} ? "" : `<button class="b r" data-u="${esc(u.nome)}">Togli</button>`}</div>`).join("");
+  const ut = d => { $("#ut").innerHTML = d.utenti.map(u => `<div class="riga"><span class="l">${esc(u.nome)}</span><span style="flex:1;color:var(--mut)">${u.ruolo === "lettore" ? "solo consultazione" : "può modificare"} · dal ${esc(u.creato.slice(0, 10).split("-").reverse().join("/"))}</span>${u.nome === {{ utente|tojson }} ? "" : `<button class="b r" data-u="${esc(u.nome)}">Togli</button>`}</div>`).join("");
     $("#ut").querySelectorAll("[data-u]").forEach(b => b.onclick = async () => { if (confirm("Togliere l’accesso a " + b.dataset.u + "?")) ut(await api("/api/utenti", {json: {nome: b.dataset.u, elimina: true}})); }); };
-  $("#ua").onclick = async () => { const r = await api("/api/utenti", {json: {nome: $("#un").value, password: $("#up").value}}); $("#um").textContent = r.errore || ""; if (!r.errore) { $("#un").value = $("#up").value = ""; ut(r); } };
+  $("#ua").onclick = async () => { const r = await api("/api/utenti", {json: {nome: $("#un").value, password: $("#up").value, ruolo: $("#ur").value}}); $("#um").textContent = r.errore || ""; if (!r.errore) { $("#un").value = $("#up").value = ""; ut(r); } };
   api("/api/utenti").then(ut);
   api("/api/registro").then(d => $("#rg").innerHTML = `<table>` + d.voci.map(v => `<tr><td style="white-space:nowrap">${esc(v.quando.replace("T", " ").slice(0, 16))}</td><td>${esc(v.chi)}</td><td>${esc(v.cosa)}</td><td>${esc(v.dettaglio)}</td></tr>`).join("") + `</table>`);
 }

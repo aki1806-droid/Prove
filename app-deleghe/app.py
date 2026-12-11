@@ -5,10 +5,12 @@ solo i dati. Tutto è dietro accesso con password.
 """
 import csv
 import io
+import json
 import os
 import re
 import secrets
 import sqlite3
+import statistics
 import tempfile
 import time
 from datetime import datetime, timedelta
@@ -57,6 +59,9 @@ def db():
         g.db.execute("pragma foreign_keys=on")
         g.db.execute("pragma journal_mode=wal")
         g.db.executescript(SCHEMA)
+        if "ruolo" not in [c[1] for c in g.db.execute("pragma table_info(utenti)")]:
+            g.db.execute("alter table utenti add column ruolo text default 'gestore'")
+            g.db.commit()
     return g.db
 
 
@@ -104,14 +109,22 @@ def ip_cliente():
 
 
 def protetto(f):
+    """Serve l'accesso. Chi ha il profilo di sola consultazione non può modificare nulla,
+    tranne la propria password."""
     @wraps(f)
     def w(*a, **k):
-        if not session.get("utente"):
+        u = session.get("utente") and db().execute("select ruolo from utenti where nome=?", (session["utente"],)).fetchone()
+        if not u:
+            session.clear()
             if request.path.startswith("/api/"):
                 return jsonify(errore="Sessione scaduta: accedi di nuovo."), 401
             return redirect("/accesso")
-        if request.method not in ("GET", "HEAD") and request.headers.get("X-Deleghe") != session.get("csrf"):
-            return jsonify(errore="Richiesta non valida: ricarica la pagina."), 403
+        g.ruolo = u["ruolo"] or "gestore"
+        if request.method not in ("GET", "HEAD"):
+            if request.headers.get("X-Deleghe") != session.get("csrf"):
+                return jsonify(errore="Richiesta non valida: ricarica la pagina."), 403
+            if g.ruolo != "gestore" and request.path != "/api/password":
+                return jsonify(errore="Il tuo profilo è di sola consultazione."), 403
         return f(*a, **k)
     return w
 
@@ -185,7 +198,7 @@ def esci():
 @app.route("/")
 @protetto
 def home():
-    return render_template("app.html", utente=session["utente"], csrf=session["csrf"])
+    return render_template("app.html", utente=session["utente"], csrf=session["csrf"], ruolo=g.ruolo)
 
 
 # ---------------------------------------------------------------- dati
@@ -272,7 +285,9 @@ def panoramica():
         a["media"] = round(a["media"] / a["mesi"], 1)
         a["media_incasso"] = round(a["incasso"] / a["mesi"], 2)
     persone = d.execute("select count(distinct matricola) from righe").fetchone()[0]
-    return jsonify(mesi=mesi, anni=sorted(anni.values(), key=lambda a: a["anno"]), persone=persone)
+    ob = d.execute("select valore from impostazioni where chiave='obiettivo'").fetchone()
+    return jsonify(mesi=mesi, anni=sorted(anni.values(), key=lambda a: a["anno"]), persone=persone,
+                   obiettivo=json.loads(ob[0]) if ob else None)
 
 
 @app.route("/api/confronto")
@@ -469,6 +484,144 @@ def elimina_sigle(chiave):
     return jsonify(ok=True)
 
 
+@app.route("/api/obiettivo", methods=["POST"])
+@protetto
+def obiettivo():
+    j = request.get_json(force=True)
+    d = db()
+    if j.get("togli"):
+        d.execute("delete from impostazioni where chiave='obiettivo'")
+    else:
+        try:
+            v = {"numero": int(j["numero"]), "mese": int(j["mese"]), "anno": int(j["anno"])}
+        except (KeyError, TypeError, ValueError):
+            return jsonify(errore="Scrivi il numero di deleghe e scegli la scadenza."), 400
+        if not (1 <= v["numero"] < 1000000 and 1 <= v["mese"] <= 12 and 2000 <= v["anno"] <= 2100):
+            return jsonify(errore="Obiettivo non valido."), 400
+        d.execute("insert into impostazioni values('obiettivo', ?) on conflict(chiave) do update set valore=excluded.valore", (json.dumps(v),))
+        scrivi_registro("impostato obiettivo", f"{v['numero']} deleghe entro {MESI[v['mese']]} {v['anno']}")
+    d.commit()
+    return jsonify(ok=True)
+
+
+@app.route("/api/avvisi")
+@protetto
+def avvisi():
+    """Le cose da guardare dopo l'ultimo caricamento."""
+    E = elenchi()
+    if not E:
+        return jsonify(avvisi=[])
+    d, out, u = db(), [], E[-1]
+    U = righe_di(u["id"])
+    pers = lambda x, extra="": {"m": x["matricola"], "c": x["cognome"], "n": x["nome"], "x": extra or x["sede"]}
+    if u["dichiarato"] is not None and abs(u["dichiarato"] - u["somma"]) > 0.005:
+        out.append({"g": "alto", "t": f"In {etichetta(u)} la somma delle righe non coincide con il totale scritto nel PDF: controlla l'elenco."})
+    if len(E) > 1:
+        p = E[-2]
+        Pp = righe_di(p["id"])
+        esito = {x["matricola"]: x["esito"] for x in d.execute("select matricola, esito from note")}
+        usciti = [x for m, x in Pp.items() if m not in U]
+        nuovi = [x for m, x in U.items() if m not in Pp]
+        sedi = {}
+        for x in usciti:
+            sedi.setdefault(nz(x["sede"]), []).append(x)
+        for v in sorted(sedi.values(), key=len, reverse=True):
+            if len(v) >= 2:
+                out.append({"g": "alto", "t": f"{len(v)} uscite dalla stessa sede in {etichetta(u)}: {v[0]['sede']}.", "p": [pers(x) for x in v]})
+        zero = [x for m, x in U.items() if x["trattenuta"] == 0 and m in Pp and Pp[m]["trattenuta"] > 0]
+        if zero:
+            out.append({"g": "medio", "t": f"{len(zero)} {'persona ha' if len(zero) == 1 else 'persone hanno'} la trattenuta scesa a zero rispetto a {etichetta(p)}.", "p": [pers(x) for x in zero]})
+        aperti = [x for x in usciti if not esito.get(x["matricola"])]
+        if aperti:
+            out.append({"g": "medio", "t": f"{len(aperti)} {'uscita' if len(aperti) == 1 else 'uscite'} di {etichetta(u)} senza ancora un esito di contatto.", "p": [pers(x) for x in aperti]})
+        senza = [x for x in nuovi if not esito.get(x["matricola"])]
+        if senza:
+            out.append({"g": "basso", "t": f"{len(senza)} {'nuovo iscritto' if len(senza) == 1 else 'nuovi iscritti'} da accogliere.", "p": [pers(x) for x in senza]})
+    per = {}
+    for x in U.values():
+        if x["trattenuta"] > 0:
+            per.setdefault(x["profilo"], []).append(x["trattenuta"])
+    med = {k: statistics.median(v) for k, v in per.items() if len(v) >= 5}
+    strane = [x for x in U.values() if x["trattenuta"] > 0 and x["profilo"] in med
+              and not (0.5 * med[x["profilo"]] <= x["trattenuta"] <= 2 * med[x["profilo"]])]
+    if strane:
+        out.append({"g": "basso", "t": f"{len(strane)} trattenute molto diverse da quella tipica del profilo (meno della metà o più del doppio). Può essere un part-time: è solo da controllare.",
+                    "p": [pers(x, f"{x['trattenuta']:.2f} € · tipica del profilo {med[x['profilo']]:.2f} €".replace(".", ",")) for x in sorted(strane, key=lambda x: x["trattenuta"])]})
+    if len(E) >= 4:
+        ult = E[-4:]
+        if all(ult[i]["righe"] > ult[i + 1]["righe"] for i in range(3)):
+            out.append({"g": "alto", "t": f"Le deleghe calano da tre mesi di fila: da {ult[0]['righe']} a {ult[3]['righe']}."})
+        conta = {}
+        for i, e in enumerate(ult):
+            for x in d.execute("select profilo k, count(*) n from righe where elenco=? group by profilo", (e["id"],)):
+                conta.setdefault(x["k"], [0] * 4)[i] = x["n"]
+        for k, v in conta.items():
+            if v[0] >= 10 and all(v[i] > v[i + 1] for i in range(3)):
+                out.append({"g": "medio", "t": f"{k}: in calo da tre mesi di fila (da {v[0]} a {v[3]})."})
+    if d.execute("select 1 from sigle limit 1").fetchone() and not d.execute("select 1 from sigle where anno=? and mese=?", (u["anno"], u["mese"])).fetchone():
+        out.append({"g": "basso", "t": f"Manca il tabulato delle altre sigle per {etichetta(u)}."})
+    ordine = {"alto": 0, "medio": 1, "basso": 2}
+    return jsonify(avvisi=sorted(out, key=lambda a: ordine[a["g"]]), mese=etichetta(u))
+
+
+@app.route("/api/fedelta")
+@protetto
+def fedelta():
+    """Quanto restano gli iscritti: tenuta, anzianità in archivio, rientri, uscite precoci."""
+    E = elenchi()
+    n = len(E)
+    if n < 2:
+        return jsonify(mesi=n)
+    idx = {e["id"]: i for i, e in enumerate(E)}
+    pres, info = {}, {}
+    for x in db().execute("select elenco, matricola, cognome, nome, profilo, sede from righe"):
+        i = idx[x["elenco"]]
+        pres.setdefault(x["matricola"], set()).add(i)
+        if x["matricola"] not in info or i > info[x["matricola"]][0]:
+            info[x["matricola"]] = (i, x)
+    nome = lambda i: etichetta(E[i])
+    chi = lambda m, **k: dict(m=m, c=info[m][1]["cognome"], n=info[m][1]["nome"], q=info[m][1]["profilo"], s=info[m][1]["sede"], **k)
+
+    def fila(sx):
+        c, i = 0, n - 1
+        while i in sx:
+            c, i = c + 1, i - 1
+        return c
+    fasce = [["nell'ultimo mese", 1, 1], ["da 2 a 5 mesi", 2, 5], ["da 6 a 11 mesi", 6, 11], ["da 12 a 23 mesi", 12, 23], ["da 24 mesi in su", 24, 10 ** 6]]
+    conta, sempre = [0] * len(fasce), 0
+    for m, sx in pres.items():
+        if n - 1 in sx:
+            f = fila(sx)
+            sempre += f == n
+            for j, (_, a, b) in enumerate(fasce):
+                if a <= f <= b:
+                    conta[j] += 1
+    rientri, presto, durate = [], [], []
+    for m, sx in pres.items():
+        buchi = [i for i in range(min(sx), max(sx)) if i not in sx]
+        if buchi:
+            torna = min(i for i in sx if i > buchi[0])
+            rientri.append(chi(m, uscita=nome(buchi[0]), rientro=nome(torna), fuori=torna - buchi[0], attiva=n - 1 in sx))
+        if n - 1 not in sx:
+            durate.append(len(sx))
+            if min(sx) > 0 and len(sx) <= 3:
+                presto.append(chi(m, entrata=nome(min(sx)), uscita=nome(max(sx) + 1), mesi=len(sx)))
+    tenuta = []
+    basi = [(0, n - 1, f"da {nome(0)} a oggi")]
+    for a in sorted({e["anno"] for e in E}):
+        ii = [i for i, e in enumerate(E) if e["anno"] == a]
+        if len(ii) > 1 and (ii[0], ii[-1]) != (0, n - 1):
+            basi.append((ii[0], ii[-1], f"nel {a}: da {nome(ii[0])} a {nome(ii[-1])}"))
+    for a, b, t in basi:
+        base = [m for m, sx in pres.items() if a in sx]
+        rimasti = sum(1 for m in base if b in pres[m])
+        tenuta.append({"periodo": t, "iniziali": len(base), "rimasti": rimasti, "persi": len(base) - rimasti,
+                       "pct": round(100 * rimasti / len(base), 1) if base else None})
+    return jsonify(mesi=n, primo=nome(0), ultimo=nome(n - 1), sempre=sempre, fasce=[[f[0], c] for f, c in zip(fasce, conta)],
+                   rientri=sorted(rientri, key=lambda x: (x["c"], x["n"])), presto=sorted(presto, key=lambda x: (x["c"], x["n"])),
+                   tenuta=tenuta, durata_media=round(sum(durate) / len(durate), 1) if durate else None, usciti=len(durate))
+
+
 @app.route("/api/registro")
 @protetto
 def registro():
@@ -497,6 +650,7 @@ def utenti():
     if request.method == "POST":
         j = request.get_json(force=True)
         nome, pw = (j.get("nome") or "").strip().lower(), j.get("password") or ""
+        ruolo = "lettore" if j.get("ruolo") == "lettore" else "gestore"
         if j.get("elimina"):
             if nome == session["utente"]:
                 return jsonify(errore="Non puoi eliminare l'utente con cui sei entrato."), 400
@@ -508,11 +662,11 @@ def utenti():
                 return jsonify(errore="Servono un nome di almeno 3 lettere e una password di almeno 10 caratteri."), 400
             if d.execute("select 1 from utenti where nome=?", (nome,)).fetchone():
                 return jsonify(errore="Esiste già un utente con questo nome."), 400
-            d.execute("insert into utenti(nome, hash, creato) values(?,?,?)",
-                      (nome, generate_password_hash(pw), datetime.now().isoformat(timespec="seconds")))
+            d.execute("insert into utenti(nome, hash, creato, ruolo) values(?,?,?,?)",
+                      (nome, generate_password_hash(pw), datetime.now().isoformat(timespec="seconds"), ruolo))
             d.commit()
-            scrivi_registro("creato utente", nome)
-    return jsonify(utenti=[dict(r) for r in d.execute("select nome, creato from utenti order by nome")])
+            scrivi_registro("creato utente", f"{nome} ({'sola consultazione' if ruolo == 'lettore' else 'può modificare'})")
+    return jsonify(utenti=[dict(r) for r in d.execute("select nome, creato, ruolo from utenti order by nome")])
 
 
 @app.route("/api/esporta.csv")
@@ -542,6 +696,8 @@ def esporta():
 @protetto
 def copia():
     """Copia di sicurezza dell'intero archivio."""
+    if g.ruolo != "gestore":
+        return jsonify(errore="Il tuo profilo è di sola consultazione."), 403
     with tempfile.NamedTemporaryFile(suffix=".sqlite", delete=False) as tmp:
         pass
     dst = sqlite3.connect(tmp.name)

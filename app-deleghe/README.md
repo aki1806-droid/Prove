@@ -20,6 +20,13 @@ accesso con password e solo in HTTPS.
 - **Da ricontattare**: chi è uscito o è sceso a zero nell'ultimo mese, con esito e nota.
 - **Altre sigle**: iscritti di ogni sigla mese per mese (numeri complessivi dei tabulati),
   con quota, posizione e distacco della CISL e le variazioni messe a fianco.
+- **Da guardare**: avvisi automatici dopo ogni caricamento (uscite dalla stessa sede,
+  trattenute azzerate o anomale, cali ripetuti, contatti ancora da fare).
+- **Obiettivo**: numero di deleghe e scadenza, con quanto manca e la proiezione al ritmo attuale.
+- **Riepilogo da copiare**: il mese in poche righe, solo numeri, per messaggi e mail.
+- **Nuovi da accogliere**: i nuovi iscritti del mese, con l'esito «benvenuto dato».
+- **Fedeltà e rientri**: tenuta, anzianità in elenco, chi rientra, chi esce entro tre mesi.
+- **Profilo di sola consultazione**: utenti che vedono tutto ma non modificano nulla.
 - **Archivio**: caricamento, elenchi presenti, copia di sicurezza, utenti, registro.
 
 ## Com'è fatta
