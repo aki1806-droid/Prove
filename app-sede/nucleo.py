@@ -290,7 +290,7 @@ def intestazioni(r):
                                             "img-src 'self' data: blob: https:; media-src 'self' blob: https:; "
                                             "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com; "
                                             "object-src 'self'; frame-ancestors 'self'; manifest-src 'self'; worker-src 'self'")
-    if not request.path.startswith("/static/"):
+    if not request.path.startswith(("/static/", "/campagne/img/")):
         r.headers["Cache-Control"] = "no-store"
     return r
 

@@ -528,6 +528,226 @@ def _sincronizza(lavoro, persone, lista, chi):
     CACHE.pop("sendfox_liste", None)
 
 
+# ---- SendFox per le campagne (usate da moduli/campagne.py). Nomi dei campi e codici presi dalla specifica OpenAPI 1.6.0.
+# Qui gli stati HTTP contano uno per uno (402 = piano, 403 = account, 429 = aspetta), e conta sapere se una richiesta
+# «non riuscita» potrebbe essere arrivata lo stesso: per questo non passano da _chiama() ma da sf_chiama().
+
+class ErroreSF(Errore):
+    """Un guaio con SendFox. stato: codice HTTP (0 = non collegato o non raggiunto); attesa: secondi da aspettare (429);
+    incerto: True se la richiesta potrebbe essere stata eseguita lo stesso (rete caduta, tempo scaduto, errore 5xx)."""
+
+    def __init__(self, frase, stato=0, attesa=0, incerto=False):
+        super().__init__(frase)
+        self.stato, self.attesa, self.incerto = stato, attesa, incerto
+
+
+def sendfox_pronto():
+    """True se il token di SendFox è impostato (non dice niente sul token)."""
+    return bool(_val("sendfox", "token"))
+
+
+def sf_fra(secondi):
+    """«fra 40 secondi», «fra 12 minuti», «fra circa 3 ore»."""
+    s = max(1, int(secondi or 0))
+    if s < 90:
+        return f"fra {s} secondi"
+    if s < 5400:
+        return f"fra {round(s / 60)} minuti"
+    return f"fra circa {round(s / 3600)} ore"
+
+
+def _sf_detto(risposta):
+    """La frase di SendFox e i primi errori dei campi (forma di Laravel: message + errors), ripuliti."""
+    try:
+        j = json.loads(risposta.decode("utf-8", "replace"))
+    except ValueError:
+        return "", ""
+    if not isinstance(j, dict):
+        return "", ""
+    pezzi = [j.get("message") if isinstance(j.get("message"), str) else j.get("error") if isinstance(j.get("error"), str) else ""]
+    if isinstance(j.get("errors"), dict):
+        for campo, v in list(j["errors"].items())[:3]:
+            v = v[0] if isinstance(v, list) and v else v
+            if isinstance(v, str) and v not in pezzi:
+                pezzi.append(f"{campo}: {v}")
+    return _pulisci(" — ".join(p for p in pezzi if p), 260), str(j.get("code") or "")
+
+
+def sf_chiama(metodo, percorso, dati=None, timeout=20, aspetta=6):
+    """Chiama l'API di SendFox e restituisce il JSON. Ogni guaio diventa un ErroreSF con una frase da mostrare.
+    Se SendFox risponde 429 e chiede di aspettare al massimo `aspetta` secondi, aspetta e riprova una volta sola."""
+    token = _val("sendfox", "token")
+    if not token:
+        raise ErroreSF("SendFox non è ancora collegato: manca il token. Lo imposta un amministratore in «Integrazioni», nella scheda «SendFox».")
+    h = {"Accept": "application/json", "User-Agent": "SedeDigitale/1.0", "Authorization": "Bearer " + token}
+    corpo = None
+    if dati is not None:
+        corpo, h["Content-Type"] = json.dumps(dati).encode(), "application/json"
+    for giro in (0, 1):
+        try:
+            stato, hh, risposta = _http(metodo, SF + percorso, h, corpo, timeout)
+        except Rete as e:
+            if str(e) == "tempo scaduto":
+                raise ErroreSF(f"SendFox non ha risposto in tempo (ho aspettato {min(timeout, 30)} secondi).", incerto=True)
+            raise ErroreSF("Non riesco a raggiungere SendFox: controlla la connessione del server.", incerto=True)
+        if stato != 429:
+            break
+        tra = str(hh.get("retry-after", "")).strip()
+        tra = int(tra) if tra.isdigit() else 60
+        if giro == 0 and tra <= aspetta:
+            _pausa(tra + 0.5)
+            continue
+        raise ErroreSF(f"SendFox chiede di aspettare: ha ricevuto troppe richieste (il limite è 60 al minuto, e le prove d'invio ne hanno "
+                       f"uno al giorno). Riprova {sf_fra(tra)}.", 429, tra)
+    if stato >= 500:
+        raise ErroreSF(f"SendFox ha un problema in questo momento (errore {stato}). Non dipende da noi.", stato, incerto=True)
+    if stato >= 400:
+        detto, codice = _sf_detto(risposta)
+        coda = f" SendFox dice: «{detto}»" if detto else ""
+        if stato == 401:
+            frase = "SendFox non accetta il token: controlla di averlo copiato tutto e che non sia stato revocato (lo si cambia in «Integrazioni»)."
+        elif stato == 402:
+            frase = ("Il piano di SendFox non consente questa operazione: con il piano gratuito l'API non può creare né mandare campagne "
+                     "(servono i piani Lifetime o Pro), oppure è stato raggiunto il tetto dei contatti.")
+        elif stato == 403 and codice == "account_restricted":
+            frase = "SendFox ha messo dei limiti a questo account: finché restano, l'API non funziona. Lo stato si vede su sendfox.com/account/status."
+        elif stato == 403:
+            frase = ("SendFox non permette questa operazione a questo account (errore 403): succede se l'account non può ancora mandare "
+                     "o programmare campagne, o se la risorsa non è sua.")
+        elif stato == 404:
+            frase = "SendFox non trova quello che ho chiesto: forse è stato cancellato dal loro sito."
+        elif stato == 409:
+            frase = "SendFox dice che questa campagna è già stata mandata o programmata."
+        else:
+            frase = f"SendFox ha rifiutato la richiesta (errore {stato}): c'è un dato che non accetta."
+        raise ErroreSF(frase + coda, stato)
+    try:
+        j = json.loads(risposta.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        raise ErroreSF("SendFox ha dato una risposta che non riesco a leggere.", stato, incerto=True)
+    if not isinstance(j, (dict, list)):
+        raise ErroreSF("SendFox ha dato una risposta in una forma inattesa.", stato, incerto=True)
+    return j
+
+
+def _sf_pagine(percorso, massimo=10):
+    """Legge un elenco a pagine ({data, current_page, total}) fino a `massimo` pagine."""
+    tutti, pagina, sep = [], 1, "&" if "?" in percorso else "?"
+    while pagina <= massimo:
+        j = sf_chiama("GET", f"{percorso}{sep}page={pagina}", timeout=15)
+        dati = j.get("data") if isinstance(j, dict) else j if isinstance(j, list) else None
+        if not isinstance(dati, list):
+            raise ErroreSF("SendFox ha dato una risposta in una forma inattesa: non trovo l'elenco.")
+        visti = {x.get("id") for x in tutti}
+        nuovi = [x for x in dati if isinstance(x, dict) and x.get("id") not in visti]
+        tutti += nuovi
+        if not nuovi or not isinstance(j, dict) or len(tutti) >= int(j.get("total") or 0):
+            break
+        pagina += 1
+    return tutti
+
+
+def sendfox_etichette(aggiorna=False):
+    """Le etichette («contact tags») dell'account: [{id, nome, contatti}]."""
+    return _cache("sendfox_etichette", lambda: [dict(id=x["id"], nome=str(x.get("name") or f"Etichetta {x['id']}"), contatti=x.get("contacts_count"))
+                                                 for x in _sf_pagine("/contact-tags") if "id" in x], 300, aggiorna)
+
+
+def sendfox_account():
+    """Nome e mail dell'account (GET /me), tenuti in memoria qualche minuto."""
+    def leggi():
+        j = sf_chiama("GET", "/me", timeout=12)
+        return dict(nome=str(j.get("name") or ""), email=str(j.get("email") or "")) if isinstance(j, dict) else dict(nome="", email="")
+    return _cache("sendfox_account", leggi, 600)
+
+
+def sendfox_lista(lista_id):
+    """Una lista con i suoi conti: {id, nome, iscritti}."""
+    j = sf_chiama("GET", f"/lists/{int(lista_id)}", timeout=12)
+    return dict(id=j.get("id"), nome=str(j.get("name") or ""), iscritti=j.get("subscribed_contacts_count"))
+
+
+def sendfox_crea_lista(nome):
+    """Crea una lista e ne restituisce l'id."""
+    j = sf_chiama("POST", "/lists", {"name": _pulisci(nome, 180)}, timeout=15)
+    if not isinstance(j, dict) or not str(j.get("id") or "").isdigit():
+        raise ErroreSF("SendFox ha creato la lista ma non mi ha detto il suo numero: controlla sul loro sito.", incerto=True)
+    CACHE.pop("sendfox_liste", None)
+    return int(j["id"])
+
+
+def sendfox_copia_in_lista(persone, lista, chi):
+    """Copia delle persone (dict con nome, cognome, email) in una lista: riusa la sincronizzazione di questa pagina.
+    -> id del lavoro in integrazioni_lavori (gira in sottofondo; con SINCRONO è già finito al ritorno)."""
+    lid = db().execute("insert into integrazioni_lavori(tipo, stato, totale, creato, chi) values('sendfox','in corso',?,?,?)",
+                       (len(persone), ora(), chi)).lastrowid
+    db().commit()
+    _in_fondo(_sincronizza, lid, persone, int(lista), chi)
+    return lid
+
+
+def sendfox_lavoro(lid):
+    return una("select * from integrazioni_lavori where id=?", (lid,)) if lid else None
+
+
+def sendfox_lavoro_in_corso():
+    mezzora_fa = (datetime.now() - timedelta(minutes=30)).isoformat(timespec="seconds")
+    return una("select * from integrazioni_lavori where tipo='sendfox' and stato='in corso' and creato > ? order by id desc", (mezzora_fa,))
+
+
+def sendfox_campagna_salva(sf_id, dati):
+    """Crea (sf_id vuoto) o aggiorna la bozza di una campagna. dati: i campi della specifica (title, subject, html, lists…).
+    -> la campagna come la restituisce SendFox."""
+    j = sf_chiama("PATCH", f"/campaigns/{int(sf_id)}", dati, timeout=30) if sf_id else sf_chiama("POST", "/campaigns", dati, timeout=30)
+    if not isinstance(j, dict) or not str(j.get("id") or "").isdigit():
+        raise ErroreSF("SendFox ha risposto senza il numero della campagna: non so se la bozza è stata salvata.", incerto=True)
+    return j
+
+
+def sendfox_campagna(sf_id):
+    return sf_chiama("GET", f"/campaigns/{int(sf_id)}", timeout=15)
+
+
+def sendfox_prova(sf_id, indirizzi):
+    """Manda la prova di una bozza ai soli indirizzi dati (al massimo 30). -> {sent, sent_to, notice}"""
+    return sf_chiama("POST", f"/campaigns/{int(sf_id)}/send-test", {"emails": list(indirizzi)[:30]}, timeout=30, aspetta=0)
+
+
+def sendfox_manda(sf_id):
+    """Chiede a SendFox di mandare subito la campagna. Non riprova mai da sola: un 429 torna a chi chiama."""
+    return sf_chiama("POST", f"/campaigns/{int(sf_id)}/send", timeout=30, aspetta=0)
+
+
+def sendfox_numeri(sf_id, link=10):
+    return sf_chiama("GET", f"/campaigns/{int(sf_id)}/stats?include_link_stats=true&link_limit={int(link)}", timeout=20)
+
+
+def sendfox_coinvolti(sf_id, tipo, pagine=5):
+    """I contatti di un gruppo di una campagna mandata: openers, clickers, non_openers, bounced, unsubscribed."""
+    return _sf_pagine(f"/campaigns/{int(sf_id)}/engagement?type={urllib.parse.quote(tipo)}&per_page=1000", pagine)
+
+
+def sendfox_disiscrivi(email):
+    """Disiscrive un indirizzo da tutto l'account SendFox. -> True se SendFox l'ha fatto, False se non conosce l'indirizzo."""
+    try:
+        sf_chiama("PATCH", "/unsubscribe", {"email": email}, timeout=15)
+        return True
+    except ErroreSF as e:
+        if e.stato in (400, 404, 422):
+            return False
+        raise
+
+
+def sendfox_elimina_lista(lista_id):
+    """Butta una lista (su SendFox resta recuperabile). Non solleva: è una pulizia."""
+    try:
+        sf_chiama("DELETE", f"/lists/{int(lista_id)}", timeout=15)
+        CACHE.pop("sendfox_liste", None)
+        return True
+    except Errore:
+        return False
+
+
 # ---------------------------------------------------------------- ElevenLabs
 
 EL = "https://api.elevenlabs.io"
