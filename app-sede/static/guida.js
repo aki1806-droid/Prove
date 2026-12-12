@@ -44,9 +44,9 @@
         "Filtra per stato (Contatto, Interessato, Iscritto…), per etichetta o per unità operativa.", "Tocca una riga per aprire la scheda: dati, note, cronologia, etichette e attività.", "Spunta più persone per dare a tutte la stessa etichetta in un colpo solo."]},
       giro: {team: [
         {el: "#ct_q", t: "Cerca una persona", x: "Basta un pezzo di nome, di mail, di telefono o la matricola. L’elenco si aggiorna mentre scrivi."},
-        {el: "#ct_stati", t: "Filtra per stato", x: "Ogni persona ha uno stato: contatto, interessato, iscritto, ex iscritto. Il numero dice quante sono."},
-        {el: "#ct_et", t: "Etichette e reparti", x: "Con questi due menu restringi l’elenco a un’etichetta o a un’unità operativa."},
-        {el: "#ct_ris .lista > *", t: "Una riga, una persona", x: "Tocca il nome per aprire la scheda. Con la casella a sinistra ne scegli più d’una per etichettarle insieme."},
+        {el: "#ct_stati", t: "Elenchi salvati", x: "Ogni scheda è un elenco con i suoi filtri e le sue colonne. Con il + ne salvi uno nuovo."},
+        {el: "#ct_et", t: "Filtri", x: "Qui costruisci le condizioni: stato, etichette, reparto, date e i campi che hai aggiunto tu."},
+        {el: "#ct_ris tr", t: "Una riga, una persona", x: "Tocca il nome per aprire la scheda. Con la casella a sinistra ne scegli più d’una per etichettarle insieme."},
         {el: "#ct_nuovo, #v_nuovo", t: "Aggiungi un contatto", x: "Serve solo il nome: il resto lo completi quando vuoi."},
         {el: "#ct_imp, #v_imp", t: "Importa da Excel", x: "Carichi un file CSV, controlli l’anteprima e confermi. I doppioni vengono riconosciuti dalla mail."},
         {el: "#ct_esp", t: "Esporta", x: "Scarica l’elenco che stai guardando, con i filtri applicati."}]}},
