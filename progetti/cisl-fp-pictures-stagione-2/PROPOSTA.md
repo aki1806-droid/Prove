@@ -48,3 +48,20 @@ qui solo generi nuovi. Titoli e trame sono originali, nessuna parodia di un film
 | 20 | biografico | Storia di un'iscritta | finale di stagione: perché iscriversi |
 
 Testi, titoli e temi scritti da Claude: da verificare con Achille prima della produzione.
+
+## Decisione del 13/12/2026
+
+Achille: «salva il progetto, intanto facciamo solo 4 trailer». Si fanno i trailer **1-4** (colpo grosso, spionaggio,
+sopravvivenza, legale) con circa 7 clip ciascuno; gli altri 16 si riprendono dopo le ricariche (Heygen 2 il 30/12,
+HeyGen account 1 il 5/1, ElevenLabs a fine mese).
+
+Saldi letti il 13/12 e clip possibili:
+- HeyGen account 1, connettore: 1.191 crediti, **da lasciare a 800** → ~7 clip (40 l'una) più voce e avatar;
+- HeyGen chiave API: 1,43 $ → 1-2 clip (manca il comando image_to_video in `heygen_api.py`);
+- Heygen 2: 0 premium + 105 aggiuntivi → ~2 clip;
+- Higgsfield connettore (e API, stesso saldo): 385 crediti → ~11 clip Seedance 2.5 (35 l'una);
+- ElevenLabs: ~102.000 crediti → ~7 clip Seedance 2.5 (stima 14.005 crediti, 2,31 $ l'una).
+
+Voci (HeyGen passante, connettore account 1, eleven_v4, `it`): narratore **Luca Ward** `e4bd8d8a357f41a99502309874733c16`,
+chiusura **Achille nuovo 1** `9b851842ce54449fb9ff501751ca0271`. Avatar di chiusura: «Aki with a lapel microphone»
+`e6d73d660d354b94b0a50c9692b7c34e` (account 1).
