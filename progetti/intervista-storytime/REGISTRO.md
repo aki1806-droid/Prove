@@ -6,7 +6,7 @@ Etichetta Robin: «Intervista StoryTime». Orari Europe/Rome.
 | post | quando | cosa | dove |
 |---|---|---|---|
 | 1318710 | 12/12 18:00 | Trailer | TikTok, IG reel, FB×2 (YouTube: limite giornaliero di 5 raggiunto) |
-| 1318716 | 13/12 9:00 | Intervista completa 16:9 | YouTube, FB×2 |
+| 1318716 | 13/12 9:00 | Intervista completa 16:9 | YouTube **fuori elenco** (senza notifica agli iscritti), FB×2 |
 | 1318717 | 13/12 10:30 | Short «Esserci» | TikTok, IG, FB×2, YouTube |
 | 1318718 | 13/12 12:00 | Carosello (8 immagini) | IG, TikTok, FB×2 |
 | 1318720 | 13/12 14:00 | Short «Mappe» | TikTok, IG, FB×2 |
