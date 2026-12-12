@@ -13,12 +13,14 @@ import os
 import re
 import secrets
 import shutil
-from datetime import datetime, timedelta
+import threading
+from datetime import date, datetime, timedelta
+from urllib.parse import urlparse
 
 from flask import Blueprint, Response, g, jsonify, render_template_string, request, send_file
 
 import nucleo
-from nucleo import (FILE, accesso, azione, db, errore, evento, imp, innesco, ora, registro, righe, riquadro, schema, solo_team,
+from nucleo import (FILE, accesso, azione, db, errore, evento, imp, innesco, oggi, ora, registro, righe, riquadro, schema, solo_team,
                     testo, una)
 
 bp = Blueprint("corsi", __name__)
@@ -30,13 +32,16 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", 
 schema("""
 create table if not exists corsi(id integer primary key, titolo text not null, descrizione text not null default '', cover text,
   stato text not null default 'bozza', accesso text not null default 'tutti', certificato int not null default 1,
-  soglia int not null default 70, in_ordine int not null default 0, creato text not null, aggiornato text not null);
+  soglia int not null default 70, in_ordine int not null default 0, creato text not null, aggiornato text not null,
+  istruttore_nome text not null default '', istruttore_titolo text not null default '', istruttore_bio text not null default '',
+  istruttore_foto text, difficolta text not null default '', argomento text not null default '', lingua text not null default '',
+  commenti int not null default 0, accesso_giorni int);
 create table if not exists corsi_moduli(id integer primary key, corso_id int not null references corsi(id) on delete cascade,
-  titolo text not null, ordine int not null default 0);
+  titolo text not null, ordine int not null default 0, stato text not null default 'pubblicato');
 create table if not exists corsi_lezioni(id integer primary key, corso_id int not null references corsi(id) on delete cascade,
   modulo_id int not null references corsi_moduli(id) on delete cascade, titolo text not null, testo text not null default '',
   video_tipo text not null default '', video_rif text, video_url text, video_nome text, durata int not null default 0,
-  anteprima int not null default 0, ordine int not null default 0);
+  anteprima int not null default 0, ordine int not null default 0, stato text not null default 'pubblicato');
 create index if not exists corsi_lezioni_corso on corsi_lezioni(corso_id);
 create table if not exists corsi_allegati(id integer primary key, lezione_id int not null references corsi_lezioni(id) on delete cascade,
   tipo text not null default 'pdf', nome text not null, file text not null, peso int not null default 0, creato text not null);
@@ -52,16 +57,55 @@ create table if not exists corsi_tentativi(id integer primary key, quiz_id int n
 create index if not exists corsi_tentativi_chi on corsi_tentativi(contatto_id, quiz_id);
 create table if not exists corsi_iscrizioni(id integer primary key, corso_id int not null references corsi(id) on delete cascade,
   contatto_id int not null references contatti(id) on delete cascade, quando text not null, origine text not null default '',
-  completato text, minuti int, codice text, unique(corso_id, contatto_id));
+  completato text, minuti int, codice text, inizio text, giorni int, revocato text, unique(corso_id, contatto_id));
 create unique index if not exists corsi_iscrizioni_codice on corsi_iscrizioni(codice);
 create table if not exists corsi_progressi(lezione_id int not null references corsi_lezioni(id) on delete cascade,
-  contatto_id int not null references contatti(id) on delete cascade, aperta text, completata text, contata int not null default 0, primary key(lezione_id, contatto_id));
+  contatto_id int not null references contatti(id) on delete cascade, aperta text, completata text, contata int not null default 0, da_team text, primary key(lezione_id, contatto_id));
+create table if not exists corsi_commenti(id integer primary key, corso_id int not null references corsi(id) on delete cascade,
+  lezione_id int not null references corsi_lezioni(id) on delete cascade, utente_id int not null, contatto_id int, autore text not null,
+  team int not null default 0, risposta_a int references corsi_commenti(id) on delete cascade, testo text not null, quando text not null,
+  nascosto int not null default 0);
+create index if not exists corsi_commenti_lezione on corsi_commenti(lezione_id, id);
+create table if not exists corsi_dirette(id integer primary key, corso_id int not null references corsi(id) on delete cascade,
+  titolo text not null, descrizione text not null default '', quando text not null, durata int not null default 60, link text not null,
+  stato text not null default 'programma', registrazione text, creato text not null);
+create index if not exists corsi_dirette_corso on corsi_dirette(corso_id, quando);
 """)
 
 innesco("corso_iscritto", "Iscrizione a un corso", ["corso_id"])
 innesco("lezione_completata", "Lezione completata", ["corso_id"])
 innesco("quiz_superato", "Quiz superato", ["corso_id"])
 innesco("corso_completato", "Corso completato", ["corso_id"])
+innesco("lezione_commentata", "Commento a una lezione di un corso", ["corso_id"])
+
+# Colonne aggiunte dopo la prima versione: nelle sedi già avviate le tabelle esistono già e «create table if not exists»
+# non le tocca, quindi si aggiungono qui, una volta sola per processo, prima della prima richiesta.
+AGGIUNTE = [("corsi", "istruttore_nome", "text not null default ''"), ("corsi", "istruttore_titolo", "text not null default ''"),
+            ("corsi", "istruttore_bio", "text not null default ''"), ("corsi", "istruttore_foto", "text"),
+            ("corsi", "difficolta", "text not null default ''"), ("corsi", "argomento", "text not null default ''"),
+            ("corsi", "lingua", "text not null default ''"), ("corsi", "commenti", "int not null default 0"), ("corsi", "accesso_giorni", "int"),
+            ("corsi_moduli", "stato", "text not null default 'pubblicato'"), ("corsi_lezioni", "stato", "text not null default 'pubblicato'"),
+            ("corsi_iscrizioni", "inizio", "text"), ("corsi_iscrizioni", "giorni", "int"), ("corsi_iscrizioni", "revocato", "text"),
+            ("corsi_progressi", "da_team", "text")]
+_LUCCHETTO = threading.Lock()
+
+
+def _pronto():
+    if nucleo.app.config.get("CORSI_COLONNE"):
+        return
+    with _LUCCHETTO:
+        if nucleo.app.config.get("CORSI_COLONNE"):
+            return
+        d = db()
+        for tabella, colonna, tipo in AGGIUNTE:  # nomi fissi scritti qui sopra, mai dall'utente
+            if colonna not in [r[1] for r in d.execute(f"pragma table_info({tabella})")]:
+                d.execute(f"alter table {tabella} add column {colonna} {tipo}")
+        d.commit()
+        nucleo.app.config["CORSI_COLONNE"] = True
+
+
+bp.before_app_request(_pronto)
+DIFFICOLTA = {"": "", "base": "Base", "intermedio": "Intermedio", "avanzato": "Avanzato"}
 
 
 # ---------------------------------------------------------------- attrezzi
@@ -101,17 +145,46 @@ def _corso(corso_id):
     return c
 
 
-def _lezioni(corso_id):
-    return righe("select l.* from corsi_lezioni l join corsi_moduli m on m.id=l.modulo_id where l.corso_id=? "
-                 "order by m.ordine, m.id, l.ordine, l.id", (corso_id,))
+PUBBLICATA = "l.stato='pubblicato' and m.stato='pubblicato'"  # una lezione si vede se lei e il suo modulo sono pubblicati
+
+
+def _lezioni(corso_id, pubblicate=False):
+    """Le lezioni del corso in ordine. Con pubblicate=True solo quelle che i soci vedono (lezione e modulo non in bozza)."""
+    return righe("select l.*, m.stato modulo_stato from corsi_lezioni l join corsi_moduli m on m.id=l.modulo_id where l.corso_id=? "
+                 + ("and " + PUBBLICATA + " " if pubblicate else "") + "order by m.ordine, m.id, l.ordine, l.id", (corso_id,))
+
+
+def _accesso(i):
+    """L'accesso di un'iscrizione: attivo, non ancora cominciato, scaduto o revocato. La durata si conta dal giorno d'inizio
+    (se manca, dal giorno dell'iscrizione): con 30 giorni dal 1° del mese, l'ultimo giorno buono è il 30."""
+    if not i:
+        return None
+    inizio, fino = (i["inizio"] or i["quando"])[:10], None
+    if i["giorni"]:
+        fino = (date.fromisoformat(inizio) + timedelta(days=i["giorni"] - 1)).isoformat()
+    stato = "revocato" if i["revocato"] else "non_iniziato" if inizio > oggi() else "scaduto" if fino and fino < oggi() else "attivo"
+    return dict(stato=stato, inizio=inizio, data_inizio=i["inizio"], giorni=i["giorni"], fino=fino)
+
+
+def _blocco(i):
+    """La frase che spiega perché il corso non si apre, oppure None se l'accesso è attivo (o non c'è iscrizione)."""
+    a = _accesso(i)
+    if not a or a["stato"] == "attivo":
+        return None
+    if a["stato"] == "revocato":
+        return "Il tuo accesso a questo corso è stato sospeso dalla sede. Scrivi alla sede per chiedere di riaprirlo."
+    if a["stato"] == "non_iniziato":
+        return f"Il tuo accesso a questo corso comincia il {_data_lunga(a['inizio'])}: fino a quel giorno il corso non si apre."
+    return f"Il tuo accesso a questo corso è scaduto il {_data_lunga(a['fino'])}. Scrivi alla sede per chiedere di prolungarlo."
 
 
 def _quadro(c, contatto_id, team=False):
     """A che punto è una persona in un corso: lezioni fatte, lezioni aperte, quiz superati, prossimo passo."""
-    lez = _lezioni(c["id"])
+    lez = _lezioni(c["id"], not team)  # le lezioni in bozza, per chi studia, non esistono
     quiz = righe("select q.*, (select count(*) from corsi_domande d where d.quiz_id=q.id) domande from corsi_quiz q where q.corso_id=?", (c["id"],))
     if not team:
-        quiz = [q for q in quiz if q["domande"]]  # un quiz ancora senza domande non esiste, per chi studia
+        visibili = {l["id"] for l in lez} | {None}
+        quiz = [q for q in quiz if q["domande"] and q["lezione_id"] in visibili]  # un quiz senza domande non esiste, per chi studia
     isc = _iscrizione(c["id"], contatto_id)
     fatte, migliori = set(), {}
     if contatto_id:
@@ -133,7 +206,8 @@ def _quadro(c, contatto_id, team=False):
     for l in lez:
         q = per_lezione.get(l["id"])
         s = dict(id=l["id"], modulo_id=l["modulo_id"], titolo=l["titolo"], durata=l["durata"], anteprima=bool(l["anteprima"]),
-                 video=l["video_tipo"] or "", testo=bool(l["testo"]), fatta=l["id"] in fatte, quiz=scheda_quiz(q) if q else None)
+                 video=l["video_tipo"] or "", testo=bool(l["testo"]), fatta=l["id"] in fatte, quiz=scheda_quiz(q) if q else None,
+                 stato=l["stato"], bozza=l["stato"] != "pubblicato" or l["modulo_stato"] != "pubblicato")
         s["aperta"] = bool(team or l["anteprima"] or (isc and (not c["in_ordine"] or fin_qui)))
         ok_quiz = not q or not q["obbligatorio"] or s["quiz"]["superato"]
         if isc and prossima is None and s["aperta"]:
@@ -156,13 +230,14 @@ def _quadro(c, contatto_id, team=False):
                 finito=tutte and all(q["superato"] for q in da_superare if q["obbligatorio"]))
 
 
-def _iscrivi(corso_id, contatto_id, origine):
-    """-> True se l'iscrizione è nuova. Fa partire l'evento corso_iscritto."""
-    c = una("select id, titolo from corsi where id=?", (corso_id,))
+def _iscrivi(corso_id, contatto_id, origine, inizio=None, giorni=None):
+    """-> True se l'iscrizione è nuova. Fa partire l'evento corso_iscritto. Senza una durata scelta vale quella del corso, se c'è."""
+    _pronto()
+    c = una("select id, titolo, accesso_giorni from corsi where id=?", (corso_id,))
     if not c or not contatto_id or not una("select 1 from contatti where id=?", (contatto_id,)):
         return False
-    nuova = db().execute("insert or ignore into corsi_iscrizioni(corso_id, contatto_id, quando, origine) values(?,?,?,?)",
-                         (corso_id, contatto_id, ora(), origine)).rowcount
+    nuova = db().execute("insert or ignore into corsi_iscrizioni(corso_id, contatto_id, quando, origine, inizio, giorni) values(?,?,?,?,?,?)",
+                         (corso_id, contatto_id, ora(), origine, inizio, giorni or c["accesso_giorni"])).rowcount
     db().commit()
     if nuova:
         evento("corso_iscritto", contatto_id, corso_id=corso_id, corso=c["titolo"])
@@ -299,8 +374,11 @@ def _ore(minuti):
 def _pubblico(c):
     x = dict(id=c["id"], titolo=c["titolo"], descrizione=c["descrizione"], cover=bool(c["cover"]), stato=c["stato"],
              accesso=c["accesso"], certificato=bool(c["certificato"]), soglia=c["soglia"], in_ordine=bool(c["in_ordine"]),
-             aggiornato=c["aggiornato"])
+             aggiornato=c["aggiornato"], difficolta=c["difficolta"], argomento=c["argomento"], lingua=c["lingua"],
+             commenti=bool(c["commenti"]),
+             istruttore=dict(nome=c["istruttore_nome"], titolo=c["istruttore_titolo"], bio=c["istruttore_bio"], foto=bool(c["istruttore_foto"])))
     if g.get("team"):
+        x["accesso_giorni"] = c["accesso_giorni"]
         x["livelli"] = nucleo.livelli_di("corso", c["id"])  # a quali livelli è riservato (vuoto = a tutti quelli che hanno i corsi)
     return x
 
@@ -325,7 +403,7 @@ def elenco():
         q, i = _quadro(c, _chi()), None
         i = q["iscrizione"]
         fuori.append({**_pubblico(c), "lezioni": q["totale"], "minuti": q["minuti"], "fatte": q["fatte"], "iscritto": bool(i),
-                      "completato": i["completato"] if i else None, "prossima": q["prossima"],
+                      "completato": i["completato"] if i else None, "prossima": None if _blocco(i) else q["prossima"], "accesso": _accesso(i),
                       "anteprime": len([l for l in q["lezioni"] if l["anteprima"]])})
     return jsonify(corsi=fuori, team=g.team)
 
@@ -336,9 +414,9 @@ def conto():
     """Quanti corsi ha in corso chi chiede (per il numero accanto alla voce di menu)."""
     if g.team or not _chi():
         return jsonify(n=0)
-    rr = righe("select c.id from corsi_iscrizioni i join corsi c on c.id=i.corso_id "
+    rr = righe("select c.id, i.quando, i.inizio, i.giorni, i.revocato from corsi_iscrizioni i join corsi c on c.id=i.corso_id "
                "where i.contatto_id=? and i.completato is null and c.stato='pubblicato'", (_chi(),))
-    return jsonify(n=len(nucleo.visibili("corso", [r["id"] for r in rr])))
+    return jsonify(n=len(nucleo.visibili("corso", [r["id"] for r in rr if not _blocco(r)])))
 
 
 @bp.route("/api/corsi/<int:corso_id>")
@@ -349,14 +427,18 @@ def dettaglio(corso_id):
         return errore("Questo corso non c'è, oppure non è ancora aperto.", 404)
     q = _quadro(c, _chi(), g.team)
     i = q["iscrizione"]
-    moduli = righe("select id, titolo from corsi_moduli where corso_id=? order by ordine, id", (corso_id,))
+    codice = i["codice"] if i and i["completato"] and c["certificato"] else None
+    if _blocco(i):  # accesso scaduto, sospeso o non ancora cominciato: il corso non si apre e si dice perché
+        return jsonify(errore=_blocco(i), accesso=_accesso(i), corso=dict(id=c["id"], titolo=c["titolo"]), codice=codice), 403
+    moduli = righe("select id, titolo, stato from corsi_moduli where corso_id=? order by ordine, id", (corso_id,))
     for m in moduli:
         m["lezioni"] = [l for l in q["lezioni"] if l["modulo_id"] == m["id"]]
     if not g.team:
         moduli = [m for m in moduli if m["lezioni"]]
+    dirette = _dirette(corso_id)
     fuori = dict(corso=_pubblico(c), moduli=moduli, finale=q["finale"], fatte=q["fatte"], totale=q["totale"], minuti=q["minuti"],
-                 prossima=q["prossima"], iscritto=bool(i), completato=i["completato"] if i else None,
-                 codice=i["codice"] if i and i["completato"] and c["certificato"] else None, team=g.team)
+                 prossima=q["prossima"], iscritto=bool(i), completato=i["completato"] if i else None, codice=codice, team=g.team,
+                 accesso=_accesso(i), dirette=dirette if (i or g.team) else [], dirette_n=len([x for x in dirette if x["stato"] == "programma"]))
     if g.team:
         fuori.update(voce=bool(_voce()), iscritti=una("select count(*) n from corsi_iscrizioni where corso_id=?", (corso_id,))["n"])
     return jsonify(fuori)
@@ -372,6 +454,8 @@ def iscrivimi(corso_id):
         return errore("Il team vede i corsi in anteprima e non ha bisogno di iscriversi.")
     if not _chi():
         return errore("Il tuo profilo non è collegato a una scheda contatto: chiedi al team di sistemarlo.")
+    if _blocco(_iscrizione(corso_id, _chi())):
+        return errore(_blocco(_iscrizione(corso_id, _chi())), 403)
     if c["accesso"] != "tutti":
         return errore("A questo corso iscrive il team: scrivi alla sede per chiedere di partecipare.", 403)
     _iscrivi(corso_id, _chi(), "da solo")
@@ -387,7 +471,11 @@ def _lezione(lezione_id):
     if not c:
         return None, "Questa lezione non c'è, oppure il corso non è ancora aperto.", 404
     q = _quadro(c, _chi(), g.team)
-    s = next(x for x in q["lezioni"] if x["id"] == lezione_id)
+    s = next((x for x in q["lezioni"] if x["id"] == lezione_id), None)
+    if not s:  # lezione in bozza: per chi studia non esiste
+        return None, "Questa lezione non c'è, oppure il corso non è ancora aperto.", 404
+    if _blocco(q["iscrizione"]):
+        return None, _blocco(q["iscrizione"]), 403
     if not s["aperta"]:
         if not q["iscrizione"]:
             return None, "Per seguire questa lezione bisogna iscriversi al corso.", 403
@@ -414,7 +502,7 @@ def lezione(lezione_id):
     for m in moduli:
         m["lezioni"] = [x for x in q["lezioni"] if x["modulo_id"] == m["id"]]
     scheda = dict(id=l["id"], titolo=l["titolo"], testo=l["testo"], durata=l["durata"], anteprima=bool(l["anteprima"]),
-                  modulo_id=l["modulo_id"], video=_video(l), fatta=s["fatta"], quiz=s["quiz"],
+                  modulo_id=l["modulo_id"], video=_video(l), fatta=s["fatta"], quiz=s["quiz"], stato=l["stato"], bozza=s["bozza"],
                   allegati=righe("select id, tipo, nome, peso from corsi_allegati where lezione_id=? order by id", (lezione_id,)))
     if g.team:
         scheda.update(video_url=l["video_url"] or "", video_nome=l["video_nome"] or "")
@@ -440,14 +528,14 @@ def completa(lezione_id):
     if not fatta:
         if i["completato"]:
             return errore("Il corso è già completato: le lezioni restano segnate.")
-        db().execute("update corsi_progressi set completata=null where lezione_id=? and contatto_id=?", (lezione_id, _chi()))
+        db().execute("update corsi_progressi set completata=null, da_team=null where lezione_id=? and contatto_id=?", (lezione_id, _chi()))
         db().commit()
         return jsonify(ok=True, fatta=False, corso_completato=False)
     if s["fatta"]:
         return jsonify(ok=True, fatta=True, corso_completato=False, prossima=q["prossima"])
     prima = not una("select 1 from corsi_progressi where lezione_id=? and contatto_id=? and contata=1", (lezione_id, _chi()))
     db().execute("insert into corsi_progressi(lezione_id, contatto_id, aperta, completata, contata) values(?,?,?,?,1) "
-                 "on conflict(lezione_id, contatto_id) do update set completata=excluded.completata, contata=1", (lezione_id, _chi(), ora(), ora()))
+                 "on conflict(lezione_id, contatto_id) do update set completata=excluded.completata, contata=1, da_team=null", (lezione_id, _chi(), ora(), ora()))
     db().commit()
     if prima:  # chi toglie il segno e lo rimette non fa ripartire le automazioni
         evento("lezione_completata", _chi(), corso_id=c["id"], lezione_id=lezione_id, lezione=l["titolo"])
@@ -466,6 +554,8 @@ def _quiz(quiz_id):
     q = _quadro(c, _chi(), g.team)
     if not g.team and not q["iscrizione"]:
         return None, "Per fare il quiz bisogna iscriversi al corso.", 403
+    if _blocco(q["iscrizione"]):
+        return None, _blocco(q["iscrizione"]), 403
     if z["lezione_id"] is None:
         s = q["finale"]
         if not s:
@@ -473,8 +563,8 @@ def _quiz(quiz_id):
         if not s["aperta"]:
             return None, "Il quiz finale si apre quando hai completato tutte le lezioni.", 403
     else:
-        l = next(x for x in q["lezioni"] if x["id"] == z["lezione_id"])
-        s = l["quiz"]
+        l = next((x for x in q["lezioni"] if x["id"] == z["lezione_id"]), None)
+        s = l and l["quiz"]
         if not s:
             return None, "Questo quiz non è ancora pronto.", 404
         if not l["aperta"]:
@@ -702,11 +792,33 @@ def corso_salva():
     if "soglia" in j:
         n["soglia"] = _intero(j["soglia"], 1, 100, c["soglia"])
     if j.get("stato") in ("bozza", "pubblicato"):
-        if j["stato"] == "pubblicato" and not una("select 1 from corsi_lezioni where corso_id=?", (c["id"],)):
-            return errore("Prima di pubblicare aggiungi almeno una lezione.")
+        if j["stato"] == "pubblicato" and not _lezioni(c["id"], True):
+            return errore("Prima di pubblicare aggiungi almeno una lezione (e controlla che non sia in bozza).")
         n["stato"] = j["stato"]
-    d.execute("update corsi set titolo=?, descrizione=?, accesso=?, certificato=?, in_ordine=?, soglia=?, stato=?, aggiornato=? where id=?",
-              (n["titolo"], n["descrizione"], n["accesso"], n["certificato"], n["in_ordine"], n["soglia"], n["stato"], ora(), c["id"]))
+    # scheda del corso: chi lo tiene, per chi è, in che lingua
+    for k, lungo in (("istruttore_nome", 80), ("istruttore_titolo", 120), ("argomento", 60), ("lingua", 40)):
+        if k in j:
+            n[k] = testo(j, k, lungo)
+    if "istruttore_bio" in j:
+        n["istruttore_bio"] = "\n".join(x.strip() for x in testo(j, "istruttore_bio", 1500).split("\n")).strip()
+    if "difficolta" in j:
+        if j["difficolta"] not in DIFFICOLTA:
+            return errore("La difficoltà può essere: base, intermedio o avanzato (oppure vuota).")
+        n["difficolta"] = j["difficolta"]
+    if "commenti" in j:
+        n["commenti"] = 1 if j["commenti"] in (True, 1, "1") else 0
+    if "accesso_giorni" in j:
+        if j["accesso_giorni"] in (None, "", 0, "0"):
+            n["accesso_giorni"] = None
+        else:
+            n["accesso_giorni"] = _intero(j["accesso_giorni"], 1, 3650, None)
+            if not n["accesso_giorni"]:
+                return errore("La durata dell'accesso va scritta in giorni, da 1 a 3650. Lascia vuoto per un accesso senza scadenza.")
+    d.execute("update corsi set titolo=?, descrizione=?, accesso=?, certificato=?, in_ordine=?, soglia=?, stato=?, aggiornato=?, "
+              "istruttore_nome=?, istruttore_titolo=?, istruttore_bio=?, difficolta=?, argomento=?, lingua=?, commenti=?, accesso_giorni=? where id=?",
+              (n["titolo"], n["descrizione"], n["accesso"], n["certificato"], n["in_ordine"], n["soglia"], n["stato"], ora(),
+               n["istruttore_nome"], n["istruttore_titolo"], n["istruttore_bio"], n["difficolta"], n["argomento"], n["lingua"],
+               n["commenti"], n["accesso_giorni"], c["id"]))
     d.commit()
     if "livelli" in j:  # «Riservato ai livelli»: lista vuota = lo vede chiunque abbia la sezione Corsi
         prima = sorted(nucleo.livelli_di("corso", c["id"]))
@@ -724,7 +836,7 @@ def corso_elimina(corso_id):
     c = una("select * from corsi where id=?", (corso_id,))
     if not c:
         return errore("Corso non trovato.", 404)
-    da_buttare = [c["cover"]] + [l["video_rif"] for l in righe("select video_rif from corsi_lezioni where corso_id=? and video_tipo='file'", (corso_id,))]
+    da_buttare = [c["cover"], c["istruttore_foto"]] + [l["video_rif"] for l in righe("select video_rif from corsi_lezioni where corso_id=? and video_tipo='file'", (corso_id,))]
     da_buttare += [a["file"] for a in righe("select a.file from corsi_allegati a join corsi_lezioni l on l.id=a.lezione_id where l.corso_id=?", (corso_id,))]
     nucleo.metti_livelli("corso", corso_id, [])
     db().execute("delete from corsi where id=?", (corso_id,))
@@ -778,6 +890,16 @@ def modulo_salva(corso_id):
     titolo = testo(j, "titolo", 120)
     if not una("select 1 from corsi where id=?", (corso_id,)):
         return errore("Corso non trovato.", 404)
+    if j.get("id") and "stato" in j:  # bozza o pubblicato: un modulo in bozza nasconde ai soci tutte le sue lezioni
+        if j["stato"] not in ("bozza", "pubblicato"):
+            return errore("Lo stato può essere «bozza» o «pubblicato».")
+        if not db().execute("update corsi_moduli set stato=? where id=? and corso_id=?", (j["stato"], j["id"], corso_id)).rowcount:
+            return errore("Modulo non trovato.", 404)
+        if titolo:
+            db().execute("update corsi_moduli set titolo=? where id=? and corso_id=?", (titolo, j["id"], corso_id))
+        db().execute("update corsi set aggiornato=? where id=?", (ora(), corso_id))
+        db().commit()
+        return jsonify(ok=True, id=j["id"], stato=j["stato"])
     if not titolo:
         return errore("Scrivi il titolo del modulo.")
     if j.get("id"):
@@ -848,6 +970,10 @@ def lezione_salva(lezione_id):
         n["durata"] = _intero(j["durata"] or 0, 0, 1000, l["durata"])
     if "anteprima" in j:
         n["anteprima"] = 1 if j["anteprima"] in (True, 1, "1") else 0
+    if "stato" in j:
+        if j["stato"] not in ("bozza", "pubblicato"):
+            return errore("Lo stato può essere «bozza» o «pubblicato».")
+        n["stato"] = j["stato"]
     if "video_url" in j:
         u = testo(j, "video_url", 300)
         if u and u != (l["video_url"] or ""):
@@ -859,8 +985,8 @@ def lezione_salva(lezione_id):
             n.update(video_tipo=v[0], video_rif=v[1], video_url=u, video_nome=None)
         elif not u and l["video_tipo"] in ("youtube", "vimeo"):
             n.update(video_tipo="", video_rif=None, video_url=None)
-    db().execute("update corsi_lezioni set titolo=?, testo=?, durata=?, anteprima=?, video_tipo=?, video_rif=?, video_url=?, video_nome=? where id=?",
-                 (n["titolo"], n["testo"], n["durata"], n["anteprima"], n["video_tipo"], n["video_rif"], n["video_url"], n["video_nome"], lezione_id))
+    db().execute("update corsi_lezioni set titolo=?, testo=?, durata=?, anteprima=?, video_tipo=?, video_rif=?, video_url=?, video_nome=?, stato=? where id=?",
+                 (n["titolo"], n["testo"], n["durata"], n["anteprima"], n["video_tipo"], n["video_rif"], n["video_url"], n["video_nome"], n["stato"], lezione_id))
     db().execute("update corsi set aggiornato=? where id=?", (ora(), l["corso_id"]))
     db().commit()
     _butta(da_buttare)
@@ -998,12 +1124,12 @@ def lezione_audio(lezione_id):
 # ---------------------------------------------------------------- andamento e iscrizioni (team)
 
 def _andamento(corso_id):
-    lez = _lezioni(corso_id)
+    lez = _lezioni(corso_id, True)  # l'avanzamento si misura sulle lezioni pubblicate
     isc = righe(
-        "select i.contatto_id, i.quando, i.origine, i.completato, i.codice, trim(c.nome || ' ' || c.cognome) nome, c.email, "
+        "select i.contatto_id, i.quando, i.origine, i.completato, i.codice, i.inizio, i.giorni, i.revocato, trim(c.nome || ' ' || c.cognome) nome, c.email, "
         "(select u.id from utenti u where u.contatto_id=c.id and u.attivo=1 limit 1) utente, "
-        "(select count(*) from corsi_progressi p join corsi_lezioni l on l.id=p.lezione_id where l.corso_id=i.corso_id "
-        " and p.contatto_id=i.contatto_id and p.completata is not null) fatte, "
+        "(select count(*) from corsi_progressi p join corsi_lezioni l on l.id=p.lezione_id join corsi_moduli m on m.id=l.modulo_id "
+        f" where l.corso_id=i.corso_id and {PUBBLICATA} and p.contatto_id=i.contatto_id and p.completata is not null) fatte, "
         "(select max(coalesce(p.completata, p.aperta)) from corsi_progressi p join corsi_lezioni l on l.id=p.lezione_id "
         " where l.corso_id=i.corso_id and p.contatto_id=i.contatto_id) ultima "
         "from corsi_iscrizioni i join contatti c on c.id=i.contatto_id where i.corso_id=? order by i.quando desc, i.id desc", (corso_id,))
@@ -1017,6 +1143,7 @@ def _andamento(corso_id):
         v = migliori.get(i["contatto_id"])
         i["quiz"] = round(sum(v) / len(v)) if v else None
         i["nome"] = i["nome"] or i["email"] or "Senza nome"
+        i["accesso"] = _accesso(i)
         i["percento"] = 100 if i["completato"] else (round(100 * min(i["fatte"], len(lez)) / len(lez)) if lez else 0)
     conti = {r["lezione_id"]: r for r in righe(
         "select p.lezione_id, count(p.aperta) aperte, count(p.completata) completate from corsi_progressi p "
@@ -1083,10 +1210,81 @@ def persone(corso_id):
 @bp.route("/api/corsi/<int:corso_id>/iscrizioni", methods=["POST"])
 @solo_team
 def iscrizione_aggiungi(corso_id):
-    cid = _intero(_j().get("contatto_id"), 1, 10 ** 12, 0)
+    """Il team concede il corso a una persona. Facoltativi: «inizio» (AAAA-MM-GG) e «giorni» di durata dell'accesso.
+    Se la persona era già iscritta ma con l'accesso revocato, glielo riapre."""
+    j = _j()
+    cid = _intero(j.get("contatto_id"), 1, 10 ** 12, 0)
     if not una("select 1 from corsi where id=?", (corso_id,)) or not una("select 1 from contatti where id=?", (cid,)):
         return errore("Corso o persona non trovati.", 404)
-    return jsonify(ok=True, nuova=_iscrivi(corso_id, cid, "team"))
+    inizio, giorni, msg = _tempi(j)
+    if msg:
+        return errore(msg)
+    nuova = _iscrivi(corso_id, cid, "team", inizio, giorni)
+    riaperta = False
+    if not nuova:
+        riaperta = bool(db().execute("update corsi_iscrizioni set revocato=null where corso_id=? and contatto_id=? and revocato is not null",
+                                     (corso_id, cid)).rowcount)
+        db().commit()
+        if riaperta:
+            registro("riaperto l'accesso a un corso", f"corso {corso_id}, contatto {cid}")
+    return jsonify(ok=True, nuova=nuova, riaperta=riaperta, accesso=_accesso(_iscrizione(corso_id, cid)))
+
+
+def _tempi(j):
+    """Legge «inizio» e «giorni» da una richiesta. -> (inizio o None, giorni o None, messaggio d'errore o None)"""
+    inizio, giorni = None, None
+    if j.get("inizio") not in (None, ""):
+        try:
+            inizio = date.fromisoformat(str(j["inizio"])[:10]).isoformat()
+        except ValueError:
+            return None, None, "La data d'inizio non è valida: scrivila come giorno, mese e anno."
+    if j.get("giorni") not in (None, "", 0, "0"):
+        giorni = _intero(j["giorni"], 1, 3650, None)
+        if not giorni:
+            return None, None, "La durata dell'accesso va scritta in giorni, da 1 a 3650. Lascia vuoto per un accesso senza scadenza."
+    return inizio, giorni, None
+
+
+@bp.route("/api/corsi/<int:corso_id>/iscrizioni/<int:contatto_id>/accesso", methods=["POST"])
+@solo_team
+def iscrizione_accesso(corso_id, contatto_id):
+    """Cambia l'accesso di un iscritto: data d'inizio e durata («inizio», «giorni»: vuoti = nessun limite),
+    «prolunga» di N giorni a partire dalla scadenza (o da oggi, se è già scaduto), «revocato» vero/falso.
+    Revocare non cancella niente: progressi, quiz e certificato restano, ma il corso non si apre."""
+    i = _iscrizione(corso_id, contatto_id)
+    if not i:
+        return errore("Questa persona non è iscritta al corso: prima va iscritta.", 404)
+    j, fatto = _j(), []
+    nuovo = dict(inizio=i["inizio"], giorni=i["giorni"], revocato=i["revocato"])
+    if "inizio" in j or "giorni" in j:
+        inizio, giorni, msg = _tempi(j)
+        if msg:
+            return errore(msg)
+        if "inizio" in j:
+            nuovo["inizio"] = inizio
+        if "giorni" in j:
+            nuovo["giorni"] = giorni
+        fatto.append("cambiati inizio e durata")
+    if j.get("prolunga") not in (None, "", 0, "0"):
+        n = _intero(j["prolunga"], 1, 3650, None)
+        if not n:
+            return errore("Di quanti giorni prolungare? Scrivi un numero da 1 a 3650.")
+        a = _accesso({**i, **nuovo})
+        if not a["fino"]:
+            return errore("Questo accesso non ha una scadenza, quindi non c'è niente da prolungare. Per metterne una scrivi la durata in giorni.")
+        fino = date.fromisoformat(max(a["fino"], (date.today() - timedelta(days=1)).isoformat())) + timedelta(days=n)
+        nuovo["giorni"] = (fino - date.fromisoformat(a["inizio"])).days + 1
+        fatto.append(f"prolungato di {n} giorni")
+    if "revocato" in j:
+        nuovo["revocato"] = (i["revocato"] or ora()) if j["revocato"] in (True, 1, "1") else None
+        if bool(nuovo["revocato"]) != bool(i["revocato"]):
+            fatto.append("revocato" if nuovo["revocato"] else "riaperto")
+    if not fatto:
+        return errore("Niente da cambiare: indica la data d'inizio, la durata, i giorni di proroga oppure la revoca.")
+    db().execute("update corsi_iscrizioni set inizio=?, giorni=?, revocato=? where id=?", (nuovo["inizio"], nuovo["giorni"], nuovo["revocato"], i["id"]))
+    db().commit()
+    registro("accesso a un corso: " + ", ".join(fatto), f"corso {corso_id}, contatto {contatto_id}")
+    return jsonify(ok=True, accesso=_accesso(_iscrizione(corso_id, contatto_id)))
 
 
 @bp.route("/api/corsi/<int:corso_id>/iscrizioni/<int:contatto_id>", methods=["DELETE"])
@@ -1101,6 +1299,524 @@ def iscrizione_togli(corso_id, contatto_id):
     if n:
         registro("tolta iscrizione a un corso", f"corso {corso_id}, contatto {contatto_id}")
     return jsonify(ok=True)
+
+
+# ---------------------------------------------------------------- scheda del corso: foto dell'istruttore, duplica
+
+@bp.route("/api/corsi/<int:corso_id>/istruttore/foto", methods=["POST", "DELETE"])
+@solo_team
+def istruttore_foto(corso_id):
+    c = una("select * from corsi where id=?", (corso_id,))
+    if not c:
+        return errore("Corso non trovato.", 404)
+    nuova = None
+    if request.method == "POST":
+        r, msg = _ricevi("file", MAX_COVER, "Immagine")
+        if not r:
+            return errore(msg)
+        try:  # riscritta in JPEG quadrata: è di certo un'immagine e non porta con sé i dati nascosti della foto
+            from PIL import Image, ImageOps
+            im = Image.open(r[0].stream)
+            if im.format not in ("JPEG", "PNG", "WEBP"):
+                raise ValueError
+            im = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (400, 400))
+            os.makedirs(CARTELLA, exist_ok=True)
+            nuova = secrets.token_hex(16) + ".jpg"
+            im.save(_percorso(nuova), "JPEG", quality=85)
+        except Exception:
+            return errore("La foto deve essere un'immagine JPG, PNG o WebP.")
+    db().execute("update corsi set istruttore_foto=?, aggiornato=? where id=?", (nuova, ora(), corso_id))
+    db().commit()
+    _butta(c["istruttore_foto"])
+    return jsonify(ok=True, foto=bool(nuova))
+
+
+@bp.route("/api/corsi/file/istruttore/<int:corso_id>")
+@accesso
+def file_istruttore(corso_id):
+    c = _corso(corso_id)
+    if not c or not c["istruttore_foto"]:
+        return errore("Nessuna foto.", 404)
+    return _manda(c["istruttore_foto"], "image/jpeg")
+
+
+def _copia(nome):
+    """Copia un file del corso sotto un nome nuovo: così ogni corso ha i suoi file e cancellarne uno non tocca l'altro.
+    -> il nome nuovo, oppure None se l'originale non c'è più."""
+    if not nome or not os.path.isfile(_percorso(nome)):
+        return None
+    nuovo = secrets.token_hex(16) + os.path.splitext(nome)[1]
+    shutil.copyfile(_percorso(nome), _percorso(nuovo))
+    return nuovo
+
+
+@bp.route("/api/corsi/<int:corso_id>/duplica", methods=["POST"])
+@solo_team
+def corso_duplica(corso_id):
+    """Copia il corso: impostazioni, scheda, moduli, lezioni, video e allegati (copiati), quiz, livelli. La copia nasce in bozza.
+    Non si copiano le iscrizioni, i progressi, i commenti e le sessioni dal vivo, che sono di quel corso."""
+    c = una("select * from corsi where id=?", (corso_id,))
+    if not c:
+        return errore("Corso non trovato.", 404)
+    d, copiati, mappa = db(), [], {}
+
+    def copia(nome):
+        n = _copia(nome)
+        if n:
+            copiati.append(n)
+        return n
+
+    titolo = c["titolo"][:112] + " (copia)"
+    try:
+        nid = d.execute(
+            "insert into corsi(titolo, descrizione, cover, stato, accesso, certificato, soglia, in_ordine, creato, aggiornato, istruttore_nome, "
+            "istruttore_titolo, istruttore_bio, istruttore_foto, difficolta, argomento, lingua, commenti, accesso_giorni) "
+            "values(?,?,?,'bozza',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (titolo, c["descrizione"], copia(c["cover"]), c["accesso"], c["certificato"], c["soglia"], c["in_ordine"], ora(), ora(),
+             c["istruttore_nome"], c["istruttore_titolo"], c["istruttore_bio"], copia(c["istruttore_foto"]), c["difficolta"], c["argomento"],
+             c["lingua"], c["commenti"], c["accesso_giorni"])).lastrowid
+        for m in righe("select * from corsi_moduli where corso_id=? order by ordine, id", (corso_id,)):
+            mid = d.execute("insert into corsi_moduli(corso_id, titolo, ordine, stato) values(?,?,?,?)", (nid, m["titolo"], m["ordine"], m["stato"])).lastrowid
+            for l in righe("select * from corsi_lezioni where modulo_id=? order by ordine, id", (m["id"],)):
+                tipo, rif, nome = l["video_tipo"], l["video_rif"], l["video_nome"]
+                if tipo == "file":
+                    rif = copia(rif)
+                    if not rif:
+                        tipo, nome = "", None
+                lid = d.execute("insert into corsi_lezioni(corso_id, modulo_id, titolo, testo, video_tipo, video_rif, video_url, video_nome, durata, "
+                                "anteprima, ordine, stato) values(?,?,?,?,?,?,?,?,?,?,?,?)",
+                                (nid, mid, l["titolo"], l["testo"], tipo, rif, l["video_url"], nome, l["durata"], l["anteprima"], l["ordine"], l["stato"])).lastrowid
+                mappa[l["id"]] = lid
+                for a in righe("select * from corsi_allegati where lezione_id=? order by id", (l["id"],)):
+                    f = copia(a["file"])
+                    if f:
+                        d.execute("insert into corsi_allegati(lezione_id, tipo, nome, file, peso, creato) values(?,?,?,?,?,?)",
+                                  (lid, a["tipo"], a["nome"], f, a["peso"], ora()))
+        for z in righe("select * from corsi_quiz where corso_id=? order by id", (corso_id,)):
+            qid = d.execute("insert into corsi_quiz(corso_id, lezione_id, titolo, soglia, obbligatorio) values(?,?,?,?,?)",
+                            (nid, mappa.get(z["lezione_id"]), z["titolo"], z["soglia"], z["obbligatorio"])).lastrowid
+            for dom in righe("select * from corsi_domande where quiz_id=? order by ordine, id", (z["id"],)):
+                did = d.execute("insert into corsi_domande(quiz_id, testo, tipo, spiegazione, ordine) values(?,?,?,?,?)",
+                                (qid, dom["testo"], dom["tipo"], dom["spiegazione"], dom["ordine"])).lastrowid
+                d.executemany("insert into corsi_risposte(domanda_id, testo, giusta, ordine) values(?,?,?,?)",
+                              [(did, r["testo"], r["giusta"], r["ordine"]) for r in righe("select * from corsi_risposte where domanda_id=? order by ordine, id", (dom["id"],))])
+        d.commit()
+    except Exception:  # a metà non si lascia niente: né righe né file
+        d.rollback()
+        for f in copiati:
+            _butta(f)
+        return errore("La copia non è riuscita (forse manca spazio per i file). Il corso di partenza non è stato toccato: riprova.", 500)
+    nucleo.metti_livelli("corso", nid, nucleo.livelli_di("corso", corso_id))
+    registro("duplicato corso", f"{c['titolo']} → {titolo}")
+    return jsonify(ok=True, id=nid, titolo=titolo)
+
+
+# ---------------------------------------------------------------- sessioni dal vivo
+
+def _https(u):
+    """Un indirizzo https scritto bene, oppure None. Niente http, niente javascript:, niente credenziali nel link."""
+    u = str(u or "").strip()
+    if not u or len(u) > 500 or re.search(r"[\s<>\"'\\]", u):
+        return None
+    try:
+        p = urlparse(u)
+        if p.scheme != "https" or not p.hostname or "." not in p.hostname or p.username or p.password or p.port not in (None, 443):
+            return None
+    except ValueError:
+        return None
+    return u
+
+
+def _dirette(corso_id):
+    """Prima quelle in programma (la più vicina in cima), poi le concluse (la più recente in cima)."""
+    rr = righe("select id, corso_id, titolo, descrizione, quando, durata, link, stato, registrazione from corsi_dirette where corso_id=? order by quando, id", (corso_id,))
+    return [r for r in rr if r["stato"] == "programma"] + [r for r in reversed(rr) if r["stato"] != "programma"]
+
+
+@bp.route("/api/corsi/<int:corso_id>/dirette")
+@accesso
+def dirette(corso_id):
+    c = _corso(corso_id)
+    if not c:
+        return errore("Questo corso non c'è, oppure non è ancora aperto.", 404)
+    if not g.team:
+        i = _iscrizione(corso_id, _chi())
+        if not i:
+            return errore("Le sessioni dal vivo sono riservate a chi è iscritto al corso.", 403)
+        if _blocco(i):
+            return errore(_blocco(i), 403)
+    return jsonify(corso=dict(id=c["id"], titolo=c["titolo"]), dirette=_dirette(corso_id), team=g.team)
+
+
+@bp.route("/api/corsi/<int:corso_id>/dirette", methods=["POST"])
+@solo_team
+def diretta_salva(corso_id):
+    """Crea una sessione dal vivo (senza id) o la cambia (con id: solo i campi presenti)."""
+    if not una("select 1 from corsi where id=?", (corso_id,)):
+        return errore("Corso non trovato.", 404)
+    j = _j()
+    v = una("select * from corsi_dirette where id=? and corso_id=?", (j.get("id"), corso_id)) if j.get("id") else None
+    if j.get("id") and not v:
+        return errore("Sessione non trovata.", 404)
+    n = dict(v) if v else dict(titolo="", descrizione="", quando="", durata=60, link="", stato="programma", registrazione=None)
+    if "titolo" in j or not v:
+        n["titolo"] = testo(j, "titolo", 160)
+        if len(n["titolo"]) < 3:
+            return errore("Dai un titolo alla sessione (almeno 3 caratteri).")
+    if "descrizione" in j:
+        n["descrizione"] = testo(j, "descrizione", 1000)
+    if "quando" in j or not v:
+        try:
+            n["quando"] = datetime.fromisoformat(str(j.get("quando") or "")).isoformat(timespec="minutes")[:16]
+        except ValueError:
+            return errore("Scegli il giorno e l'ora della sessione.")
+    if "durata" in j:
+        n["durata"] = _intero(j["durata"], 5, 1440, None)
+        if not n["durata"]:
+            return errore("La durata va scritta in minuti, da 5 a 1440.")
+    if "link" in j or not v:
+        n["link"] = _https(j.get("link"))
+        if not n["link"]:
+            return errore("Il link per partecipare deve essere un indirizzo completo che comincia con https:// (per esempio quello di Meet, Zoom o Teams).")
+    if "stato" in j:
+        if j["stato"] not in ("programma", "conclusa"):
+            return errore("Lo stato può essere «in programma» o «conclusa».")
+        n["stato"] = j["stato"]
+    if "registrazione" in j:
+        n["registrazione"] = None
+        if str(j["registrazione"] or "").strip():
+            n["registrazione"] = _https(j["registrazione"])
+            if not n["registrazione"]:
+                return errore("Il link alla registrazione deve essere un indirizzo completo che comincia con https://.")
+    if n["registrazione"] and n["stato"] != "conclusa":
+        return errore("La registrazione si aggiunge quando la sessione è conclusa: segna prima la sessione come conclusa.")
+    d = db()
+    if v:
+        d.execute("update corsi_dirette set titolo=?, descrizione=?, quando=?, durata=?, link=?, stato=?, registrazione=? where id=?",
+                  (n["titolo"], n["descrizione"], n["quando"], n["durata"], n["link"], n["stato"], n["registrazione"], v["id"]))
+        did = v["id"]
+    else:
+        did = d.execute("insert into corsi_dirette(corso_id, titolo, descrizione, quando, durata, link, stato, registrazione, creato) values(?,?,?,?,?,?,?,?,?)",
+                        (corso_id, n["titolo"], n["descrizione"], n["quando"], n["durata"], n["link"], n["stato"], n["registrazione"], ora())).lastrowid
+        registro("nuova sessione dal vivo di un corso", n["titolo"])
+    d.commit()
+    return jsonify(ok=True, id=did)
+
+
+@bp.route("/api/corsi/dirette/<int:diretta_id>", methods=["DELETE"])
+@solo_team
+def diretta_elimina(diretta_id):
+    db().execute("delete from corsi_dirette where id=?", (diretta_id,))
+    db().commit()
+    return jsonify(ok=True)
+
+
+# ---------------------------------------------------------------- commenti alle lezioni
+
+COMMENTI = {}
+
+
+def _commenti(lezione_id):
+    """I commenti di una lezione, a due piani: commento e risposte. Chi studia non vede quelli nascosti dal team."""
+    rr = righe("select id, utente_id, autore, team, risposta_a, testo, quando, nascosto from corsi_commenti where lezione_id=? order by id", (lezione_id,))
+    if not g.team:
+        rr = [r for r in rr if not r["nascosto"]]
+    fuori, per_id = [], {}
+    for r in rr:
+        x = dict(id=r["id"], autore=r["autore"], team=bool(r["team"]), testo=r["testo"], quando=r["quando"], mio=r["utente_id"] == g.utente["id"],
+                 risposte=[], **({"nascosto": bool(r["nascosto"])} if g.team else {}))
+        per_id[r["id"]] = x
+        if r["risposta_a"] is None:
+            fuori.append(x)
+        elif r["risposta_a"] in per_id:  # la risposta a un commento nascosto resta nascosta con lui
+            per_id[r["risposta_a"]]["risposte"].append(x)
+    return list(reversed(fuori))
+
+
+@bp.route("/api/corsi/lezioni/<int:lezione_id>/commenti", methods=["GET", "POST"])
+@accesso
+def commenti(lezione_id):
+    r, msg, codice = _lezione(lezione_id)
+    if not r:
+        return errore(msg, codice)
+    l, c, q, _s = r
+    if not c["commenti"]:
+        return errore("In questo corso i commenti alle lezioni non sono attivi.", 403)
+    puo_scrivere = bool(g.team or q["iscrizione"])
+    if request.method == "GET":
+        return jsonify(commenti=_commenti(lezione_id), puo_scrivere=puo_scrivere, team=g.team)
+    if not puo_scrivere:
+        return errore("Per commentare bisogna essere iscritti al corso.", 403)
+    j = _j()
+    t = "\n".join(x.strip() for x in testo(j, "testo", 2000).split("\n")).strip()
+    if len(t) < 2:
+        return errore("Scrivi il commento prima di inviarlo.")
+    padre = None
+    if j.get("risposta_a"):
+        padre = una("select id, risposta_a, nascosto from corsi_commenti where id=? and lezione_id=?", (j["risposta_a"], lezione_id))
+        if not padre or (padre["nascosto"] and not g.team):
+            return errore("Il commento a cui stai rispondendo non c'è più.", 404)
+        padre = padre["risposta_a"] or padre["id"]  # due piani soli: la risposta a una risposta va sotto lo stesso commento
+    if not g.team:
+        if nucleo.troppi(COMMENTI, g.utente["id"], 10, 600):
+            return errore("Hai scritto molti commenti in poco tempo: aspetta qualche minuto e riprova.", 429)
+        COMMENTI.setdefault(g.utente["id"], []).append(datetime.now().timestamp())
+    cid = db().execute("insert into corsi_commenti(corso_id, lezione_id, utente_id, contatto_id, autore, team, risposta_a, testo, quando) values(?,?,?,?,?,?,?,?,?)",
+                       (c["id"], lezione_id, g.utente["id"], _chi(), g.utente["nome"], 1 if g.team else 0, padre, t, ora())).lastrowid
+    db().commit()
+    if not g.team:
+        evento("lezione_commentata", _chi(), corso_id=c["id"], corso=c["titolo"], lezione_id=lezione_id, lezione=l["titolo"], commento_id=cid)
+    return jsonify(ok=True, id=cid, commenti=_commenti(lezione_id))
+
+
+@bp.route("/api/corsi/commenti/<int:commento_id>", methods=["POST", "DELETE"])
+@accesso
+def commento_modera(commento_id):
+    """POST {nascosto}: il team nasconde o rimostra. DELETE: il team elimina qualunque commento, chi l'ha scritto elimina il suo."""
+    k = una("select * from corsi_commenti where id=?", (commento_id,))
+    if not k or not _corso(k["corso_id"]):
+        return errore("Commento non trovato.", 404)
+    if request.method == "POST":
+        if not g.team:
+            return errore("Questa parte è riservata al team.", 403)
+        db().execute("update corsi_commenti set nascosto=? where id=?", (1 if _j().get("nascosto") in (True, 1, "1") else 0, commento_id))
+        db().commit()
+        return jsonify(ok=True)
+    if not g.team and (k["utente_id"] != g.utente["id"] or k["nascosto"]):
+        return errore("Puoi eliminare solo i commenti che hai scritto tu.", 403)
+    db().execute("delete from corsi_commenti where id=?", (commento_id,))
+    db().commit()
+    if g.team:
+        registro("eliminato un commento a una lezione", f"di {k['autore']}")
+    return jsonify(ok=True)
+
+
+@bp.route("/api/corsi/commenti/recenti")
+@solo_team
+def commenti_recenti():
+    """Gli ultimi commenti di tutti i corsi (o di uno: ?corso=id). «da_rispondere»: commento di un socio senza risposte del team."""
+    corso_id = request.args.get("corso", type=int)
+    rr = righe("select k.id, k.corso_id, k.lezione_id, k.autore, k.team, k.risposta_a, k.testo, k.quando, k.nascosto, k.contatto_id, "
+               "c.titolo corso, l.titolo lezione, "
+               "exists(select 1 from corsi_commenti r where r.risposta_a=coalesce(k.risposta_a, k.id) and r.team=1 and r.id>k.id) risposto "
+               "from corsi_commenti k join corsi c on c.id=k.corso_id join corsi_lezioni l on l.id=k.lezione_id "
+               + ("where k.corso_id=? " if corso_id else "") + "order by k.id desc limit 100", (corso_id,) if corso_id else ())
+    for r in rr:
+        r.update(team=bool(r["team"]), nascosto=bool(r["nascosto"]), da_rispondere=not r["team"] and not r["risposto"] and not r["nascosto"])
+        del r["risposto"]
+    return jsonify(commenti=rr, da_rispondere=len([r for r in rr if r["da_rispondere"]]),
+                   attivi=una("select count(*) n from corsi where commenti=1")["n"])
+
+
+# ---------------------------------------------------------------- iscritti: elenco e dettaglio di una persona (team)
+
+@bp.route("/api/corsi/iscritti")
+@solo_team
+def iscritti():
+    """Tutte le persone iscritte ad almeno un corso, con quanti corsi seguono e l'ultima attività."""
+    q, par, dove = testo(request.args, "q", 60), [], ""
+    for parola in q.split()[:4]:
+        dove += " and (c.nome || ' ' || c.cognome || ' ' || ifnull(c.email,'')) like ? escape '\\'"
+        par.append("%" + parola.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%")
+    rr = righe("select c.id contatto_id, trim(c.nome || ' ' || c.cognome) nome, c.email, count(i.id) corsi, count(i.completato) completati, "
+               "max(i.quando) ultima_iscrizione, "
+               "(select max(coalesce(p.completata, p.aperta)) from corsi_progressi p where p.contatto_id=c.id) ultima, "
+               "exists(select 1 from utenti u where u.contatto_id=c.id and u.attivo=1) profilo "
+               "from corsi_iscrizioni i join contatti c on c.id=i.contatto_id where 1=1" + dove +
+               " group by c.id order by coalesce(ultima, ultima_iscrizione) desc, c.id desc limit 300", par)
+    for r in rr:
+        r["nome"] = r["nome"] or r["email"] or "Senza nome"
+    return jsonify(persone=rr)
+
+
+@bp.route("/api/corsi/iscritti/<int:contatto_id>")
+@solo_team
+def iscritto(contatto_id):
+    """Tutto quello che una persona ha fatto nei corsi: per ogni corso i moduli e le lezioni (aperta, completata, da chi), i quiz, l'accesso."""
+    k = una("select id, trim(nome || ' ' || cognome) nome, email, uo from contatti where id=?", (contatto_id,))
+    if not k:
+        return errore("Persona non trovata.", 404)
+    u = una("select ultimo from utenti where contatto_id=? and attivo=1 order by ultimo desc limit 1", (contatto_id,))
+    corsi_, ultima = [], None
+    for i in righe("select * from corsi_iscrizioni where contatto_id=? order by quando desc, id desc", (contatto_id,)):
+        c = una("select * from corsi where id=?", (i["corso_id"],))
+        prog = {p["lezione_id"]: p for p in righe(
+            "select p.* from corsi_progressi p join corsi_lezioni l on l.id=p.lezione_id where l.corso_id=? and p.contatto_id=?", (c["id"], contatto_id))}
+        lez = _lezioni(c["id"])
+        moduli = righe("select id, titolo, stato from corsi_moduli where corso_id=? order by ordine, id", (c["id"],))
+        for m in moduli:
+            m["lezioni"] = [dict(id=l["id"], titolo=l["titolo"], bozza=l["stato"] != "pubblicato" or l["modulo_stato"] != "pubblicato",
+                                 aperta=(prog.get(l["id"]) or {}).get("aperta"), completata=(prog.get(l["id"]) or {}).get("completata"),
+                                 da_team=(prog.get(l["id"]) or {}).get("da_team")) for l in lez if l["modulo_id"] == m["id"]]
+            buone = [x for x in m["lezioni"] if not x["bozza"]]
+            m.update(fatte=len([x for x in buone if x["completata"]]), totale=len(buone))
+        totale, fatte = sum(m["totale"] for m in moduli), sum(m["fatte"] for m in moduli)
+        quiz = righe("select q.id, q.titolo, q.lezione_id, coalesce(q.soglia, ?) soglia, l.titolo lezione, count(t.id) tentativi, max(t.punteggio) migliore, "
+                     "max(t.superato) superato, max(t.quando) ultimo from corsi_quiz q left join corsi_lezioni l on l.id=q.lezione_id "
+                     "left join corsi_tentativi t on t.quiz_id=q.id and t.contatto_id=? where q.corso_id=? group by q.id order by q.lezione_id is null, q.id",
+                     (c["soglia"], contatto_id, c["id"]))
+        for z in quiz:
+            z["superato"] = bool(z["superato"])
+        for t in [p.get("completata") or p.get("aperta") for p in prog.values()] + [z["ultimo"] for z in quiz]:
+            ultima = max(ultima or "", t or "") or None
+        corsi_.append(dict(corso=dict(id=c["id"], titolo=c["titolo"], stato=c["stato"], certificato=bool(c["certificato"])),
+                           iscrizione=dict(quando=i["quando"], origine=i["origine"], completato=i["completato"], codice=i["codice"]),
+                           accesso=_accesso(i), moduli=moduli, quiz=quiz, fatte=fatte, totale=totale,
+                           percento=100 if i["completato"] else (round(100 * fatte / totale) if totale else 0)))
+    altri = righe("select id, titolo, stato from corsi where id not in (select corso_id from corsi_iscrizioni where contatto_id=?) order by titolo", (contatto_id,))
+    return jsonify(persona=dict(id=k["id"], nome=k["nome"] or k["email"] or "Senza nome", email=k["email"], uo=k["uo"], profilo=bool(u),
+                                ultimo_accesso=(u or {}).get("ultimo"), ultima_attivita=ultima), corsi=corsi_, altri=altri)
+
+
+@bp.route("/api/corsi/lezioni/<int:lezione_id>/completa-team", methods=["POST"])
+@solo_team
+def completa_team(lezione_id):
+    """Il team segna (o toglie) una lezione come completata per conto di un iscritto. Resta scritto chi l'ha fatto."""
+    l = una("select * from corsi_lezioni where id=?", (lezione_id,))
+    j = _j()
+    cid = _intero(j.get("contatto_id"), 1, 10 ** 12, 0)
+    if not l:
+        return errore("Lezione non trovata.", 404)
+    c, i = una("select * from corsi where id=?", (l["corso_id"],)), _iscrizione(l["corso_id"], cid)
+    if not i:
+        return errore("Questa persona non è iscritta al corso: prima va iscritta.", 404)
+    d = db()
+    if j.get("fatta", True) is False:
+        if i["completato"]:
+            return errore("Il corso è già completato: le lezioni restano segnate.")
+        d.execute("update corsi_progressi set completata=null, da_team=null where lezione_id=? and contatto_id=?", (lezione_id, cid))
+        d.commit()
+        registro("tolto il segno a una lezione per conto di un iscritto", f"{l['titolo']} · {_nome_contatto(cid)}")
+        return jsonify(ok=True, fatta=False, corso_completato=False)
+    prima = not una("select 1 from corsi_progressi where lezione_id=? and contatto_id=? and contata=1", (lezione_id, cid))
+    gia = una("select 1 from corsi_progressi where lezione_id=? and contatto_id=? and completata is not null", (lezione_id, cid))
+    if not gia:
+        d.execute("insert into corsi_progressi(lezione_id, contatto_id, completata, contata, da_team) values(?,?,?,1,?) "
+                  "on conflict(lezione_id, contatto_id) do update set completata=excluded.completata, contata=1, da_team=excluded.da_team",
+                  (lezione_id, cid, ora(), g.utente["nome"]))
+        d.commit()
+        registro("lezione segnata come completata per conto di un iscritto", f"{l['titolo']} · {_nome_contatto(cid)}")
+        if prima:
+            evento("lezione_completata", cid, corso_id=c["id"], lezione_id=lezione_id, lezione=l["titolo"], dal_team=g.utente["nome"])
+    return jsonify(ok=True, fatta=True, da_team=g.utente["nome"] if not gia else None, corso_completato=_chiudi_se_finito(c, cid))
+
+
+# ---------------------------------------------------------------- valutazioni: i tentativi dei quiz (team)
+
+def _tentativi(limite):
+    """I tentativi dei quiz secondo i filtri della richiesta (?corso=id, ?esito=superato|non_superato). -> (righe, riassunto)"""
+    dove, par = "", []
+    corso_id = request.args.get("corso", type=int)
+    if corso_id:
+        dove += " and c.id=?"
+        par.append(corso_id)
+    if request.args.get("esito") in ("superato", "non_superato"):
+        dove += " and t.superato=?"
+        par.append(1 if request.args["esito"] == "superato" else 0)
+    da = ("from corsi_tentativi t join corsi_quiz q on q.id=t.quiz_id join corsi c on c.id=q.corso_id "
+          "left join corsi_lezioni l on l.id=q.lezione_id join contatti k on k.id=t.contatto_id where 1=1" + dove)
+    rr = righe("select t.id, t.quando, t.punteggio, t.superato, t.contatto_id, q.titolo quiz, coalesce(q.soglia, c.soglia) soglia, c.id corso_id, "
+               "c.titolo corso, l.titolo lezione, trim(k.nome || ' ' || k.cognome) nome, k.email " + da + " order by t.id desc limit ?", par + [limite])
+    for r in rr:
+        r.update(superato=bool(r["superato"]), nome=r["nome"] or r["email"] or "Senza nome", lezione=r["lezione"] or "Quiz finale del corso")
+    n = una("select count(*) tentativi, coalesce(sum(t.superato), 0) superati, avg(t.punteggio) media " + da, par)
+    n["media"] = None if n["media"] is None else round(n["media"], 1)
+    return rr, n
+
+
+@bp.route("/api/corsi/valutazioni")
+@solo_team
+def valutazioni():
+    rr, n = _tentativi(500)
+    return jsonify(tentativi=rr, riassunto=n, corsi=righe("select id, titolo from corsi where id in (select corso_id from corsi_quiz) order by titolo"))
+
+
+@bp.route("/api/corsi/valutazioni.csv")
+@solo_team
+def valutazioni_csv():
+    rr, _n = _tentativi(20000)
+    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v[:1] in "=+-@\t" else v  # niente formule nel foglio di calcolo
+    b = io.StringIO()
+    w = csv.writer(b, delimiter=";")
+    w.writerow(["Quando", "Nome", "Mail", "Corso", "Lezione", "Quiz", "Punteggio %", "Soglia %", "Esito"])
+    for r in rr:
+        w.writerow([sicuro(x) for x in (r["quando"].replace("T", " "), r["nome"], r["email"] or "", r["corso"], r["lezione"], r["quiz"], r["punteggio"],
+                                         r["soglia"], "superato" if r["superato"] else "non superato")])
+    registro("esportate le valutazioni dei quiz", f"{len(rr)} tentativi")
+    return Response("﻿" + b.getvalue(), mimetype="text/csv", headers={"Content-Disposition": 'attachment; filename="corsi-valutazioni.csv"'})
+
+
+# ---------------------------------------------------------------- cruscotto dei corsi (team)
+#
+# Le formule, tutte sulle iscrizioni fatte nel periodo scelto (30, 90 o 180 giorni fino a oggi):
+#   completamento    = iscrizioni completate ÷ iscrizioni del periodo
+#   avanzamento medio = media, sulle iscrizioni del periodo, di lezioni completate ÷ lezioni pubblicate del corso
+#   tempo medio      = media dei giorni fra l'iscrizione e il completamento
+#   variazione %     = (corrente − precedente) ÷ precedente; se il precedente è 0 o manca, non si calcola (None → «—»)
+# Il periodo precedente è quello di pari durata subito prima, guardato com'era alla sua fine.
+
+def _numeri_periodo(da, a):
+    isc = righe("select id, corso_id, contatto_id, quando, completato from corsi_iscrizioni where quando>=? and quando<?", (da, a))
+    vuoto = dict(iscritti=len(isc), iniziati=0, completati=0, completamento=None, avanzamento=None, tempo_medio=None, corsi={})
+    if not isc:
+        return vuoto
+    pubblicate = {}
+    for l in righe(f"select l.id, l.corso_id from corsi_lezioni l join corsi_moduli m on m.id=l.modulo_id where {PUBBLICATA}"):
+        pubblicate.setdefault(l["corso_id"], set()).add(l["id"])
+    passi = {}
+    for p in righe("select p.lezione_id, p.contatto_id, p.aperta, p.completata, l.corso_id from corsi_progressi p join corsi_lezioni l on l.id=p.lezione_id"):
+        passi.setdefault((p["corso_id"], p["contatto_id"]), []).append(p)
+    quote, giorni, corsi_ = [], [], {}
+    for i in isc:
+        pp = passi.get((i["corso_id"], i["contatto_id"]), [])
+        finita = bool(i["completato"] and i["completato"] < a)
+        iniziata = finita or any((p["aperta"] and p["aperta"] < a) or (p["completata"] and p["completata"] < a) for p in pp)
+        lez = pubblicate.get(i["corso_id"]) or set()
+        if lez:
+            quote.append(len({p["lezione_id"] for p in pp if p["completata"] and p["completata"] < a and p["lezione_id"] in lez}) / len(lez))
+        if finita:
+            giorni.append((datetime.fromisoformat(i["completato"]) - datetime.fromisoformat(i["quando"])).total_seconds() / 86400)
+        k = corsi_.setdefault(i["corso_id"], dict(iscritti=0, completati=0))
+        k["iscritti"] += 1
+        k["completati"] += finita
+        vuoto["iniziati"] += iniziata
+        vuoto["completati"] += finita
+    vuoto.update(completamento=round(100 * vuoto["completati"] / len(isc), 1), corsi=corsi_,
+                 avanzamento=round(100 * sum(quote) / len(quote), 1) if quote else None,
+                 tempo_medio=round(sum(giorni) / len(giorni), 1) if giorni else None)
+    return vuoto
+
+
+def _variazione(corrente, precedente):
+    """(corrente − precedente) ÷ precedente, in percento. Con il precedente a zero (o senza dati) non si calcola: mai infinito."""
+    if corrente is None or not precedente:
+        return None
+    return round(100 * (corrente - precedente) / precedente, 1)
+
+
+@bp.route("/api/corsi/cruscotto")
+@solo_team
+def cruscotto():
+    giorni = request.args.get("giorni", type=int)
+    if giorni not in (30, 90, 180):
+        giorni = 30
+    adesso = datetime.now().replace(microsecond=0)
+    fine = (adesso + timedelta(seconds=1)).isoformat()
+    meta, inizio = (adesso - timedelta(days=giorni)).isoformat(), (adesso - timedelta(days=2 * giorni)).isoformat()
+    ora_, prima = _numeri_periodo(meta, fine), _numeri_periodo(inizio, meta)
+    if not ora_["iscritti"]:  # niente iscrizioni nel periodo: nessun numero da mostrare
+        return jsonify(giorni=giorni, vuoto=True, corsi_totali=una("select count(*) n from corsi")["n"],
+                       iscrizioni_totali=una("select count(*) n from corsi_iscrizioni")["n"])
+    titoli = {c["id"]: c["titolo"] for c in righe("select id, titolo from corsi")}
+    corsi_ = sorted([dict(id=k, titolo=titoli.get(k, "—"), iscritti=v["iscritti"], completati=v["completati"],
+                          tasso=round(100 * v["completati"] / v["iscritti"], 1)) for k, v in ora_["corsi"].items()],
+                    key=lambda x: (-x["tasso"], -x["iscritti"], x["titolo"]))
+    peggiore = corsi_[-1] if len(corsi_) > 1 else None  # con un corso solo non c'è un «peggiore»
+    chiavi = ("iscritti", "iniziati", "completati", "completamento", "avanzamento", "tempo_medio")
+    return jsonify(giorni=giorni, vuoto=False, corrente={k: ora_[k] for k in chiavi}, precedente={k: prima[k] for k in chiavi},
+                   variazione={k: _variazione(ora_[k], prima[k]) for k in chiavi}, corsi=corsi_, migliore=corsi_[0], peggiore=peggiore,
+                   imbuto=[dict(nome="Iscritti", n=ora_["iscritti"]), dict(nome="Hanno iniziato", n=ora_["iniziati"]),
+                           dict(nome="Hanno completato", n=ora_["completati"])])
 
 
 # ---------------------------------------------------------------- certificato
