@@ -138,3 +138,11 @@ su schermo largo, in alto a destra sul telefono); l'icona è `App.icone["id"] = 
 - In questa fase più persone lavorano insieme: toccare **solo** i file assegnati; se serve una modifica a un file
   altrui o al nucleo, scriverlo nel rapporto. Niente commit. Non cancellare cartelle: per ogni giro di prova usare
   una cartella dati nuova (nome con il numero del processo).
+
+## Aggiunte della terza fase (funzioni riprese da Squadd)
+- Posta: la funzione è `integrazioni.manda_posta(a, oggetto, corpo)` (solleva `integrazioni.Errore`); non guarda le disiscrizioni.
+- Segnaposto: `moduli.campi.sostituisci(testo, contatto_id)` per `{{contatto.*}}` e `{{valore.*}}`; `moduli.link.sostituisci` per `{{link.CODICE}}`.
+- `evento(nome, …)`: non passare un dato chiamato `nome` (è il primo parametro).
+- Eventi nuovi: `link_cliccato`, `messaggio_inviato`, `pratica_creata/spostata/chiusa`, `portale_invitato/entrato`, `lezione_commentata`.
+- `utenti` ha anche `ultimo` e `livello_id`. «video» non è un'area dei livelli: `/api/video/battito` controlla da sé l'accesso ai corsi.
+- Rotte pubbliche nuove: `/entra`, `/entra/<token>`, `/l/<codice>`, `/cal/<token>.ics`.
