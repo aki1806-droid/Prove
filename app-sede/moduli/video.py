@@ -281,7 +281,7 @@ def elenco():
 @bp.route("/api/video/elenco.csv")
 @solo_team
 def elenco_csv():
-    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v[:1] in "=+-@\t" else v  # niente formule nel foglio di calcolo
+    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v and v[0] in "=+-@\t" else v  # niente formule nel foglio di calcolo
     b = io.StringIO()
     w = csv.writer(b, delimiter=";")
     w.writerow(["Corso", "Lezione", "Durata (secondi)", "Visualizzazioni", "Tempo guardato (secondi)", "Coinvolgimento medio %", "Tasso di fine %"])

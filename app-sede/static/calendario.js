@@ -11,7 +11,9 @@
 .cl-barra h2{font-size:17px;margin:0 4px;min-width:0}
 .cl-barra h2::first-letter{text-transform:uppercase}
 .cl-fr{width:40px;justify-content:center;padding-left:0;padding-right:0;font-size:18px;line-height:1.2}
-.cl-filtri{gap:6px}
+.cl-filtri{gap:8px;align-items:flex-start}
+.cl-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.cl-fa{display:none}
 .cl-f{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--bordo);border-radius:999px;padding:4px 11px 4px 8px;cursor:pointer;min-height:32px}
 .cl-f i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .cl-f[aria-pressed=false]{color:var(--mut);background:var(--grigio2);text-decoration:line-through}
@@ -60,6 +62,7 @@
 .cl-riga .cl-c{flex:none;width:4px;align-self:stretch;border-radius:3px;background:var(--c)}
 .cl-riga small{display:block}
 .cl-nota{margin-top:10px;font-size:13.5px}
+@media(max-width:700px){.cl-fa{display:inline-flex}.cl-filtri{justify-content:space-between}.cl-chips{display:none;flex:none;width:100%;order:3}.cl-filtri.aperti .cl-chips{display:flex}}
 @media(max-width:600px){.cl-riga time{width:64px}.cl-g{max-height:max(380px,calc(100vh - 240px))}}`;
   document.head.append(css);
 
@@ -94,7 +97,7 @@
   function ricorda() { try { localStorage.setItem(CHIAVE, JSON.stringify({vista: S.vista, spenti: [...S.spenti], persona: S.persona})); } catch (e) { /* senza memoria si va avanti lo stesso */ } }
   const telefono = () => window.innerWidth < 700;
 
-  const S = {vista: null, cursore: null, spenti: new Set(), persona: "", dati: null, giro: 0, orologio: 0};
+  const S = {vista: null, cursore: null, spenti: new Set(), persona: "", dati: null, giro: 0, orologio: 0, filtriAperti: false};
 
   // ---- periodo che la vista mostra
   function periodo() {
@@ -208,9 +211,14 @@
     const p = periodo(), voci = visibili();
     $("#cl-per", m).textContent = titoloPeriodo(p);
     $$("#cl-viste button", m).forEach(b => { const on = b.dataset.vista === S.vista; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-    $("#cl-filtri", m).innerHTML = S.dati.tipi.filter(t => t.presente).map(t => `<button class="cl-f ${esc(t.colore)}" data-tipo="${esc(t.id)}" aria-pressed="${!S.spenti.has(t.id)}"><i></i>${esc(t.nome)}</button>`).join("")
-      + `<span class="spazio"></span><select id="cl-persona" aria-label="Filtra per persona"><option value="">Tutte le persone</option>${S.dati.persone.map(u => `<option value="${u.id}" ${String(u.id) === S.persona ? "selected" : ""}>${esc(u.nome)}${u.id === S.dati.io ? " (io)" : ""}</option>`).join("")}</select>`;
+    const presenti = S.dati.tipi.filter(t => t.presente), nSpenti = presenti.filter(t => S.spenti.has(t.id)).length;
+    $("#cl-filtri", m).classList.toggle("aperti", S.filtriAperti);
+    // sul telefono i tipi stanno dietro al bottone «Filtri», così il calendario resta in alto
+    $("#cl-filtri", m).innerHTML = `<button class="b cl-fa" id="cl-fa" aria-expanded="${S.filtriAperti}" aria-controls="cl-chips">Filtri${nSpenti ? ` · ${nSpenti === 1 ? "1 spento" : nSpenti + " spenti"}` : ""}</button>`
+      + `<div class="cl-chips" id="cl-chips">${presenti.map(t => `<button class="cl-f ${esc(t.colore)}" data-tipo="${esc(t.id)}" aria-pressed="${!S.spenti.has(t.id)}"><i></i>${esc(t.nome)}</button>`).join("")}</div>`
+      + `<select id="cl-persona" aria-label="Filtra per persona"><option value="">Tutte le persone</option>${S.dati.persone.map(u => `<option value="${u.id}" ${String(u.id) === S.persona ? "selected" : ""}>${esc(u.nome)}${u.id === S.dati.io ? " (io)" : ""}</option>`).join("")}</select>`;
     $$("[data-tipo]", m).forEach(b => b.onclick = () => { const t = b.dataset.tipo; if (S.spenti.has(t)) S.spenti.delete(t); else S.spenti.add(t); ricorda(); mostra(); });
+    $("#cl-fa", m).onclick = () => { S.filtriAperti = !S.filtriAperti; mostra(); };
     $("#cl-persona", m).onchange = e => { S.persona = e.target.value; ricorda(); mostra(); };
     const q = new URLSearchParams({dal: p.dal, al: p.al, tipi: S.dati.tipi.filter(t => !S.spenti.has(t.id)).map(t => t.id).join(",")}); if (S.persona) q.set("persona", S.persona);
     $("#cl-esp", m).href = "/api/calendario/esporta.ics?" + q;
@@ -290,7 +298,7 @@
   // ---- finestra dell'indirizzo iCal personale
   async function ical() {
     const disegna = f => {
-      const d = dialogo(`<div class="barra"><h2>Il calendario sul telefono</h2><span class="spazio"></span><button class="b g" data-chiudi aria-label="Chiudi">✕</button></div>
+      const d = dialogo(`<div class="barra"><h2>Collega il tuo calendario</h2><span class="spazio"></span><button class="b g" data-chiudi aria-label="Chiudi">✕</button></div>
         <p class="sotto" style="margin-bottom:12px">Con un indirizzo personale puoi vedere queste voci dentro Google Calendar, il Calendario di Apple o Outlook: si aggiornano da sole.</p>
         <div class="avviso verde">Fuori da qui escono solo <b>l’orario e il tipo di voce</b>, con un titolo generico come «Appuntamento» o «Assemblea». Mai nomi di soci o di contatti, mai titoli veri, luoghi, note o dettagli delle vertenze. Vale anche per il file di «Esporta .ics».</div>
         ${f.errore ? `<div class="avviso rosso">${esc(f.errore)}</div>` : f.attivo ? `
@@ -322,7 +330,7 @@
       S.m = m; S.dati = null;
       m.innerHTML = `<h1>Calendario</h1><p class="sotto">Tutto ciò che ha una data, in un solo posto: appuntamenti, assemblee, incontri al tavolo, scadenze, contenuti in uscita. Qui si guarda; per cambiare una voce la apri nella sua sezione. Le fasce bloccate e le note si scrivono qui.</p>
         <div class="barra cl-barra"><button class="b" id="cl-oggi">Oggi</button><button class="b cl-fr" id="cl-ind" aria-label="Indietro">‹</button><button class="b cl-fr" id="cl-av" aria-label="Avanti">›</button><h2 id="cl-per" aria-live="polite"></h2><span class="spazio"></span>
-          <button class="b p" id="cl-nuova">Nuova voce</button><a class="b" id="cl-esp" href="#" download>Esporta .ics</a><button class="b" id="cl-ical">Sul telefono</button></div>
+          <button class="b p" id="cl-nuova">Nuova voce</button><a class="b" id="cl-esp" href="#" download>Esporta .ics</a><button class="b" id="cl-ical">Collega calendario</button></div>
         <div class="schede" id="cl-viste" role="tablist">${VISTE.map(([k, t]) => `<button role="tab" data-vista="${k}">${t}</button>`).join("")}</div>
         <div class="barra cl-filtri" id="cl-filtri"></div>
         <div id="cl-corpo"><p class="mut">Carico…</p></div><p class="mut cl-nota" id="cl-nota"></p>`;

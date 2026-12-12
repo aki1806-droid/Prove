@@ -1183,7 +1183,7 @@ def andamento_csv(corso_id):
     if not c:
         return errore("Corso non trovato.", 404)
     a = _andamento(corso_id)
-    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v[:1] in "=+-@\t" else v  # niente formule nel foglio di calcolo
+    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v and v[0] in "=+-@\t" else v  # niente formule nel foglio di calcolo
     b = io.StringIO()
     w = csv.writer(b, delimiter=";")
     w.writerow(["Nome", "Mail", "Iscritto il", "Lezioni completate", "Lezioni del corso", "Avanzamento %", "Media dei quiz %",
@@ -1744,7 +1744,7 @@ def valutazioni():
 @solo_team
 def valutazioni_csv():
     rr, _n = _tentativi(20000)
-    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v[:1] in "=+-@\t" else v  # niente formule nel foglio di calcolo
+    sicuro = lambda v: ("'" + v) if isinstance(v, str) and v and v[0] in "=+-@\t" else v  # niente formule nel foglio di calcolo
     b = io.StringIO()
     w = csv.writer(b, delimiter=";")
     w.writerow(["Quando", "Nome", "Mail", "Corso", "Lezione", "Quiz", "Punteggio %", "Soglia %", "Esito"])

@@ -42,6 +42,7 @@
 .pr-blocco{background:var(--verde2);border-radius:12px;padding:10px 12px}
 td.pr-c,th.pr-c{width:34px}.pr-c input{width:18px;height:18px}
 tr.pr-spenta td{color:var(--mut)}
+.pr-kpi .k b{font-size:23px;white-space:nowrap}
 @media(max-width:820px){.pr-esiti{grid-template-columns:minmax(0,1fr)}}`;
   document.head.append(css);
 
@@ -302,11 +303,11 @@ tr.pr-spenta td{color:var(--mut)}
     const k = (titolo, valore, nota, tono = "") => `<div class="k ${tono}"><span>${titolo}</span><b>${valore == null ? "—" : esc(valore)}</b><small class="mut">${esc(nota)}</small></div>`;
     c.innerHTML = `<p class="mut" style="margin:0 0 14px;max-width:75ch;font-size:13.5px">I numeri si calcolano solo sulle pratiche che esistono davvero: dove mancano i dati compare un trattino. Il valore pesato è il valore di ogni pratica aperta moltiplicato per la probabilità di buon esito della sua fase. L’esito positivo è la parte di pratiche vinte sul totale di vinte e perse: le abbandonate non entrano nel conto.</p>
       ${r.percorsi.map(p => `<div class="card" data-prev="${p.id}"><h2 style="margin-bottom:12px">${esc(p.nome)}</h2>${!p.pratiche ? vuoto("Ancora nessuna pratica in questo percorso", "Le previsioni compaiono quando ci sono pratiche vere: apri la prima dalla bacheca.") : `
-        <div class="kpi">
+        <div class="kpi pr-kpi">
           ${k("Pratiche aperte", p.aperte, p.escluse ? `più ${p.escluse} in fasi che non contano nei rapporti` : "nelle fasi che contano nei rapporti")}
           ${k("Valore totale", p.valore_cent == null ? null : euro(p.valore_cent), p.valore_cent == null ? "nessuna pratica aperta ha un valore" : p.con_valore === p.aperte ? "tutte le aperte hanno un valore" : `${p.con_valore} su ${p.aperte} aperte hanno un valore`)}
           ${k("Valore pesato", p.pesato_cent == null ? null : euro(p.pesato_cent), p.pesato_cent == null ? "serve almeno una pratica aperta con un valore" : "valore × probabilità della fase")}
-          ${k("Durata media di chiusura", p.durata_giorni == null ? null : `${virgola(p.durata_giorni)} ${p.durata_giorni === 1 ? "giorno" : "giorni"}`, p.durata_giorni == null ? "nessuna pratica chiusa finora" : `dall’apertura alla chiusura, su ${p.chiuse} ${p.chiuse === 1 ? "chiusa" : "chiuse"}`)}
+          ${k("Durata media di chiusura", p.durata_giorni == null ? null : p.durata_giorni < 1 ? "meno di 1 giorno" : `${virgola(p.durata_giorni)} ${p.durata_giorni === 1 ? "giorno" : "giorni"}`, p.durata_giorni == null ? "nessuna pratica chiusa finora" : `dall’apertura alla chiusura, su ${p.chiuse} ${p.chiuse === 1 ? "chiusa" : "chiuse"}`)}
           ${k("Esito positivo", p.tasso == null ? null : virgola(p.tasso) + "%", p.tasso == null ? (p.abbandonate ? `solo abbandonate finora (${p.abbandonate})` : "nessuna pratica vinta o persa finora") : `${p.vinte} ${p.vinte === 1 ? "vinta" : "vinte"}, ${p.perse} ${p.perse === 1 ? "persa" : "perse"}${p.abbandonate ? `, ${p.abbandonate} ${p.abbandonate === 1 ? "abbandonata" : "abbandonate"}` : ""}`, p.tasso == null ? "" : "bene")}
         </div>
         <div class="tw"><table><thead><tr><th>Fase</th><th class="n">Buon esito</th><th class="n">Aperte</th><th class="n">Valore</th><th class="n">Valore pesato</th></tr></thead><tbody>
