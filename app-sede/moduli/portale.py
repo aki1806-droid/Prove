@@ -428,7 +428,7 @@ def api_contatti():
         dove, par = "c.id=?", [int(request.args["id"])]
     return jsonify(contatti=righe(f"""select c.id, trim(c.nome || ' ' || c.cognome) nome, c.email,
         exists(select 1 from utenti u where u.contatto_id=c.id or (c.email is not null and c.email<>'' and lower(u.email)=lower(c.email))) ha_profilo
-      from contatti c where {dove} order by c.cognome, c.nome limit 40""", par))
+      from contatti c where {dove} order by ha_profilo, (c.email is null or c.email=''), c.cognome, c.nome limit 40""", par))
 
 
 @bp.route("/api/portale/anteprima", methods=["POST"])

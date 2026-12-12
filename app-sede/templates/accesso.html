@@ -34,7 +34,7 @@
       <label class="c">Password<input type="password" name="password" autocomplete="{{ 'new-password' if primo else 'current-password' }}" required></label>
       {% if primo %}<label class="c">Ripeti la password<input type="password" name="password2" autocomplete="new-password" required></label>{% endif %}
       <button class="b p" style="width:100%;justify-content:center;margin-top:16px">{{ 'Crea e entra' if primo else 'Entra' }}</button>
-    </form>{% endif %}
+    </form>{% if not primo %}<p class="sotto" style="margin:14px 0 0">Non hai una password? <a href="/entra">Entra con un link via email</a></p>{% endif %}{% endif %}
   </div>
 </main>
 </body>

@@ -152,7 +152,11 @@ def troppi(reg, chiave, quanti, secondi):
 
 
 def ip_cliente():
-    return (request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0]).strip()
+    # L'intestazione vale solo se la richiesta arriva dal proxy locale (nginx): altrimenti chiunque potrebbe fingersi un altro.
+    vero = request.remote_addr or ""
+    if vero in ("127.0.0.1", "::1"):
+        return (request.headers.get("X-Forwarded-For", vero).split(",")[-1]).strip() or vero
+    return vero
 
 
 def _entra():

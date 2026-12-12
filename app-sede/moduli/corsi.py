@@ -122,6 +122,15 @@ def _intero(v, minimo, massimo, predefinito):
         return predefinito
 
 
+def _esatto(v, minimo, massimo):
+    """Un numero intero fra minimo e massimo, oppure None: a differenza di _intero non corregge, rifiuta."""
+    try:
+        n = int(str(v).strip()) if not isinstance(v, bool) else None
+    except (TypeError, ValueError):
+        return None
+    return n if n is not None and minimo <= n <= massimo else None
+
+
 def _chi():
     """Il contatto di chi sta seguendo i corsi. Il team guarda in anteprima: nessun contatto."""
     return None if g.team else g.utente.get("contatto_id")
@@ -811,7 +820,7 @@ def corso_salva():
         if j["accesso_giorni"] in (None, "", 0, "0"):
             n["accesso_giorni"] = None
         else:
-            n["accesso_giorni"] = _intero(j["accesso_giorni"], 1, 3650, None)
+            n["accesso_giorni"] = _esatto(j["accesso_giorni"], 1, 3650)
             if not n["accesso_giorni"]:
                 return errore("La durata dell'accesso va scritta in giorni, da 1 a 3650. Lascia vuoto per un accesso senza scadenza.")
     d.execute("update corsi set titolo=?, descrizione=?, accesso=?, certificato=?, in_ordine=?, soglia=?, stato=?, aggiornato=?, "
@@ -1239,7 +1248,7 @@ def _tempi(j):
         except ValueError:
             return None, None, "La data d'inizio non è valida: scrivila come giorno, mese e anno."
     if j.get("giorni") not in (None, "", 0, "0"):
-        giorni = _intero(j["giorni"], 1, 3650, None)
+        giorni = _esatto(j["giorni"], 1, 3650)
         if not giorni:
             return None, None, "La durata dell'accesso va scritta in giorni, da 1 a 3650. Lascia vuoto per un accesso senza scadenza."
     return inizio, giorni, None
@@ -1266,7 +1275,7 @@ def iscrizione_accesso(corso_id, contatto_id):
             nuovo["giorni"] = giorni
         fatto.append("cambiati inizio e durata")
     if j.get("prolunga") not in (None, "", 0, "0"):
-        n = _intero(j["prolunga"], 1, 3650, None)
+        n = _esatto(j["prolunga"], 1, 3650)
         if not n:
             return errore("Di quanti giorni prolungare? Scrivi un numero da 1 a 3650.")
         a = _accesso({**i, **nuovo})
@@ -1471,7 +1480,7 @@ def diretta_salva(corso_id):
         except ValueError:
             return errore("Scegli il giorno e l'ora della sessione.")
     if "durata" in j:
-        n["durata"] = _intero(j["durata"], 5, 1440, None)
+        n["durata"] = _esatto(j["durata"], 5, 1440)
         if not n["durata"]:
             return errore("La durata va scritta in minuti, da 5 a 1440.")
     if "link" in j or not v:
