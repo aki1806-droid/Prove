@@ -87,7 +87,9 @@ anonime (`voce_1..4.mp3`, `voci_cieco.mp3` con 1-4 bip prima di ognuna); la chia
 | Higgsfield elevenlabs_v4 | Julian (catalogo Higgsfield) | 0,92 crediti | ~4,6 |
 | Higgsfield elevenlabs_v4_turbo | Julian (catalogo Higgsfield) | 0,6 crediti | ~3 |
 
-- Higgsfield non ha la voce di Achille: per usarla lì andrebbe clonata con `create_voice` da una registrazione vera.
+- **Voce di Achille clonata su Higgsfield il 13/12**: elemento `5ea65dbf-4833-47b1-9236-5ab7eb70452c` («Achille-1»,
+  voice_type `element`), da 75 s veri dell'intervista a Radio StoryTime (33,3–108,6 s). Si usa con `elevenlabs_v4`.
+  Appena creata, `elevenlabs_v4_turbo` ha risposto «Reference element is not ready»; `elevenlabs_v4` ha funzionato.
 - I connettori HeyGen (account 1) e Heygen 2 con `create_speech` ora usano **HeyGen Voice**, il TTS proprio di HeyGen:
   è vietato dalla regola sulla voce e non è stato provato. La strada HeyGen per eleven_v4 resta solo la chiave API.
 - Il costo di ElevenLabs diretto misurato oggi (~440 al minuto) è meno della metà di quello scritto finora (1.040).
