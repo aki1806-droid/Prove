@@ -74,3 +74,22 @@ qualità 3; HeyGen happywan-prime e Grok Lite qualità 2; ElevenLabs ltx-v2-fast
 costa **39 crediti** (1.020 → 981), circa 8 minuti di coda, e la qualità è la stessa di Seedance su Higgsfield (stessi
 movimenti, 786×1178). Costa poco più dei 35 di Higgsfield, ma HeyGen ha circa 1.000 crediti al mese contro le poche
 decine di Higgsfield: **è la strada di qualità piena con più capienza**, e il preventivo la propone da sola.
+
+## 4. Prova delle voci (13/12/2026 sera)
+
+Stessa frase (182 caratteri, ~12 s), modello eleven_v4 dovunque. In `progetti/risparmio-prova/voci/` le quattro voci
+anonime (`voce_1..4.mp3`, `voci_cieco.mp3` con 1-4 bip prima di ognuna); la chiave è in `chiave.json`, non nel repository.
+
+| strada | voce | costo misurato | al minuto |
+|---|---|---|---|
+| ElevenLabs diretto | Achille nuovo 1 (clonata) | 91 crediti ElevenLabs (1,5 centesimi $) | ~440 |
+| HeyGen passante, chiave API | Achille nuovo 1 (clonata) | 1 credito HeyGen API | ~3,6 |
+| Higgsfield elevenlabs_v4 | Julian (catalogo Higgsfield) | 0,92 crediti | ~4,6 |
+| Higgsfield elevenlabs_v4_turbo | Julian (catalogo Higgsfield) | 0,6 crediti | ~3 |
+
+- Higgsfield non ha la voce di Achille: per usarla lì andrebbe clonata con `create_voice` da una registrazione vera.
+- I connettori HeyGen (account 1) e Heygen 2 con `create_speech` ora usano **HeyGen Voice**, il TTS proprio di HeyGen:
+  è vietato dalla regola sulla voce e non è stato provato. La strada HeyGen per eleven_v4 resta solo la chiave API.
+- Il costo di ElevenLabs diretto misurato oggi (~440 al minuto) è meno della metà di quello scritto finora (1.040).
+
+**Esito:** in attesa dell'ascolto alla cieca di Achille.

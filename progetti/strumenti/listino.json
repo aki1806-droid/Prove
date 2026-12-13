@@ -117,19 +117,35 @@
  "voce_al_minuto": [
   {
    "via": "heygen1",
-   "modello": "eleven_v4 passante",
+   "modello": "eleven_v4 passante (chiave API, portafoglio API)",
    "costo": 3.6,
    "misurato": true,
-   "nota": "1 credito ogni 16,7 s di grezzo, per chiamata",
-   "qualita": 3
+   "qualita": 3,
+   "nota": "1 credito ogni 16,7 s di grezzo, per chiamata; voce clonata di Achille"
+  },
+  {
+   "via": "higgsfield",
+   "modello": "elevenlabs_v4_turbo",
+   "costo": 3.0,
+   "misurato": true,
+   "qualita": 2,
+   "nota": "provvisorio; solo voci del catalogo Higgsfield o clonate su Higgsfield"
+  },
+  {
+   "via": "higgsfield",
+   "modello": "elevenlabs_v4",
+   "costo": 4.6,
+   "misurato": true,
+   "qualita": 2,
+   "nota": "provvisorio; solo voci del catalogo Higgsfield o clonate su Higgsfield"
   },
   {
    "via": "elevenlabs",
    "modello": "eleven_v4 diretto",
-   "costo": 1040,
+   "costo": 440,
    "misurato": true,
-   "nota": "+ ~100/min di trascrizione",
-   "qualita": 3
+   "qualita": 3,
+   "nota": "91 crediti per 12,4 s il 13/12 (prima stimato 1.040/min)"
   }
  ],
  "avatar_al_minuto": [
@@ -145,9 +161,10 @@
  "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
  "saldi_ultimi": {
   "_data": "2026-12-13 sera",
-  "higgsfield": 46.5,
+  "higgsfield": 45,
   "heygen1": 981,
   "heygen2": 88,
   "elevenlabs": 79400
- }
+ },
+ "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato."
 }

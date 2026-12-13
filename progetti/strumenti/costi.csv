@@ -6,3 +6,7 @@ data,via,modello,costo,progetto,nota
 2026-12-13,heygen2,happywan-prime,17,risparmio-prova,
 2026-12-13,elevenlabs,ltx-v2-fast,727,risparmio-prova,
 2026-12-13,heygen1,seedance-2.5,39,risparmio-prova,prova qualità piena su HeyGen
+2026-12-13,elevenlabs,eleven_v4,91,risparmio-prova,voce_12s
+2026-12-13,heygen1,eleven_v4_passante_API,1,risparmio-prova,voce_12s
+2026-12-13,higgsfield,elevenlabs_v4,0.92,risparmio-prova,voce_12s
+2026-12-13,higgsfield,elevenlabs_v4_turbo,0.6,risparmio-prova,voce_12s
