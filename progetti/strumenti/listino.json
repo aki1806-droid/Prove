@@ -38,6 +38,14 @@
   },
   {
    "via": "heygen1",
+   "modello": "seedance-2.5 (image_to_video)",
+   "qualita": 3,
+   "costo": 39,
+   "misurato": true,
+   "nota": "786x1178, circa 8 min in coda, 13/12"
+  },
+  {
+   "via": "heygen1",
    "modello": "happywan-prime (image_to_video)",
    "qualita": 2,
    "costo": 17,
@@ -136,9 +144,9 @@
  ],
  "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
  "saldi_ultimi": {
-  "_data": "2026-12-13",
+  "_data": "2026-12-13 sera",
   "higgsfield": 46.5,
-  "heygen1": 1020,
+  "heygen1": 981,
   "heygen2": 88,
   "elevenlabs": 79400
  }

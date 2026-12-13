@@ -70,5 +70,7 @@ qualità 3; HeyGen happywan-prime e Grok Lite qualità 2; ElevenLabs ltx-v2-fast
 
 **Esito:** in attesa della scelta di Achille. Le lettere che accetta passano a qualità 3 (o 2), le altre scendono.
 
-**Da provare:** HeyGen account 1 offre anche `seedance-2.5` in image_to_video, prezzo non dichiarato. Con 1.020 crediti
-potrebbe essere la strada di qualità piena più conveniente: una clip di prova, su consenso di Achille.
+**Provato il 13/12 sera:** Seedance 2.5 sull'account 1 di HeyGen (`image_to_video`, model `seedance-2.5`, 720p, 5 s)
+costa **39 crediti** (1.020 → 981), circa 8 minuti di coda, e la qualità è la stessa di Seedance su Higgsfield (stessi
+movimenti, 786×1178). Costa poco più dei 35 di Higgsfield, ma HeyGen ha circa 1.000 crediti al mese contro le poche
+decine di Higgsfield: **è la strada di qualità piena con più capienza**, e il preventivo la propone da sola.
