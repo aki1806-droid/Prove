@@ -28,7 +28,7 @@ dollari, non misurato.
 Voce eleven_v4: HeyGen passante ~**3,6 crediti al minuto**; ElevenLabs diretto ~**1.040 crediti al minuto** più la
 trascrizione. Avatar HeyGen account 1: ~9 crediti per 12 s.
 
-Saldi al 13/12 sera: Higgsfield ~16 (Plus), HeyGen 1 **1.020** (rinnovo 5/1), Heygen 2 **88 add-on, 0 premium, piano
+Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 non spiegati, da verificare con `transactions`), HeyGen 1 **1.020** (rinnovo 5/1), Heygen 2 **88 add-on, 0 premium, piano
 "creator"** (non Pro come scritto in HEYGEN-2.md; rinnovo 30/12), ElevenLabs **~79.400** (rinnovo 14/12).
 
 ## 2. Regole fisse
