@@ -20,6 +20,8 @@ Dal 13/12/2026 (Achille) per lo stesso contenuto si presentano ALMENO OTTO pacch
   8 MEZZE CLIP RISPARMIO  metà clip q2, il resto immagini q2 animate al montaggio
   9 SOLO IMMAGINI         nessuna clip: un'immagine q3 per ogni clip, animata al montaggio
 --solo limita le strade a quelle piattaforme (es. tutto su Higgsfield).
+--matrice (da usare sempre, Achille 13/12: «i preventivi devono riguardare anche gli altri connettori») ripete i nove
+pacchetti con le clip su ogni connettore, le immagini su ogni connettore e la voce su ogni strada.
 "Pesa meno" = percentuale più bassa del saldo di quella piattaforma (i crediti non sono confrontabili tra loro).
 Le qualità stanno in listino.json e si aggiornano con le scelte alla cieca di Achille.
 """
@@ -41,10 +43,15 @@ def registra(via, modello, costo, progetto, nota=""):
     print("registrato in", CSV)
 
 
+FILTRO = {}   # categoria -> piattaforme ammesse (per la matrice: "clip solo su HeyGen" ecc.)
+
+
 def scegli(cat, q, qmin, saldi, gia, top=False):
     """Strada con qualità >= qmin che pesa meno sul saldo, tenendo conto di quanto già impegnato (gia)."""
     migliori = []
     for r in LISTINO[cat]:
+        if cat in FILTRO and r["via"] not in FILTRO[cat]:
+            continue
         if r["qualita"] < qmin:
             continue
         s = saldi.get(r["via"])
@@ -63,10 +70,10 @@ def scegli(cat, q, qmin, saldi, gia, top=False):
     return r, tot
 
 
-def pacchetto(nome, voci, saldi):
+def pacchetto(nome, voci, saldi, zitto=False):
     """Assegna un'unità per volta (una clip, un'immagine, un minuto) alla strada che pesa meno sul saldo:
     se un saldo non basta per tutto, il resto passa da solo alla piattaforma successiva."""
-    gia, righe = {}, []
+    gia, righe, stato = {}, [], {"manca": 0, "scesa": False, "dollari": False}
     for v in voci:
         cat, q, qmin = v[:3]
         top = len(v) > 3 and v[3]
@@ -78,23 +85,29 @@ def pacchetto(nome, voci, saldi):
             r, tot = scegli(cat, u, qmin, saldi, gia, top)
             if r is None and qmin > 2:                # nessuna strada q3 disponibile: si scende a q2, mai sotto
                 r, tot = scegli(cat, u, 2, saldi, gia, top)
+                stato["scesa"] |= r is not None
             if r is None:
                 manca += u
                 continue
             if tot is not None:
                 gia[r["via"]] = gia.get(r["via"], 0) + tot
+            else:
+                stato["dollari"] = True
             k = (r["via"], r["modello"], r["qualita"])
             scelte[k] = (scelte.get(k, (0, 0))[0] + u, scelte.get(k, (0, 0))[1] + (tot or 0))
         for (via, mod, ql), (n, tot) in scelte.items():
             c = "in dollari" if via == "openai" else f"{tot:g} crediti {via}"
             righe.append(f"    {NOMI[cat]:<13}{n:>5g}  {via} · {mod} (qualità {ql})  = {c}")
+        stato["manca"] += manca
         if manca:
             righe.append(f"    {NOMI[cat]:<13}{manca:>5g}  NESSUNA strada di qualità {qmin} con saldo sufficiente")
+    if zitto:
+        return gia, stato
     print(f"\n  {nome}")
     print("\n".join(righe))
     tot = ", ".join(f"{v}: {g:g} su {saldi[v]:g} ({100 * g / saldi[v]:.0f}%)" for v, g in gia.items())
     print(f"    TOTALE  {tot or '-'}")
-    return gia
+    return gia, stato
 
 
 def main():
@@ -110,6 +123,7 @@ def main():
     p.add_argument("--eroi", type=int, default=None)
     p.add_argument("--saldi", default="")
     p.add_argument("--solo", default="")
+    p.add_argument("--matrice", action="store_true", help="ogni pacchetto con clip, immagini e voce su ogni connettore")
     p.add_argument("--dettaglio", action="store_true")
     a = p.parse_args()
     saldi = {k: v for k, v in LISTINO["saldi_ultimi"].items() if not k.startswith("_")}
@@ -135,10 +149,28 @@ def main():
     ]
     riepilogo = []
     for nome, voci in PACCHETTI:
-        riepilogo.append((nome, pacchetto(nome, voci, saldi)))
-    print("\n  RIEPILOGO")
-    for nome, gia in riepilogo:
-        print(f"    {nome:<58}" + ", ".join(f"{g:g} {v}" for v, g in gia.items()))
+        riepilogo.append((nome, pacchetto(nome, voci, saldi, a.matrice)[0]))
+    if not a.matrice:
+        print("\n  RIEPILOGO")
+        for nome, gia in riepilogo:
+            print(f"    {nome:<58}" + ", ".join(f"{g:g} {v}" for v, g in gia.items()))
+    else:
+        # Matrice: ogni pacchetto per ogni combinazione di strumenti (clip, immagini, voce su piattaforme diverse)
+        vie = lambda cat: sorted({r["via"] for r in LISTINO[cat] if r["via"] in saldi or r["via"] == "openai"})
+        combo = [("migliore combinazione", {})]
+        combo += [(f"clip su {v}", {"clip_5s": {v}}) for v in vie("clip_5s")]
+        combo += [(f"immagini su {v}", {"immagine": {v}}) for v in vie("immagine")]
+        combo += [(f"voce su {v}", {"voce_al_minuto": {v}}) for v in vie("voce_al_minuto")]
+        print("\n  MATRICE · ogni pacchetto con gli strumenti di ogni connettore (* = scende a qualità 2 dove "
+              "quello strumento non ha la 3; $ = parte in dollari; ! = saldo insufficiente)")
+        for etichetta, filtro in combo:
+            FILTRO.clear(); FILTRO.update(filtro)
+            print(f"\n  {etichetta.upper()}")
+            for nome, voci in PACCHETTI:
+                gia, st = pacchetto(nome, voci, saldi, zitto=True)
+                segni = ("*" if st["scesa"] else "") + ("$" if st["dollari"] else "") + ("!" if st["manca"] else "")
+                print(f"    {nome:<58}{', '.join(f'{g:g} {v}' for v, g in gia.items()) or '-'} {segni}")
+        FILTRO.clear()
 
     if a.dettaglio:
         for cat, q in (("immagine", a.immagini), ("clip_5s", a.clip), ("voce_al_minuto", a.voce), ("avatar_al_minuto", a.avatar)):

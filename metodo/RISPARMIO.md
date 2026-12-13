@@ -50,6 +50,10 @@ Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 n
    Si presentano tutti (almeno otto) nella domanda sugli strumenti, con il totale per piattaforma. La scelta resta di
    Achille. Nessun pacchetto scende sotto la qualità 2: la qualità 1 serve solo per le bozze; se in una piattaforma non c'è
    una strada q3 (es. la voce con `--solo higgsfield`) si usa la q2 e lo si dice.
+   **Sempre su tutti i connettori** (Achille, 13/12: «i preventivi devono riguardare anche gli altri connettori e
+   strumenti non solo higgsfield»): si lancia con `--matrice`, che ripete i nove pacchetti con le clip su ogni
+   connettore (Higgsfield, HeyGen 1, Heygen 2, ElevenLabs), le immagini su ogni strumento (Higgsfield, HeyGen 1, OpenAI)
+   e la voce su ogni strada (ElevenLabs, HeyGen API, Higgsfield). `--solo` solo se Achille chiede una piattaforma.
 2. **Animare solo ciò che deve muoversi.** Zoom, panoramiche, rallenti, ping-pong, testi, luci e particelle si fanno
    gratis in montaggio (ffmpeg zoompan, setpts, reverse). Una clip pagata solo quando il soggetto deve fare un'azione.
 3. **Una clip, più usi.** Una clip da 5 s rallentata e in ping-pong copre 10–15 s di scena; la stessa serve al 9:16 e al 16:9.

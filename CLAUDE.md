@@ -175,7 +175,8 @@ rinunciare alla qualità»): **prima di ogni progetto** si leggono i saldi e si 
 `progetti/strumenti/preventivo.py` con **almeno otto pacchetti** per lo stesso contenuto (Achille, 13/12: «ogni volta per
 lo stesso contenuto mi fai almeno 8 preventivi con combinazioni e qualità diverse»): Cinema, Cinema sulle copertine,
 Qualità piena, Equilibrio alto, Equilibrio, Mezze clip, Risparmio, Mezze clip risparmio, Solo immagini (mai sotto la
-qualità 2), insieme alle domande fisse sugli strumenti. Ogni spesa reale si registra con `preventivo.py registra`.
+qualità 2), **ripetuti su tutti i connettori e strumenti** (`preventivo.py --matrice`: clip, immagini e voce su ogni
+piattaforma, non solo Higgsfield), insieme alle domande fisse sugli strumenti. Ogni spesa reale si registra con `preventivo.py registra`.
 Listino, qualità e regole di risparmio: `metodo/RISPARMIO.md`.
 
 ## Voce: dal 13/12/2026 le strade sono tre
