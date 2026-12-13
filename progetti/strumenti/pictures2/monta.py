@@ -37,6 +37,12 @@ T = {
             s5=[('t3g', 'NON SEI UN NAUFRAGO.'), ('img:t3h', 'RIPOSI, INDENNITÀ, SALUTE:\nTUTELE CHE VALGONO\nPER TUTTI.')],
             s6='t3h', critica=('IL PUBBLICO NON DORME', '“Ti tiene sveglio fino\nall\'ultimo minuto.”', 'il turno di notte'),
             invito='SE LE TUE NOTTI\nPESANO TROPPO'),
+    4: dict(titolo="L'ARRINGA", tag='Ogni diritto merita una difesa.', genere='DRAMMA GIUDIZIARIO',
+            accento=(201, 162, 39), musica='musica_t4.wav',
+            s1=['t4e', 't4a'], s2='t4d', s3=['t4b', 'img:t4c', 't4c', 't4e'], s4='t4g',
+            s5=[('t4f', 'NON DEVI DIFENDERTI\nDA SOLA.'), ('img:t4h', 'CONSULENZA E ASSISTENZA:\nDAL PRIMO DUBBIO\nALLA VERTENZA.')],
+            s6='t4h', critica=('IL VERDETTO DEL PUBBLICO', '“Emozionante,\ne giusto.”', 'chi una difesa l\'ha avuta davvero'),
+            invito='SE UN TUO DIRITTO\nNON È RISPETTATO'),
 }
 
 # Trailer con le voci di Higgsfield (Achille, 13/12): «Luca» e «Achille-1», un pezzo per frase (hf-p2-N.json,
@@ -78,7 +84,7 @@ def voce_hf(n, cart):
                     acc += len(' '.join(toks[ini:m + 1])) + 1; ini = m + 1
             lista.append((w, d)); pos += d + (FRASE_GAP if j < len(pz) - 1 else 0)
         if k == 1:   # S2: il titolo entra quando comincia il secondo pezzo
-            parole = [(0.0, 'CISL'), (0.1, 'presenta:'), (lista[0][1] + FRASE_GAP, 'Naufraghi')]
+            parole = [(0.0, 'CISL'), (0.1, 'presenta:'), (lista[0][1] + FRASE_GAP, T[n]['titolo'].split()[0].capitalize())]
         dsc = pos + 0.15 + GAP + (0.25 if k == 3 else 0)
         files.append((lista, dsc))
         scene.append(dict(inizio=t, durata=dsc, frasi=frasi, parole=parole)); t += dsc
@@ -420,7 +426,7 @@ def monta(n, fmt):
     fil.append(''.join(mix) + f'amix=inputs={len(mix)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[au]')
     os.makedirs(f'{P}/output', exist_ok=True)
     nome = {1: 'CISL_FP_Pictures_2_Il_colpo_degli_arretrati', 2: 'CISL_FP_Pictures_2_Agente_in_reperibilita',
-            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte'}[n] + f'_{fmt}'
+            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte', 4: 'CISL_FP_Pictures_2_L_arringa'}[n] + f'_{fmt}'
     out = f'{P}/output/{nome}.mp4'
     ff(*ins, '-filter_complex', ';'.join(fil), '-map', '[v]', '-map', '[au]', '-t', f'{tot:.3f}', '-r', str(FPS),
        '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out)
