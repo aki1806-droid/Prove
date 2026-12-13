@@ -175,3 +175,18 @@ rinunciare alla qualità»): **prima di ogni progetto** si leggono i saldi e si 
 `progetti/strumenti/preventivo.py` con tre pacchetti, **Qualità piena**, **Equilibrio** e **Risparmio** (mai sotto la
 qualità 2), insieme alle domande fisse sugli strumenti. Ogni spesa reale si registra con `preventivo.py registra`.
 Listino, qualità e regole di risparmio: `metodo/RISPARMIO.md`.
+
+## Voce: dal 13/12/2026 le strade sono tre
+
+Achille (13/12): la voce si può fare anche con **Higgsfield**, oltre che con ElevenLabs diretto e HeyGen passante.
+Sempre modello eleven_v4, sempre la domanda sullo strumento prima di cominciare.
+
+| strada | come | voce di Achille | costo misurato |
+|---|---|---|---|
+| ElevenLabs diretto | `creative_generate_speech`, `eleven_v4` | `KerPEYZvLEWNATg4AARX` («Achille nuovo 1») | ~440 crediti ElevenLabs al minuto |
+| HeyGen passante | `heygen_api.py voce` (chiave API, account 1) | `9b851842ce54449fb9ff501751ca0271` | ~3,6 crediti HeyGen al minuto |
+| Higgsfield | `generate_audio`, model `elevenlabs_v4`, `dialogue` con `voice_type: element` | `5ea65dbf-4833-47b1-9236-5ab7eb70452c` («Achille-1», clonata il 13/12 dall'intervista StoryTime) | ~4,6 crediti Higgsfield al minuto |
+
+I connettori HeyGen e Heygen 2 con `create_speech` usano HeyGen Voice (il TTS proprio di HeyGen): restano vietati.
+Le sorgenti non si mescolano dentro la stessa serie o lo stesso corso. Higgsfield non dà i tempi delle parole: per
+tagli e sottotitoli serve una trascrizione. Dettagli e prove: `metodo/RISPARMIO.md`.
