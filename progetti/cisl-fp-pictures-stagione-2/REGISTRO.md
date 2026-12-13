@@ -118,4 +118,4 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 - Copia d'archivio su HeyGen account 1: 9:16 `5fbc995faa7e4364ab79a0f801787bb8`, 16:9 `77f3369b22c54384a0c70290256bf6f1`.
 - Robin **1324386**: Naufraghi della notte, gio 17/12 19:00, 9:16 su Facebook 29022 e 18051 (Reel), Instagram 18045 (Reel),
   TikTok 18053; due commenti, etichette AI. **YouTube 18260 escluso**: il limite di 5 post al giorno è pieno il 17, 18, 19 e 21/12;
-  il 20/12 è libero. In attesa della scelta di Achille.
+  il 20/12 è libero. Robin **1324399**: YouTube 18260, dom 20/12 19:00 (Achille).
