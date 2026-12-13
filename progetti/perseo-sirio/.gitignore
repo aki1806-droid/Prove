@@ -5,3 +5,4 @@ img/
 *.webm
 clip/
 output/
+suoni/*.wav
