@@ -23,3 +23,20 @@ tempi delle parole in `strumenti/pictures2/luca-p2-N.json`:
 | 2 | 14,48 s | 114 |
 | 3 | 11,84 s | 91,5 |
 | 4 | 14,48 s | 112,5 |
+
+## 13/12/2026 — clip del trailer 1 (HeyGen account 1, connettore) — lavoro FERMATO da Achille
+
+Inviate 7 clip image_to_video, 6 s, modello happywan-prime, 720p (40 crediti l'una), prima dello stop.
+Saldo prima dell'invio: 1.186 crediti premium. Asset immagini (account 1): t1a e682a633…, t4g 0d69312d99bd449895294c54a1b7bf9e.
+
+| immagine | video_id |
+|---|---|
+| t1a | 02a0bf5075845b118e752be39b63b74c |
+| t1b | d934711073a35b258e79174be89200d3 |
+| t1c | 9a03d0d717f354dab9634b27767f611c |
+| t1d | 34e3152ab0be574e91bbc6dcb5616482 |
+| t1e | 4c97abe390e055b39ff8c9a25de4996d |
+| t1f | 3117f3b869b25e14b8089d80023ecd9a |
+| t1g | 27d685bcb70351e088e6200e166ece2c |
+
+Non inviate: Higgsfield, ElevenLabs, Heygen 2, chiave API.
