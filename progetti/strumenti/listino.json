@@ -52,7 +52,7 @@
    "qualita": 2,
    "costo": 17,
    "misurato": true,
-   "nota": "code anche di ore"
+   "nota": "17 sulla prova del 13/12, 20 sulle clip 6 s del trailer 1 di Pictures 2; code anche di ore"
   },
   {
    "via": "heygen2",
@@ -81,10 +81,11 @@
    "via": "elevenlabs",
    "modello": "seedance-v2.5",
    "qualita": 3,
-   "costo": 14005,
-   "stima": true,
+   "costo": 7046,
    "dollari": 2.31,
-   "pregiata": true
+   "pregiata": true,
+   "misurato": true,
+   "nota": "addebitati 7.046 l'una sul trailer 2 di Pictures 2 (stima 14.093), 13/12"
   }
  ],
  "immagine": [
@@ -163,11 +164,11 @@
  ],
  "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
  "saldi_ultimi": {
-  "_data": "2026-12-13 notte",
+  "_data": "2026-12-13 notte (letti per il trailer 3)",
   "higgsfield": 2963.16,
   "heygen1": 981,
   "heygen2": 88,
-  "elevenlabs": 79400
+  "elevenlabs": 78749
  },
  "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",
  "clonazione_voce": [
