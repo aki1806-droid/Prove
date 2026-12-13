@@ -161,10 +161,19 @@
  "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
  "saldi_ultimi": {
   "_data": "2026-12-13 sera",
-  "higgsfield": 45,
+  "higgsfield": 4.08,
   "heygen1": 981,
   "heygen2": 88,
   "elevenlabs": 79400
  },
- "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato."
+ "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",
+ "clonazione_voce": [
+  {
+   "via": "higgsfield",
+   "modello": "create_voice_from_confirmed_audio",
+   "costo": 40,
+   "misurato": true,
+   "nota": "saldo 45 -> 4,08 il 13/12 (clone + 0,92 di prova); costo NON quotato prima"
+  }
+ ]
 }
