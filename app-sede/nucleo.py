@@ -307,6 +307,7 @@ def robots():
 # Un modulo dichiara i suoi inneschi con innesco() e offre azioni con @azione().
 
 INNESCHI, AZIONI, RIQUADRI, ASCOLTI = {}, {}, [], []
+MOTORE = []  # se il modulo automazioni c'è, mette qui il suo motore dei flussi: evento() passa da lì
 
 
 def ascolta(f):
@@ -347,6 +348,8 @@ def evento(nome, contatto_id=None, **dati):
             pass
     if g.get("_in_automazione", 0) >= 3:  # un'azione può generare eventi: niente catene infinite
         return
+    if MOTORE:
+        return MOTORE[0](nome, contatto_id, dati)
     for a in righe("select * from automazioni where attiva=1 and innesco=?", (nome,)):
         cond = json.loads(a["condizione"] or "{}")
         if any(str(dati.get(k, "")) != str(v) for k, v in cond.items() if v not in ("", None)):
