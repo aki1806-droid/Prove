@@ -34,7 +34,8 @@
    "modello": "seedance_2_5",
    "qualita": 3,
    "costo": 35,
-   "misurato": true
+   "misurato": true,
+   "pregiata": true
   },
   {
    "via": "heygen1",
@@ -42,7 +43,8 @@
    "qualita": 3,
    "costo": 39,
    "misurato": true,
-   "nota": "786x1178, circa 8 min in coda, 13/12"
+   "nota": "786x1178, circa 8 min in coda, 13/12",
+   "pregiata": true
   },
   {
    "via": "heygen1",
@@ -81,7 +83,8 @@
    "qualita": 3,
    "costo": 14005,
    "stima": true,
-   "dollari": 2.31
+   "dollari": 2.31,
+   "pregiata": true
   }
  ],
  "immagine": [
@@ -175,5 +178,6 @@
    "misurato": true,
    "nota": "saldo 45 -> 4,08 il 13/12 (clone + 0,92 di prova); costo NON quotato prima"
   }
- ]
+ ],
+ "_pregiata": "clip «pregiate» (Seedance 2.5): le usano i pacchetti Cinema ed Equilibrio alto di preventivo.py"
 }

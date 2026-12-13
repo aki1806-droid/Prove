@@ -33,15 +33,23 @@ Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 n
 
 ## 2. Regole fisse
 
-1. **Preventivo sempre, con tre alternative** (Achille, 13/12: «voglio sempre preventivi, ma anche alternative di
-   qualità»). Prima di ogni progetto si leggono i saldi e si lancia
-   `python3 progetti/strumenti/preventivo.py --immagini N --clip N --voce MIN --saldi ...`, che propone:
-   - **Qualità piena**: tutto in qualità 3;
-   - **Equilibrio**: qualità 3 per immagini, voce, avatar e le clip di copertina (un terzo), qualità 2 per le altre;
-   - **Risparmio**: tutto in qualità almeno 2.
-   Le tre righe vanno nella domanda sugli strumenti, con il totale per piattaforma e la percentuale di saldo. La scelta
-   resta di Achille; senza risposta si sta sull'Equilibrio solo se lui l'ha già detto per quel progetto.
-   Nessun pacchetto scende sotto la qualità 2: la qualità 1 serve solo per le bozze.
+1. **Preventivo sempre, con almeno otto alternative** (Achille, 13/12: «voglio sempre preventivi, ma anche alternative
+   di qualità»; poi, lo stesso giorno: «ogni volta per lo stesso contenuto mi fai almeno 8 preventivi con combinazioni e
+   qualità diverse»). Prima di ogni progetto si leggono i saldi e si lancia
+   `python3 progetti/strumenti/preventivo.py --immagini N --clip N --voce MIN [--solo higgsfield] --saldi ...`, che propone
+   nove pacchetti sullo stesso contenuto:
+   1. **Cinema**: tutte le clip su una strada «pregiata» (Seedance 2.5), immagini q3;
+   2. **Cinema sulle copertine**: copertine (un terzo delle clip) pregiate, le altre q3 economiche (MAGI-2);
+   3. **Qualità piena**: tutto q3 sulla strada che pesa meno;
+   4. **Equilibrio alto**: copertine pregiate, le altre q2;
+   5. **Equilibrio**: copertine q3 economiche, le altre q2;
+   6. **Mezze clip**: metà clip q3, l'altra metà diventa immagini q3 animate gratis al montaggio;
+   7. **Risparmio**: tutto q2;
+   8. **Mezze clip risparmio**: metà clip q2, il resto immagini q2 animate al montaggio;
+   9. **Solo immagini**: nessuna clip, un'immagine q3 per ogni clip, animata al montaggio.
+   Si presentano tutti (almeno otto) nella domanda sugli strumenti, con il totale per piattaforma. La scelta resta di
+   Achille. Nessun pacchetto scende sotto la qualità 2: la qualità 1 serve solo per le bozze; se in una piattaforma non c'è
+   una strada q3 (es. la voce con `--solo higgsfield`) si usa la q2 e lo si dice.
 2. **Animare solo ciò che deve muoversi.** Zoom, panoramiche, rallenti, ping-pong, testi, luci e particelle si fanno
    gratis in montaggio (ffmpeg zoompan, setpts, reverse). Una clip pagata solo quando il soggetto deve fare un'azione.
 3. **Una clip, più usi.** Una clip da 5 s rallentata e in ping-pong copre 10–15 s di scena; la stessa serve al 9:16 e al 16:9.

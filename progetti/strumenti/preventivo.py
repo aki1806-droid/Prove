@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
-"""Preventivo di un progetto su tutti i connettori, SEMPRE con tre alternative di qualità.
+"""Preventivo di un progetto su tutti i connettori, SEMPRE con almeno otto combinazioni di qualità.
 
 Uso:
-  python3 preventivo.py --immagini 7 --clip 6 --voce 1 [--avatar 0.5] [--eroi 2] [--saldi higgsfield=46,heygen1=1020,...] [--dettaglio]
+  python3 preventivo.py --immagini 7 --clip 6 --voce 1 [--avatar 0.5] [--eroi 2] [--solo higgsfield,heygen1]
+                        [--saldi higgsfield=46,heygen1=1020,...] [--dettaglio]
   python3 preventivo.py registra <via> <modello> <costo> <progetto> [nota]
 
 --clip = clip da 5 s; --voce e --avatar = minuti; --eroi = clip "di copertina" che nel pacchetto Equilibrio
 vanno in qualità piena (di default un terzo). Senza --saldi usa gli ultimi saldi letti (listino.json).
 
-I tre pacchetti:
-  QUALITÀ PIENA  tutto sulla strada di qualità 3 che pesa meno sul saldo
-  EQUILIBRIO     clip di copertina in qualità 3, le altre in qualità 2; immagini, voce e avatar in qualità 3
-  RISPARMIO      tutto sulla strada di qualità almeno 2 che pesa meno sul saldo
+Dal 13/12/2026 (Achille) per lo stesso contenuto si presentano ALMENO OTTO pacchetti, mai sotto la qualità 2:
+  1 CINEMA                tutte le clip su una strada «pregiata» del listino (Seedance 2.5), immagini q3
+  2 CINEMA SULLE COPERTINE clip di copertina sulla più pregiata, le altre q3 economica
+  3 QUALITÀ PIENA         tutto q3, sulla strada che pesa meno
+  4 EQUILIBRIO ALTO       copertine sulla più pregiata, le altre q2
+  5 EQUILIBRIO            copertine q3 economica, le altre q2
+  6 MEZZE CLIP            metà delle clip q3, l'altra metà diventa immagini q3 animate al montaggio (zoom, gratis)
+  7 RISPARMIO             tutto q2
+  8 MEZZE CLIP RISPARMIO  metà clip q2, il resto immagini q2 animate al montaggio
+  9 SOLO IMMAGINI         nessuna clip: un'immagine q3 per ogni clip, animata al montaggio
+--solo limita le strade a quelle piattaforme (es. tutto su Higgsfield).
 "Pesa meno" = percentuale più bassa del saldo di quella piattaforma (i crediti non sono confrontabili tra loro).
 Le qualità stanno in listino.json e si aggiornano con le scelte alla cieca di Achille.
 """
@@ -33,7 +41,7 @@ def registra(via, modello, costo, progetto, nota=""):
     print("registrato in", CSV)
 
 
-def scegli(cat, q, qmin, saldi, gia):
+def scegli(cat, q, qmin, saldi, gia, top=False):
     """Strada con qualità >= qmin che pesa meno sul saldo, tenendo conto di quanto già impegnato (gia)."""
     migliori = []
     for r in LISTINO[cat]:
@@ -49,6 +57,8 @@ def scegli(cat, q, qmin, saldi, gia):
         migliori.append((tot / s, r, tot))
     if not migliori:
         return None, None
+    if top:                                           # solo strade "pregiata" (listino), quella che pesa meno sul saldo
+        migliori = [m for m in migliori if m[1].get("pregiata")] or migliori
     _, r, tot = min(migliori, key=lambda m: m[0])
     return r, tot
 
@@ -57,13 +67,17 @@ def pacchetto(nome, voci, saldi):
     """Assegna un'unità per volta (una clip, un'immagine, un minuto) alla strada che pesa meno sul saldo:
     se un saldo non basta per tutto, il resto passa da solo alla piattaforma successiva."""
     gia, righe = {}, []
-    for cat, q, qmin in voci:
+    for v in voci:
+        cat, q, qmin = v[:3]
+        top = len(v) > 3 and v[3]
         if q <= 0:
             continue
         unita = [1.0] * int(q) + ([q - int(q)] if q != int(q) else [])
         scelte, manca = {}, 0
         for u in unita:
-            r, tot = scegli(cat, u, qmin, saldi, gia)
+            r, tot = scegli(cat, u, qmin, saldi, gia, top)
+            if r is None and qmin > 2:                # nessuna strada q3 disponibile: si scende a q2, mai sotto
+                r, tot = scegli(cat, u, 2, saldi, gia, top)
             if r is None:
                 manca += u
                 continue
@@ -80,6 +94,7 @@ def pacchetto(nome, voci, saldi):
     print("\n".join(righe))
     tot = ", ".join(f"{v}: {g:g} su {saldi[v]:g} ({100 * g / saldi[v]:.0f}%)" for v, g in gia.items())
     print(f"    TOTALE  {tot or '-'}")
+    return gia
 
 
 def main():
@@ -94,20 +109,36 @@ def main():
     p.add_argument("--avatar", type=float, default=0)
     p.add_argument("--eroi", type=int, default=None)
     p.add_argument("--saldi", default="")
+    p.add_argument("--solo", default="")
     p.add_argument("--dettaglio", action="store_true")
     a = p.parse_args()
     saldi = {k: v for k, v in LISTINO["saldi_ultimi"].items() if not k.startswith("_")}
     saldi.update((k, float(v)) for k, v in (x.split("=") for x in a.saldi.split(",") if x))
     eroi = a.eroi if a.eroi is not None else math.ceil(a.clip / 3)
 
+    if a.solo:
+        saldi = {k: v for k, v in saldi.items() if k in a.solo.split(",")}
     print(f"PREVENTIVO · saldi: " + ", ".join(f"{k} {v:g}" for k, v in saldi.items()))
-    pacchetto("QUALITÀ PIENA", [("immagine", a.immagini, 3), ("clip_5s", a.clip, 3),
-                                ("voce_al_minuto", a.voce, 3), ("avatar_al_minuto", a.avatar, 3)], saldi)
-    pacchetto(f"EQUILIBRIO ({eroi} clip di copertina in qualità piena)",
-              [("immagine", a.immagini, 3), ("clip_5s", eroi, 3), ("clip_5s", a.clip - eroi, 2),
-               ("voce_al_minuto", a.voce, 3), ("avatar_al_minuto", a.avatar, 3)], saldi)
-    pacchetto("RISPARMIO", [("immagine", a.immagini, 2), ("clip_5s", a.clip, 2),
-                            ("voce_al_minuto", a.voce, 2), ("avatar_al_minuto", a.avatar, 2)], saldi)
+    I, C, V, A, E = a.immagini, a.clip, a.voce, a.avatar, eroi
+    meta = C // 2
+    fissi = lambda q: [("voce_al_minuto", V, q), ("avatar_al_minuto", A, q)]
+    PACCHETTI = [
+        ("1 CINEMA", [("immagine", I, 3), ("clip_5s", C, 3, True)] + fissi(3)),
+        (f"2 CINEMA SULLE COPERTINE ({E} clip)", [("immagine", I, 3), ("clip_5s", E, 3, True), ("clip_5s", C - E, 3)] + fissi(3)),
+        ("3 QUALITÀ PIENA", [("immagine", I, 3), ("clip_5s", C, 3)] + fissi(3)),
+        (f"4 EQUILIBRIO ALTO ({E} copertine pregiate)", [("immagine", I, 3), ("clip_5s", E, 3, True), ("clip_5s", C - E, 2)] + fissi(3)),
+        (f"5 EQUILIBRIO ({E} copertine q3)", [("immagine", I, 3), ("clip_5s", E, 3), ("clip_5s", C - E, 2)] + fissi(3)),
+        (f"6 MEZZE CLIP ({C - meta} clip q3 + {meta} immagini animate)", [("immagine", I + meta, 3), ("clip_5s", C - meta, 3)] + fissi(3)),
+        ("7 RISPARMIO", [("immagine", I, 2), ("clip_5s", C, 2)] + fissi(2)),
+        (f"8 MEZZE CLIP RISPARMIO ({C - meta} clip q2 + {meta} immagini animate)", [("immagine", I + meta, 2), ("clip_5s", C - meta, 2)] + fissi(2)),
+        (f"9 SOLO IMMAGINI ({I + C} immagini animate al montaggio)", [("immagine", I + C, 3)] + fissi(3)),
+    ]
+    riepilogo = []
+    for nome, voci in PACCHETTI:
+        riepilogo.append((nome, pacchetto(nome, voci, saldi)))
+    print("\n  RIEPILOGO")
+    for nome, gia in riepilogo:
+        print(f"    {nome:<58}" + ", ".join(f"{g:g} {v}" for v, g in gia.items()))
 
     if a.dettaglio:
         for cat, q in (("immagine", a.immagini), ("clip_5s", a.clip), ("voce_al_minuto", a.voce), ("avatar_al_minuto", a.avatar)):
