@@ -1,0 +1,60 @@
+# Risparmio crediti: listino, preventivo, regole
+
+Richiesta di Achille, 13/12/2026: spendere il meno possibile su ogni connettore mantenendo la stessa qualità.
+Niente modello da addestrare: un **listino misurato**, un **preventivo** prima di ogni progetto, **regole fisse**, e una
+**prova alla cieca** le cui scelte diventano regole (è questo l'"addestramento").
+
+File: `progetti/strumenti/listino.json` (prezzi), `progetti/strumenti/preventivo.py` (preventivo e registro),
+`progetti/strumenti/costi.csv` (registro di ogni spesa reale), `progetti/risparmio-prova/` (prova alla cieca).
+
+## 1. Listino misurato (13/12/2026)
+
+Clip da 5 s dalla stessa immagine (i lingotti di Perseo Sirio), saldo letto prima e dopo:
+
+| strada | modello | costo | in euro circa | uscita |
+|---|---|---|---|---|
+| Higgsfield | Grok Video 1.5 Lite | **5** crediti | | 768×1168 |
+| Higgsfield | MAGI-2 1080p, senza audio | **12,5** | | 1080p |
+| Higgsfield | Seedance 2.5 bozza 480p (stima) | 15 | | 480p |
+| Higgsfield | Seedance 2.5 720p (finora lo standard) | **35** | | 720×1280 |
+| HeyGen account 1 | image_to_video happywan-prime | **17** | | 782×1174 |
+| Heygen 2 | image_to_video happywan-prime | **17** | | 782×1174 |
+| ElevenLabs | ltx-v2-fast | **727** | 0,12 $ | 1080×1920, 6 s |
+| ElevenLabs | seedance-v2.5-flash (stima) | 9.163 | 1,51 $ | |
+| ElevenLabs | seedance-v2.5 (stima) | 14.005 | 2,31 $ | |
+
+Immagini: Higgsfield gpt_image_2_6 **1** credito (media, 1k) o **2** (alta, 2k); HeyGen create_image **2**; ChatGPT API in
+dollari, non misurato.
+Voce eleven_v4: HeyGen passante ~**3,6 crediti al minuto**; ElevenLabs diretto ~**1.040 crediti al minuto** più la
+trascrizione. Avatar HeyGen account 1: ~9 crediti per 12 s.
+
+Saldi al 13/12 sera: Higgsfield ~16 (Plus), HeyGen 1 **1.020** (rinnovo 5/1), Heygen 2 **88 add-on, 0 premium, piano
+"creator"** (non Pro come scritto in HEYGEN-2.md; rinnovo 30/12), ElevenLabs **~79.400** (rinnovo 14/12).
+
+## 2. Regole fisse
+
+1. **Preventivo prima di tutto.** `python3 progetti/strumenti/preventivo.py --immagini N --clip N --voce MIN --saldi ...`
+   va mostrato ad Achille insieme alle domande fisse sugli strumenti. La scelta resta sua.
+2. **Animare solo ciò che deve muoversi.** Zoom, panoramiche, rallenti, ping-pong, testi, luci e particelle si fanno
+   gratis in montaggio (ffmpeg zoompan, setpts, reverse). Una clip pagata solo quando il soggetto deve fare un'azione.
+3. **Una clip, più usi.** Una clip da 5 s rallentata e in ping-pong copre 10–15 s di scena; la stessa serve al 9:16 e al 16:9.
+4. **Bozza, poi finale.** Si prova la clip sulla strada più economica accettata; si rigenera in qualità piena solo se Achille
+   la approva e la bozza non basta.
+5. **Mai pagare l'audio dei modelli video**: musica ed effetti vengono dal catalogo HeyGen o da file già nostri.
+6. **Voce sempre dalla strada HeyGen passante** quando Achille non dice altro: costa circa 300 volte meno di ElevenLabs
+   diretto a parità di voce e modello (eleven_v4). La domanda sulla voce si fa comunque.
+7. **Immagini su Higgsfield gpt_image_2_6** (stesso modello di ChatGPT, 1–2 crediti) se Achille accetta; ChatGPT API resta
+   per le modifiche con riferimenti multipli.
+8. **ElevenLabs non si usa per le clip** salvo ltx-v2-fast: i crediti ElevenLabs servono alla voce.
+9. **Tutto ciò che si paga si archivia** (`progetti/<progetto>/clip`, `img`) e si riusa: sfondi, mascotte, scene ricorrenti.
+   Prima di generare si cerca nell'archivio dei progetti simili.
+10. **Registrare ogni spesa**: `preventivo.py registra <via> <modello> <costo> <progetto>`. Con i dati veri il listino si
+    corregge da solo nel tempo.
+11. Una generazione fallita **non si rilancia** da sola (regola di sempre).
+
+## 3. Prova alla cieca (13/12/2026)
+
+Stessa immagine, stesso prompt, sei strade. In `progetti/risparmio-prova/` il confronto anonimo A–F; la chiave è in
+`chiave.json`. Achille sceglie quali sono accettabili senza sapere quanto costano: ogni scelta entra qui sotto come regola.
+
+**Esito:** in attesa della scelta di Achille.

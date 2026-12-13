@@ -1,0 +1,34 @@
+{
+  "_nota": "Costi MISURATI (saldo prima/dopo o credit_costs) salvo dove 'stima': true. Aggiornare con registra_costo.py dopo ogni generazione. Data base: 13/12/2026.",
+  "valute": {
+    "higgsfield": "crediti Higgsfield (piano Plus mensile)",
+    "heygen1": "crediti premium HeyGen account 1 (Pro, 1.000+ al mese, rinnovo il 5)",
+    "heygen2": "crediti HeyGen account 2 (piano creator: 0 premium + add-on)",
+    "elevenlabs": "crediti ElevenLabs (Pro, ~1.029.000 al mese; 1.000 crediti = ~0,165 $)",
+    "openai": "dollari sulla chiave API (non misurato)"
+  },
+  "clip_5s": [
+    {"via": "higgsfield", "modello": "grok_video_v15_lite", "qualita": "720p", "costo": 5, "misurato": true},
+    {"via": "higgsfield", "modello": "magi_2", "qualita": "1080p senza audio", "costo": 12.5, "misurato": true},
+    {"via": "higgsfield", "modello": "seedance_2_5 bozza", "qualita": "480p, si finalizza dopo", "costo": 15, "stima": true},
+    {"via": "higgsfield", "modello": "seedance_2_5", "qualita": "720p", "costo": 35, "misurato": true},
+    {"via": "heygen1", "modello": "happywan-prime (image_to_video)", "qualita": "720p, 782x1174", "costo": 17, "misurato": true, "nota": "code anche di ore"},
+    {"via": "heygen2", "modello": "happywan-prime (image_to_video)", "qualita": "720p, 782x1174", "costo": 17, "misurato": true},
+    {"via": "elevenlabs", "modello": "ltx-v2-fast", "qualita": "1080p, 6 s", "costo": 727, "misurato": true, "dollari": 0.12},
+    {"via": "elevenlabs", "modello": "seedance-v2.5-flash", "qualita": "720p", "costo": 9163, "stima": true, "dollari": 1.51},
+    {"via": "elevenlabs", "modello": "seedance-v2.5", "qualita": "720p", "costo": 14005, "stima": true, "dollari": 2.31}
+  ],
+  "immagine": [
+    {"via": "higgsfield", "modello": "gpt_image_2_6 media 1k", "costo": 1, "stima": true},
+    {"via": "higgsfield", "modello": "gpt_image_2_6 alta 2k", "costo": 2, "stima": true},
+    {"via": "heygen1", "modello": "create_image (nano-banana)", "costo": 2, "misurato": true},
+    {"via": "openai", "modello": "gpt-image-2.6-flare", "costo": null, "nota": "dollari, non misurato"}
+  ],
+  "voce_al_minuto": [
+    {"via": "heygen1", "modello": "eleven_v4 passante", "costo": 3.6, "misurato": true, "nota": "1 credito ogni 16,7 s di grezzo, per chiamata"},
+    {"via": "elevenlabs", "modello": "eleven_v4 diretto", "costo": 1040, "misurato": true, "nota": "+ ~100/min di trascrizione"}
+  ],
+  "avatar_al_minuto": [
+    {"via": "heygen1", "modello": "Aki with a lapel microphone", "costo": 45, "stima": true, "nota": "~9 crediti per 12 s misurati"}
+  ]
+}
