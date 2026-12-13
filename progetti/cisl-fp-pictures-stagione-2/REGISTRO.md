@@ -82,3 +82,13 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
   poi il tappeto. «braam» su S1, sul titolo e su S3. Avatar in basso a destra senza cornice; contatti AOUP nella scheda sopra.
 - t2h è uscita come dittico: in S5 e S6 si usa un riquadro per volta (crop), senza rigenerare.
 - In attesa che Achille li veda: niente Robin prima del suo OK.
+
+## 13/12/2026 — programmazione su Robin (Achille: «uno al giorno dalle 19:00»)
+
+- Copia d'archivio su HeyGen account 1 (https://resource2.heygen.ai/video/<asset_id>/original.mp4):
+  colpo 9:16 `45d9776ff3f64f2b88cfbde53a9455d5`, 16:9 `5d08ac3ff93e42e4a9b8f42330cd3de0`;
+  reperibilità 9:16 `ef31f5ffcf0d45588904f45b6a8f4ab2`, 16:9 `55edb641c4884471b4fe687f40a287ad`.
+- YouTube CISL FP AOUP aveva già il limite di 5 post al giorno il 13 e il 14/12: si parte dal 15.
+- Robin **1321432**: Il colpo degli arretrati, mar 15/12 19:00; Robin **1321433**: Agente in reperibilità, mer 16/12 19:00.
+  Versione 9:16 sui canali AOUP: YouTube 18260, TikTok 18053, Instagram 18045 (Reel), Facebook 29022 e 18051 (Reel).
+  Due commenti (Facebook due voci, Instagram e YouTube in uno), etichette AI attive, label «CISL FP Pictures 2».
