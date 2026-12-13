@@ -61,3 +61,14 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 | t2e | 4PoZUr72JK7xMxVI8N3B | gZlqIsP380ZaDwThorxH |
 | t2f | azOa9WNmDc3FpYmuT6in | 3q3g11vmXHJMkZarm9U6 |
 | t2g | 9GqGcPc8loL3HwghTDes | FFO1PS2Ybws1NxYzbm8o |
+
+## 13/12/2026 — clip scaricate, avatar di chiusura
+
+- Le 14 clip sono tutte complete e scaricate in `clip/` (fuori da git). Clip HeyGen connettore: **20 crediti l'una** (non 40),
+  782×1174, 6 s; Higgsfield 720×1280, 5 s; ElevenLabs 786×1178, 5 s. Bande nere da tagliare in t1c, t1e, t1f, t2f.
+- Achille S6 (ElevenLabs diretto, atempo 1,12) caricato come asset dell'account 1: T1 `2e052070803d4073a1c27298e7379fbb`,
+  T2 `f6415bef87f54a2c88930f7d7353c6a0`.
+- Avatar «Aki with a lapel microphone», webm 1080p, connettore account 1: T1 `2968362e7e7ece7de80a3ef7c7e402ef` (11,1 s),
+  T2 `e633e42200020cd4b3fd6000a1a791c7` (13,0 s). Costo dei due: 9 crediti. Saldo account 1: **1.037**.
+- Musica dal catalogo HeyGen: T1 colpo grosso `1c79d16abba2448492ecd79b116153f5`, T2 spionaggio
+  `4ddceb87c2c24f6bb85726873f99e612`; tappeto per S5-S6 `133f4f91a02a4ed89d41d74a34e63938`. «braam» della stagione 1.
