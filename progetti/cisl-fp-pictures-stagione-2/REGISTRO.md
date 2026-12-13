@@ -40,3 +40,24 @@ Saldo prima dell'invio: 1.186 crediti premium. Asset immagini (account 1): t1a e
 | t1g | 27d685bcb70351e088e6200e166ece2c |
 
 Non inviate: Higgsfield, ElevenLabs, Heygen 2, chiave API.
+
+## 13/12/2026 — Achille: «facciamo solo 2 trailer» (1 e 2); clip del trailer 2 miste
+
+Trailer 3 e 4 sospesi (voci e immagini restano pronte).
+
+Higgsfield Seedance 2.5 (start_image, 5 s, 9:16, 35 crediti l'una, saldo prima 385,02):
+
+| immagine | media_id | job_id |
+|---|---|---|
+| t2a | 25523bf1-d2a7-4760-b822-ab8128d926bd | c504a8f3-681b-4772-a9e0-5ceee915b276 |
+| t2b | 14727db7-a4f5-4216-bbcd-54b3d06339b8 | 3eb2303a-0d41-46eb-8464-bee054e41a1f |
+| t2c | e51f14ea-f219-44bc-be28-77e965906c3e | 0b53da40-615c-4d88-b7e1-9d7eb6ffd223 |
+| t2d | 26662b4c-8581-48e9-83ce-70deccdd9844 | 0e39b77a-4e5a-4a15-b8e6-1d970925a502 |
+
+ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 crediti, addebitati 7.046 l'una):
+
+| immagine | node_id | session_id |
+|---|---|---|
+| t2e | 4PoZUr72JK7xMxVI8N3B | gZlqIsP380ZaDwThorxH |
+| t2f | azOa9WNmDc3FpYmuT6in | 3q3g11vmXHJMkZarm9U6 |
+| t2g | 9GqGcPc8loL3HwghTDes | FFO1PS2Ybws1NxYzbm8o |
