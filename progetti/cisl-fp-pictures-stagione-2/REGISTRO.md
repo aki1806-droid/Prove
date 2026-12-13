@@ -92,3 +92,19 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 - Robin **1321432**: Il colpo degli arretrati, mar 15/12 19:00; Robin **1321433**: Agente in reperibilità, mer 16/12 19:00.
   Versione 9:16 sui canali AOUP: YouTube 18260, TikTok 18053, Instagram 18045 (Reel), Facebook 29022 e 18051 (Reel).
   Due commenti (Facebook due voci, Instagram e YouTube in uno), etichette AI attive, label «CISL FP Pictures 2».
+
+## 13/12/2026 — trailer 3 «Naufraghi della notte» (Achille: pacchetto Equilibrio su Higgsfield, voci Higgsfield, avatar HeyGen 1)
+
+- Preventivo a nove pacchetti su tutti i connettori; scelto il 5, Equilibrio: 2 clip MAGI-2 (12,5) + 5 Grok 1.5 Lite (5).
+- Voci rifatte su Higgsfield, `elevenlabs_v4`: narratore «Luca» (fc6a1779…) e Achille «Achille-1» (5ea65dbf…), un pezzo
+  per frase (`strumenti/pictures2/hf-p2-3.json`, audio in `hf3/`, fuori da git) così i tagli non chiedono trascrizione.
+  0,23–0,9 crediti a pezzo. Due pezzi rifiutati al primo invio per il limite di 8 lavori contemporanei (mai partiti),
+  rimandati subito. Atempo: Luca 1,10, Achille 1,08. Il trailer 3 suona diverso dai trailer 1-2 (Luca HeyGen Voice):
+  scelta di Achille.
+- Immagini su Higgsfield: t3a 1edcc409…, t3b 446a2bac…, t3c 6b15de21…, t3d 7144914c…, t3e c90391a5…, t3f e1aa353a…,
+  t3g 7e6a8b36…
+- Clip: MAGI-2 t3a 011b5971…, t3d 19d81e51…; Grok t3b 17f6147f…, t3c 40940dab…, t3e e2f21a14…, t3f 8905cd07…,
+  t3g 60711848… (Grok esce 768×1168).
+- Musica HeyGen catalogo `11f633986c4549f98bb759163bd86036` («dark tense cinematic survival»), 53 s.
+- Avatar «Aki with a lapel microphone», webm 1080p, connettore account 1: audio asset `8b5c42480e4a4c43be2926df4b281ebf`,
+  video `9203266a0b7d428d74512cd5a50f7e08`.

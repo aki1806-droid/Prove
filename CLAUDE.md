@@ -185,6 +185,8 @@ connettori e strumenti, non solo Higgsfield»):
   connettori, poi **una raccomandazione** motivata;
 - **mai sotto la qualità 2**; ogni funzione nuova si quota **prima** di spendere; ogni spesa si registra con
   `preventivo.py registra` e a fine progetto si confronta il costo vero col preventivo.
+- **al termine di ogni lavoro** si dice sempre quanto si è speso, connettore per connettore, e il saldo riletto di
+  **ogni** connettore (Higgsfield, HeyGen 1 connettore e chiave API, Heygen 2, ElevenLabs), anche di quelli non usati.
 
 Listino, qualità e regole di risparmio gratis: `metodo/RISPARMIO.md`.
 

@@ -1,6 +1,6 @@
 """CISL FP Pictures, stagione 2: montaggio dei trailer (solo AOUP), 9:16 e 16:9.
 Voce del narratore «Luca» (HeyGen Voice, eccezione scelta da Achille): una traccia per trailer con [pause] fra le cinque
-scene, tagliata sui tempi delle parole. Chiusura: Achille (ElevenLabs diretto, atempo 1,12) e avatar «Aki with a lapel
+scene, tagliata sui tempi delle parole. Dal trailer 3: voci di Higgsfield («Luca» e «Achille-1»), un pezzo per frase. Chiusura: Achille (ElevenLabs diretto, atempo 1,12) e avatar «Aki with a lapel
 microphone» in basso a destra, mai in cornice. Clip in clip/, foto in img/, musica e braam in suoni/ (fuori da git).
     python3 strumenti/pictures2/monta.py 1 [9x16|16x9]
 """
@@ -31,7 +31,18 @@ T = {
             s5=[('img:t2h@1024:768:0:768', 'REGOLE, LIMITI E COMPENSI\nSCRITTI NEL CONTRATTO.'), ('img:t2h@1024:750:0:0', 'PIÙ SIAMO,\nPIÙ CONTIAMO.')],
             s6='t2h@1024:750:0:0', critica=('LA CRITICA È UNANIME', '“Tesissimo, fino\nall\'ultimo squillo.”', 'chi dorme con il telefono sul comodino'),
             invito='SE LA REPERIBILITÀ TI TOGLIE\nPIÙ DI QUANTO TI RESTITUISCE'),
+    3: dict(titolo='NAUFRAGHI DELLA NOTTE', tag="Sopravvivere è solo l'inizio.", genere='SOPRAVVIVENZA',
+            accento=(84, 170, 232), musica='musica_t3.wav',
+            s1=['t3a', 't3c'], s2='t3d', s3=['t3b', 't3d', 't3f', 't3e'], s4='t3c',
+            s5=[('t3g', 'NON SEI UN NAUFRAGO.'), ('img:t3h', 'RIPOSI, INDENNITÀ, SALUTE:\nTUTELE CHE VALGONO\nPER TUTTI.')],
+            s6='t3h', critica=('IL PUBBLICO NON DORME', '“Ti tiene sveglio fino\nall\'ultimo minuto.”', 'il turno di notte'),
+            invito='SE LE TUE NOTTI\nPESANO TROPPO'),
 }
+
+# Trailer con le voci di Higgsfield (Achille, 13/12): «Luca» e «Achille-1», un pezzo per frase (hf-p2-N.json,
+# audio in hfN/NN.mp3), così i tagli non chiedono una trascrizione. ATEMPO: Luca 1,10, Achille 1,08.
+ATEMPO_HF = {'luca': 1.10, 'achille': 1.08}
+FRASE_GAP = 0.30
 
 
 def ff(*a):
@@ -44,7 +55,58 @@ def dur(p):
 
 
 # ---------- voce ----------
+def voce_hf(n, cart):
+    pezzi = json.load(open(f'{QUI}/hf-p2-{n}.json'))
+    scene, t, files = [], 0.0, []
+    for k in range(5):
+        pz = [(i, x) for i, x in enumerate(pezzi) if x['scena'] == k]
+        frasi, parole, pos, lista = [], [], 0.0, []
+        for j, (i, x) in enumerate(pz):
+            w = f'{cart}/v{i:02d}.wav'
+            ff('-i', f'{QUI}/hf{n}/{i:02d}.mp3', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+               f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={ATEMPO_HF["luca"]}',
+               '-ar', '44100', '-ac', '1', w)
+            d = dur(w)
+            toks = x['testo'].split()
+            parole += [(pos, toks[0])] + [(pos + d * (m + 1) / len(toks), tk) for m, tk in enumerate(toks[1:])]
+            # frasi interne a un pezzo: proporzionali ai caratteri
+            ini, acc = 0, 0
+            tot_c = len(x['testo'])
+            for m, tk in enumerate(toks):
+                if tk[-1] in '.?' or m == len(toks) - 1:
+                    frasi.append((pos + d * acc / tot_c, ' '.join(toks[ini:m + 1])))
+                    acc += len(' '.join(toks[ini:m + 1])) + 1; ini = m + 1
+            lista.append((w, d)); pos += d + (FRASE_GAP if j < len(pz) - 1 else 0)
+        if k == 1:   # S2: il titolo entra quando comincia il secondo pezzo
+            parole = [(0.0, 'CISL'), (0.1, 'presenta:'), (lista[0][1] + FRASE_GAP, 'Naufraghi')]
+        dsc = pos + 0.15 + GAP + (0.25 if k == 3 else 0)
+        files.append((lista, dsc))
+        scene.append(dict(inizio=t, durata=dsc, frasi=frasi, parole=parole)); t += dsc
+    ach = f'{QUI}/achille-p2-{n}-hf.mp3'
+    da = dur(ach)
+    scene.append(dict(inizio=t, durata=da + 1.2, frasi=[], parole=[]))
+    ins, fil, cat = [], [], []
+    for lista, dsc in files:
+        sc_in = []
+        for j, (w, d) in enumerate(lista):
+            q = len(ins) // 2
+            ins += ['-i', w]
+            g = FRASE_GAP if j < len(lista) - 1 else 0
+            fil.append(f'[{q}:a]aformat=channel_layouts=mono,apad=pad_dur={g:.3f}[a{q}]'); sc_in.append(f'[a{q}]')
+        q0 = len(fil)
+        tot_pz = sum(d for _, d in lista) + FRASE_GAP * (len(lista) - 1)
+        fil.append(''.join(sc_in) + f'concat=n={len(sc_in)}:v=0:a=1,apad=pad_dur={dsc - tot_pz:.3f}[s{q0}]'); cat.append(f'[s{q0}]')
+    q = len(ins) // 2
+    ins += ['-i', ach]
+    fil.append(f'[{q}:a]aresample=44100,aformat=channel_layouts=mono,apad=pad_dur=1.2[ach]'); cat.append('[ach]')
+    fil.append(''.join(cat) + f'concat=n={len(cat)}:v=0:a=1[o]')
+    ff(*ins, '-filter_complex', ';'.join(fil), '-map', '[o]', '-c:a', 'pcm_s16le', f'{cart}/voce.wav')
+    return scene
+
+
 def voce(n, cart):
+    if os.path.exists(f'{QUI}/hf-p2-{n}.json'):
+        return voce_hf(n, cart)
     j = json.load(open(f'{QUI}/luca-p2-{n}.json'))
     w = j['original_words']
     testo = open(f'{QUI}/luca-p2-{n}-testo.txt').read().split('[pause]')
@@ -146,7 +208,7 @@ def g_titolo(c, W, H, out):
     im, d = tela(W, H)
     v = H > W
     im.alpha_composite(velo(W, H, H * 0.3, H * 0.68, 190)); d = ImageDraw.Draw(im)
-    t = c['titolo'].replace(' DEGLI ', '\nDEGLI ').replace(' IN ', '\nIN ') if v else c['titolo']
+    t = c['titolo'].replace(' DEGLI ', '\nDEGLI ').replace(' IN ', '\nIN ').replace(' DELLA ', '\nDELLA ') if v else c['titolo']
     f = adatta(t, ANTON, 190 if v else 150, W - 120)
     testo(d, (W / 2, H * 0.46), t, f, (255, 255, 255, 255), spazio=1.0)
     ft = adatta(c['tag'], INTER, 44 if v else 42, W - 140)
@@ -357,7 +419,8 @@ def monta(n, fmt):
         fil.append(f'[{6 + j}:a]aformat=channel_layouts=stereo,volume=0.5,adelay={int(t * 1000)}|{int(t * 1000)}[b{j}]'); mix.append(f'[b{j}]')
     fil.append(''.join(mix) + f'amix=inputs={len(mix)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[au]')
     os.makedirs(f'{P}/output', exist_ok=True)
-    nome = {1: 'CISL_FP_Pictures_2_Il_colpo_degli_arretrati', 2: 'CISL_FP_Pictures_2_Agente_in_reperibilita'}[n] + f'_{fmt}'
+    nome = {1: 'CISL_FP_Pictures_2_Il_colpo_degli_arretrati', 2: 'CISL_FP_Pictures_2_Agente_in_reperibilita',
+            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte'}[n] + f'_{fmt}'
     out = f'{P}/output/{nome}.mp4'
     ff(*ins, '-filter_complex', ';'.join(fil), '-map', '[v]', '-map', '[au]', '-t', f'{tot:.3f}', '-r', str(FPS),
        '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out)

@@ -77,3 +77,7 @@ domande fisse. Per contenuti in più formati (reel e video lungo) una tabella pe
 - Il costo si verifica sul saldo letto prima e dopo; se una voce del listino era stimata, si aggiorna con il dato
   misurato.
 - A fine progetto si dice ad Achille quanto è costato davvero rispetto al preventivo scelto.
+- **Al termine di ogni lavoro, sempre** (Achille, 13/12/2026: «al termine mi dirai sempre quanto ho speso e il saldo di
+  ogni connettore»): si chiude il messaggio con quanto si è speso, connettore per connettore, e il saldo appena riletto
+  di **ogni** connettore (Higgsfield, HeyGen 1 connettore, HeyGen 1 chiave API, Heygen 2, ElevenLabs), anche di quelli
+  non usati.
