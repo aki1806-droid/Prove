@@ -168,16 +168,25 @@ Robin). Non si sceglie da soli, nemmeno quando una strada è già stata usata ne
 Nella domanda si dicono, quando si sanno, costo e tempi di ogni strada. Una generazione non riuscita non si rilancia da
 sola: ci si ferma e si spiega.
 
-## Preventivo sempre, con almeno otto alternative di qualità
+## Preventivo sempre: almeno otto pacchetti su tutti i connettori
 
-Dal 13 dicembre 2026 (Achille: «voglio sempre preventivi, ma anche alternative di qualità; voglio spendere meno ma non
-rinunciare alla qualità»): **prima di ogni progetto** si leggono i saldi e si presenta il preventivo di
-`progetti/strumenti/preventivo.py` con **almeno otto pacchetti** per lo stesso contenuto (Achille, 13/12: «ogni volta per
-lo stesso contenuto mi fai almeno 8 preventivi con combinazioni e qualità diverse»): Cinema, Cinema sulle copertine,
-Qualità piena, Equilibrio alto, Equilibrio, Mezze clip, Risparmio, Mezze clip risparmio, Solo immagini (mai sotto la
-qualità 2), **ripetuti su tutti i connettori e strumenti** (`preventivo.py --matrice`: clip, immagini e voce su ogni
-piattaforma, non solo Higgsfield), insieme alle domande fisse sugli strumenti. Ogni spesa reale si registra con `preventivo.py registra`.
-Listino, qualità e regole di risparmio: `metodo/RISPARMIO.md`.
+**È una delle domande di sempre**, insieme a voce, destinatari, account HeyGen e avatar, strumento per immagini e clip,
+programmazione Robin. Regola completa: **`metodo/PREVENTIVO.md`**. In breve (Achille, 13/12/2026: «voglio sempre
+preventivi, ma anche alternative di qualità», «almeno 8 preventivi con combinazioni e qualità diverse», «anche gli altri
+connettori e strumenti, non solo Higgsfield»):
+
+- **prima di ogni progetto**, e quando cambia dimensione, si leggono i saldi veri di tutti i portafogli;
+- si presentano **almeno otto pacchetti** per lo stesso contenuto: Cinema, Cinema sulle copertine, Qualità piena,
+  Equilibrio alto, Equilibrio, Mezze clip, Risparmio, Mezze clip risparmio, Solo immagini
+  (`python3 progetti/strumenti/preventivo.py ... --matrice`);
+- **ogni pacchetto su tutti i connettori e strumenti**: clip su Higgsfield, HeyGen 1, Heygen 2 ed ElevenLabs; immagini
+  anche su ChatGPT; voce sulle tre strade eleven_v4; avatar su HeyGen 1 e Heygen 2;
+- costi nella valuta di ogni piattaforma con la percentuale di saldo, misurati o stimati, in tabella pacchetti ×
+  connettori, poi **una raccomandazione** motivata;
+- **mai sotto la qualità 2**; ogni funzione nuova si quota **prima** di spendere; ogni spesa si registra con
+  `preventivo.py registra` e a fine progetto si confronta il costo vero col preventivo.
+
+Listino, qualità e regole di risparmio gratis: `metodo/RISPARMIO.md`.
 
 ## Voce: dal 13/12/2026 le strade sono tre
 

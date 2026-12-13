@@ -33,7 +33,7 @@ Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 n
 
 ## 2. Regole fisse
 
-1. **Preventivo sempre, con almeno otto alternative** (Achille, 13/12: «voglio sempre preventivi, ma anche alternative
+1. **Preventivo sempre, con almeno otto alternative su tutti i connettori** (regola completa: `metodo/PREVENTIVO.md`) (Achille, 13/12: «voglio sempre preventivi, ma anche alternative
    di qualità»; poi, lo stesso giorno: «ogni volta per lo stesso contenuto mi fai almeno 8 preventivi con combinazioni e
    qualità diverse»). Prima di ogni progetto si leggono i saldi e si lancia
    `python3 progetti/strumenti/preventivo.py --immagini N --clip N --voce MIN [--solo higgsfield] --saldi ...`, che propone

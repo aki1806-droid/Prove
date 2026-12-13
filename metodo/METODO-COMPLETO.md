@@ -89,7 +89,7 @@ Costi misurati (API, ottobre 2026): voce di 2 minuti più chiusura ≈ 0,30 $; a
 
 ## 2. Prima di generare: le domande ad Achille
 
-**Prima di generare qualunque cosa**, in una sola domanda a scelta multipla (al massimo quattro voci):
+**Prima di generare qualunque cosa**, in una sola domanda a scelta multipla (al massimo quattro voci), più il preventivo del punto 5:
 
 1. **Con quale strumento faccio la voce?** HeyGen come passante (consigliato, una traccia per tutto il video) oppure
    ElevenLabs diretto. Si chiede **sempre**, anche se la risposta sembra ovvia.
@@ -99,6 +99,10 @@ Costi misurati (API, ottobre 2026): voce di 2 minuti più chiusura ≈ 0,30 $; a
    API (e ricordare dove va messa).
 4. **Stile e materiali:** grafiche animate o ferme; clip con HeyGen o Higgsfield (o foto ferme con zoom se mancano i
    crediti); musica ed effetti sì o no (di regola **niente musica**: la aggiunge Achille, salvo che chieda il contrario).
+
+5. **Quale preventivo?** Dal 13/12/2026 si presentano sempre, con le domande qui sopra, **almeno otto pacchetti** per lo
+   stesso contenuto su **tutti i connettori** (clip, immagini, voce, avatar), con i saldi letti al momento e una
+   raccomandazione: `preventivo.py --matrice`, regola completa in `metodo/PREVENTIVO.md`.
 
 Si aggiunge una domanda solo se il pacchetto la richiede davvero. Esempi: testi da cambiare (vedi §3), formati da
 produrre («tutti i formati»), chi manda le immagini. Se il pacchetto è urgente («esce oggi»), le opzioni consigliate vanno

@@ -28,12 +28,16 @@ I due servizi esterni servono solo per la voce e per il render finale.
 
 # 1. Le domande da fare prima di cominciare
 
-Tre, e vanno fatte **prima** di scrivere una riga. Non si indovinano.
+Quattro, e vanno fatte **prima** di scrivere una riga. Non si indovinano.
 
 1. **Da dove viene il copione?** Lo scrive l'utente, lo scrivo io, o c'è uno
    script di partenza da riscrivere?
 2. **Quanto deve durare?** È il vincolo da cui discende tutto il resto.
 3. **Ci va una pausa musicale senza voce?** Sì/no cambia l'aritmetica.
+4. **Quale preventivo?** Sempre, dal 13/12/2026: almeno otto pacchetti per lo stesso contenuto, con
+   combinazioni e qualità diverse, su tutti i connettori e strumenti (clip, immagini, voce, avatar), con i
+   saldi letti al momento e una raccomandazione. Regola e calcolatore: `metodo/PREVENTIVO.md`,
+   `progetti/strumenti/preventivo.py --matrice`.
 
 Poi i parametri di stile, che si chiedono una volta per tutto il corso e non si
 ridiscutono a ogni lezione: **palette**, **marchio** (e dove sta), **voce**,
