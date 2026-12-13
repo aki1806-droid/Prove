@@ -216,6 +216,10 @@ Achille (13/12): Gemini si aggiunge tra le API. La chiave è un segreto di rete 
   dell'ambiente (Network secrets).
 - **Immagini**: `gemini-3-pro-image` (Nano Banana Pro), `gemini-3.1-flash-image`, `gemini-3.1-flash-lite-image`,
   `gemini-2.5-flash-image`. Gemini entra nella domanda sullo strumento per le immagini, accanto alle altre cinque strade.
-- **Clip**: con questa chiave non si vede nessun modello Veo, quindi per ora Gemini non fa clip.
+- **Clip**: con questa chiave non si vede nessun modello Veo; due richieste a `/v1beta/openai/videos` (con e senza immagine) rifiutate con 400 senza costi (13/12).
 - Ci sono anche voci TTS Gemini (non si usano: la voce resta eleven_v4) e la musica Lyria 3.
 - Costo: si quota prima della prima immagine; ogni spesa si registra con `preventivo.py registra gemini ...`.
+- **Prova immagine del 13/12**: `/images/generations` non serve i modelli Gemini (404, solo `predict`); `/chat/completions`
+  con `gemini-3-pro-image` genera l'immagine ma l'accesso compatibile non la restituisce («Unhandled generated data mime
+  type: image/jpeg»), e l'immagine probabilmente si paga lo stesso (~0,13 $). **Finché il segreto ha l'intestazione
+  `Authorization`, Gemini non serve né per immagini né per clip**: serve `x-goog-api-key` e l'API nativa.

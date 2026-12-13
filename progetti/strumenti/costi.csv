@@ -19,3 +19,4 @@ data,via,modello,costo,progetto,nota
 2026-12-13,higgsfield,grok_video_v15_lite,25,pictures2-trailer3,5 clip t3b c e f g
 2026-12-13,higgsfield,elevenlabs_v4,5.06,pictures2-trailer3,11 pezzi voce Luca + Achille-1 (differenza saldo 55.06)
 2026-12-13,heygen1,avatar,4,pictures2-trailer3,"avatar webm 10.8 s, 981->977"
+2026-12-13,gemini,gemini-3-pro-image,0.13,prova-gemini,USD stimati: immagine generata ma non restituita dall'accesso compatibile OpenAI (Unhandled generated data mime type image/jpeg); da verificare in AI Studio
