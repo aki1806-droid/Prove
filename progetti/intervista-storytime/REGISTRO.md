@@ -15,3 +15,10 @@ Etichetta Robin: «Intervista StoryTime». Orari Europe/Rome.
 | 1318723 | 13/12 21:00 | Short «Il consiglio» | TikTok, IG, FB×2 |
 
 Da fare su YouTube (limite di 5 al giorno): Trailer, Mappe, Eredità, La parola giusta, Il consiglio.
+
+## 13/12/2026 — intervista completa pubblicata (Robin 1318716)
+
+- Pubblicata alle 9:00 su tutti e tre i profili, nessun errore.
+- YouTube (18261, **fuori elenco**): https://www.youtube.com/watch?v=djGh1z7pRUo. Va reso pubblico quando si decide la data.
+- Facebook Achille Pagliaro: https://www.facebook.com/1515719284050642
+- Facebook La Rotta Giusta: https://www.facebook.com/1733074428318816
