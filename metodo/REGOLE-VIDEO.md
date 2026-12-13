@@ -76,6 +76,7 @@ chiede, proponendo già il testo pronto da approvare.
 |---|---|---|
 | Achille nuovo 1 | `9b851842ce54449fb9ff501751ca0271` | YouTube dei libri, chiusure dei reel, promo |
 | Luca Ward | `e4bd8d8a357f41a99502309874733c16` | narratore dei reel e dei booktrailer |
+| Luca Ward su Higgsfield | `fc6a1779-e2cb-4d6c-afe3-a68856a912be` (element «Luca», elevenlabs_v4) | stessa voce, clonata il 13/12; non si mescola con la HeyGen nella stessa serie |
 
 I pacchetti scrivono spesso «ElevenLabs, eleven_multilingual_v2, atempo 1,12»: con la strada HeyGen si usa invece
 `eleven_v4` e atempo 1,16, e lo si scrive nel registro.

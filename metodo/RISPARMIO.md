@@ -92,6 +92,10 @@ anonime (`voce_1..4.mp3`, `voci_cieco.mp3` con 1-4 bip prima di ognuna); la chia
   Appena creata, `elevenlabs_v4_turbo` ha risposto «Reference element is not ready»; `elevenlabs_v4` ha funzionato.
   **La clonazione è costata circa 40 crediti Higgsfield** (saldo da 45 a 4,08): costo non chiesto prima, errore da non
   ripetere. Prima di ogni clonazione o funzione nuova si legge il prezzo e lo si dice ad Achille.
+- **Voce «Luca» (narratore Luca Ward) clonata su Higgsfield il 13/12**: elemento `fc6a1779-e2cb-4d6c-afe3-a68856a912be`
+  (voice_type `element`), da 69 s generati con la voce HeyGen `e4bd8d8a357f41a99502309874733c16` (eleven_v4, chiave API,
+  ~1 credito HeyGen; testo in `progetti/risparmio-prova/voci/testo_luca.txt`). Uso autorizzato CISL FP, esteso da Achille
+  a Higgsfield il 13/12. Costo letto sul saldo: clonazione 40 crediti, prova da 12,3 s 0,92 (3004,08 → 2963,16).
 - I connettori HeyGen (account 1) e Heygen 2 con `create_speech` ora usano **HeyGen Voice**, il TTS proprio di HeyGen:
   è vietato dalla regola sulla voce e non è stato provato. La strada HeyGen per eleven_v4 resta solo la chiave API.
 - Il costo di ElevenLabs diretto misurato oggi (~440 al minuto) è meno della metà di quello scritto finora (1.040).

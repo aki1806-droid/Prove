@@ -186,6 +186,7 @@ Sempre modello eleven_v4, sempre la domanda sullo strumento prima di cominciare.
 | ElevenLabs diretto | `creative_generate_speech`, `eleven_v4` | `KerPEYZvLEWNATg4AARX` («Achille nuovo 1») | ~440 crediti ElevenLabs al minuto |
 | HeyGen passante | `heygen_api.py voce` (chiave API, account 1) | `9b851842ce54449fb9ff501751ca0271` | ~3,6 crediti HeyGen al minuto |
 | Higgsfield | `generate_audio`, model `elevenlabs_v4`, `dialogue` con `voice_type: element` | `5ea65dbf-4833-47b1-9236-5ab7eb70452c` («Achille-1», clonata il 13/12 dall'intervista StoryTime) | ~4,6 crediti Higgsfield al minuto |
+| Higgsfield, narratore | come sopra | `fc6a1779-e2cb-4d6c-afe3-a68856a912be` («Luca», clone della voce Luca Ward di HeyGen, 13/12) | ~4,6 crediti Higgsfield al minuto |
 
 I connettori HeyGen e Heygen 2 con `create_speech` usano HeyGen Voice (il TTS proprio di HeyGen): restano vietati.
 Le sorgenti non si mescolano dentro la stessa serie o lo stesso corso. Higgsfield non dà i tempi delle parole: per
