@@ -16,7 +16,7 @@ INTER = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 INTERB = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 CONTATTI = ['cisl.fp@aopd.veneto.it', 'Achille 391 127 1018', 'Giovanna Vullo 389 928 5301']
 # bande nere delle clip (cropdetect): w:h:x:y
-BANDE = {'t1c': '782:986:0:82', 't1e': '782:958:0:108', 't1f': '782:1064:0:44', 't2f': '786:1056:0:92'}
+BANDE = {'t1c': '782:986:0:82', 't1e': '782:958:0:108', 't1f': '782:1064:0:44', 't2f': '786:1056:0:92', 't3a': '1080:1800:0:110'}
 
 T = {
     1: dict(titolo='IL COLPO DEGLI ARRETRATI', tag='Il colpo più legale della storia.', genere='COLPO GROSSO',

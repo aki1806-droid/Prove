@@ -108,3 +108,10 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 - Musica HeyGen catalogo `11f633986c4549f98bb759163bd86036` («dark tense cinematic survival»), 53 s.
 - Avatar «Aki with a lapel microphone», webm 1080p, connettore account 1: audio asset `8b5c42480e4a4c43be2926df4b281ebf`,
   video `9203266a0b7d428d74512cd5a50f7e08`.
+
+### Trailer 3: montaggio e costo vero (13/12/2026)
+- Montati 9:16 e 16:9, 57,3 s (S1 8,6 · S2 6,6 · S3 9,4 · S4 7,1 · S5 13,5 · S6 12,1), volume medio −19,5 dB, picco −3,2 dB.
+- t3a (MAGI-2) ha una banda nera in alto: ritaglio `1080:1800:0:110` in BANDE. t3d è pulita.
+- Speso: Higgsfield 55,06 crediti (2963,16 → 2908,1: MAGI 25, Grok 25, voci ~5,06); HeyGen 1 connettore 4 crediti per l'avatar (981 → 977).
+  Nessuna spesa su chiave API HeyGen, Heygen 2 ed ElevenLabs.
+- In attesa del giudizio di Achille; niente Robin finché non dà l'OK.

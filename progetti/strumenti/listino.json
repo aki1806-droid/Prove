@@ -1,184 +1,184 @@
 {
- "_nota": "Costi MISURATI (saldo prima/dopo o credit_costs) salvo dove 'stima': true. Aggiornare con registra_costo.py dopo ogni generazione. Data base: 13/12/2026.",
- "valute": {
-  "higgsfield": "crediti Higgsfield (piano Plus mensile)",
-  "heygen1": "crediti premium HeyGen account 1 (Pro, 1.000+ al mese, rinnovo il 5)",
-  "heygen2": "crediti HeyGen account 2 (piano creator: 0 premium + add-on)",
-  "elevenlabs": "crediti ElevenLabs (Pro, ~1.029.000 al mese; 1.000 crediti = ~0,165 $)",
-  "openai": "dollari sulla chiave API (non misurato)"
- },
- "clip_5s": [
-  {
-   "via": "higgsfield",
-   "modello": "grok_video_v15_lite",
-   "qualita": 2,
-   "costo": 5,
-   "misurato": true
+  "_nota": "Costi MISURATI (saldo prima/dopo o credit_costs) salvo dove 'stima': true. Aggiornare con registra_costo.py dopo ogni generazione. Data base: 13/12/2026.",
+  "valute": {
+    "higgsfield": "crediti Higgsfield (piano Plus mensile)",
+    "heygen1": "crediti premium HeyGen account 1 (Pro, 1.000+ al mese, rinnovo il 5)",
+    "heygen2": "crediti HeyGen account 2 (piano creator: 0 premium + add-on)",
+    "elevenlabs": "crediti ElevenLabs (Pro, ~1.029.000 al mese; 1.000 crediti = ~0,165 $)",
+    "openai": "dollari sulla chiave API (non misurato)"
   },
-  {
-   "via": "higgsfield",
-   "modello": "magi_2",
-   "qualita": 3,
-   "costo": 12.5,
-   "misurato": true
+  "clip_5s": [
+    {
+      "via": "higgsfield",
+      "modello": "grok_video_v15_lite",
+      "qualita": 2,
+      "costo": 5,
+      "misurato": true
+    },
+    {
+      "via": "higgsfield",
+      "modello": "magi_2",
+      "qualita": 3,
+      "costo": 12.5,
+      "misurato": true
+    },
+    {
+      "via": "higgsfield",
+      "modello": "seedance_2_5 bozza",
+      "qualita": 1,
+      "costo": 15,
+      "stima": true
+    },
+    {
+      "via": "higgsfield",
+      "modello": "seedance_2_5",
+      "qualita": 3,
+      "costo": 35,
+      "misurato": true,
+      "pregiata": true
+    },
+    {
+      "via": "heygen1",
+      "modello": "seedance-2.5 (image_to_video)",
+      "qualita": 3,
+      "costo": 39,
+      "misurato": true,
+      "nota": "786x1178, circa 8 min in coda, 13/12",
+      "pregiata": true
+    },
+    {
+      "via": "heygen1",
+      "modello": "happywan-prime (image_to_video)",
+      "qualita": 2,
+      "costo": 17,
+      "misurato": true,
+      "nota": "17 sulla prova del 13/12, 20 sulle clip 6 s del trailer 1 di Pictures 2; code anche di ore"
+    },
+    {
+      "via": "heygen2",
+      "modello": "happywan-prime (image_to_video)",
+      "qualita": 2,
+      "costo": 17,
+      "misurato": true
+    },
+    {
+      "via": "elevenlabs",
+      "modello": "ltx-v2-fast",
+      "qualita": 1,
+      "costo": 727,
+      "misurato": true,
+      "dollari": 0.12
+    },
+    {
+      "via": "elevenlabs",
+      "modello": "seedance-v2.5-flash",
+      "qualita": 2,
+      "costo": 9163,
+      "stima": true,
+      "dollari": 1.51
+    },
+    {
+      "via": "elevenlabs",
+      "modello": "seedance-v2.5",
+      "qualita": 3,
+      "costo": 7046,
+      "dollari": 2.31,
+      "pregiata": true,
+      "misurato": true,
+      "nota": "addebitati 7.046 l'una sul trailer 2 di Pictures 2 (stima 14.093), 13/12"
+    }
+  ],
+  "immagine": [
+    {
+      "via": "higgsfield",
+      "modello": "gpt_image_2_6 media 1k",
+      "costo": 1,
+      "stima": true,
+      "qualita": 2
+    },
+    {
+      "via": "higgsfield",
+      "modello": "gpt_image_2_6 alta 2k",
+      "costo": 2,
+      "stima": true,
+      "qualita": 3
+    },
+    {
+      "via": "heygen1",
+      "modello": "create_image (nano-banana)",
+      "costo": 2,
+      "misurato": true,
+      "qualita": 2
+    },
+    {
+      "via": "openai",
+      "modello": "gpt-image-2.6-flare",
+      "costo": null,
+      "nota": "dollari, non misurato",
+      "qualita": 3
+    }
+  ],
+  "voce_al_minuto": [
+    {
+      "via": "heygen1",
+      "modello": "eleven_v4 passante (chiave API, portafoglio API)",
+      "costo": 3.6,
+      "misurato": true,
+      "qualita": 3,
+      "nota": "1 credito ogni 16,7 s di grezzo, per chiamata; voce clonata di Achille"
+    },
+    {
+      "via": "higgsfield",
+      "modello": "elevenlabs_v4_turbo",
+      "costo": 3.0,
+      "misurato": true,
+      "qualita": 2,
+      "nota": "provvisorio; solo voci del catalogo Higgsfield o clonate su Higgsfield"
+    },
+    {
+      "via": "higgsfield",
+      "modello": "elevenlabs_v4",
+      "costo": 4.6,
+      "misurato": true,
+      "qualita": 2,
+      "nota": "provvisorio; solo voci del catalogo Higgsfield o clonate su Higgsfield"
+    },
+    {
+      "via": "elevenlabs",
+      "modello": "eleven_v4 diretto",
+      "costo": 440,
+      "misurato": true,
+      "qualita": 3,
+      "nota": "91 crediti per 12,4 s il 13/12 (prima stimato 1.040/min)"
+    }
+  ],
+  "avatar_al_minuto": [
+    {
+      "via": "heygen1",
+      "modello": "Aki with a lapel microphone",
+      "costo": 45,
+      "stima": true,
+      "nota": "~9 crediti per 12 s misurati",
+      "qualita": 3
+    }
+  ],
+  "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
+  "saldi_ultimi": {
+    "_data": "2026-12-13 notte (letti per il trailer 3)",
+    "higgsfield": 2908.1,
+    "heygen1": 977,
+    "heygen2": 88,
+    "elevenlabs": 78749
   },
-  {
-   "via": "higgsfield",
-   "modello": "seedance_2_5 bozza",
-   "qualita": 1,
-   "costo": 15,
-   "stima": true
-  },
-  {
-   "via": "higgsfield",
-   "modello": "seedance_2_5",
-   "qualita": 3,
-   "costo": 35,
-   "misurato": true,
-   "pregiata": true
-  },
-  {
-   "via": "heygen1",
-   "modello": "seedance-2.5 (image_to_video)",
-   "qualita": 3,
-   "costo": 39,
-   "misurato": true,
-   "nota": "786x1178, circa 8 min in coda, 13/12",
-   "pregiata": true
-  },
-  {
-   "via": "heygen1",
-   "modello": "happywan-prime (image_to_video)",
-   "qualita": 2,
-   "costo": 17,
-   "misurato": true,
-   "nota": "17 sulla prova del 13/12, 20 sulle clip 6 s del trailer 1 di Pictures 2; code anche di ore"
-  },
-  {
-   "via": "heygen2",
-   "modello": "happywan-prime (image_to_video)",
-   "qualita": 2,
-   "costo": 17,
-   "misurato": true
-  },
-  {
-   "via": "elevenlabs",
-   "modello": "ltx-v2-fast",
-   "qualita": 1,
-   "costo": 727,
-   "misurato": true,
-   "dollari": 0.12
-  },
-  {
-   "via": "elevenlabs",
-   "modello": "seedance-v2.5-flash",
-   "qualita": 2,
-   "costo": 9163,
-   "stima": true,
-   "dollari": 1.51
-  },
-  {
-   "via": "elevenlabs",
-   "modello": "seedance-v2.5",
-   "qualita": 3,
-   "costo": 7046,
-   "dollari": 2.31,
-   "pregiata": true,
-   "misurato": true,
-   "nota": "addebitati 7.046 l'una sul trailer 2 di Pictures 2 (stima 14.093), 13/12"
-  }
- ],
- "immagine": [
-  {
-   "via": "higgsfield",
-   "modello": "gpt_image_2_6 media 1k",
-   "costo": 1,
-   "stima": true,
-   "qualita": 2
-  },
-  {
-   "via": "higgsfield",
-   "modello": "gpt_image_2_6 alta 2k",
-   "costo": 2,
-   "stima": true,
-   "qualita": 3
-  },
-  {
-   "via": "heygen1",
-   "modello": "create_image (nano-banana)",
-   "costo": 2,
-   "misurato": true,
-   "qualita": 2
-  },
-  {
-   "via": "openai",
-   "modello": "gpt-image-2.6-flare",
-   "costo": null,
-   "nota": "dollari, non misurato",
-   "qualita": 3
-  }
- ],
- "voce_al_minuto": [
-  {
-   "via": "heygen1",
-   "modello": "eleven_v4 passante (chiave API, portafoglio API)",
-   "costo": 3.6,
-   "misurato": true,
-   "qualita": 3,
-   "nota": "1 credito ogni 16,7 s di grezzo, per chiamata; voce clonata di Achille"
-  },
-  {
-   "via": "higgsfield",
-   "modello": "elevenlabs_v4_turbo",
-   "costo": 3.0,
-   "misurato": true,
-   "qualita": 2,
-   "nota": "provvisorio; solo voci del catalogo Higgsfield o clonate su Higgsfield"
-  },
-  {
-   "via": "higgsfield",
-   "modello": "elevenlabs_v4",
-   "costo": 4.6,
-   "misurato": true,
-   "qualita": 2,
-   "nota": "provvisorio; solo voci del catalogo Higgsfield o clonate su Higgsfield"
-  },
-  {
-   "via": "elevenlabs",
-   "modello": "eleven_v4 diretto",
-   "costo": 440,
-   "misurato": true,
-   "qualita": 3,
-   "nota": "91 crediti per 12,4 s il 13/12 (prima stimato 1.040/min)"
-  }
- ],
- "avatar_al_minuto": [
-  {
-   "via": "heygen1",
-   "modello": "Aki with a lapel microphone",
-   "costo": 45,
-   "stima": true,
-   "nota": "~9 crediti per 12 s misurati",
-   "qualita": 3
-  }
- ],
- "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
- "saldi_ultimi": {
-  "_data": "2026-12-13 notte (letti per il trailer 3)",
-  "higgsfield": 2963.16,
-  "heygen1": 981,
-  "heygen2": 88,
-  "elevenlabs": 78749
- },
- "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",
- "clonazione_voce": [
-  {
-   "via": "higgsfield",
-   "modello": "create_voice_from_confirmed_audio",
-   "costo": 40,
-   "misurato": true,
-   "nota": "saldo 45 -> 4,08 il 13/12 (clone + 0,92 di prova); costo NON quotato prima"
-  }
- ],
- "_pregiata": "clip «pregiate» (Seedance 2.5): le usano i pacchetti Cinema ed Equilibrio alto di preventivo.py"
+  "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",
+  "clonazione_voce": [
+    {
+      "via": "higgsfield",
+      "modello": "create_voice_from_confirmed_audio",
+      "costo": 40,
+      "misurato": true,
+      "nota": "saldo 45 -> 4,08 il 13/12 (clone + 0,92 di prova); costo NON quotato prima"
+    }
+  ],
+  "_pregiata": "clip «pregiate» (Seedance 2.5): le usano i pacchetti Cinema ed Equilibrio alto di preventivo.py"
 }
