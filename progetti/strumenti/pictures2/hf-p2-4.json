@@ -1,0 +1,68 @@
+[
+ {
+  "scena": 0,
+  "pezzo": 0,
+  "testo": "Ha chiesto quello che le spettava. Le hanno risposto di no. Poi più niente. Ora l'aula è piena, e tutti gli occhi sono su di lei.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 1,
+  "pezzo": 0,
+  "testo": "CISL FP Pictures presenta:",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 1,
+  "pezzo": 1,
+  "testo": "L'arringa. Perché ogni diritto merita una difesa.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 0,
+  "testo": "Una richiesta ignorata.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 1,
+  "testo": "Un termine che scade.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 2,
+  "testo": "Pagine fitte di parole difficili.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 3,
+  "testo": "E la sensazione di essere sola contro tutti.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 3,
+  "pezzo": 0,
+  "testo": "Il verdetto del pubblico: emozionante, e giusto. Firmato: chi una difesa l'ha avuta davvero.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 4,
+  "pezzo": 0,
+  "testo": "Ma nella realtà non devi arrivare in aula da sola.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 4,
+  "pezzo": 1,
+  "testo": "Per chi è iscritto ci sono consulenza e assistenza, dal primo dubbio fino alla vertenza. Leggiamo insieme le carte, ti diciamo cosa fare e ti stiamo accanto.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 5,
+  "pezzo": 0,
+  "testo": "Sono Achille, della CISL FP dell'Azienda Ospedale-Università di Padova. Se pensi che un tuo diritto non sia rispettato, parlane con noi prima che sia tardi. Iscriviti: la tua difesa comincia da qui. I contatti sono qui sotto.",
+  "voce": "5ea65dbf-4833-47b1-9236-5ab7eb70452c"
+ }
+]
