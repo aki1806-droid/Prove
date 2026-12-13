@@ -160,6 +160,14 @@
       "stima": true,
       "nota": "~9 crediti per 12 s misurati",
       "qualita": 3
+    },
+    {
+      "via": "heygen2",
+      "modello": "avatar foto ded19f7e (Avatar 6 Turbo, webm 1080p)",
+      "costo": 22.4,
+      "stima": false,
+      "nota": "5 crediti per 13,4 s misurati il 13/12 (88 -> 83), trailer 4",
+      "qualita": 3
     }
   ],
   "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",

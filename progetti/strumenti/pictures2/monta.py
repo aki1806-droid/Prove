@@ -42,7 +42,9 @@ T = {
             s1=['t4e', 't4a'], s2='t4d', s3=['t4b', 'img:t4c', 't4c', 't4e'], s4='t4g',
             s5=[('t4f', 'NON DEVI DIFENDERTI\nDA SOLA.'), ('img:t4h', 'CONSULENZA E ASSISTENZA:\nDAL PRIMO DUBBIO\nALLA VERTENZA.')],
             s6='t4h', critica=('IL VERDETTO DEL PUBBLICO', '“Emozionante,\ne giusto.”', 'chi una difesa l\'ha avuta davvero'),
-            invito='SE UN TUO DIRITTO\nNON È RISPETTATO'),
+            invito='SE UN TUO DIRITTO\nNON È RISPETTATO',
+            # avatar foto di Heygen 2 (9:16 a tutta larghezza): righe 40-1100, appoggiato a destra, bordo sinistro sfumato
+            avatar_foto=dict(y0=40, h=1060, w9=880, w16=720)),
 }
 
 # Trailer con le voci di Higgsfield (Achille, 13/12): «Luca» e «Achille-1», un pezzo per frase (hf-p2-N.json,
@@ -396,10 +398,14 @@ def monta(n, fmt):
     tot = sum(s['durata'] for s in sc)
     t6 = S6['inizio']
     av = f'{P}/avatar/t{n}.webm'
+    af = c.get('avatar_foto')
+    ch = af['h'] if af else 1072
     if v_ := (H > W):
-        aw = 800; ax, ay = W - aw + 70, H - round(1072 * aw / 1080)
+        aw = af['w9'] if af else 800; ax, ay = W - aw + (60 if af else 70), H - round(ch * aw / 1080)
     else:
-        aw = 1000; ax, ay = W - aw + 40, H - round(1072 * aw / 1080)
+        aw = af['w16'] if af else 1000; ax, ay = W - aw + 40, H - round(ch * aw / 1080)
+    taglio = (f"crop=1080:{af['h']}:0:{af['y0']}" if af else 'crop=1080:1072:420:0')
+    sfuma = (",geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*min(1,X/90)'" if af else '')
     logo = Image.open(LOGO)
     if not v_:   # nel 16:9 il logo sta nello stesso angolo, ritagliato
         L2 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); L2.alpha_composite(logo.crop((0, 0, 1080, 1080)))
@@ -413,7 +419,7 @@ def monta(n, fmt):
     m5 = S5['inizio']
     fil = [f'[0:v][1:v]overlay=0:0:shortest=1[l]',
            # avatar: il busto (x 440-1520 del webm), scalato, con il taglio sul bordo basso; ombra morbida dietro
-           f'[2:v]fps={FPS},format=rgba,crop=1080:1072:420:0,scale={aw}:-2:flags=lanczos,fade=in:st={t6:.3f}:d=0.4:alpha=1,split[av][om]',
+           f'[2:v]fps={FPS},format=rgba,{taglio},scale={aw}:-2:flags=lanczos{sfuma},fade=in:st={t6:.3f}:d=0.4:alpha=1,split[av][om]',
            '[om]lutrgb=r=0:g=0:b=0,boxblur=luma_radius=24:alpha_radius=24,colorchannelmixer=aa=0.55[al]',
            f"[l][al]overlay=x={ax - 20}:y={ay + 16}:eof_action=pass[l2];[l2][av]overlay=x={ax}:y={ay}:eof_action=pass,format=yuv420p[v]",
            '[3:a]aformat=channel_layouts=stereo,volume=1.0[vo]',
