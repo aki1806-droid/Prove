@@ -72,3 +72,13 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
   T2 `e633e42200020cd4b3fd6000a1a791c7` (13,0 s). Costo dei due: 9 crediti. Saldo account 1: **1.037**.
 - Musica dal catalogo HeyGen: T1 colpo grosso `1c79d16abba2448492ecd79b116153f5`, T2 spionaggio
   `4ddceb87c2c24f6bb85726873f99e612`; tappeto per S5-S6 `133f4f91a02a4ed89d41d74a34e63938`. «braam» della stagione 1.
+
+## 13/12/2026 — montaggio dei trailer 1 e 2 (`strumenti/pictures2/monta.py`)
+
+- Uscite in `output/` (fuori da git), 1080×1920 e 1920×1080, 30 fps, −16,5 LUFS:
+  - Il colpo degli arretrati: 52,0 s (S1 7,8 · S2 6,0 · S3 7,8 · S4 7,4 · S5 10,7 · S6 12,4);
+  - Agente in reperibilità: 56,9 s (S1 8,4 · S2 6,4 · S3 7,8 · S4 6,7 · S5 13,3 · S6 14,3).
+- Logo in alto a sinistra; «Recensioni di fantasia» leggibile in S4; nessun sottotitolo impresso. Musica a −20 dB circa fino a S5,
+  poi il tappeto. «braam» su S1, sul titolo e su S3. Avatar in basso a destra senza cornice; contatti AOUP nella scheda sopra.
+- t2h è uscita come dittico: in S5 e S6 si usa un riquadro per volta (crop), senza rigenerare.
+- In attesa che Achille li veda: niente Robin prima del suo OK.

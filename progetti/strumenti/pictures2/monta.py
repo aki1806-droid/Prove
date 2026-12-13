@@ -28,8 +28,8 @@ T = {
     2: dict(titolo='AGENTE IN REPERIBILITÀ', tag='Missione: sapere quando sei davvero in servizio.', genere='SPIONAGGIO',
             accento=(229, 56, 59), musica='musica_t2.wav',
             s1=['t2a', 't2b'], s2='t2e', s3=['t2c', 't2d', 't2f', 't2g'], s4='t2a',
-            s5=[('img:t2h', 'REGOLE, LIMITI E COMPENSI\nSCRITTI NEL CONTRATTO.'), ('img:t2h', 'PIÙ SIAMO,\nPIÙ CONTIAMO.')],
-            s6='t2h', critica=('LA CRITICA È UNANIME', '“Tesissimo, fino\nall\'ultimo squillo.”', 'chi dorme con il telefono sul comodino'),
+            s5=[('img:t2h@1024:768:0:768', 'REGOLE, LIMITI E COMPENSI\nSCRITTI NEL CONTRATTO.'), ('img:t2h@1024:750:0:0', 'PIÙ SIAMO,\nPIÙ CONTIAMO.')],
+            s6='t2h@1024:750:0:0', critica=('LA CRITICA È UNANIME', '“Tesissimo, fino\nall\'ultimo squillo.”', 'chi dorme con il telefono sul comodino'),
             invito='SE LA REPERIBILITÀ TI TOGLIE\nPIÙ DI QUANTO TI RESTITUISCE'),
 }
 
@@ -228,9 +228,11 @@ def inquadratura(src, d, W, H, out, scuro=1.0, sfoca=False, ss=0.0):
     """una clip (o una foto con 'img:') per d secondi a tutto schermo; in 16:9 la verticale sta al centro sul suo sfondo sfocato"""
     v = H > W
     if src.startswith('img:'):
-        ins = ['-loop', '1', '-framerate', str(FPS), '-t', f'{d + 0.5:.3f}', '-i', f'{P}/img/{src[4:]}.png']
+        # 'img:t2h@w:h:x:y' prende solo un riquadro della foto (t2h è uscita come dittico)
+        nm, _, rq = src[4:].partition('@')
+        ins = ['-loop', '1', '-framerate', str(FPS), '-t', f'{d + 0.5:.3f}', '-i', f'{P}/img/{nm}.png']
         base = '[0:v]'
-        pre = ''
+        pre = f'crop={rq},' if rq else ''
     else:
         c = f'{P}/clip/{src}.mp4'
         L = dur(c) - 0.1 - ss
