@@ -41,7 +41,8 @@ Voce: Luca Ward `e4bd8d8a357f41a99502309874733c16`, narratore dei reel.
   scritti con `contatti.py`. File: img/Volantino_Perseo_Sirio_CISL_FP.png/.jpg (2048×3072).
 - Immagini del video: 7 con ChatGPT (`immagini.py`), tutte buone al primo colpo.
 - Clip Higgsfield Seedance 2.5, 5 s, 720×1280, 35 crediti l'una: c1, c3, c4, c5, c7 riuscite (175 crediti).
-  c2 rifiutata alla sottomissione con «Out of credits» (batch di 6 su 244 crediti): non rilanciata, la scena 2 usa
+  c2 rifiutata alla sottomissione con «Out of credits» (batch di 6 su 244 crediti), rifatta su richiesta di Achille
+  (35 crediti, job f8df3b39, buona al primo colpo; restano 34 crediti). Prima versione: la scena 2 usava
   l'immagine c2 con zoom lento; la scena 6 usa l'immagine c6 (scelta per stare nel budget).
 - Voce: Luca Ward via HeyGen (`heygen_api.py voce`), 59,5 s grezzi, atempo 1,16; musica HeyGen 3a23e5c8274e493a9586d30c85e31933.
 - Montaggio `monta.py`: 56,6 s, −16,6 LUFS, 9:16 e 16:9 (sfondo sfocato).
