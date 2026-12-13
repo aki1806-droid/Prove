@@ -167,3 +167,11 @@ Robin). Non si sceglie da soli, nemmeno quando una strada è già stata usata ne
 
 Nella domanda si dicono, quando si sanno, costo e tempi di ogni strada. Una generazione non riuscita non si rilancia da
 sola: ci si ferma e si spiega.
+
+## Preventivo sempre, con tre alternative di qualità
+
+Dal 13 dicembre 2026 (Achille: «voglio sempre preventivi, ma anche alternative di qualità; voglio spendere meno ma non
+rinunciare alla qualità»): **prima di ogni progetto** si leggono i saldi e si presenta il preventivo di
+`progetti/strumenti/preventivo.py` con tre pacchetti, **Qualità piena**, **Equilibrio** e **Risparmio** (mai sotto la
+qualità 2), insieme alle domande fisse sugli strumenti. Ogni spesa reale si registra con `preventivo.py registra`.
+Listino, qualità e regole di risparmio: `metodo/RISPARMIO.md`.

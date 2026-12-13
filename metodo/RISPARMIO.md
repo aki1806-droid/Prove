@@ -33,8 +33,15 @@ Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 n
 
 ## 2. Regole fisse
 
-1. **Preventivo prima di tutto.** `python3 progetti/strumenti/preventivo.py --immagini N --clip N --voce MIN --saldi ...`
-   va mostrato ad Achille insieme alle domande fisse sugli strumenti. La scelta resta sua.
+1. **Preventivo sempre, con tre alternative** (Achille, 13/12: «voglio sempre preventivi, ma anche alternative di
+   qualità»). Prima di ogni progetto si leggono i saldi e si lancia
+   `python3 progetti/strumenti/preventivo.py --immagini N --clip N --voce MIN --saldi ...`, che propone:
+   - **Qualità piena**: tutto in qualità 3;
+   - **Equilibrio**: qualità 3 per immagini, voce, avatar e le clip di copertina (un terzo), qualità 2 per le altre;
+   - **Risparmio**: tutto in qualità almeno 2.
+   Le tre righe vanno nella domanda sugli strumenti, con il totale per piattaforma e la percentuale di saldo. La scelta
+   resta di Achille; senza risposta si sta sull'Equilibrio solo se lui l'ha già detto per quel progetto.
+   Nessun pacchetto scende sotto la qualità 2: la qualità 1 serve solo per le bozze.
 2. **Animare solo ciò che deve muoversi.** Zoom, panoramiche, rallenti, ping-pong, testi, luci e particelle si fanno
    gratis in montaggio (ffmpeg zoompan, setpts, reverse). Una clip pagata solo quando il soggetto deve fare un'azione.
 3. **Una clip, più usi.** Una clip da 5 s rallentata e in ping-pong copre 10–15 s di scena; la stessa serve al 9:16 e al 16:9.
@@ -45,7 +52,8 @@ Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 n
    diretto a parità di voce e modello (eleven_v4). La domanda sulla voce si fa comunque.
 7. **Immagini su Higgsfield gpt_image_2_6** (stesso modello di ChatGPT, 1–2 crediti) se Achille accetta; ChatGPT API resta
    per le modifiche con riferimenti multipli.
-8. **ElevenLabs non si usa per le clip** salvo ltx-v2-fast: i crediti ElevenLabs servono alla voce.
+8. **Le clip ElevenLabs solo quando il saldo è ampio** (dopo il rinnovo del 14): se la voce va con ElevenLabs diretto,
+   i suoi crediti si tengono per la voce. ltx-v2-fast è solo bozza.
 9. **Tutto ciò che si paga si archivia** (`progetti/<progetto>/clip`, `img`) e si riusa: sfondi, mascotte, scene ricorrenti.
    Prima di generare si cerca nell'archivio dei progetti simili.
 10. **Registrare ogni spesa**: `preventivo.py registra <via> <modello> <costo> <progetto>`. Con i dati veri il listino si
@@ -57,4 +65,10 @@ Saldi al 13/12 sera: Higgsfield **46,52** (Plus; atteso ~16 dopo la prova: +30 n
 Stessa immagine, stesso prompt, sei strade. In `progetti/risparmio-prova/` il confronto anonimo A–F; la chiave è in
 `chiave.json`. Achille sceglie quali sono accettabili senza sapere quanto costano: ogni scelta entra qui sotto come regola.
 
-**Esito:** in attesa della scelta di Achille.
+**Qualità provvisorie** in `listino.json` (3 piena, 2 buona, 1 bozza), date guardando i fotogrammi: Seedance, MAGI-2
+qualità 3; HeyGen happywan-prime e Grok Lite qualità 2; ElevenLabs ltx-v2-fast qualità 1 (i lingotti quasi non si muovono).
+
+**Esito:** in attesa della scelta di Achille. Le lettere che accetta passano a qualità 3 (o 2), le altre scendono.
+
+**Da provare:** HeyGen account 1 offre anche `seedance-2.5` in image_to_video, prezzo non dichiarato. Con 1.020 crediti
+potrebbe essere la strada di qualità piena più conveniente: una clip di prova, su consenso di Achille.
