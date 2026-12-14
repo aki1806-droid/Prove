@@ -112,7 +112,7 @@ Nella bozza SendFox 3169008 vanno sostituiti così:
 
 | Link Formly | Diventa il link della riga |
 |---|---|
-| `https://form.getformly.com/f/ug983Z` (5 volte) | Festivo infrasettimanale |
+| `https://form.getformly.com/f/ug983Z` (4 volte) | Festivo infrasettimanale |
 | `https://form.getformly.com/f/9AYmxv` (2 volte) | Indennità di turno durante le ferie |
 | `https://form.getformly.com/f/kkwFYZ` (2 volte) | Buoni pasto |
 
