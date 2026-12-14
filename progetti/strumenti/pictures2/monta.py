@@ -52,6 +52,13 @@ T = {
             s6='t5h', critica=('LA CRITICA', '“Avvincente, fino\nall\'ultimo minuto\ndi riposo.”', 'chi la pausa non la vede da settimane'),
             invito='SE LE TUE PAUSE\nSPARISCONO',
             avatar_foto=dict(y0=320, h=940, w9=1040, w16=760, alone=True)),
+    6: dict(titolo='LA COMPAGNIA DELLA PROGRESSIONE', tag='Ogni passo avanti merita di essere riconosciuto.', genere='FANTASY EPICO',
+            accento=(92, 140, 225), musica='musica_t6.wav',
+            s1=['t6a', 't6b'], s2='t6d', s3=['t6c', 'img:t6a', 't6e', 't6g'], s4='img:t6d',
+            s5=[('t6f', 'QUI NON SERVONO\nMAGIE.'), ('img:t6g', 'PROGRESSIONI\nE DIFFERENZIALI:\nREGOLE E SCADENZE.')],
+            s6='t6h', critica=('LA CRITICA', '“Epico, come vedere\nfinalmente l\'aumento\nin busta.”', 'chi aspettava la progressione da dieci anni'),
+            invito='SE LA TUA\nPROGRESSIONE\nNON ARRIVA',
+            avatar_foto=dict(y0=100, h=1180, w9=900, w16=720)),
 }
 
 # Trailer con le voci di Higgsfield (Achille, 13/12): «Luca» e «Achille-1», un pezzo per frase (hf-p2-N.json,
@@ -440,7 +447,8 @@ def monta(n, fmt):
     fil.append(''.join(mix) + f'amix=inputs={len(mix)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[au]')
     os.makedirs(f'{P}/output', exist_ok=True)
     nome = {1: 'CISL_FP_Pictures_2_Il_colpo_degli_arretrati', 2: 'CISL_FP_Pictures_2_Agente_in_reperibilita',
-            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte', 4: 'CISL_FP_Pictures_2_L_arringa', 5: 'CISL_FP_Pictures_2_Chi_ha_rubato_la_pausa'}[n] + f'_{fmt}'
+            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte', 4: 'CISL_FP_Pictures_2_L_arringa', 5: 'CISL_FP_Pictures_2_Chi_ha_rubato_la_pausa',
+            6: 'CISL_FP_Pictures_2_La_compagnia_della_progressione'}[n] + f'_{fmt}'
     out = f'{P}/output/{nome}.mp4'
     ff(*ins, '-filter_complex', ';'.join(fil), '-map', '[v]', '-map', '[au]', '-t', f'{tot:.3f}', '-r', str(FPS),
        '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out)
