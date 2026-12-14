@@ -154,3 +154,21 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 - Speso: ElevenLabs 9.240 crediti; Higgsfield 5,29 (voci, 2853,27 → 2847,98); Heygen 2 4 crediti per 12,6 s (83 → 79).
   Nessuna spesa su HeyGen 1 (connettore 977, chiave API 1,12 $). Immagini ChatGPT in dollari, non misurate.
 - In attesa del giudizio di Achille; niente Robin finché non dà l'OK.
+
+## 14/12/2026 — trailer 6 «La compagnia della progressione» (Achille: clip ElevenLabs Kling, voci Higgsfield, avatar Heygen 2 maglione crema)
+
+- **ChatGPT non disponibile**: l'API OpenAI ha risposto 429 «no credits remaining» a tutte e otto le richieste (nessun
+  addebito, nessun nuovo tentativo). Achille ha scelto **Higgsfield GPT Image 2.6** (2:3, alta, 2k): stesso stile della serie.
+  t6b e t6h sono uscite come collage di tre riquadri: rifatte (Achille) con «una sola immagine, niente collage».
+  t6a era in letterbox: tolte le bande nere (1360×1560) e ricaricata su Higgsfield per la clip.
+- Clip **ElevenLabs Kling 2.5 Turbo**, flow `OcNTnpT17t9to9nOXEr9`: sette clip da 5 s, verticali 1172×1764 (t6a 1344×1540),
+  **2.121 crediti l'una, addebitati per intero** (sul trailer 5 erano stati la metà).
+- Voci Higgsfield `elevenlabs_v4`: 10 pezzi «Luca» + chiusura «Achille-1» (`hf-p2-6.json`, `hf6/`).
+- Musica HeyGen catalogo `afae7377af7547738f5a971e71e89e5c` («heroic fantasy adventure orchestra»), 94 s, abbassata di 6 dB.
+- Avatar **Heygen 2**, look `29605ba211d24a55bccc96c39cb2d8b4` (maglione crema), webm 1080p 9:16: audio asset
+  `552577f8039849f889ac25cb4bd71949`, video `bbbdb6b17078af38311e12330a74781d`. Trasparenza pulita; righe 100-1280 (mani escluse),
+  9:16 largo 900, 16:9 largo 720, nessun alone (maglione chiaro), mai cornice.
+- Montati 9:16 e 16:9, 62,69 s (S1 10,4 · S2 7,8 · S3 10,0 · S4 8,3 · S5 12,1 · S6 14,0), volume medio −19,8 dB, picco −1,4 dB.
+- Speso: ElevenLabs 14.847 crediti (69.509 → 54.662, ≈ 2,45 $); Higgsfield 35,29 (2847,98 → 2812,69: 10 immagini + 11 voci);
+  Heygen 2 4 crediti (79 → 75). Nessuna spesa su HeyGen 1 (connettore 977, chiave API 1,12 $) né su OpenAI.
+- In attesa del giudizio di Achille; niente Robin finché non dà l'OK.

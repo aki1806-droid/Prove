@@ -99,9 +99,10 @@
     {
       "via": "higgsfield",
       "modello": "gpt_image_2_6 alta 2k",
-      "costo": 2,
-      "stima": true,
-      "qualita": 3
+      "costo": 3,
+      "qualita": 3,
+      "misurato": true,
+      "nota": "quotata 2, misurata ~3 l'una sul trailer 6 (35,29 con 11 voci)"
     },
     {
       "via": "heygen1",
@@ -114,7 +115,7 @@
       "via": "openai",
       "modello": "gpt-image-2.6-flare",
       "costo": null,
-      "nota": "dollari, non misurato",
+      "nota": "dollari, non misurato; il 14/12 l'account OpenAI ha finito i crediti (429)",
       "qualita": 3
     }
   ],
@@ -172,11 +173,11 @@
   ],
   "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
   "saldi_ultimi": {
-    "_data": "2026-12-14 notte (dopo il trailer 5)",
-    "higgsfield": 2847.98,
+    "_data": "2026-12-14 notte (dopo il trailer 6)",
+    "higgsfield": 2812.69,
     "heygen1": 977,
-    "heygen2": 79,
-    "elevenlabs": 69509
+    "heygen2": 75,
+    "elevenlabs": 54662
   },
   "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",
   "clonazione_voce": [

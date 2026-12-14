@@ -29,3 +29,6 @@ data,via,modello,costo,progetto,nota
 2026-12-14,elevenlabs,veo-3.1-lite,6060,pictures2-t5,4 clip 8 s 16:9 720p: 1212 x3 + 2424 (t5g)
 2026-12-14,heygen2,avatar_photo_6turbo,4,pictures2-t5,"12.6 s webm 1080p maglione nero, misurato 83->79"
 2026-12-14,higgsfield,elevenlabs_v4,5.29,pictures2-t5,11 voci Luca + Achille-1 (saldo 2853.27->2847.98)
+2026-12-14,higgsfield,gpt_image_2_6+elevenlabs_v4,35.29,pictures2-t6,10 immagini 2k (8 + 2 rifatte per collage) e 11 voci; saldo 2847.98->2812.69
+2026-12-14,elevenlabs,kling-2.5-turbo,14847,pictures2-t6,7 clip 5 s a 2.121 l'una (69.509->54.662)
+2026-12-14,heygen2,avatar6-turbo,4,pictures2-t6,"avatar maglione crema 12,7 s (79->75)"
