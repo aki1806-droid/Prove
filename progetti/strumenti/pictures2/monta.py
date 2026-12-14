@@ -45,6 +45,13 @@ T = {
             invito='SE UN TUO DIRITTO\nNON È RISPETTATO',
             # avatar foto di Heygen 2 (9:16 a tutta larghezza): righe 40-1100, appoggiato a destra, bordo sinistro sfumato
             avatar_foto=dict(y0=40, h=1060, w9=880, w16=720)),
+    5: dict(titolo='CHI HA RUBATO LA PAUSA?', tag='Un mistero che si ripete a ogni turno.', genere='GIALLO',
+            accento=(98, 178, 120), musica='musica_t5.wav',
+            s1=['t5a', 'img:t5b'], s2='t5d', s3=['t5b', 't5c', 'img:t5c', 't5e'], s4='img:t5d',
+            s5=[('t5f', 'QUI NON SERVE\nUN DETECTIVE.'), ('t5g', 'PAUSE E RIPOSI:\nREGOLE,\nNON FAVORI.')],
+            s6='t5h', critica=('LA CRITICA', '“Avvincente, fino all\'ultimo\nminuto di riposo.”', 'chi la pausa non la vede da settimane'),
+            invito='SE LE TUE PAUSE\nSPARISCONO',
+            avatar_foto=dict(y0=320, h=940, w9=880, w16=720, alone=True)),
 }
 
 # Trailer con le voci di Higgsfield (Achille, 13/12): «Luca» e «Achille-1», un pezzo per frase (hf-p2-N.json,
@@ -420,8 +427,9 @@ def monta(n, fmt):
     fil = [f'[0:v][1:v]overlay=0:0:shortest=1[l]',
            # avatar: il busto (x 440-1520 del webm), scalato, con il taglio sul bordo basso; ombra morbida dietro
            f'[2:v]fps={FPS},format=rgba,{taglio},scale={aw}:-2:flags=lanczos{sfuma},fade=in:st={t6:.3f}:d=0.4:alpha=1,split[av][om]',
-           '[om]lutrgb=r=0:g=0:b=0,boxblur=luma_radius=24:alpha_radius=24,colorchannelmixer=aa=0.55[al]',
-           f"[l][al]overlay=x={ax - 20}:y={ay + 16}:eof_action=pass[l2];[l2][av]overlay=x={ax}:y={ay}:eof_action=pass,format=yuv420p[v]",
+           ('[om]lutrgb=r=255:g=245:b=225,boxblur=luma_radius=30:alpha_radius=30,colorchannelmixer=aa=0.5[al]' if af and af.get('alone') else
+            '[om]lutrgb=r=0:g=0:b=0,boxblur=luma_radius=24:alpha_radius=24,colorchannelmixer=aa=0.55[al]'),
+           f"[l][al]overlay=x={ax - (0 if af and af.get('alone') else 20)}:y={ay + (0 if af and af.get('alone') else 16)}:eof_action=pass[l2];[l2][av]overlay=x={ax}:y={ay}:eof_action=pass,format=yuv420p[v]",
            '[3:a]aformat=channel_layouts=stereo,volume=1.0[vo]',
            f'[4:a]aloop=loop=-1:size=2e9,atrim=0:{m5 + 0.6:.3f},aformat=channel_layouts=stereo,volume=0.13,afade=t=out:st={m5 - 0.2:.3f}:d=0.6[mu]',
            f'[5:a]aloop=loop=-1:size=2e9,atrim=0:{tot - m5:.3f},aformat=channel_layouts=stereo,volume=0.09,afade=t=in:d=1.2,'
@@ -432,7 +440,7 @@ def monta(n, fmt):
     fil.append(''.join(mix) + f'amix=inputs={len(mix)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[au]')
     os.makedirs(f'{P}/output', exist_ok=True)
     nome = {1: 'CISL_FP_Pictures_2_Il_colpo_degli_arretrati', 2: 'CISL_FP_Pictures_2_Agente_in_reperibilita',
-            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte', 4: 'CISL_FP_Pictures_2_L_arringa'}[n] + f'_{fmt}'
+            3: 'CISL_FP_Pictures_2_Naufraghi_della_notte', 4: 'CISL_FP_Pictures_2_L_arringa', 5: 'CISL_FP_Pictures_2_Chi_ha_rubato_la_pausa'}[n] + f'_{fmt}'
     out = f'{P}/output/{nome}.mp4'
     ff(*ins, '-filter_complex', ';'.join(fil), '-map', '[v]', '-map', '[au]', '-t', f'{tot:.3f}', '-r', str(FPS),
        '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out)
