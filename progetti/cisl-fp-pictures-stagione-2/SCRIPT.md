@@ -50,3 +50,14 @@ Contatti a schermo in S6: cisl.fp@aopd.veneto.it · Achille 391 127 1018 · Giov
 - **S4 critica:** La critica: avvincente, fino all'ultimo minuto di riposo. Firmato: chi la pausa non la vede da settimane.
 - **S5 colpo di scena:** Ma qui non serve un detective. La pausa durante il turno e il riposo tra un turno e l'altro sono regole, non favori. Se saltano, controlliamo insieme i turni e chiediamo che vengano rispettate.
 - **S6 Achille:** Sono Achille, della CISL FP dell'Azienda Ospedale-Università di Padova. Se le tue pause spariscono e i riposi si accorciano, segnalacelo. Iscriviti: insieme risolviamo il caso. I contatti sono qui sotto.
+
+## 6 · La compagnia della progressione (fantasy epico) · tema: progressioni economiche e differenziali
+
+*Bozza del 14/12/2026, da approvare da Achille.*
+
+- **S1 gancio:** In un regno di corsie e di turni, una compagnia cammina da anni. Ha coraggio, esperienza, cicatrici. Ma la sua busta paga è ferma al primo giorno.
+- **S2 titolo:** CISL FP Pictures presenta: La compagnia della progressione. Ogni passo avanti merita di essere riconosciuto.
+- **S3 trailer:** Un bando da decifrare. Anni di servizio, punteggi, valutazioni. Una scadenza che arriva in silenzio. E un passo avanti che nessuno ti regala.
+- **S4 critica:** La critica: epico, come vedere finalmente l'aumento in busta. Firmato: chi aspettava la progressione da dieci anni.
+- **S5 colpo di scena:** Ma qui non servono magie. Le progressioni economiche e i differenziali hanno regole, requisiti e scadenze. Li controlliamo con te, domanda per domanda, perché nessuno resti indietro.
+- **S6 Achille:** Sono Achille, della CISL FP dell'Azienda Ospedale-Università di Padova. Se vuoi sapere quando tocca a te, o se ti sembra di essere stato saltato, scrivici. Iscriviti: nessuno avanza da solo. I contatti sono qui sotto.
