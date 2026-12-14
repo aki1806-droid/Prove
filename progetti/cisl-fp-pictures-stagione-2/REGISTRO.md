@@ -135,3 +135,22 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
   (88 → 83), primo costo misurato su quell'account**. Nessuna spesa su HeyGen 1 (connettore e chiave API) ed ElevenLabs.
 - Heygen 2: premium a 0 fino al 30/12, restano 83 crediti aggiuntivi.
 - In attesa del giudizio di Achille; niente Robin finché non dà l'OK.
+
+## 14/12/2026 — trailer 5 «Chi ha rubato la pausa?» (Achille: pacchetto 5 Equilibrio con clip ElevenLabs, voci Higgsfield, avatar Heygen 2)
+
+- Immagini ChatGPT t5a-t5h (giallo, accento verde). Voci Higgsfield `elevenlabs_v4`: 10 pezzi «Luca» + chiusura «Achille-1»
+  (`strumenti/pictures2/hf-p2-5.json`, audio in `hf5/`).
+- Clip **ElevenLabs**, flow `FyqXuVJpUGgTa5OwVIR8`: Kling 2.5 Turbo (5 s, 1176×1764 verticale, nitide) e Veo 3.1 Lite.
+  **Veo 3.1 Lite ignora «verticale»: esce 1280×720 16:9, 8 s, con audio.** Non rilanciata: nel 9:16 è ritagliata al centro ed
+  è più morbida. Per i prossimi verticali su ElevenLabs meglio Kling.
+- Costo vero ElevenLabs: 9.240 crediti (78.749 → 69.509, ≈ 1,52 $); i costi addebitati non coincidono con le stime `estimate_only`.
+- Musica HeyGen catalogo `981a86ae17974e0090511cd515768386`, 92 s.
+- Avatar **Heygen 2**, look `690f805f4f5b4963af6b680cc3f71bc9` (maglione nero alla scrivania), webm 1080p 9:16:
+  audio asset `543baf8f49024c8e9b3619fe6ff55bcb`, video `70e06bfee322eb229704df7809c9772a`. Trasparenza pulita.
+  Montaggio: righe 320-1260 (testa e spalle, mani escluse), 9:16 largo 1040, 16:9 largo 760, alone chiaro perché il maglione è
+  nero (`alone=True`), mai cornice.
+- Montati 9:16 e 16:9, 58,36 s (S1 8,4 · S2 6,5 · S3 9,4 · S4 8,1 · S5 12,1 · S6 13,8), volume medio −19,4 dB, picco −1,6 dB.
+  Seconda passata: critica spezzata su tre righe (usciva dal quadro), avatar ingrandito, alone più visibile.
+- Speso: ElevenLabs 9.240 crediti; Higgsfield 5,29 (voci, 2853,27 → 2847,98); Heygen 2 4 crediti per 12,6 s (83 → 79).
+  Nessuna spesa su HeyGen 1 (connettore 977, chiave API 1,12 $). Immagini ChatGPT in dollari, non misurate.
+- In attesa del giudizio di Achille; niente Robin finché non dà l'OK.
