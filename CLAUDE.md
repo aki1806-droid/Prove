@@ -58,6 +58,8 @@ Higgsfield, senza chiederglielo. **Seed Audio non si usa mai più**, e nessun
 altro modello predefinito di uno strumento: se lo strumento indicato non dà
 `eleven_v4` con la voce richiesta, ci si ferma e lo si dice, non si ripiega.
 
+**Su Higgsfield `eleven_v4` c'è, ma con il suo nome.** Il modello è `elevenlabs_v4` (parametro `dialogue`, con la voce come elemento); `text2speech_v2` con `variant: "elevenlabs"` non dice la versione e non riproduce la voce clonata — Achille l'ha sentita il 14 dicembre 2026 e non era la sua. Su Higgsfield si usa solo `elevenlabs_v4`.
+
 **Se esce un modello più avanzato di `eleven_v4`, Achille va avvisato.**
 Prima di generare una voce si guarda l'elenco dei modelli disponibili; se ce
 n'è uno più recente lo si segnala subito, e si continua con `eleven_v4`
