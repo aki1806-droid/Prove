@@ -41,3 +41,12 @@ Contatti a schermo in S6: cisl.fp@aopd.veneto.it · Achille 391 127 1018 · Giov
 - **S4 critica:** Il verdetto del pubblico: emozionante, e giusto. Firmato: chi una difesa l'ha avuta davvero.
 - **S5 colpo di scena:** Ma nella realtà non devi arrivare in aula da sola. Per chi è iscritto ci sono consulenza e assistenza, dal primo dubbio fino alla vertenza. Leggiamo insieme le carte, ti diciamo cosa fare e ti stiamo accanto.
 - **S6 Achille:** Sono Achille, della CISL FP dell'Azienda Ospedale-Università di Padova. Se pensi che un tuo diritto non sia rispettato, parlane con noi prima che sia tardi. Iscriviti: la tua difesa comincia da qui. I contatti sono qui sotto.
+
+## 5 · Chi ha rubato la pausa? (giallo deduttivo) · tema: pause e riposi tra un turno e l'altro
+
+- **S1 gancio:** Ore tre e quaranta. In reparto manca qualcosa. Nessuno l'ha vista uscire, nessuno sa quando è sparita. La pausa.
+- **S2 titolo:** CISL FP Pictures presenta: Chi ha rubato la pausa? Un mistero che si ripete a ogni turno.
+- **S3 trailer:** Un caffè lasciato a metà. Un rientro anticipato. Un turno che finisce tardi e ricomincia presto. E un'impronta che porta sempre allo stesso posto.
+- **S4 critica:** La critica: avvincente, fino all'ultimo minuto di riposo. Firmato: chi la pausa non la vede da settimane.
+- **S5 colpo di scena:** Ma qui non serve un detective. La pausa durante il turno e il riposo tra un turno e l'altro sono regole, non favori. Se saltano, controlliamo insieme i turni e chiediamo che vengano rispettate.
+- **S6 Achille:** Sono Achille, della CISL FP dell'Azienda Ospedale-Università di Padova. Se le tue pause spariscono e i riposi si accorciano, segnalacelo. Iscriviti: insieme risolviamo il caso. I contatti sono qui sotto.

@@ -1,0 +1,68 @@
+[
+ {
+  "scena": 0,
+  "pezzo": 0,
+  "testo": "Ore tre e quaranta. In reparto manca qualcosa. Nessuno l'ha vista uscire, nessuno sa quando è sparita. La pausa.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 1,
+  "pezzo": 0,
+  "testo": "CISL FP Pictures presenta:",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 1,
+  "pezzo": 1,
+  "testo": "Chi ha rubato la pausa? Un mistero che si ripete a ogni turno.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 0,
+  "testo": "Un caffè lasciato a metà.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 1,
+  "testo": "Un rientro anticipato.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 2,
+  "testo": "Un turno che finisce tardi e ricomincia presto.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 2,
+  "pezzo": 3,
+  "testo": "E un'impronta che porta sempre allo stesso posto.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 3,
+  "pezzo": 0,
+  "testo": "La critica: avvincente, fino all'ultimo minuto di riposo. Firmato: chi la pausa non la vede da settimane.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 4,
+  "pezzo": 0,
+  "testo": "Ma qui non serve un detective.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 4,
+  "pezzo": 1,
+  "testo": "La pausa durante il turno e il riposo tra un turno e l'altro sono regole, non favori. Se saltano, controlliamo insieme i turni e chiediamo che vengano rispettate.",
+  "voce": "fc6a1779-e2cb-4d6c-afe3-a68856a912be"
+ },
+ {
+  "scena": 5,
+  "pezzo": 0,
+  "testo": "Sono Achille, della CISL FP dell'Azienda Ospedale-Università di Padova. Se le tue pause spariscono e i riposi si accorciano, segnalacelo. Iscriviti: insieme risolviamo il caso. I contatti sono qui sotto.",
+  "voce": "5ea65dbf-4833-47b1-9236-5ab7eb70452c"
+ }
+]

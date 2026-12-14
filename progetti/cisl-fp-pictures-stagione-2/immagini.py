@@ -13,6 +13,7 @@ GENERE = {
  't2': ' Spy thriller style, night, deep blues with neon reflections, tense.',
  't3': ' Survival drama style, darkness with isolated pools of warm light, lonely and quiet.',
  't4': ' Courtroom drama style, warm golden light, solemn and emotional.',
+ 't5': ' Classic whodunit detective mystery style, moody chiaroscuro, pools of lamp light, deep greens and warm amber, intriguing.',
 }
 P = {
  't1a': 'Four hospital workers in scrubs and a white coat walking side by side toward the camera down a long hospital corridor in slow motion, determined faces.',
@@ -47,6 +48,14 @@ P = {
  't4f': 'A union advisor and a woman sitting side by side reading documents together at a table, the advisor pointing at a paragraph, supportive.',
  't4g': 'The same woman and the advisor walking up the steps of a courthouse together, confident, morning light.',
  't4h': 'Tall double wooden doors opening onto bright warm light, seen from inside a dark hallway.',
+ 't5a': 'A night nurse in a dim hospital corridor looking suspiciously at an empty break room chair beside a half-drunk cup of coffee, a wall clock without numbers.',
+ 't5b': 'Close-up of a half-finished paper cup of coffee abandoned on a staff room table next to a magnifying glass, lamp light.',
+ 't5c': 'A tired nurse in a coat arriving back at the hospital entrance in early morning darkness, only a few hours after leaving.',
+ 't5d': 'A detective-style evidence board in a dark staff room, pinned papers and photos linked by red string, nothing readable.',
+ 't5e': 'Footprints on a shiny hospital corridor floor leading toward a ward door, low angle, a flashlight beam.',
+ 't5f': 'A union representative and a nurse examining a shift roster together at a table with a magnifying glass, discovering something, supportive.',
+ 't5g': 'Two nurses sitting relaxed in a bright staff room on their break, laughing over coffee, warm light.',
+ 't5h': 'A hospital staff room door slightly open with warm light spilling out, a comfortable armchair inside, calm and inviting.',
 }
 
 
