@@ -50,6 +50,19 @@ della 7.1 sono rimasti l'eccezione, senza spiegazione.
    l'`atempo` va portato da 1,12 a **1,16**, e **le due sorgenti non si
    mescolano dentro lo stesso corso**.
 
+**Il modello è sempre `eleven_v4`, per qualunque voce e qualunque lavoro**
+— video del canale, corsi, video promozionali, anche fuori da questo repo.
+Deciso da Achille il 14 dicembre 2026, dopo che due video promozionali sulle
+vertenze erano stati fatti con Seed Audio 1.0, il modello predefinito di
+Higgsfield, senza chiederglielo. **Seed Audio non si usa mai più**, e nessun
+altro modello predefinito di uno strumento: se lo strumento indicato non dà
+`eleven_v4` con la voce richiesta, ci si ferma e lo si dice, non si ripiega.
+
+**Se esce un modello più avanzato di `eleven_v4`, Achille va avvisato.**
+Prima di generare una voce si guarda l'elenco dei modelli disponibili; se ce
+n'è uno più recente lo si segnala subito, e si continua con `eleven_v4`
+finché non decide lui di cambiare.
+
 **Non si usano mai** il TTS proprio di HeyGen (`heygen_voice`, `starfish`,
 `orca`) né il Video Agent per la voce: quelli producono balbettii e artefatti,
 verificato più volte. La strada HeyGen di cui sopra non è il loro TTS: è
