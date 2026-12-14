@@ -17,6 +17,8 @@ sempre, non un passaggio facoltativo. Senza la scelta di Achille non si genera n
 1. **Si leggono i saldi veri** di tutti i portafogli, non quelli dell'ultima volta:
    Higgsfield (`balance`), HeyGen account 1 connettore (`get_current_user`), HeyGen chiave API
    (`heygen_api.py utente`), Heygen 2 (`mcp__Heygen_2__get_current_user`), ElevenLabs (`account_get_usage`).
+   Higgsfield API: `python3 progetti/strumenti/hf_api_saldo.py` (repo Prove) verifica la chiave; il saldo in dollari
+   l'API non lo dà (nessun endpoint, verificato il 14/12), si legge su console.higgsfield.ai e lo si dice.
    I nuovi saldi vanno in `progetti/strumenti/listino.json` → `saldi_ultimi`.
 2. **Si contano le unità del contenuto**: immagini, clip da 5 s, minuti di voce, minuti di avatar, e quante clip sono
    «di copertina» (di regola un terzo: apertura, chiusura, momenti chiave).

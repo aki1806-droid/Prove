@@ -175,7 +175,8 @@ programmazione Robin. Regola completa: **`metodo/PREVENTIVO.md`**. In breve (Ach
 preventivi, ma anche alternative di qualità», «almeno 8 preventivi con combinazioni e qualità diverse», «anche gli altri
 connettori e strumenti, non solo Higgsfield»):
 
-- **prima di ogni progetto**, e quando cambia dimensione, si leggono i saldi veri di tutti i portafogli;
+- **prima di ogni progetto**, e quando cambia dimensione, si leggono i saldi veri di tutti i portafogli (Higgsfield connettore e API, HeyGen 1 connettore e chiave API, Heygen 2,
+  ElevenLabs);
 - si presentano **almeno otto pacchetti** per lo stesso contenuto: Cinema, Cinema sulle copertine, Qualità piena,
   Equilibrio alto, Equilibrio, Mezze clip, Risparmio, Mezze clip risparmio, Solo immagini
   (`python3 progetti/strumenti/preventivo.py ... --matrice`);
