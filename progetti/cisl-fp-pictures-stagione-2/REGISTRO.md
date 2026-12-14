@@ -172,3 +172,10 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 - Speso: ElevenLabs 14.847 crediti (69.509 → 54.662, ≈ 2,45 $); Higgsfield 35,29 (2847,98 → 2812,69: 10 immagini + 11 voci);
   Heygen 2 4 crediti (79 → 75). Nessuna spesa su HeyGen 1 (connettore 977, chiave API 1,12 $) né su OpenAI.
 - In attesa del giudizio di Achille; niente Robin finché non dà l'OK.
+
+## 14/12/2026 — trailer 4, 5 e 6 programmati su Robin
+Un post per trailer, 9:16, alle 19:00, su Facebook 29022 + 18051 (Reel), Instagram 18045 (Reel), TikTok 18053 e
+YouTube 18260 insieme (giorni scelti con meno di 5 YouTube in calendario); due commenti, etichette AI.
+- Robin **1325733**: L'arringa, mer 23/12 19:00.
+- Robin **1325734**: Chi ha rubato la pausa?, sab 26/12 19:00.
+- Robin **1325735**: La compagnia della progressione, lun 28/12 19:00.

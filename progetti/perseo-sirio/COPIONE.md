@@ -46,3 +46,11 @@ Voce: Luca Ward `e4bd8d8a357f41a99502309874733c16`, narratore dei reel.
   l'immagine c2 con zoom lento; la scena 6 usa l'immagine c6 (scelta per stare nel budget).
 - Voce: Luca Ward via HeyGen (`heygen_api.py voce`), 59,5 s grezzi, atempo 1,16; musica HeyGen 3a23e5c8274e493a9586d30c85e31933.
 - Montaggio `monta.py`: 56,6 s, −16,6 LUFS, 9:16 e 16:9 (sfondo sfocato).
+
+## Robin (14/12/2026, «pubblica ora»)
+- Robin **1325729**, pubblicato subito, 9:16: Facebook 29022 ✅ (https://www.facebook.com/1531219975539079),
+  Instagram 18045 ✅ (https://www.instagram.com/reel/Dg68EKYu0t9/), TikTok 18053 ✅, Telegram 30477 ✅.
+  Facebook 18051 ❌ «flagged by Facebook» (pagina bloccata dal 18/11, tenuta come da regola).
+  YouTube 18260 ❌ «daily quota exceeded» (il 14/12 c'erano già 6 caricamenti YouTube).
+- Robin **1325736**: YouTube 18260 da solo, dom 27/12 12:30 (giorno scarico: 1 YouTube in calendario).
+- Testi provinciali: fp.padova.rovigo@cisl.it e delegati dei quattro territori; due commenti; etichette AI.
