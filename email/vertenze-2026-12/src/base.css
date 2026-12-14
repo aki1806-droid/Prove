@@ -1,0 +1,17 @@
+@font-face{font-family:Poppins;font-weight:400;src:url(poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(poppins-latin-700-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(poppins-latin-800-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:900;src:url(poppins-latin-900-normal.woff2)}
+@font-face{font-family:Anton;font-weight:400;src:url(anton-latin-400-normal.woff2)}
+:root{--ink:#06381f;--deep:#04281a;--green:#00703c;--leaf:#12a150;--mint:#eef7f0;--yellow:#ffd60a;--red:#e2001a;--cream:#fff4cc;--orange:#f08a00;--text:#24332b;--mute:#6b7b72}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.anton{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px}
+.logo{background:#fff;border-radius:10px;padding:6px 9px;display:inline-flex}
+.logo img{height:37px;display:block}
+.kicker{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.rule{width:56px;height:5px;border-radius:3px;background:var(--yellow);margin-top:12px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:5px 11px;border-radius:30px}
+.ico{width:1em;height:1em;display:block}

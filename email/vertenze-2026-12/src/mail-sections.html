@@ -1,0 +1,170 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:600px;background:#fff}
+.sec{width:600px;position:relative;overflow:hidden}
+/* HERO */
+#hero{background:radial-gradient(900px 500px at 85% -10%,#17a257 0%,#0b6a3a 38%,#053520 75%,#04281a 100%);color:#fff;padding:30px 34px 34px}
+#hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px)}
+#hero>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{border:1.5px solid rgba(255,214,10,.75);color:var(--yellow);font-size:10.5px;font-weight:800;letter-spacing:2.2px;padding:8px 14px;border-radius:40px;text-transform:uppercase}
+#hero h1{font-size:84px;line-height:.98;margin-top:34px}
+#hero h1 .y{color:var(--yellow)}
+#hero h1 .o{-webkit-text-stroke:2px #fff;color:transparent}
+#hero .lead{font-size:17px;line-height:26px;margin-top:20px;max-width:430px;color:#e6f4ea}
+#hero .lead b{color:#fff}
+.rows{margin-top:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:15px 18px}
+.row+.row{border-top:1px solid rgba(255,255,255,.14)}
+.dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.row .n{font-weight:700;font-size:16.5px;flex:1}
+.g{background:var(--leaf);color:#fff}.o2{background:var(--orange);color:#fff}.y2{background:var(--yellow);color:var(--ink)}
+.t-g{background:#fff;color:var(--green)}.t-o{background:var(--orange);color:#fff}.t-y{background:var(--yellow);color:var(--ink)}
+/* TAB */
+#tab{background:var(--mint);padding:40px 28px 40px}
+#tab .kicker{color:var(--red)} h2{font-size:31px;line-height:36px;font-weight:900;color:var(--ink);margin-top:4px;letter-spacing:-.5px}
+.card{background:#fff;border-radius:20px;padding:20px 22px 22px;margin-top:16px;box-shadow:0 8px 22px rgba(6,56,31,.09);position:relative;border-left:7px solid var(--leaf)}
+.card.o{border-left-color:var(--orange)}.card.y{border-left-color:var(--yellow)}
+.card .hd{display:flex;align-items:center;gap:10px}
+.card .num{font-family:Anton;font-size:30px;color:#cfe3d5;line-height:1}
+.card h3{font-size:19px;font-weight:800;color:var(--ink);flex:1;letter-spacing:-.2px}
+.card p{font-size:14px;line-height:21px;margin-top:8px;color:#3a4a41}
+.card p b{color:var(--ink)}
+.track{display:flex;align-items:center;margin-top:16px}
+.st{display:flex;flex-direction:column;align-items:center;width:64px;flex:none}
+.st i{width:18px;height:18px;border-radius:50%;background:#dfe9e2;border:3px solid #dfe9e2}
+.st span{font-size:9px;font-weight:800;letter-spacing:1.3px;color:#93a39a;margin-top:6px;text-transform:uppercase}
+.ln{flex:1;height:5px;background:#dfe9e2;margin:0 -24px 17px;border-radius:3px}
+.card .on i{background:var(--leaf);border-color:var(--leaf)} .card .on span{color:var(--green)} .card .ln.on{background:var(--leaf)}
+.card.o .on i{background:var(--orange);border-color:var(--orange)} .card.o .on span{color:#b96400} .card.o .ln.on{background:var(--orange)}
+.card.y .on i{background:var(--yellow);border-color:#e9bf00} .card.y .on span{color:#8a6d00} .card.y .ln.on{background:var(--yellow)}
+.card .now i{background:#fff!important}
+.new{position:absolute;top:-10px;right:18px;background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:2px;padding:5px 12px;border-radius:30px;text-transform:uppercase}
+/* STAT */
+#stat{background:linear-gradient(135deg,#fff7d1,#ffe98a);padding:38px 34px 38px}
+#stat:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.35) 0 3px,transparent 3px 30px)}
+#stat>*{position:relative}
+#stat .kicker{color:var(--ink)}
+.big{display:flex;align-items:flex-end;gap:6px;color:var(--ink);margin-top:2px}
+.big .v{font-family:Anton;font-size:150px;line-height:1}
+.big .e{font-family:Anton;font-size:56px;line-height:1.35}
+.badge{position:absolute!important;right:30px;top:36px;width:150px;height:150px;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 0 0 7px rgba(6,56,31,.16)}
+.badge b{font-family:Anton;font-weight:400;font-size:64px;line-height:1;color:var(--yellow)}
+.badge span{font-size:10px;font-weight:800;letter-spacing:2px;text-align:center;line-height:14px;margin-top:4px}
+#stat p{font-size:17px;line-height:25px;color:var(--ink);max-width:400px}
+#stat p b{font-weight:800}
+.src{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:10px}
+.src em{font-style:normal;color:var(--yellow)}
+/* TEMPO */
+#tempo{background:var(--deep);color:#fff;padding:40px 30px}
+#tempo .kicker{color:var(--yellow)} #tempo h2{color:#fff}
+.yrs{margin-top:24px;display:grid;gap:7px}
+.yr{display:flex;align-items:center;gap:10px}
+.yr label{font-family:Anton;font-size:17px;color:#7fae90;width:44px}
+.ms{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;flex:1}
+.ms i{height:24px;border-radius:6px;background:var(--leaf)}
+.ms i.x{background:var(--red) linear-gradient(135deg,transparent 44%,#fff 44% 56%,transparent 56%)}
+.ms i.w{background:repeating-linear-gradient(135deg,var(--yellow) 0 5px,#c99f00 5px 10px)}
+.leg{display:flex;gap:18px;margin-top:14px;font-size:11.5px;font-weight:600;color:#cfe6d6}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tempo p{font-size:20px;line-height:29px;font-weight:700;margin-top:22px}
+#tempo p em{font-style:normal;color:var(--yellow)}
+.xmas{margin-top:20px;border:1.5px dashed rgba(255,214,10,.6);border-radius:16px;padding:14px 18px;font-size:14.5px;line-height:22px;color:#e6f4ea}
+.xmas b{color:var(--yellow)}
+/* PASSI */
+#passi{background:#fff;padding:40px 28px}
+#passi .kicker{color:var(--green)}
+.steps{margin-top:22px;position:relative}
+.steps:before{content:"";position:absolute;left:29px;top:30px;bottom:30px;width:4px;background:#dcebe0;border-radius:2px}
+.step{display:flex;gap:18px;align-items:center;position:relative;padding:11px 0}
+.step .c{width:62px;height:62px;border-radius:50%;background:var(--ink);color:var(--yellow);font-family:Anton;font-size:32px;display:flex;align-items:center;justify-content:center;flex:none;border:5px solid #fff;box-shadow:0 0 0 2px #dcebe0}
+.step.r .c{background:var(--red);color:#fff}
+.step .b{background:var(--mint);border-radius:16px;padding:14px 18px;flex:1}
+.step.r .b{background:var(--cream)}
+.step h4{font-family:Anton;font-weight:400;font-size:24px;color:var(--ink);text-transform:uppercase;letter-spacing:.5px}
+.step p{font-size:14px;line-height:20px;color:#3a4a41;margin-top:2px}
+.bar{margin-top:20px;background:var(--ink);border-radius:14px;display:flex;justify-content:space-around;padding:14px 8px;color:#fff;font-size:13px;font-weight:700}
+.bar em{font-style:normal;color:var(--yellow)}
+/* UNITI */
+#uniti{background:linear-gradient(135deg,#b80014,#e2001a 55%,#f0332f);color:#fff;padding:42px 34px}
+#uniti:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px)}
+#uniti>*{position:relative}
+#uniti h2{font-family:Anton;font-weight:400;font-size:74px;line-height:1.14;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+#uniti h2 span{color:var(--yellow)}
+#uniti p{font-size:16.5px;line-height:25px;margin-top:16px;max-width:330px}
+.ppl{position:absolute!important;right:28px;bottom:36px;display:grid;grid-template-columns:repeat(5,26px);gap:8px}
+.ppl i{width:26px;height:26px;border-radius:50%;background:var(--yellow)}
+.ppl i.tu{background:#fff;color:var(--red);font-style:normal;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="law" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.7 2.7 0 0 0 5 0L5 7zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0L19 7z"/></g></symbol>
+<symbol id="hour" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10M7 20h10M8 4c0 4 4 5 4 8s-4 4-4 8M16 4c0 4-4 5-4 8s4 4 4 8"/></g></symbol>
+</defs></svg>
+
+<div class="sec" id="hero">
+ <div class="top"><span class="logo"><img src="logo.png"></span><span class="pill">Vertenze AOUP · Il punto di dicembre</span></div>
+ <h1 class="anton">Una vinta.<br><span class="y">Due in corsa.</span><br><span class="o">E tu?</span></h1>
+ <div class="lead">Prima delle feste, <b>l'aggiornamento sulle tre vertenze</b>. I moduli per aderire sono ancora aperti: bastano due minuti.</div>
+ <div class="rows">
+  <div class="row"><span class="dot g"><svg class="ico"><use href="#ok"/></svg></span><span class="n">Festivo infrasettimanale</span><span class="tag t-g">Vinta</span></div>
+  <div class="row"><span class="dot o2"><svg class="ico"><use href="#law"/></svg></span><span class="n">Indennità durante le ferie</span><span class="tag t-o">In causa</span></div>
+  <div class="row"><span class="dot y2"><svg class="ico"><use href="#hour"/></svg></span><span class="n">Buoni pasto</span><span class="tag t-y">Sentenza rinviata</span></div>
+ </div>
+</div>
+
+<div class="sec" id="tab">
+ <div class="kicker">Il tabellone dei fatti</div><h2>A che punto siamo</h2><div class="rule"></div>
+ <div class="card">
+  <div class="hd"><span class="num">01</span><h3>Festivo infrasettimanale</h3><span class="tag" style="background:var(--leaf);color:#fff">Vinta</span></div>
+  <p>Sentenza del <b>Tribunale di Padova del 14 maggio 2026</b>. Ora la vertenza collettiva è aperta a tutti.</p>
+  <div class="track"><div class="st on"><i></i><span>Avvio</span></div><div class="ln on"></div><div class="st on"><i></i><span>Causa</span></div><div class="ln on"></div><div class="st on"><i></i><span>Sentenza</span></div></div>
+ </div>
+ <div class="card o">
+  <div class="hd"><span class="num">02</span><h3>Indennità durante le ferie</h3><span class="tag t-o">In causa</span></div>
+  <p>Siamo già in causa con l'Azienda Ospedaliera, forti della <b>Cassazione n. 25528/2025</b>.</p>
+  <div class="track"><div class="st on"><i></i><span>Avvio</span></div><div class="ln on"></div><div class="st on now"><i></i><span>Causa</span></div><div class="ln"></div><div class="st"><i></i><span>Sentenza</span></div></div>
+ </div>
+ <div class="card y">
+  <span class="new">Novità</span>
+  <div class="hd"><span class="num">03</span><h3>Buoni pasto</h3><span class="tag t-y">Rinviata</span></div>
+  <p>La sentenza attesa per fine novembre <b>è stata rinviata</b>. Il percorso resta aperto: appena c'è la nuova data, te la comunichiamo noi.</p>
+  <div class="track"><div class="st on"><i></i><span>Avvio</span></div><div class="ln on"></div><div class="st on now"><i></i><span>Causa</span></div><div class="ln"></div><div class="st"><i></i><span>Sentenza</span></div></div>
+ </div>
+</div>
+
+<div class="sec" id="stat">
+ <div class="kicker">La prova che funziona</div>
+ <div class="big"><span class="v">3.000</span><span class="e">€+</span></div>
+ <div class="badge"><b>34</b><span>GIORNATE<br>FESTIVE<br>RICONOSCIUTE</span></div>
+ <p>riconosciuti a un collega dal giudice. <b>Quella sentenza oggi è la strada aperta per tutti.</b></p>
+ <span class="src">Tribunale di Padova · <em>14 maggio 2026</em></span>
+</div>
+
+<div class="sec" id="tempo">
+ <div class="kicker">Perché non aspettare gennaio</div><h2>Il tempo lavora contro di te</h2><div class="rule"></div>
+ <div class="yrs" id="yrs"></div>
+ <div class="leg"><span><i style="background:var(--leaf)"></i>Mesi che puoi ancora recuperare</span><span><i style="background:var(--yellow)"></i>A rischio</span><span><i style="background:var(--red)"></i>Usciti dal conto</span></div>
+ <p>I crediti di lavoro si prescrivono in <em>5 anni</em>. Ogni mese che aspetti, il più vecchio <em>esce dal conto.</em></p>
+ <div class="xmas"><b>Due minuti prima delle feste.</b> Compili oggi, e a gennaio la tua posizione è già sul tavolo dei nostri avvocati.</div>
+</div>
+
+<div class="sec" id="passi">
+ <div class="kicker">Il primo passo è piccolo</div><h2>Tre passi. Il primo, due minuti.</h2><div class="rule"></div>
+ <div class="steps">
+  <div class="step"><span class="c">1</span><div class="b"><h4>Compili</h4><p>il modulo della vertenza che ti riguarda. <b>Due minuti.</b></p></div></div>
+  <div class="step"><span class="c">2</span><div class="b"><h4>Ti richiamiamo</h4><p>noi, per verificare insieme <b>la tua posizione.</b></p></div></div>
+  <div class="step r"><span class="c">3</span><div class="b"><h4>Pensiamo noi</h4><p>al resto, con i nostri avvocati, <b>passo dopo passo.</b></p></div></div>
+ </div>
+ <div class="bar"><span>✓ <em>Arretrati</em> fino a 5 anni</span><span>✓ Servizio <em>gratuito</em></span><span>✓ <em>Ti ricontattiamo</em> noi</span></div>
+</div>
+
+<div class="sec" id="uniti">
+ <h2>Più siamo,<br><span>più contiamo.</span></h2>
+ <p>Una vertenza collettiva pesa quanto le persone che la sostengono. <b>Ogni adesione rafforza la posizione di tutti, la tua compresa.</b></p>
+ <div class="ppl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="tu">TU</i></div>
+</div>
+<script>
+const y=document.getElementById('yrs');['1°','2°','3°','4°','5°'].forEach((l,r)=>{let h='<div class="yr"><label>'+l+'</label><div class="ms">';for(let m=0;m<12;m++){h+='<i class="'+(r==0&&m<3?'x':r==0&&m<6?'w':'')+'"></i>'}y.insertAdjacentHTML('beforeend',h+'</div></div>')});
+</script>
+</body></html>

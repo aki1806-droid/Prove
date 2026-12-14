@@ -1,0 +1,131 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:540px}
+.sec{width:540px;height:675px;position:relative;overflow:hidden;padding:34px 36px 92px;display:flex;flex-direction:column}
+.sec:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.04) 0 2px,transparent 2px 26px);pointer-events:none}
+.sec>*{position:relative}
+.dk{background:radial-gradient(800px 520px at 90% -10%,#17a257 0%,#0b6a3a 36%,#053520 74%,#04281a 100%);color:#fff}
+.nt{background:#04281a;color:#fff}
+.lt{background:var(--mint);color:var(--ink)}
+.cr{background:linear-gradient(135deg,#fff7d1,#ffe98a);color:var(--ink)}
+.rd{background:linear-gradient(135deg,#b80014,#e2001a 55%,#f0332f);color:#fff}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.pill{border:1.5px solid currentColor;font-size:9.5px;font-weight:800;letter-spacing:2px;padding:7px 12px;border-radius:40px;text-transform:uppercase}
+.dk .pill,.nt .pill{color:var(--yellow)} .lt .pill,.cr .pill{color:var(--green)} .rd .pill{color:#fff}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+h1{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.5px}
+.y{color:var(--yellow)} .r{color:var(--red)} .g{color:var(--green)}
+.o{-webkit-text-stroke:2px #fff;color:transparent!important}
+.sub{font-size:18px;line-height:27px;margin-top:16px;font-weight:500}
+.sub b{font-weight:800}
+.ft{position:absolute!important;left:0;right:0;bottom:0;height:70px;background:var(--deep);display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#fff;font-size:12.5px;font-weight:700}
+.ft em{font-style:normal;color:var(--yellow)}
+.ft .cta{background:var(--yellow);color:var(--ink);padding:9px 14px;border-radius:30px;font-size:11.5px;font-weight:800;letter-spacing:.4px}
+.rows{margin-top:22px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;font-weight:700;font-size:15.5px}
+.row+.row{border-top:1px solid rgba(255,255,255,.14)} .row .n{flex:1}
+.dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.bg-g{background:var(--leaf);color:#fff}.bg-o{background:var(--orange);color:#fff}.bg-y{background:var(--yellow);color:var(--ink)}
+.t-w{background:#fff;color:var(--green)}
+.stamp{display:inline-block;border:4px solid var(--yellow);color:var(--yellow);font-family:Anton;font-size:40px;padding:4px 20px 2px;border-radius:12px;transform:rotate(-6deg);letter-spacing:2px;align-self:flex-start}
+.src{display:inline-block;align-self:flex-start;margin-top:18px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:10px}
+.src em{font-style:normal;color:var(--yellow)}
+.quote{font-size:30px;line-height:38px;font-weight:800;letter-spacing:-.4px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:20px}
+.grid i{height:24px;border-radius:6px;background:var(--leaf)}
+.grid i.x{background:var(--red) linear-gradient(135deg,transparent 44%,#fff 44% 56%,transparent 56%)}
+.grid i.w{background:repeating-linear-gradient(135deg,var(--yellow) 0 5px,#c99f00 5px 10px)}
+.step{display:flex;gap:14px;align-items:center;margin-top:13px}
+.step .c{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--yellow);font-family:Anton;font-size:29px;display:flex;align-items:center;justify-content:center;flex:none}
+.step .b{background:#fff;border-radius:14px;padding:11px 16px;flex:1;box-shadow:0 6px 16px rgba(6,56,31,.08)}
+.step h4{font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;color:var(--ink)}
+.step p{font-size:13.5px;line-height:19px;color:#3a4a41}
+.step.l .c{background:var(--red);color:#fff}
+.ppl{display:grid;grid-template-columns:repeat(8,30px);gap:10px;margin-top:22px}
+.ppl i{width:30px;height:30px;border-radius:50%;background:var(--yellow)}
+.ppl i.tu{background:#fff;color:var(--red);font-style:normal;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.qa{background:#fff;border-radius:16px;padding:13px 18px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 16px rgba(6,56,31,.08)}
+.qa span{font-size:15.5px;font-weight:600;color:#3a4a41}.qa b{font-family:Anton;font-weight:400;font-size:24px;color:var(--green);text-transform:uppercase;letter-spacing:.5px}
+.bigv{font-family:Anton;font-size:170px;line-height:.95;letter-spacing:-1px}
+.badge{position:absolute!important;right:26px;top:70px;width:132px;height:132px;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 0 0 7px rgba(6,56,31,.16)}
+.badge b{font-family:Anton;font-weight:400;font-size:56px;line-height:1;color:var(--yellow)}
+.badge span{font-size:9px;font-weight:800;letter-spacing:1.8px;text-align:center;line-height:13px;margin-top:3px}
+.track{display:flex;align-items:center;gap:0;margin-top:24px}
+.track i{width:22px;height:22px;border-radius:50%;background:var(--yellow);flex:none}
+.track i.h{background:transparent;border:4px solid var(--yellow)} .track i.e{background:rgba(255,255,255,.25)}
+.track u{flex:1;height:5px;background:var(--yellow)} .track u.e{background:rgba(255,255,255,.25)}
+.lab{display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-top:8px;color:#cfe6d6}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="law" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.7 2.7 0 0 0 5 0L5 7zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0L19 7z"/></g></symbol>
+<symbol id="hour" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10M7 20h10M8 4c0 4 4 5 4 8s-4 4-4 8M16 4c0 4-4 5-4 8s4 4 4 8"/></g></symbol>
+</defs></svg>
+<template id="ft"><div class="ft"><span>CISL FP <em>Padova Rovigo</em> · AOUP</span><span class="cta">ADERISCI · LINK NEL POST</span></div></template>
+<template id="hd"><div class="hd"><span class="logo"><img src="logo.png"></span><span class="pill">__</span></div></template>
+
+<div class="sec dk" id="01-il-punto" data-p="Vertenze · Il punto di dicembre"><div class="mid">
+ <h1 style="font-size:84px">Una vinta.<br><span class="y">Due in corsa.</span><br><span class="o">E tu?</span></h1>
+ <div class="rows">
+  <div class="row"><span class="dot bg-g"><svg class="ico"><use href="#ok"/></svg></span><span class="n">Festivo infrasettimanale</span><span class="tag t-w">Vinta</span></div>
+  <div class="row"><span class="dot bg-o"><svg class="ico"><use href="#law"/></svg></span><span class="n">Indennità durante le ferie</span><span class="tag bg-o">In causa</span></div>
+  <div class="row"><span class="dot bg-y"><svg class="ico"><use href="#hour"/></svg></span><span class="n">Buoni pasto</span><span class="tag bg-y">Rinviata</span></div>
+ </div></div></div>
+
+<div class="sec cr" id="02-tremila" data-p="La prova che funziona"><div class="mid">
+ <div class="bigv" style="margin-top:70px">3.000<span style="font-size:64px"> €+</span></div>
+ <div class="badge"><b>34</b><span>GIORNATE<br>FESTIVE<br>RICONOSCIUTE</span></div>
+ <div class="sub">riconosciuti a un collega dal giudice.<br><b>Quella sentenza oggi è la strada aperta per tutti.</b></div>
+ <span class="src">Tribunale di Padova · <em>14 maggio 2026</em></span></div></div>
+
+<div class="sec dk" id="03-festivo" data-p="Vertenza 1 · Festivo infrasettimanale"><div class="mid">
+ <span class="stamp">Vinta</span>
+ <h1 style="font-size:66px;margin-top:22px">Il festivo<br>lo passi<br><span class="y">in reparto?</span></h1>
+ <div class="sub">Il Tribunale di Padova ci ha dato ragione il <b>14 maggio 2026</b>. Ora la vertenza collettiva è aperta a tutti.</div></div></div>
+
+<div class="sec lt" id="04-ferie" data-p="Vertenza 2 · Indennità durante le ferie"><div class="mid">
+ <span class="tag bg-o" style="align-self:flex-start;font-size:12px;padding:7px 14px">In causa</span>
+ <h1 style="font-size:64px;margin-top:16px;color:var(--ink)">Le ferie<br>non sono una<br><span class="r">penalizzazione.</span></h1>
+ <div class="sub">Indennità di turno durante le ferie: <b>siamo già in causa</b> con l'Azienda Ospedaliera, forti della Cassazione n. 25528/2025.</div></div></div>
+
+<div class="sec nt" id="05-buoni-pasto" data-p="Vertenza 3 · Buoni pasto"><div class="mid">
+ <span class="tag bg-y" style="align-self:flex-start;font-size:12px;padding:7px 14px">Aggiornamento</span>
+ <h1 style="font-size:70px;margin-top:16px">Sentenza<br><span class="y">rinviata.</span><br>Noi restiamo lì.</h1>
+ <div class="track"><i></i><u></u><i class="h"></i><u class="e"></u><i class="e"></i></div>
+ <div class="lab"><span>AVVIO</span><span>CAUSA</span><span>SENTENZA</span></div>
+ <div class="sub" style="font-size:16.5px;line-height:25px">La decisione attesa per fine novembre è slittata. <b>Il percorso resta aperto</b>: appena c'è la nuova data, te la diciamo noi.</div></div></div>
+
+<div class="sec nt" id="06-il-tempo" data-p="Perché non aspettare"><div class="mid">
+ <h1 style="font-size:64px">Il tempo lavora<br><span class="y">contro di te.</span></h1>
+ <div class="grid" id="grid"></div>
+ <div class="sub">I crediti di lavoro si prescrivono in <b class="y">5 anni</b>. Ogni mese che aspetti, il più vecchio <b class="y">esce dal conto.</b></div></div></div>
+
+<div class="sec lt" id="07-tre-passi" data-p="Come si aderisce"><div class="mid">
+ <h1 style="font-size:52px;color:var(--ink)">Tre passi.<br><span class="g">Il primo, due minuti.</span></h1>
+ <div style="margin-top:10px">
+ <div class="step"><span class="c">1</span><div class="b"><h4>Compili</h4><p>il modulo della vertenza che ti riguarda.</p></div></div>
+ <div class="step"><span class="c">2</span><div class="b"><h4>Ti richiamiamo</h4><p>noi, per verificare la tua posizione.</p></div></div>
+ <div class="step l"><span class="c">3</span><div class="b"><h4>Pensiamo noi</h4><p>al resto, con i nostri avvocati.</p></div></div></div></div></div>
+
+<div class="sec rd" id="08-piu-siamo" data-p="Vertenze collettive"><div class="mid">
+ <h1 style="font-size:80px;line-height:1.14">Più siamo,<br><span class="y">più contiamo.</span></h1>
+ <div class="sub">Ogni adesione rafforza la posizione di tutti. <b>La tua compresa.</b></div>
+ <div class="ppl" id="ppl"></div></div></div>
+
+<div class="sec lt" id="09-domande" data-p="Tre domande, tre risposte"><div class="mid">
+ <h1 style="font-size:56px;color:var(--ink)">«Sì, ma<br><span class="g">quanto mi costa?»</span></h1>
+ <div style="margin-top:14px">
+ <div class="qa"><span>Quanto costa il servizio?</span><b>Gratuito</b></div>
+ <div class="qa"><span>Quanto ci metto?</span><b>Due minuti</b></div>
+ <div class="qa"><span>Poi cosa devo fare?</span><b>Ti chiamiamo noi</b></div>
+ <div class="qa"><span>Quanto si può recuperare?</span><b>Fino a 5 anni</b></div></div></div></div>
+
+<div class="sec dk" id="10-passaparola" data-p="Fai girare la voce"><div class="mid">
+ <h1 style="font-size:70px">Hai un collega<br>che fa i turni?<br><span class="y">Mandaglielo.</span></h1>
+ <div class="sub">Potrebbe avere diritto agli arretrati <b>e non saperlo.</b> Inoltra questo post nel gruppo di reparto.</div></div></div>
+
+<script>
+document.querySelectorAll('.sec').forEach(s=>{const h=document.getElementById('hd').content.cloneNode(true);h.querySelector('.pill').textContent=s.dataset.p;s.prepend(h);s.append(document.getElementById('ft').content.cloneNode(true))});
+let g='';for(let i=0;i<60;i++)g+='<i class="'+(i<3?'x':i<6?'w':'')+'"></i>';document.getElementById('grid').innerHTML=g;
+let p='';for(let i=0;i<24;i++)p+=i==23?'<i class="tu">TU</i>':'<i></i>';document.getElementById('ppl').innerHTML=p;
+</script></body></html>
