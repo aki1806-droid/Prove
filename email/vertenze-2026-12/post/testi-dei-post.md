@@ -6,9 +6,9 @@ In fondo a ogni testo vanno i tre link di adesione (blocco «Link»).
 **Link**
 
 ```
-✅ Festivo infrasettimanale → https://form.getformly.com/f/ug983Z
-⚖️ Indennità durante le ferie → https://form.getformly.com/f/9AYmxv
-🍽️ Buoni pasto → https://form.getformly.com/f/kkwFYZ
+✅ Festivo infrasettimanale → https://docs.google.com/forms/d/e/1FAIpQLSehPc5gji7YG9yHgDwy8TA5vPjwT60W9jaiLU3Qz6BfzUP3tA/viewform?usp=pp_url&entry.223746466=Festivo+infrasettimanale
+⚖️ Indennità durante le ferie → https://docs.google.com/forms/d/e/1FAIpQLSehPc5gji7YG9yHgDwy8TA5vPjwT60W9jaiLU3Qz6BfzUP3tA/viewform?usp=pp_url&entry.223746466=Indennit%C3%A0+di+turno+durante+le+ferie
+🍽️ Buoni pasto → https://docs.google.com/forms/d/e/1FAIpQLSehPc5gji7YG9yHgDwy8TA5vPjwT60W9jaiLU3Qz6BfzUP3tA/viewform?usp=pp_url&entry.223746466=Buoni+pasto
 Info: cisl.fp@aopd.veneto.it
 ```
 
