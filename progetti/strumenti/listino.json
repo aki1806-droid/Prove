@@ -172,10 +172,10 @@
   ],
   "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
   "saldi_ultimi": {
-    "_data": "2026-12-13 notte (letti per il trailer 3)",
-    "higgsfield": 2908.1,
+    "_data": "2026-12-14 notte (dopo il trailer 4)",
+    "higgsfield": 2853.27,
     "heygen1": 977,
-    "heygen2": 88,
+    "heygen2": 83,
     "elevenlabs": 78749
   },
   "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",

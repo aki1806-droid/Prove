@@ -119,3 +119,19 @@ ElevenLabs bytedance-seedance-v2.5 (flow mKtUVsVjZbrafRgFnFJr; stima 14.093 cred
 - Robin **1324386**: Naufraghi della notte, gio 17/12 19:00, 9:16 su Facebook 29022 e 18051 (Reel), Instagram 18045 (Reel),
   TikTok 18053; due commenti, etichette AI. **YouTube 18260 escluso**: il limite di 5 post al giorno è pieno il 17, 18, 19 e 21/12;
   il 20/12 è libero. Robin **1324399**: YouTube 18260, dom 20/12 19:00 (Achille).
+
+## 13-14/12/2026 — trailer 4 «L'arringa» (Achille: pacchetto 5 Equilibrio su Higgsfield, voci Higgsfield, avatar Heygen 2)
+
+- Voci Higgsfield `elevenlabs_v4`: 10 pezzi «Luca» + chiusura «Achille-1» (`strumenti/pictures2/hf-p2-4.json`, audio in `hf4/`).
+- Clip dalle immagini ChatGPT t4a-t4g: MAGI-2 t4a (aula piena) e t4d (aula vuota); Grok 1.5 Lite t4b, t4c, t4e, t4f, t4g.
+  Nessuna banda nera sulle MAGI-2 questa volta.
+- Musica HeyGen catalogo `8ab7e92ccd774da183bb0a3681bf2829` («dark tense cinematic legal atmosphere»), 80 s.
+- Avatar **Heygen 2**, look `ded19f7e23e74c14b6cd70a483ea9943` (cardigan beige, mani giunte), Avatar 6 Turbo, webm 1080p 9:16:
+  audio asset `a9e046e7d8524e31b1c8d011cb7d36bc`, video `a9f60e3950fea023978b80aa7f25fb9a`. Trasparenza pulita.
+  Il webm è a tutta larghezza (1080×1920): nel montaggio righe 40-1100, appoggiato in basso a destra, bordo sinistro sfumato
+  (`avatar_foto` in `monta.py`), mai cornice. 9:16 largo 880, 16:9 largo 720.
+- Montati 9:16 e 16:9, 58,96 s (S1 9,0 · S2 6,6 · S3 8,5 · S4 7,3 · S5 12,9 · S6 14,7), volume medio −19,5 dB, picco −2,7 dB.
+- Speso: Higgsfield 54,83 crediti (2908,1 → 2853,27: MAGI 25, Grok 25, voci 4,83); **Heygen 2 5 crediti per 13,4 s di avatar
+  (88 → 83), primo costo misurato su quell'account**. Nessuna spesa su HeyGen 1 (connettore e chiave API) ed ElevenLabs.
+- Heygen 2: premium a 0 fino al 30/12, restano 83 crediti aggiuntivi.
+- In attesa del giudizio di Achille; niente Robin finché non dà l'OK.
