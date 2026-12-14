@@ -49,9 +49,9 @@ T = {
             accento=(98, 178, 120), musica='musica_t5.wav',
             s1=['t5a', 'img:t5b'], s2='t5d', s3=['t5b', 't5c', 'img:t5c', 't5e'], s4='img:t5d',
             s5=[('t5f', 'QUI NON SERVE\nUN DETECTIVE.'), ('t5g', 'PAUSE E RIPOSI:\nREGOLE,\nNON FAVORI.')],
-            s6='t5h', critica=('LA CRITICA', '“Avvincente, fino all\'ultimo\nminuto di riposo.”', 'chi la pausa non la vede da settimane'),
+            s6='t5h', critica=('LA CRITICA', '“Avvincente, fino\nall\'ultimo minuto\ndi riposo.”', 'chi la pausa non la vede da settimane'),
             invito='SE LE TUE PAUSE\nSPARISCONO',
-            avatar_foto=dict(y0=320, h=940, w9=880, w16=720, alone=True)),
+            avatar_foto=dict(y0=320, h=940, w9=1040, w16=760, alone=True)),
 }
 
 # Trailer con le voci di Higgsfield (Achille, 13/12): «Luca» e «Achille-1», un pezzo per frase (hf-p2-N.json,
@@ -427,7 +427,7 @@ def monta(n, fmt):
     fil = [f'[0:v][1:v]overlay=0:0:shortest=1[l]',
            # avatar: il busto (x 440-1520 del webm), scalato, con il taglio sul bordo basso; ombra morbida dietro
            f'[2:v]fps={FPS},format=rgba,{taglio},scale={aw}:-2:flags=lanczos{sfuma},fade=in:st={t6:.3f}:d=0.4:alpha=1,split[av][om]',
-           ('[om]lutrgb=r=255:g=245:b=225,boxblur=luma_radius=30:alpha_radius=30,colorchannelmixer=aa=0.5[al]' if af and af.get('alone') else
+           ('[om]lutrgb=r=255:g=245:b=225,boxblur=luma_radius=40:alpha_radius=40,colorchannelmixer=aa=0.85[al]' if af and af.get('alone') else
             '[om]lutrgb=r=0:g=0:b=0,boxblur=luma_radius=24:alpha_radius=24,colorchannelmixer=aa=0.55[al]'),
            f"[l][al]overlay=x={ax - (0 if af and af.get('alone') else 20)}:y={ay + (0 if af and af.get('alone') else 16)}:eof_action=pass[l2];[l2][av]overlay=x={ax}:y={ay}:eof_action=pass,format=yuv420p[v]",
            '[3:a]aformat=channel_layouts=stereo,volume=1.0[vo]',
