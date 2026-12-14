@@ -186,7 +186,9 @@ connettori e strumenti, non solo Higgsfield»):
 - **mai sotto la qualità 2**; ogni funzione nuova si quota **prima** di spendere; ogni spesa si registra con
   `preventivo.py registra` e a fine progetto si confronta il costo vero col preventivo.
 - **al termine di ogni lavoro** si dice sempre quanto si è speso, connettore per connettore, e il saldo riletto di
-  **ogni** connettore (Higgsfield, HeyGen 1 connettore e chiave API, Heygen 2, ElevenLabs), anche di quelli non usati.
+  **ogni** connettore (Higgsfield connettore, Higgsfield API, HeyGen 1 connettore e chiave API, Heygen 2, ElevenLabs), anche di quelli non usati.
+  Higgsfield API (Achille, 14/12): `python3 progetti/strumenti/hf_api_saldo.py` verifica la chiave; il saldo in dollari
+  l'API non lo dà (nessun endpoint), si legge su console.higgsfield.ai e lo si dice.
 
 Listino, qualità e regole di risparmio gratis: `metodo/RISPARMIO.md`.
 
