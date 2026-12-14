@@ -13,6 +13,7 @@ GENERE = {
  't2': ' Spy thriller style, night, deep blues with neon reflections, tense.',
  't3': ' Survival drama style, darkness with isolated pools of warm light, lonely and quiet.',
  't4': ' Courtroom drama style, warm golden light, solemn and emotional.',
+ 't6': ' Epic fantasy film style, golden light rays through mist, majestic wide compositions, rich gold and deep blue grading, heroic and hopeful.',
  't5': ' Classic whodunit detective mystery style, moody chiaroscuro, pools of lamp light, deep greens and warm amber, intriguing.',
 }
 P = {
@@ -55,6 +56,14 @@ P = {
  't5e': 'Footprints on a shiny hospital corridor floor leading toward a ward door, low angle, a flashlight beam.',
  't5f': 'A union representative and a nurse examining a shift roster together at a table with a magnifying glass, discovering something, supportive.',
  't5g': 'Two nurses sitting relaxed in a bright staff room on their break, laughing over coffee, warm light.',
+ 't6a': 'A small company of hospital workers (a nurse, a healthcare assistant, a technician and a doctor) walking in a line across a misty hill at dawn toward a large distant hospital that looks like a fortress, epic wide shot.',
+ 't6b': 'Close-up of an old worn payslip on a wooden table beside a folded paper map and a lantern, nothing readable, dust in the light.',
+ 't6c': 'A nurse at night reading a very long notice pinned on a stone wall of an old hospital corridor lit by warm lamps, nothing readable, she looks puzzled.',
+ 't6d': 'A grand vaulted hall of a historic hospital with golden light rays, a group of four hospital workers seen from behind standing in the middle, awe-inspiring.',
+ 't6e': 'A large hourglass with running sand on a hospital office desk next to stacked folders, dramatic side light, sense of a deadline.',
+ 't6f': 'A union representative and a hospital nurse studying documents together under a lantern at a wooden table, pointing at a page, supportive and determined.',
+ 't6g': 'Four hospital workers climbing a wide grand staircase together toward bright warm light at the top, triumphant, seen from a low angle.',
+ 't6h': 'A warm historic hospital hall at golden hour, empty and calm, soft light through tall windows, inviting.',
  't5h': 'A hospital staff room door slightly open with warm light spilling out, a comfortable armchair inside, calm and inviting.',
 }
 
