@@ -8,3 +8,5 @@ Scelte di Achille (15/12/2026):
 - schermate della guida animate al montaggio (zoom, evidenziazioni, cursore)
 
 Da avere: il file della guida all'iscrizione con le schermate; strumento per immagini/clip; programmazione Robin; preventivo.
+- immagini: ChatGPT (API OpenAI gpt-image-2.6-flare, proxy-injected, una richiesta senza riprovare)
+- clip: Higgsfield, pacchetto Equilibrio alto (copertine pregiate Seedance, le altre qualità 2)
