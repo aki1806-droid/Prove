@@ -33,3 +33,13 @@ Scelte di Achille (15/12/2026):
 Stessi 7 capitoli e stessi testi della guida di Achille; copertina con immagine, un'immagine per capitolo, logo CISL FP
 Padova Rovigo, font Montserrat (titoli) e Inter (testo), colori CISL (verde, giallo), ultima pagina con i delegati di
 tutti i territori e fp.padova.rovigo@cisl.it.
+
+## Come è stato fatto (15/12/2026)
+
+- **Tutto su Higgsfield** (Achille, a lavoro avviato: «Fai tutto su higgsfield»): le clip s4, s10 e s13, previste su HeyGen 1,
+  sono passate a Grok Imagine 1.5 Lite come s8. HeyGen 1 non è stato usato.
+- 14 immagini GPT Image 2.6 (8 per la guida, 6 verticali per le clip), 2 clip Seedance 2.5 (s1, s14), 4 Grok (s4, s8, s10, s13),
+  14 pezzi di voce Luca (elevenlabs_v4).
+- Spesa Higgsfield da transazioni: immagini 28 + Seedance 70 + Grok 20 + voce 13,11 = **131,11 crediti** (stima 115 + 120 HeyGen).
+- Guida: `guida/guida.html` → `guida/Guida_buoni_welfare_2026.pdf` (9 pagine A4, screenshot del portale presi dalla guida originale).
+- Video: `voce.py`, `monta.py`, `mixa.py` → `output/Guida_buoni_welfare_provinciale.mp4` (2:46, −13,7 LUFS).

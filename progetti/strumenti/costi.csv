@@ -36,3 +36,7 @@ data,via,modello,costo,progetto,nota
 2026-12-15,higgsfield,seedance_2_5,70,welfare-registrazione-portale,"2 clip 5 s 720p (s1, s10)"
 2026-12-15,higgsfield,grok_video_v15_lite,15,welfare-registrazione-portale,"3 clip 5 s 720p (s4, s6, s8)"
 2026-12-15,higgsfield,elevenlabs_v4,8.05,welfare-registrazione-portale,"voce Luca, 10 pezzi, ~105 s grezzi"
+2026-12-15,higgsfield,gpt_image_2_6,28,welfare-guida-buoni,14_immagini_2k
+2026-12-15,higgsfield,seedance_2_5,70,welfare-guida-buoni,2_clip_5s_720p
+2026-12-15,higgsfield,grok_video_v15_lite,20,welfare-guida-buoni,4_clip_5s_720p
+2026-12-15,higgsfield,elevenlabs_v4,13.11,welfare-guida-buoni,voce_Luca_14_pezzi
