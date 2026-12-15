@@ -425,7 +425,7 @@ def sez2(t, fondo, L):
     incolla(L, chip('IL PERCORSO', 26), 100, 150, k(t, -0.2))
     incolla(L, testo_im('Sei tappe, dall\'inizio alla ricevuta', F('m9', 62), BIANCO), 100, 210, k(t, -0.1))
     d = ImageDraw.Draw(L); xs = [180 + j * 312 for j in range(6)]; y = 560
-    tempi = [tw(2, f, -0.1) for f in ['Uno', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei']]
+    tempi = [tw(2, f, -0.1) for f in ['Uno cerchi', 'Due accedi', 'Tre compili', 'Quattro alleghi', 'Cinque paghi', 'Sei invii']]
     for j in range(5):
         a = k(t, tempi[j + 1] - 0.3, 0.5)
         if a > 0: d.line((xs[j] + 100, y, xs[j] + 100 + (312 - 200) * a, y), fill=GIALLO + (255,), width=10)
@@ -439,7 +439,7 @@ def sez2(t, fondo, L):
         a = k(t, tempi[j])
         incolla(L, testo_im(TAPPE[j], F('m9', 40), BIANCO if on else (255, 255, 255, 110)), x - d.textlength(TAPPE[j], font=F('m9', 40)) / 2, y + 120, max(a, 0.35))
         incolla(L, testo_im(SOTTO[j], F('is', 28), (220, 240, 228)), x - d.textlength(SOTTO[j], font=F('is', 28)) / 2, y + 172, a)
-    ts = tw(2, 'Le schede', -0.1)
+    ts = tw(2, 'Le schede da compilare', -0.1)
     if t >= ts: incolla(L, ombra(chip('26 SCHEDE · MOLTE SOLO PER ALCUNI CASI', 34, padx=34, pady=16)), W / 2, 920, k(t, ts), centro=True)
 
 # ---- 25: checklist ----
