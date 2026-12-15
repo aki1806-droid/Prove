@@ -43,3 +43,7 @@ tutti i territori e fp.padova.rovigo@cisl.it.
 - Spesa Higgsfield da transazioni: immagini 28 + Seedance 70 + Grok 20 + voce 13,11 = **131,11 crediti** (stima 115 + 120 HeyGen).
 - Guida: `guida/guida.html` → `guida/Guida_buoni_welfare_2026.pdf` (9 pagine A4, screenshot del portale presi dalla guida originale).
 - Video: `voce.py`, `monta.py`, `mixa.py` → `output/Guida_buoni_welfare_provinciale.mp4` (2:46, −13,7 LUFS).
+
+## Pubblicazione
+
+- 15/12/2026, YouTube **fuori elenco** (Robin post 1334380): https://www.youtube.com/watch?v=kdYA2yXa0xQ
