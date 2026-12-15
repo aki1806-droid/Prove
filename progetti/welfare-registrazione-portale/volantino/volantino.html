@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Welfare 2026: registrati così</title>
+<style>
+@font-face{font-family:M;font-weight:900;src:url(../../strumenti/leggende/font/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../../strumenti/leggende/font/montserrat-latin-800-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--v:#007a3a;--vs:#003d21;--menta:#e3f3e9;--g:#ffcc00;--n:#14161a;--r:#d62828;--b:#1b3a8c}
+body{width:210mm;height:297mm;font-family:Inter,sans-serif;color:var(--n);overflow:hidden;background:#fff}
+.pag{position:relative;width:210mm;height:297mm;display:flex;flex-direction:column}
+.testa{position:relative;height:90mm;flex:none;background:url(testata.jpg) center 40%/cover;color:#fff}
+.testa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,61,33,.15) 0%,rgba(0,61,33,.55) 45%,rgba(0,52,28,.95) 100%)}
+.alto{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:6mm 10mm 0}
+.logo{background:#fff;border-radius:3.5mm;padding:2.2mm 3.5mm;box-shadow:0 1.5mm 4mm rgba(0,0,0,.25)}
+.logo img{height:16mm;display:block}
+.pill{font-family:M;font-weight:900;font-size:10pt;background:var(--n);color:var(--g);padding:2.4mm 5mm;border-radius:10mm}
+.tit{position:absolute;z-index:2;left:10mm;right:10mm;bottom:7mm}
+.tit .hai{display:inline-block;font-family:M;font-weight:900;font-size:12pt;background:var(--g);color:var(--n);padding:1.4mm 3.5mm;border-radius:1.6mm;transform:rotate(-2deg)}
+h1{font-family:M;font-weight:900;font-size:34pt;line-height:1;margin-top:3mm;letter-spacing:-.5px;text-shadow:0 1mm 3mm rgba(0,0,0,.3)}
+h1 span{color:var(--g)}
+.tit p{margin-top:2.5mm;font-size:11.5pt;font-weight:600;color:#dff3e6}
+.tit p b{color:#fff}
+.corpo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 66mm;gap:6mm;padding:6mm 10mm 0}
+.passi{display:flex;flex-direction:column;gap:4.2mm}
+.p{display:grid;grid-template-columns:12mm 1fr;gap:3.5mm;align-items:start}
+.n{width:12mm;height:12mm;border-radius:50%;background:var(--v);color:#fff;font-family:M;font-weight:900;font-size:17pt;display:flex;align-items:center;justify-content:center}
+.p h3{font-family:M;font-weight:900;font-size:12.5pt;color:var(--vs);line-height:1.15}
+.p>div>div{font-size:9.6pt;line-height:1.38;color:#2c3338;margin-top:.8mm}
+.p>div b{color:var(--n)}
+.url{display:inline-block;font-family:M;font-weight:900;font-size:10.5pt;color:var(--b);background:#eaf0ff;border-radius:1.5mm;padding:.6mm 2mm;margin:.6mm 0}
+.k{display:inline-block;font-weight:700;background:#fff6cc;border:.3mm solid #e8c200;border-radius:1.2mm;padding:0 1.4mm;font-size:9pt}
+.lato{display:flex;flex-direction:column;gap:3mm}
+.box{border-radius:3.5mm;padding:3mm 4mm}
+.att{background:#fdecec;border-left:2mm solid var(--r)}
+.att h4,.ass h4,.sca h4{font-family:M;font-weight:900;font-size:11pt;margin-bottom:1.8mm}
+.att h4{color:var(--r)}
+.att li,.ass li{font-size:8.6pt;line-height:1.32;margin-left:4mm;margin-bottom:.8mm}
+.sca{background:var(--g);text-align:center}
+.sca h4{font-size:10pt}
+.sca b{display:block;font-family:M;font-weight:900;font-size:19pt;line-height:1}
+.sca small{display:block;font-size:8.5pt;margin-top:1.5mm;font-weight:600}
+.ass{background:var(--menta)}
+.ass h4{color:var(--vs)}
+.piede{margin:4mm 10mm 0;background:var(--vs);color:#fff;border-radius:4mm 4mm 0 0;padding:3.8mm 6mm 4mm}
+.piede h4{font-family:M;font-weight:900;font-size:11.5pt;color:var(--g);margin-bottom:2.5mm}
+.del{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 8mm;font-size:8.8pt}
+.del div{display:flex;justify-content:space-between;gap:3mm;border-bottom:.25mm solid rgba(255,255,255,.15);padding-bottom:.8mm}
+.del span{color:#b9e3c8}
+.del b{white-space:nowrap}
+.del .t{grid-column:span 2;border:0;font-family:M;font-weight:900;font-size:8.6pt;color:var(--g);padding:1mm 0 0}
+.mail{margin-top:3mm;text-align:center;font-family:M;font-weight:900;font-size:12pt}
+</style></head>
+<body><div class="pag">
+<div class="testa">
+  <div class="alto"><div class="logo"><img src="logo.png" alt="CISL FP Padova Rovigo"></div><div class="pill">WELFARE 2026 · PADOVA ROVIGO</div></div>
+  <div class="tit">
+    <span class="hai">È arrivata la mail «Partenza piano welfare 2026»?</span>
+    <h1>I tuoi <span>350 €</span> di welfare:<br>registrati così</h1>
+    <p>Buoni acquisto per chi lavora nel <b>Servizio Sanitario Regionale</b>: AOUP, ULSS 6 Euganea, ULSS 5 Polesana, IOV.</p>
+  </div>
+</div>
+<div class="corpo">
+  <div class="passi">
+    <div class="p"><div class="n">1</div><div><h3>Apri il portale</h3><div><span class="url">sssregioneveneto.welfare.it</span><br>senza «www» davanti, dal computer o dal cellulare. La prima volta clicca <span class="k">Registrati al Welfare Aziendale</span>.</div></div></div>
+    <div class="p"><div class="n">2</div><div><h3>Compila il modulo</h3><div>Nome, cognome, data di nascita, <b>codice fiscale</b>. Poi una mail attiva (personale o di lavoro) e la password, <b>ciascuna scritta due volte</b>.</div></div></div>
+    <div class="p"><div class="n">3</div><div><h3>Conferma</h3><div>Spunta <span class="k">Non sono un robot</span>, accetta i consensi e premi <span class="k">Registrati</span>.</div></div></div>
+    <div class="p"><div class="n">4</div><div><h3>Attiva l'accesso</h3><div>Apri il link nella mail di conferma (<b>guarda anche nello spam</b>). Torna alla pagina di accesso, aggiungi il <b>numero di cellulare</b> ed entra con mail, password e il <b>codice che arriva per SMS</b>.</div></div></div>
+    <div class="p"><div class="n">5</div><div><h3>Usa il credito</h3><div>A sinistra trovi <span class="k">I miei crediti</span>. Apri <span class="k">Buoni acquisto</span>, scegli buono e importo, poi <span class="k">Ordina ora</span> → <span class="k">Completa ordine</span> → <span class="k">Effettua ordine</span>. Il buono è in <span class="k">Ordini</span>. Puoi usare il credito in più acquisti.</div></div></div>
+  </div>
+  <div class="lato">
+    <div class="box sca"><h4>Hai tempo fino al</h4><b>30 novembre<br>2027</b><small>in negozio o online</small></div>
+    <div class="box att"><h4>Attenzione</h4><ul>
+      <li>Niente mail <b>@libero</b>, <b>@inwind</b>, <b>@virgilio</b>.</li>
+      <li>Il cellulare è obbligatorio: serve per il codice di accesso.</li>
+      <li><b>Il codice SMS non si dà a nessuno.</b></li></ul></div>
+    <div class="box ass"><h4>Ti sei bloccato?</h4><ul>
+      <li>Pulsante <b>Assistenza</b> in alto a destra nella pagina di accesso.</li>
+      <li>Password dimenticata: <b>«Non ricordi le credenziali?»</b></li>
+      <li>La risposta arriva alla mail che hai indicato.</li></ul></div>
+  </div>
+</div>
+<div class="piede">
+  <h4>Hai bisogno di una mano? Chiama il tuo delegato CISL FP</h4>
+  <div class="del">
+    <div class="t">AOUP Padova · cisl.fp@aopd.veneto.it</div>
+    <div><span>Achille Pagliaro</span><b>391 127 1018</b></div><div><span>Giovanna Vullo</span><b>389 928 5301</b></div>
+    <div class="t">ULSS 6 Euganea · IOV</div>
+    <div><span>Fabio Turato</span><b>335 686 5715</b></div><div><span>Brenda Bergo</span><b>339 313 5967</b></div>
+    <div><span>Emiliano Bedon</span><b>346 743 0752</b></div><div><span>Alessandro Piovan</span><b>335 746 9671</b></div>
+    <div class="t">ULSS 5 Polesana</div>
+    <div><span>Carlo Cogo</span><b>335 109 9506</b></div><div></div>
+  </div>
+  <div class="mail">fp.padova.rovigo@cisl.it</div>
+</div>
+</div></body></html>
