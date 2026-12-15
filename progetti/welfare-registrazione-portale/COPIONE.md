@@ -38,3 +38,12 @@ Un'immagine Higgsfield in testata.
 1. il video (Reel/TikTok/YouTube Short/Facebook/Telegram);
 2. il volantino (immagine), con il testo passo passo.
 Testi e commenti in `TESTO_POST.md`.
+
+## Pubblicazione (15/12/2026, «Pubblica tutto ora»)
+
+- Video, post Robin 1332276: YouTube https://www.youtube.com/watch?v=BgcO0BhCL_s, Facebook 29022
+  https://www.facebook.com/1668730004733049, TikTok, Telegram (messaggio 76); Instagram Reel in caricamento;
+  Facebook 18051 fallito («flagged», pagina bloccata).
+- Volantino (copia 4:5 per i social), post Robin 1332277: Instagram https://www.instagram.com/p/Dg9lB3Ijd_v/,
+  Facebook 29022, TikTok (foto), Telegram (messaggio 77); Facebook 18051 fallito (OAuthException 368).
+- Il link YouTube è nel messaggio WhatsApp (`WHATSAPP_BROADCAST.md`).

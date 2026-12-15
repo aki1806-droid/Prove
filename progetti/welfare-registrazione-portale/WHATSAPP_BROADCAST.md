@@ -1,7 +1,7 @@
 # Messaggio WhatsApp per i broadcast — Welfare 2026, registrazione (provinciale)
 
 Da copiare così com'è (formattazione WhatsApp: *grassetto*, _corsivo_). Allegare subito dopo il volantino
-`volantino/Volantino_welfare_registrazione.png`. Quando il video è su YouTube si può aggiungere il link in fondo.
+`volantino/Volantino_welfare_registrazione.png`.
 
 ---
 
@@ -35,6 +35,8 @@ Oppure chiama il tuo delegato *CISL FP*:
 🏥 *ULSS 6 Euganea e IOV*: Fabio 335 686 5715 · Brenda 339 313 5967 · Emiliano 346 743 0752 · Alessandro 335 746 9671
 🏥 *ULSS 5 Polesana*: Carlo 335 109 9506
 ✉️ fp.padova.rovigo@cisl.it
+
+🎬 *Guarda il video passo passo:* https://www.youtube.com/watch?v=BgcO0BhCL_s
 
 📌 _Ti mandiamo anche il volantino: salvalo e giralo ai colleghi!_
 
