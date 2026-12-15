@@ -29,7 +29,7 @@
   e nei tre volantini e nella storia (al posto del logo in basso).
 - Sfondi nuovi (Higgsfield, gpt_image_2_6, senza persone né scritte leggibili): b6_documenti, b7_interno118,
   b8_calcolatrice, b9_ingresso_alba. Video in 14 scene, 105 s.
-- Video: `output/video-ps-tassazione-separata-v4-9x16.mp4`.
+- Video: `output/video-ps-tassazione-separata-v4-9x16.mp4`, 1080×1920, 30 fps, 105,0 s, 47,8 MB, −16,0 LUFS, picco −2,5 dB.
 
 ## Da fare (Achille)
 - Dalla v2 video e post dicono «in tutte le aziende del Veneto» (indicazione di Achille); la mail di partenza era
