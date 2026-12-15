@@ -61,3 +61,8 @@ Abbiamo preparato una *guida gratuita passo passo*: portale, buoni spesa e carbu
 
 Il credito scade il 30/11/2027.
 Un dubbio? Chiama il delegato CISL FP del tuo territorio.
+
+## Pubblicazione (15/12/2026, 21:31)
+Robin post 1335375, immagine `mailimg/post-guida.jpg`. Pubblicato su Facebook Sanità Social Club, Instagram
+(https://www.instagram.com/p/Dg-5JgnmPPa/), TikTok (foto con musica), Telegram. Fallito come sempre su CISL FP - Sanità
+AOUP Social Club (18051, bloccata da Facebook, OAuthException 368).
