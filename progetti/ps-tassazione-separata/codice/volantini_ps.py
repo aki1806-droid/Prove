@@ -12,23 +12,24 @@ def base(nome, w=1080, h=1350, scuro=0.62, cy=0.5):
     im = im.crop((x0, y0, x0 + w, y0 + h)).point(lambda v: int(v * (1 - scuro)))
     return im.convert("RGBA")
 
-def metti(fr, L, cx, cy): fr.alpha_composite(L, (int(cx - L.width / 2), int(cy - L.height / 2)))
+OFF = 0   # spostamento verso il basso dei contenuti, per lasciare spazio al logo in alto a sinistra
+def metti(fr, L, cx, cy): fr.alpha_composite(L, (int(cx - L.width / 2), int(cy + OFF - L.height / 2)))
 def riq(fr, box, col=NAVY, alpha=215, bordo=None, r=34):
     P = Image.new("RGBA", fr.size, (0, 0, 0, 0)); d = ImageDraw.Draw(P)
+    box = (box[0], box[1] + OFF, box[2], box[3] + OFF)
     d.rounded_rectangle(box, r, fill=col + (alpha,), outline=(bordo + (255,)) if bordo else None, width=4 if bordo else 0)
     fr.alpha_composite(P)
 
-def piede(fr, y):
-    w = fr.width
-    riq(fr, (w / 2 - 190, y - 70, w / 2 + 190, y + 70), BIANCO, 255, r=24)
-    L = R.LOGO.resize((int(R.LOGO.width * 1.1), int(R.LOGO.height * 1.1)), Image.LANCZOS); metti(fr, L, w / 2, y)
+def piede(fr, y=None):
+    """Logo sempre in alto a sinistra (Achille, 15/12/2026), come nel video."""
+    R.logo_angolo(fr)
 
 def timbro(fr, cx, cy, testo="RAGIONE ✓", size=120):
-    R._timb.pop(testo, None); R.timbro(fr, 99, 0, testo, cx, cy, ORO, size)
+    R._timb.pop(testo, None); R.timbro(fr, 99, 0, testo, cx, cy + OFF, ORO, size)
 
 def v1():
     fr = base("b4_monitor", scuro=0.7)
-    R.ecg(fr, 1.3, 1030, VERDE, 1.0, 60, 5)
+    R.ecg(fr, 1.3, 1030 + OFF, VERDE, 1.0, 60, 5)
     metti(fr, TX("INDENNITÀ DI PRONTO SOCCORSO", BLK, 56, ROSSO, glow=ROSSO, maxw=980), 540, 150)
     metti(fr, TX("L'Agenzia delle Entrate", XB, 56, BIANCO), 540, 270)
     metti(fr, TX("ci ha dato", XB, 56, BIANCO), 540, 340)
@@ -48,14 +49,14 @@ def v2():
     metti(fr, TX("Non si somma al reddito di quest'anno:", XB, 40, BIANCO, maxw=900), 540, 245)
     metti(fr, TX("si tassa A PARTE, con un'aliquota", XB, 40, BIANCO, maxw=900), 540, 305)
     metti(fr, TX("calcolata sui due anni precedenti", XB, 40, ORO, maxw=900), 540, 365)
-    metti(fr, TX("ULSS 6 EUGANEA · CEDOLINO DI DICEMBRE 2026", BLK, 40, VERDE, glow=VERDE, maxw=980), 540, 500)
+    metti(fr, TX("AZIENDE DEL VENETO · CEDOLINO DI DICEMBRE 2026", BLK, 40, VERDE, glow=VERDE, maxw=980), 540, 500)
     riq(fr, (40, 560, 1040, 1120), (250, 250, 245), 245)
-    for k, (cod, desc) in enumerate(R.VOCI):
+    for k, (_, cod, desc) in enumerate(R.VOCI):
         y = 640 + k * 130
         metti(fr, TX(cod, BLK, 54, ROSSO, ombra=False), 170, y)
         metti(fr, TX(desc, XB, 29, NAVY, ombra=False, maxw=700), 640, y)
-        if k < 3: ImageDraw.Draw(fr).line((80, y + 65, 1000, y + 65), fill=(200, 200, 200, 255), width=2)
-    metti(fr, TX("Nelle altre aziende? Chiedi al tuo delegato", XB, 36, BIANCO, maxw=980), 540, 1155)
+        if k < 3: ImageDraw.Draw(fr).line((80, y + 65 + OFF, 1000, y + 65 + OFF), fill=(200, 200, 200, 255), width=2)
+    metti(fr, TX("Non trovi le voci? Chiedi al tuo delegato", XB, 36, BIANCO, maxw=980), 540, 1155)
     piede(fr, 1268)
     return fr
 
@@ -94,5 +95,6 @@ def storia():
     return fr
 
 if __name__ == "__main__":
-    for n, f in (("volantino-1-ragione", v1), ("volantino-2-busta-paga", v2), ("volantino-3-grazie", v3), ("storia-9x16", storia)):
+    for n, f, off in (("volantino-1-ragione", v1, 140), ("volantino-2-busta-paga", v2, 140), ("volantino-3-grazie", v3, 130), ("storia-9x16", storia, 0)):
+        OFF = off
         f().convert("RGB").save(f"volantini/{n}.png", optimize=True); print(n)

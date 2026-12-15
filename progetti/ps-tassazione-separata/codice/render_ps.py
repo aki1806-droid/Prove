@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reel 9:16 «Tassazione separata dell'indennità di pronto soccorso» — grafiche animate, niente avatar.
+"""Reel 9:16 «Tassazione separata dell'indennità di pronto soccorso» (voce v4, ~104 s) — grafiche animate, niente avatar.
 Uso: python3 codice/render_ps.py [t0 t1]  (dalla cartella del progetto). Scrive lavoro/video-solo.mp4."""
 import sys, math, random, subprocess, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-DUR = 59.8
+DUR = 105.0
 ROSSO = (232, 45, 58); VERDE = (61, 220, 132); ORO = (255, 196, 61); BIANCO = (255, 255, 255)
 NAVY = (8, 16, 34); BLU = (64, 140, 255); GRIGIO = (200, 210, 225)
 _f = {}
@@ -30,7 +30,7 @@ def carica(n):
     im = Image.open(f"img/{n}.png").convert("RGB")
     s = 1.2 * max(W / im.width, H / im.height)
     return im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-BG = {k: carica(k) for k in ["b1_ambulanza", "b2_corridoio", "b3_cedolino", "b4_monitor", "b5_alba"]}
+BG = {k: carica(k) for k in ["b1_ambulanza", "b2_corridoio", "b3_cedolino", "b4_monitor", "b5_alba", "b6_documenti", "b7_interno118", "b8_calcolatrice", "b9_ingresso_alba"]}
 
 def sfondo(nome, p, z0=1.0, z1=1.12, dx=0.0, scuro=0.55):
     im = BG[nome]; z = z0 + (z1 - z0) * p
@@ -155,141 +155,221 @@ def grana(fr, t, forza=14):
     g = GRANA[int(t * 24) % 6]; L = Image.new("RGBA", (W, H), (128, 128, 128, 0)); L.putalpha(g.point(lambda v: forza if v > 128 else 0))
     fr.alpha_composite(L)
 
-# ---------------- montaggio -----------------
+# ---------------- montaggio (voce v4, ~103 s) -----------------
 LOGO = Image.open("kit/logo-cisl-fp-padova-rovigo.png").convert("RGBA")
 DELEG = [("AOUP Padova", "Achille 391 127 1018 · Giovanna 389 928 5301", "cisl.fp@aopd.veneto.it"),
          ("ULSS 6 Euganea", "Fabio Turato 335 686 5715 · Brenda Bergo 339 313 5967", "Emiliano Bedon 346 743 0752 · Alessandro Piovan 335 746 9671"),
          ("ULSS 5 Polesana", "Carlo Cogo 335 109 9506", None),
          ("IOV", "Fabio Turato 335 686 5715", None)]
-VOCI = [("25565", "ARR.AP.INDENNITA' PRONTO SOCCORSO"), ("45565", "REC.INDENNITA' PRONTO SOCCORSO"),
-        ("79900", "(RIT. A.P.) IRPEF NETTA/TASSAZ.SEPARATA"), ("97300", "(IMP. A.P.) IMPONIBILE IRPEF TASSAZ.SEP.")]
-TAGLI = [0, 4.1, 12.9, 20.9, 28.6, 37.1, 43.6, 50.35, DUR]
+# voci del cedolino nell'ordine in cui la voce le nomina (arretrati, recupero, imponibile, ritenuta)
+VOCI = [(62.86, "25565", "ARR.AP.INDENNITA' PRONTO SOCCORSO"), (63.72, "45565", "REC.INDENNITA' PRONTO SOCCORSO"),
+        (67.04, "97300", "(IMP. A.P.) IMPONIBILE IRPEF TASSAZ.SEP."), (68.0, "79900", "(RIT. A.P.) IRPEF NETTA/TASSAZ.SEPARATA")]
+SHIFT = 0.44   # dopo l'inserto «aziende del Veneto» la voce è più avanti di 0,44 s
+TAGLI = [0, 4.0, 12.0, 18.1, 24.6, 35.8, 41.9, 54.0, 68.9, 72.84, 80.04, 84.74, 91.64, 96.34, DUR]
+
+_LOGO_ANG = None
+def logo_angolo(fr):
+    """Logo CISL FP Padova Rovigo, sempre in alto a sinistra, su targhetta bianca."""
+    global _LOGO_ANG
+    if _LOGO_ANG is None:
+        L = LOGO.resize((int(LOGO.width * 1.05), int(LOGO.height * 1.05)), Image.LANCZOS)
+        T = Image.new("RGBA", (L.width + 36, L.height + 24), (0, 0, 0, 0))
+        ImageDraw.Draw(T).rounded_rectangle((0, 0, T.width - 1, T.height - 1), 22, fill=(255, 255, 255, 240))
+        T.alpha_composite(L, (18, 12)); _LOGO_ANG = T
+    fr.alpha_composite(_LOGO_ANG, (40, 44))
 
 def scena(t):
     for i in range(len(TAGLI) - 1):
         if t < TAGLI[i + 1]: return i, t - TAGLI[i], TAGLI[i + 1] - TAGLI[i]
     return len(TAGLI) - 2, 0, 1
 
+def punto_domanda(fr, t, t0, cx, cy, col=ORO, size=420):
+    if t < t0: return
+    s = 0.4 + 0.6 * molla(pr(t, t0, 0.7)); oscilla = 6 * math.sin((t - t0) * 2.5)
+    incolla(fr, TX("?", BLK, size, col, glow=col), cx, cy, min(1, pr(t, t0, 0.2) * 3), s, oscilla)
+
 def frame(t):
     i, tl, dur = scena(t); p = tl / dur
+    t_vero = t
+    if i >= 9: t = t - SHIFT   # le scene dopo l'inserto usano i tempi della voce originale
     if i == 0:   # CODICE ROSSO
         fr = sfondo("b4_monitor", p, 1.15, 1.0, scuro=0.7).convert("RGBA")
         ecg(fr, t, 1240, ROSSO if t < 1.5 else VERDE, avanz=eo(pr(t, 0, 1.4)))
         sirena(fr, t, 0.55 * (1 - pr(t, 1.5, 0.6)))
         scritta(fr, t, 0.05, "CODICE", 620, 150, BIANCO, spaz=10)
         scritta(fr, t, 0.25, "ROSSO", 790, 210, ROSSO, glow=ROSSO, spaz=8)
-        scritta(fr, t, 1.55, "…ma questa volta è una", 1450, 56, BIANCO, XB)
-        scritta(fr, t, 2.85, "BUONA NOTIZIA", 1560, 104, VERDE, glow=VERDE)
-    elif i == 1:  # indennità + interpello
+        scritta(fr, t, 1.45, "…ma questa volta è una", 1450, 56, BIANCO, XB)
+        scritta(fr, t, 2.75, "BUONA NOTIZIA", 1560, 104, VERDE, glow=VERDE)
+    elif i == 1:  # l'indennità
         fr = sfondo("b1_ambulanza", p, 1.0, 1.12, dx=0.3, scuro=0.6).convert("RGBA")
-        sirena(fr, t, 0.35)
-        pannello(fr, 70, 360, 1010, 760, eo(pr(tl, 0.1, 0.4)), bordo=ROSSO)
-        scritta(fr, t, 4.3, "INDENNITÀ DI", 450, 70, BIANCO, uscita=None)
-        scritta(fr, t, 4.5, "PRONTO SOCCORSO", 560, 82, ROSSO, glow=ROSSO)
-        scritta(fr, t, 6.1, "pagata ad aprile–maggio 2026", 670, 50, GRIGIO, XB)
-        # catena interpello
-        a = eo(pr(t, 8.95, 0.4))
-        pannello(fr, 120, 900, 960, 1680, a, alpha=215)
-        scritta(fr, t, 9.0, "REGIONE VENETO", 1000, 74, BIANCO)
-        scritta(fr, t, 10.0, "↓ interpello ↓", 1140, 58, ORO, XB, dy=30)
-        scritta(fr, t, 11.2, "AGENZIA DELLE", 1290, 74, BIANCO)
-        scritta(fr, t, 11.4, "ENTRATE", 1390, 96, BIANCO)
-        if t > 11.9: ecg(fr, t, 1560, ORO, avanz=eo(pr(t, 11.9, 0.9)), ampi=70, larg=5)
-    elif i == 2:  # ci ha dato ragione
-        dx, dy = tremolio(t, 14.16)
-        fr = sfondo("b4_monitor", p, 1.05, 1.15, scuro=0.75).convert("RGBA")
-        scritta(fr, t, 13.0, "L'AGENZIA CI HA DATO", 470 + dy, 66, BIANCO, XB)
-        timbro(fr, t, 14.1, "RAGIONE ✓", W / 2 + dx, 650 + dy, ORO, 140)
-        flash(fr, 0.6 * (1 - pr(t, 14.16, 0.25)) * (t >= 14.16), ORO)
-        pannello(fr, 90, 900, 990, 1640, eo(pr(t, 14.95, 0.4)), alpha=210, bordo=ORO)
-        scritta(fr, t, 15.0, "sono ARRETRATI", 1010, 76, BIANCO)
-        scritta(fr, t, 16.9, "riferiti ad anni precedenti", 1110, 52, GRIGIO, XB)
-        scritta(fr, t, 18.6, "QUINDI", 1260, 56, ORO, XB)
-        scritta(fr, t, 19.0, "TASSAZIONE", 1380, 110, ORO, glow=ORO)
-        scritta(fr, t, 19.9, "SEPARATA", 1500, 110, ORO, glow=ORO)
-        scritta(fr, t, 20.2, "art. 17, lett. b) TUIR", 1600, 40, GRIGIO, XB, dy=15)
-    elif i == 3:  # cosa vuol dire
+        sirena(fr, t, 0.3)
+        pannello(fr, 70, 420, 1010, 840, eo(pr(tl, 0.1, 0.4)), bordo=ROSSO)
+        scritta(fr, t, 4.1, "L'INDENNITÀ DI", 510, 70, BIANCO)
+        scritta(fr, t, 5.4, "PRONTO SOCCORSO", 630, 82, ROSSO, glow=ROSSO)
+        scritta(fr, t, 7.5, "pagata ad aprile–maggio 2026", 745, 50, GRIGIO, XB)
+        pannello(fr, 170, 1080, 910, 1500, eo(pr(t, 9.9, 0.4)), alpha=215, bordo=ORO)
+        scritta(fr, t, 10.0, "delibera regionale", 1170, 56, GRIGIO, XB)
+        scritta(fr, t, 10.5, "DGR 83/2026", 1310, 104, ORO, glow=ORO)
+        scritta(fr, t, 10.9, "Regione Veneto", 1430, 46, BIANCO, XB, dy=20)
+    elif i == 2:  # la domanda
+        fr = sfondo("b8_calcolatrice", p, 1.0, 1.14, dx=-0.2, scuro=0.6).convert("RGBA")
+        scritta(fr, t, 12.05, "SU QUELLE SOMME", 380, 84, BIANCO)
+        scritta(fr, t, 13.3, "una domanda precisa", 480, 52, GRIGIO, XB)
+        punto_domanda(fr, t, 13.6, W / 2, 820)
+        pannello(fr, 80, 1150, 1000, 1660, eo(pr(t, 14.5, 0.4)), alpha=215)
+        scritta(fr, t, 14.6, "TASSATE INSIEME", 1240, 76, BIANCO)
+        scritta(fr, t, 15.3, "allo stipendio di quest'anno", 1340, 50, GRIGIO, XB)
+        scritta(fr, t, 17.15, "OPPURE NO?", 1500, 110, ROSSO, glow=ROSSO)
+    elif i == 3:  # l'interpello
+        fr = sfondo("b6_documenti", p, 1.0, 1.12, dx=0.25, scuro=0.58).convert("RGBA")
+        a = eo(pr(t, 18.15, 0.4))
+        pannello(fr, 110, 330, 970, 1250, a, alpha=215)
+        scritta(fr, t, 18.2, "REGIONE VENETO", 450, 78, BIANCO)
+        scritta(fr, t, 19.95, "↓  INTERPELLO  ↓", 610, 64, ORO, glow=ORO, dy=30)
+        scritta(fr, t, 20.6, "AGENZIA DELLE", 780, 78, BIANCO)
+        scritta(fr, t, 20.9, "ENTRATE", 900, 104, BIANCO)
+        if t > 21.4: ecg(fr, t, 1100, ORO, avanz=eo(pr(t, 21.4, 1.0)), ampi=70, larg=5)
+        scritta(fr, t, 22.3, "una domanda ufficiale", 1450, 54, GRIGIO, XB)
+        scritta(fr, t, 23.5, "NERO SU BIANCO", 1560, 96, BIANCO, glow=ORO)
+    elif i == 4:  # ci ha dato ragione + arretrati
+        dx, dy = tremolio(t, 27.12)
+        fr = sfondo("b4_monitor", p, 1.05, 1.16, scuro=0.75).convert("RGBA")
+        scritta(fr, t, 24.7, "LA RISPOSTA È ARRIVATA", 330 + dy, 64, GRIGIO, XB)
+        scritta(fr, t, 26.0, "L'AGENZIA CI HA DATO", 470 + dy, 66, BIANCO, XB)
+        timbro(fr, t, 27.05, "RAGIONE ✓", W / 2 + dx, 650 + dy, ORO, 140)
+        flash(fr, 0.6 * (1 - pr(t, 27.12, 0.25)) * (t >= 27.12), ORO)
+        pannello(fr, 90, 960, 990, 1640, eo(pr(t, 28.0, 0.4)), alpha=210, bordo=ORO)
+        scritta(fr, t, 28.1, "QUELLE SOMME SONO", 1050, 60, GRIGIO, XB)
+        scritta(fr, t, 29.45, "ARRETRATI", 1170, 120, ORO, glow=ORO)
+        scritta(fr, t, 30.4, "riferiti ad anni precedenti", 1310, 52, BIANCO, XB)
+        scritta(fr, t, 32.6, "per contratti collettivi", 1420, 48, GRIGIO, XB)
+        scritta(fr, t, 33.6, "arrivati dopo", 1500, 48, GRIGIO, XB)
+    elif i == 5:  # tassazione separata
+        fr = sfondo("b6_documenti", p, 1.15, 1.02, dx=-0.3, scuro=0.7).convert("RGBA")
+        scritta(fr, t, 35.9, "e per gli arretrati la legge prevede la", 560, 44, GRIGIO, XB)
+        incolla(fr, TX("TASSAZIONE", BLK, 120, ORO, glow=ORO), W / 2, 760, min(1, pr(t, 36.7, 0.15) * 2), 0.6 + 0.4 * molla(pr(t, 36.7, 0.6)))
+        incolla(fr, TX("SEPARATA", BLK, 120, ORO, glow=ORO), W / 2, 900, min(1, pr(t, 37.1, 0.15) * 2), 0.6 + 0.4 * molla(pr(t, 37.1, 0.6)))
+        pannello(fr, 140, 1120, 940, 1420, eo(pr(t, 38.1, 0.4)), alpha=215)
+        scritta(fr, t, 38.15, "ARTICOLO 17", 1210, 84, BIANCO)
+        scritta(fr, t, 39.5, "Testo unico delle imposte sui redditi", 1320, 38, GRIGIO, XB, dy=20)
+        if t > 39.8: ecg(fr, t, 1640, VERDE, avanz=eo(pr(t, 39.8, 1.2)), ampi=80, larg=5)
+    elif i == 6:  # cosa vuol dire
         fr = sfondo("b2_corridoio", p, 1.0, 1.1, scuro=0.62).convert("RGBA")
-        scritta(fr, t, 21.1, "COSA VUOL DIRE?", 400, 84, BIANCO)
-        # due colonne: reddito 2026 e indennità che si stacca
-        base = 1480; a = eo(pr(t, 21.6, 0.5))
+        scritta(fr, t, 42.0, "COSA VUOL DIRE?", 360, 84, BIANCO)
+        scritta(fr, t, 43.2, "in parole semplici", 450, 46, GRIGIO, XB)
+        base = 1400; a = eo(pr(t, 44.9, 0.5))
         d = ImageDraw.Draw(fr)
+        scritta(fr, t, 44.95, "non si somma al reddito di quest'anno", 560, 46, BIANCO, XB)
+        scritta(fr, t, 47.85, "e non lo fa salire di scaglione", 630, 46, ORO, XB)
         if a > 0:
-            h1 = 520 * a
+            h1 = 440 * a
             d.rounded_rectangle((170, base - h1, 470, base), 24, fill=(90, 110, 150, 230))
+            # tacche degli scaglioni
+            for k in range(1, 4):
+                yk = base - k * 140
+                if yk > base - h1: d.line((180, yk, 460, yk), fill=(255, 255, 255, 90), width=3)
             incolla(fr, TX("REDDITO 2026", XB, 40, BIANCO), 320, base + 60, a)
-            # blocco indennità: prima sopra la colonna, poi scivola a destra
-            s = eio(pr(t, 23.9, 0.9))
+            s = eio(pr(t, 49.2, 0.9))
             bx0 = 170 + s * 440; by1 = base - h1 - 10 + s * (h1 + 10)
             d.rounded_rectangle((bx0, by1 - 220, bx0 + 300, by1), 24, fill=ROSSO + (240,))
             incolla(fr, TX("INDENNITÀ", BLK, 40, BIANCO, ombra=False), bx0 + 150, by1 - 135, a)
             incolla(fr, TX("PS", BLK, 52, BIANCO, ombra=False), bx0 + 150, by1 - 75, a)
-            if s > 0.95: incolla(fr, TX("A PARTE", BLK, 50, ORO), 760, base + 60, eo(pr(t, 24.7, 0.3)))
-        scritta(fr, t, 21.7, "non si somma al reddito di quest'anno", 560, 46, BIANCO, XB)
-        pannello(fr, 80, 1610, 1000, 1800, eo(pr(t, 25.0, 0.4)), alpha=215, bordo=ORO)
-        scritta(fr, t, 25.1, "aliquota calcolata sui", 1665, 50, BIANCO, XB, dy=20)
-        scritta(fr, t, 26.6, "DUE ANNI PRECEDENTI", 1745, 60, ORO, dy=20)
-    elif i == 4:  # cedolino ULSS 6
+            if s > 0.95: incolla(fr, TX("A PARTE", BLK, 50, ORO), 760, base + 60, eo(pr(t, 50.0, 0.3)))
+        pannello(fr, 80, 1590, 1000, 1790, eo(pr(t, 50.8, 0.4)), alpha=215, bordo=ORO)
+        scritta(fr, t, 50.9, "aliquota calcolata sul reddito dei", 1645, 44, BIANCO, XB, dy=20)
+        scritta(fr, t, 52.6, "DUE ANNI PRECEDENTI", 1730, 62, ORO, dy=20)
+    elif i == 7:  # busta paga
         fr = sfondo("b3_cedolino", p, 1.05, 1.18, scuro=0.7).convert("RGBA")
-        scritta(fr, t, 28.75, "ULSS 6 EUGANEA", 380, 84, BIANCO)
-        scritta(fr, t, 30.9, "già nel cedolino di", 490, 52, GRIGIO, XB)
-        scritta(fr, t, 31.5, "DICEMBRE 2026", 590, 92, VERDE, glow=VERDE)
-        pannello(fr, 50, 760, 1030, 1640, eo(pr(t, 32.4, 0.4)), col=(250, 250, 245), alpha=240)
-        incolla(fr, TX("CONTROLLA QUESTE VOCI", BLK, 46, NAVY, ombra=False), W / 2, 840, eo(pr(t, 32.5, 0.4)))
-        for k, (cod, desc) in enumerate(VOCI):
-            t0 = 33.0 + k * 0.85; y = 960 + k * 165; a = eo(pr(t, t0, 0.35))
+        scritta(fr, t, 54.1, "E IN BUSTA PAGA?", 270, 66, GRIGIO, XB)
+        scritta(fr, t, 56.3, "IN TUTTE LE AZIENDE", 380, 76, BIANCO)
+        scritta(fr, t, 57.2, "DEL VENETO", 480, 86, ORO, glow=ORO)
+        scritta(fr, t, 58.1, "nel cedolino di", 580, 46, GRIGIO, XB)
+        scritta(fr, t, 58.9, "DICEMBRE 2026", 670, 84, VERDE, glow=VERDE)
+        pannello(fr, 50, 780, 1030, 1660, eo(pr(t, 60.2, 0.4)), col=(250, 250, 245), alpha=240)
+        incolla(fr, TX("CERCA QUESTE VOCI", BLK, 50, NAVY, ombra=False), W / 2, 860, eo(pr(t, 60.3, 0.4)))
+        for k, (t0, cod, desc) in enumerate(VOCI):
+            y = 980 + k * 165; a = eo(pr(t, t0, 0.35))
             if a <= 0: continue
             dx = 60 * (1 - a)
             incolla(fr, TX(cod, BLK, 58, ROSSO, ombra=False), 190 + dx, y, a)
             incolla(fr, TX(desc, XB, 30, NAVY, ombra=False, maxw=680), 650 + dx, y, a)
             d = ImageDraw.Draw(fr); d.line((90, y + 70, 990, y + 70), fill=(200, 200, 200, int(255 * a)), width=2)
-    elif i == 5:  # lavoro di squadra
+        if t > 65.4:  # etichetta «tassazione separata» sulle ultime due
+            incolla(fr, TX("TASSAZIONE SEPARATA", BLK, 40, ORO), W / 2, 1730, eo(pr(t, 65.4, 0.4)))
+    elif i == 8:  # non trovi le voci?
+        fr = sfondo("b2_corridoio", p, 1.15, 1.0, dx=0.4, scuro=0.68).convert("RGBA")
+        scritta(fr, t, 69.05, "NON TROVI", 640, 96, BIANCO)
+        scritta(fr, t, 69.55, "LE VOCI?", 780, 130, ORO, glow=ORO)
+        pannello(fr, 110, 1080, 970, 1400, eo(pr(t, 70.3, 0.4)), alpha=215, bordo=VERDE)
+        scritta(fr, t, 70.35, "CHIEDI AL TUO", 1180, 70, BIANCO)
+        scritta(fr, t, 70.85, "DELEGATO", 1300, 96, VERDE, glow=VERDE)
+        scritta(fr, t, 71.45, "di verificarle con te", 1500, 50, GRIGIO, XB)
+    elif i == 9:  # lavoro di squadra
         fr = sfondo("b5_alba", p, 1.0, 1.12, scuro=0.45).convert("RGBA")
-        scritta(fr, t, 37.3, "NON È ARRIVATO", 500, 92, BIANCO)
-        scritta(fr, t, 37.9, "PER CASO", 620, 120, ORO, glow=ORO)
-        pannello(fr, 90, 1140, 990, 1640, eo(pr(t, 38.9, 0.4)), alpha=200)
-        scritta(fr, t, 39.2, "un grande", 1210, 50, GRIGIO, XB)
-        scritta(fr, t, 40.2, "LAVORO DI SQUADRA", 1310, 76, BIANCO)
-        scritta(fr, t, 41.5, "SINERGIA", 1440, 84, VERDE, glow=VERDE)
-        scritta(fr, t, 42.2, "+", 1515, 50, BIANCO, dy=10)
-        scritta(fr, t, 42.6, "COMPETENZA", 1580, 84, ORO, glow=ORO)
-    elif i == 6:  # grazie ai delegati
+        scritta(fr, t, 72.5, "NON È ARRIVATO", 500, 92, BIANCO)
+        scritta(fr, t, 74.35, "PER CASO", 620, 120, ORO, glow=ORO)
+        pannello(fr, 90, 1140, 990, 1640, eo(pr(t, 75.4, 0.4)), alpha=200)
+        scritta(fr, t, 75.5, "un grande", 1210, 50, GRIGIO, XB)
+        scritta(fr, t, 76.25, "LAVORO DI SQUADRA", 1310, 76, BIANCO)
+        scritta(fr, t, 77.5, "SINERGIA", 1440, 84, VERDE, glow=VERDE)
+        scritta(fr, t, 78.2, "+", 1515, 50, BIANCO, dy=10)
+        scritta(fr, t, 78.65, "COMPETENZA", 1580, 84, ORO, glow=ORO)
+    elif i == 10:  # grazie
         fr = sfondo("b1_ambulanza", p, 1.12, 1.0, dx=-0.3, scuro=0.62).convert("RGBA")
         sirena(fr, t, 0.4)
-        scritta(fr, t, 43.8, "GRAZIE", 520, 200, BIANCO, glow=ROSSO, spaz=6)
-        pannello(fr, 70, 760, 1010, 1500, eo(pr(t, 44.3, 0.4)), alpha=215, bordo=ROSSO)
-        scritta(fr, t, 44.4, "ai delegati CISL FP", 840, 58, BIANCO, XB)
-        scritta(fr, t, 46.2, "PRONTO SOCCORSO", 980, 88, ROSSO, glow=ROSSO)
-        scritta(fr, t, 47.1, "+", 1075, 52, BIANCO, dy=10)
-        scritta(fr, t, 47.4, "SUEM 118", 1180, 120, BLU, glow=BLU)
-        scritta(fr, t, 49.0, "in prima linea anche qui", 1370, 52, ORO, XB)
-        ecg(fr, t, 1650, VERDE, avanz=eo(pr(t, 43.7, 1.5)), ampi=90, larg=5)
+        scritta(fr, t, 79.7, "GRAZIE", 520, 200, BIANCO, glow=ROSSO, spaz=6)
+        pannello(fr, 70, 760, 1010, 1420, eo(pr(t, 80.3, 0.4)), alpha=215, bordo=ROSSO)
+        scritta(fr, t, 80.4, "ai delegati CISL FP", 850, 58, BIANCO, XB)
+        scritta(fr, t, 81.8, "PRONTO SOCCORSO", 1000, 88, ROSSO, glow=ROSSO)
+        scritta(fr, t, 82.6, "+", 1095, 52, BIANCO, dy=10)
+        scritta(fr, t, 83.15, "SUEM 118", 1210, 120, BLU, glow=BLU)
+        ecg(fr, t, 1650, VERDE, avanz=eo(pr(t, 79.6, 1.5)), ampi=90, larg=5)
+    elif i == 11:  # in prima linea
+        fr = sfondo("b7_interno118", p, 1.0, 1.14, scuro=0.6).convert("RGBA")
+        sirena(fr, t, 0.25)
+        scritta(fr, t, 84.4, "OGNI GIORNO", 420, 70, GRIGIO, XB)
+        scritta(fr, t, 85.8, "IN PRIMA LINEA", 540, 100, BIANCO, glow=BLU)
+        scritta(fr, t, 86.5, "accanto ai pazienti", 650, 52, BIANCO, XB)
+        pannello(fr, 90, 1220, 990, 1640, eo(pr(t, 87.9, 0.4)), alpha=215, bordo=ORO)
+        scritta(fr, t, 88.0, "e questa volta", 1300, 52, GRIGIO, XB)
+        scritta(fr, t, 89.0, "IN PRIMA LINEA", 1410, 84, ORO, glow=ORO)
+        scritta(fr, t, 89.85, "anche per i colleghi", 1530, 60, BIANCO, XB)
+    elif i == 12:  # le regole
+        fr = sfondo("b9_ingresso_alba", p, 1.0, 1.12, dx=-0.3, scuro=0.5).convert("RGBA")
+        scritta(fr, t, 91.3, "quando si conoscono", 560, 54, GRIGIO, XB)
+        scritta(fr, t, 92.45, "LE REGOLE", 680, 110, BIANCO)
+        scritta(fr, t, 93.2, "e si lavora", 810, 54, GRIGIO, XB)
+        scritta(fr, t, 93.6, "INSIEME", 930, 110, VERDE, glow=VERDE)
+        pannello(fr, 120, 1260, 960, 1500, eo(pr(t, 94.4, 0.4)), alpha=215, bordo=ORO)
+        scritta(fr, t, 94.5, "I RISULTATI", 1340, 80, BIANCO, dy=30)
+        scritta(fr, t, 95.05, "ARRIVANO", 1430, 80, ORO, glow=ORO, dy=30)
     else:  # chiusura
         fr = Image.new("RGBA", (W, H), NAVY + (255,))
-        ecg(fr, t, 260, VERDE, avanz=1.0, ampi=60, larg=4)
+        ecg(fr, t, 300, VERDE, avanz=1.0, ampi=45, larg=4)
         L = LOGO.resize((LOGO.width * 2, LOGO.height * 2), Image.LANCZOS)
-        pannello(fr, W / 2 - 300, 390, W / 2 + 300, 690, eo(pr(t, 50.4, 0.4)), col=BIANCO, alpha=255)
-        incolla(fr, L, W / 2, 540, eo(pr(t, 50.5, 0.4)))
-        scritta(fr, t, 50.5, "Per qualsiasi dubbio contatta", 790, 48, BIANCO, XB, dy=25)
-        scritta(fr, t, 50.8, "il tuo delegato di riferimento", 860, 48, ORO, XB, dy=25)
-        y = 1000
+        pannello(fr, W / 2 - 300, 360, W / 2 + 300, 660, eo(pr(t, 96.0, 0.4)), col=BIANCO, alpha=255)
+        incolla(fr, L, W / 2, 510, eo(pr(t, 96.1, 0.4)))
+        scritta(fr, t, 96.0, "Per qualsiasi dubbio contatta", 750, 48, BIANCO, XB, dy=25)
+        scritta(fr, t, 97.6, "il tuo delegato di riferimento", 820, 48, ORO, XB, dy=25)
+        y = 950
         for k, (ter, r1, r2) in enumerate(DELEG):
-            a = eo(pr(t, 51.4 + k * 0.5, 0.4))
+            a = eo(pr(t, 98.2 + k * 0.45, 0.4))
             incolla(fr, TX(ter, BLK, 46, ROSSO, ombra=False), W / 2, y, a)
             incolla(fr, TX(r1, XB, 33, BIANCO, ombra=False, maxw=960), W / 2, y + 58, a)
             if r2: incolla(fr, TX(r2, XB, 33, BIANCO, ombra=False, maxw=960), W / 2, y + 106, a)
             y += 200 if r2 else 155
+        scritta(fr, t, 101.55, "AL TUO FIANCO", 1760, 80, VERDE, glow=VERDE, dy=30)
+    logo_angolo(fr)
     grana(fr, t)
-    # dissolvenze tra scene (0,2 s su nero)
     for c in TAGLI[1:-1]:
-        if abs(t - c) < 0.12: flash(fr, 1 - abs(t - c) / 0.12 * 1.0, (0, 0, 0))
-    flash(fr, 1 - pr(t, 0, 0.25), (0, 0, 0)); flash(fr, pr(t, DUR - 0.5, 0.5), (0, 0, 0))
+        if abs(t_vero - c) < 0.12: flash(fr, 1 - abs(t_vero - c) / 0.12 * 1.0, (0, 0, 0))
+    flash(fr, 1 - pr(t_vero, 0, 0.25), (0, 0, 0)); flash(fr, pr(t_vero, DUR - 0.6, 0.6), (0, 0, 0))
     return fr.convert("RGB")
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "foto":
         for tt in sys.argv[2:]:
-            frame(float(tt)).save(f"lavoro/f_{float(tt):05.1f}.jpg", quality=85)
+            frame(float(tt)).save(f"lavoro/foto/f_{float(tt):05.1f}.jpg", quality=85)
         sys.exit()
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "lavoro/video-solo.mp4"],
@@ -297,5 +377,5 @@ if __name__ == "__main__":
     n = int(DUR * FPS)
     for k in range(n):
         p.stdin.write(frame(k / FPS).tobytes())
-        if k % 150 == 0: print(k, "/", n, flush=True)
+        if k % 300 == 0: print(k, "/", n, flush=True)
     p.stdin.close(); p.wait()

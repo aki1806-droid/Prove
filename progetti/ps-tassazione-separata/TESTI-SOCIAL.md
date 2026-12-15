@@ -7,11 +7,13 @@ L'indennità di pronto soccorso erogata ad aprile–maggio 2026 (DGR 83/2026) va
 
 💶 Cosa vuol dire: quelle somme non si sommano al reddito del 2026, si tassano a parte, con un'aliquota calcolata sui due anni precedenti.
 
-🧾 Nell'ULSS 6 Euganea è già nel cedolino di dicembre 2026, alle voci:
+🧾 In tutte le aziende del Veneto la trovi nel cedolino di dicembre 2026, alle voci:
 25565 ARR.AP.INDENNITA' PRONTO SOCCORSO
 45565 REC.INDENNITA' PRONTO SOCCORSO
-79900 (RIT. A.P.) IRPEF NETTA/TASSAZ.SEPARATA
 97300 (IMP. A.P.) IMPONIBILE IRPEF TASSAZ.SEP.
+79900 (RIT. A.P.) IRPEF NETTA/TASSAZ.SEPARATA
+
+Non trovi le voci? Chiedi al tuo delegato di verificarle con te.
 
 🤝 Non è arrivato per caso: è il risultato di un grande lavoro di squadra, fatto di sinergia e competenza. Grazie ai delegati CISL FP del Pronto Soccorso e del SUEM 118, in prima linea anche qui.
 
