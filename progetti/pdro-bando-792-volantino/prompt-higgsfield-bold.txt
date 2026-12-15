@@ -1,0 +1,14 @@
+Bold neo-brutalist Italian recruitment poster, vertical 4:5, ultra modern social media flyer. Bright yellow background (#FFD60A), thick dark green outlines (#06381F) with hard offset flat shadows, chunky rounded boxes, playful stickers, high contrast, Poppins Black style heavy sans-serif lettering. All text in Italian, spelled exactly as written, no other text.
+
+Layout:
+- Top left: an EMPTY plain white rounded rectangle (about 22% of width, 8% of height) with thick green border, nothing inside (reserved for a logo).
+- Top right: tilted dark green pill badge with yellow text "IL BANDO È USCITO!".
+- Small green label: "MAXI CONCORSO AZIENDA ZERO VENETO".
+- Huge giant number "792" in dark green, enormous, with white offset shadow, taking the left half.
+- Under it, white text on dark green highlight bands: "POSTI DA" / "INFERMIERE".
+- Right side: a confident young Italian nurse in green scrubs with stethoscope, smiling, arms crossed, in a tilted photo card with thick green border, hospital corridor behind.
+- Round lime-green sticker rotated: "TEMPO PIENO E INDETERMINATO".
+- Two date boxes side by side: white box "DOMANDE DAL 16 DICEMBRE 2026", dark green box "SCADENZA 14 GENNAIO 2027 ORE 18".
+- A dark green block at the bottom: "CORSO ONLINE CISL FP" big, "GRATIS PER GLI ISCRITTI" in yellow, and four small stats "24 MODULI  195 LEZIONI  430 SIMULAZIONI  12.900 DOMANDE". On the right of this block an EMPTY plain white square with rounded corners (about 18% of width), nothing inside (reserved for a QR code), with the small text "RICHIEDI L'ACCESSO" under it.
+- Bottom strip dark green with yellow text "Al tuo fianco, prima del primo giorno." 
+Clean flat graphic design, crisp edges, no gibberish, no extra words, no watermark.
