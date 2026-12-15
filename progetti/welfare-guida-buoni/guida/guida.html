@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Buoni welfare 2026: come si usano</title>
+<style>
+@font-face{font-family:M;font-weight:900;src:url(../../strumenti/leggende/font/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../../strumenti/leggende/font/montserrat-latin-800-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--v:#007a3a;--vs:#003d21;--vm:#0f5c33;--menta:#e6f4ec;--mentas:#cfe9da;--g:#ffcc00;--gc:#fff6cc;--n:#14161a;--t:#2c3338;--r:#c8102e;--rc:#fdecee;--gr:#6b7378}
+body{font-family:Inter,sans-serif;color:var(--n);background:#ddd;font-size:9.6pt;line-height:1.42}
+.pag{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff;page-break-after:always;display:flex;flex-direction:column}
+b{font-weight:700;color:var(--n)}
+.k{display:inline-block;font-weight:700;background:var(--menta);color:var(--vs);border:.25mm solid var(--mentas);border-radius:1.2mm;padding:0 1.4mm;white-space:nowrap;font-size:.94em}
+.h{font-family:M;font-weight:900;letter-spacing:-.2px}
+
+/* copertina */
+.cop .foto{position:relative;height:150mm;flex:none;background:url(f0.jpg) center 35%/cover;color:#fff}
+.cop .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,20,.35) 0%,rgba(0,40,20,0) 22%,rgba(0,45,24,.25) 48%,rgba(0,52,28,.96) 100%)}
+.alto{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8mm 12mm 0}
+.logo{background:#fff;border-radius:3.5mm;padding:2.4mm 3.8mm;box-shadow:0 1.5mm 5mm rgba(0,0,0,.25)}
+.logo img{height:17mm;display:block}
+.pill{font-family:M;font-weight:900;font-size:9.5pt;background:var(--n);color:var(--g);padding:2.4mm 5mm;border-radius:10mm;letter-spacing:.3px}
+.cop .tit{position:absolute;z-index:2;left:12mm;right:12mm;bottom:9mm}
+.etich{display:inline-block;font-family:M;font-weight:900;font-size:11pt;background:var(--g);color:var(--n);padding:1.4mm 3.6mm;border-radius:1.6mm;transform:rotate(-2deg)}
+.cop h1{font-family:M;font-weight:900;font-size:44pt;line-height:.98;margin-top:3.5mm;letter-spacing:-1px;text-shadow:0 1mm 4mm rgba(0,0,0,.3)}
+.cop h1 span{color:var(--g)}
+.cop .tit p{margin-top:3mm;font-size:11.5pt;font-weight:500;color:#e2f4e9;max-width:160mm}
+.cifre{display:grid;grid-template-columns:repeat(3,1fr);background:var(--vs);color:#fff;flex:none}
+.cifre div{padding:4.5mm 12mm 5mm;border-right:.3mm solid rgba(255,255,255,.15)}
+.cifre div:last-child{border:0}
+.cifre strong{display:block;font-family:M;font-weight:900;font-size:24pt;color:var(--g);line-height:1}
+.cifre span{font-size:9pt;color:#cfe9da}
+.strade{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;padding:7mm 12mm 0}
+.strada{border-radius:4mm;padding:4.5mm 4.5mm 5mm;background:var(--menta);position:relative}
+.strada .num{position:absolute;right:4mm;top:2mm;font-family:M;font-weight:900;font-size:30pt;color:var(--mentas)}
+.strada svg{width:12mm;height:12mm;display:block}
+.strada h3{font-family:M;font-weight:900;font-size:12.5pt;color:var(--vs);margin:2.5mm 0 1.2mm}
+.strada p{font-size:9pt;color:var(--t)}
+.strada.s2{background:var(--gc)} .strada.s2 .num{color:#ffe680}
+.indice{margin:6mm 12mm 0;display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 10mm}
+.indice div{display:flex;gap:3mm;align-items:baseline;border-bottom:.3mm dotted #b9c4bd;padding-bottom:1.2mm;font-weight:600}
+.indice div i{font-style:normal;font-family:M;font-weight:900;color:var(--v);width:5mm}
+.indice div em{margin-left:auto;font-style:normal;color:var(--gr);font-weight:500}
+.piedino{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 12mm 6mm;font-size:8pt;color:var(--gr)}
+.piedino b{color:var(--v);font-family:M;font-weight:900}
+
+/* capitoli */
+.fascia{position:relative;height:56mm;flex:none;background-size:cover;background-position:center;color:#fff}
+.fascia::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,52,28,.93) 0%,rgba(0,52,28,.62) 38%,rgba(0,52,28,0) 72%)}
+.fascia .in{position:absolute;z-index:2;left:12mm;bottom:7mm;right:60mm}
+.cap{display:inline-flex;align-items:center;gap:2mm;font-family:M;font-weight:900;font-size:9pt;color:var(--n);background:var(--g);padding:1.2mm 3mm;border-radius:1.2mm}
+.fascia h2{font-family:M;font-weight:900;font-size:27pt;line-height:1.02;margin-top:2.5mm;letter-spacing:-.5px}
+.fascia .gr{position:absolute;z-index:2;right:10mm;top:7mm;font-family:M;font-weight:900;font-size:64pt;color:rgba(255,255,255,.9);line-height:1;text-shadow:0 1mm 5mm rgba(0,0,0,.35)}
+.corpo{padding:5.5mm 12mm 0;display:flex;flex-direction:column;gap:3.6mm;flex:1;min-height:0}
+.lead{font-size:10.6pt;line-height:1.45;color:var(--t)}
+.lead b{color:var(--vs)}
+h4{font-family:M;font-weight:900;font-size:11.5pt;color:var(--vs);display:flex;align-items:center;gap:2.5mm}
+h4::before{content:"";width:5mm;height:1.4mm;border-radius:1mm;background:var(--g)}
+.shot{border-radius:3mm;overflow:hidden;box-shadow:0 1mm 4mm rgba(0,0,0,.16);border:.3mm solid #dfe5e1}
+.shot{height:56mm}.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.didas{font-size:8pt;color:var(--gr);margin-top:1.4mm}
+table{width:100%;border-collapse:collapse;font-size:8.8pt}
+th{font-family:M;font-weight:800;font-size:7.6pt;letter-spacing:.3px;text-align:left;color:#fff;background:var(--vm);padding:1.8mm 2.2mm}
+th:first-child{border-radius:1.6mm 0 0 0} th:last-child{border-radius:0 1.6mm 0 0}
+td{padding:1.7mm 2.2mm;border-bottom:.3mm solid #e1e7e3;vertical-align:top;color:var(--t)}
+tr:nth-child(even) td{background:#f6faf7}
+td:first-child{font-weight:700;color:var(--n)}
+.card4{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.card3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.c{border-radius:3mm;padding:3.4mm 4mm;background:var(--menta);border-left:1.6mm solid var(--v)}
+.c small{display:block;font-family:M;font-weight:800;font-size:7.6pt;color:var(--v);letter-spacing:.3px}
+.c strong{display:block;font-family:M;font-weight:900;font-size:12pt;color:var(--vs);margin:.6mm 0 .8mm;line-height:1.15}
+.c p{font-size:8.9pt;color:var(--t);line-height:1.38}
+.c.gi{background:var(--gc);border-color:#e0b000}
+.c.gi small{color:#8a6a00}
+.c.ro{background:var(--rc);border-color:var(--r)} .c.ro small{color:var(--r)}
+.passi{display:flex;flex-direction:column;gap:2.2mm}
+.p{display:grid;grid-template-columns:9mm 1fr;gap:3mm;align-items:start}
+.p .n{width:9mm;height:9mm;border-radius:50%;background:var(--v);color:#fff;font-family:M;font-weight:900;font-size:12pt;display:flex;align-items:center;justify-content:center}
+.p h5{font-family:M;font-weight:900;font-size:10.6pt;color:var(--vs);line-height:1.2;margin-top:.6mm}
+.p div div{font-size:9.1pt;color:var(--t);margin-top:.4mm}
+.box{border-radius:3mm;padding:3.2mm 4.5mm;display:grid;grid-template-columns:9mm 1fr;gap:3mm;align-items:center;font-size:9.2pt;color:var(--t)}
+.box .ic{width:9mm;height:9mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:M;font-weight:900;font-size:13pt}
+.box.gi{background:var(--gc)} .box.gi .ic{background:var(--g);color:var(--n)}
+.box.ro{background:var(--rc)} .box.ro .ic{background:var(--r);color:#fff}
+.box.ve{background:var(--menta)} .box.ve .ic{background:var(--v);color:#fff}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.pp{position:absolute;bottom:5mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--gr);border-top:.3mm solid #e1e7e3;padding-top:2mm}
+.pp b{font-family:M;font-weight:900;color:var(--v)}
+
+/* telefoni */
+.tel{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.ph{border:1.4mm solid var(--n);border-radius:5mm;height:84mm;background:#fff;overflow:hidden;position:relative;font-size:7.6pt;display:flex;flex-direction:column}
+.ph .top{background:var(--vs);color:#fff;padding:2.6mm 2.4mm 2.2mm}
+.ph .top small{display:block;font-size:5.8pt;color:#9fd2b3;font-weight:700;letter-spacing:.3px}
+.ph .top strong{font-family:M;font-weight:900;font-size:12pt}
+.ph .bd{padding:2mm 2.4mm;display:flex;flex-direction:column;gap:1.4mm;flex:1}
+.ph .riga{background:#f1f5f2;border-radius:1.2mm;padding:1.3mm 1.6mm;display:flex;justify-content:space-between}
+.ph .bt{background:var(--g);color:var(--n);font-weight:800;border-radius:1.2mm;padding:1.4mm;text-align:center}
+.ph .key{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm;margin-top:auto}
+.ph .key span{background:#f1f5f2;border-radius:1mm;text-align:center;padding:1.1mm 0;font-weight:700}
+.ph .map{height:22mm;border-radius:1.2mm;background:linear-gradient(135deg,#d8eedf,#eef7f1);position:relative}
+.ph .map i{position:absolute;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--v);border:.5mm solid #fff}
+.tel .lab{font-family:M;font-weight:900;font-size:9pt;color:var(--vs);margin-top:2mm}
+.tel .lab+div{font-size:8.2pt;color:var(--t)}
+
+/* catalogo */
+.cat{columns:3;column-gap:6mm;font-size:9.6pt;line-height:1.45;color:var(--t)}
+.cat div{break-inside:avoid;margin-bottom:4.2mm}
+.cat h6{font-family:M;font-weight:900;font-size:10.6pt;color:var(--v);margin-bottom:.6mm}
+
+/* retro */
+.retro{background:var(--vs);color:#fff}
+.retro .foto{height:110mm;flex:none;background:url(squadra.jpg) center 8%/cover;position:relative}
+.retro .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,61,33,0) 50%,var(--vs) 100%)}
+.retro .in{padding:0 14mm;display:flex;flex-direction:column;gap:5mm;flex:1}
+.retro h2{font-family:M;font-weight:900;font-size:30pt;line-height:1;letter-spacing:-.5px}
+.retro h2 span{color:var(--g)}
+.retro .lead{color:#d4ecdd}
+.ter{display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm}
+.ter .t{grid-column:span 2;font-family:M;font-weight:900;font-size:10pt;color:var(--g);border-bottom:.4mm solid rgba(255,204,0,.4);padding-bottom:1mm;margin-top:1mm}
+.ter .d{display:flex;justify-content:space-between;font-size:10.4pt;border-bottom:.25mm solid rgba(255,255,255,.14);padding-bottom:1.2mm}
+.ter .d span{color:#cfe9da}
+.ter .d b{color:#fff;white-space:nowrap}
+.retro .mail{margin-top:auto;margin-bottom:9mm;display:flex;justify-content:space-between;align-items:center}
+.retro .mail strong{font-family:M;font-weight:900;font-size:15pt}
+.retro .mail small{display:block;color:#9fd2b3;font-size:8.4pt}
+</style></head>
+<body>
+
+<!-- 1 COPERTINA -->
+<div class="pag cop">
+  <div class="foto">
+    <div class="alto"><div class="logo"><img src="logo.png" alt="CISL FP Padova Rovigo"></div><div class="pill">SANITÀ VENETA · WELFARE 2026</div></div>
+    <div class="tit">
+      <span class="etich">Guida pratica, passo per passo</span>
+      <h1>I buoni da <span>350 €</span>:<br>come si usano</h1>
+      <p>Portale, buoni delle catene, app WelfareFinder per i negozi sotto casa. Tutto verificato sul portale della Regione il 15 dicembre 2026.</p>
+    </div>
+  </div>
+  <div class="cifre">
+    <div><strong>350 €</strong><span>di credito per ogni dipendente</span></div>
+    <div><strong>30/11/2027</strong><span>scadenza del credito sul portale</span></div>
+    <div><strong>177</strong><span>buoni tra spesa, carburante e shopping</span></div>
+  </div>
+  <div class="strade">
+    <div class="strada"><span class="num">1</span>
+      <svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="26" rx="5" fill="#007a3a"/><rect x="4" y="18" width="40" height="5" fill="#003d21"/><rect x="9" y="28" width="14" height="4" rx="2" fill="#ffcc00"/></svg>
+      <h3>Buoni delle catene</h3><p>Supermercati, carburante, negozi: scegli il buono, lo ricevi in digitale e lo usi in cassa o online.</p></div>
+    <div class="strada s2"><span class="num">2</span>
+      <svg viewBox="0 0 48 48"><path d="M8 20 L24 8 L40 20 V40 H8 Z" fill="#e0b000"/><rect x="19" y="27" width="10" height="13" fill="#fff6cc"/><rect x="12" y="23" width="6" height="6" fill="#fff6cc"/><rect x="30" y="23" width="6" height="6" fill="#fff6cc"/></svg>
+      <h3>Negozi sotto casa</h3><p>Con l'app WelfareFinder paghi dal telefono anche nei piccoli negozi. Il credito dura 5 anni.</p></div>
+    <div class="strada"><span class="num">3</span>
+      <svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="26" rx="3" fill="#007a3a"/><rect x="8" y="12" width="32" height="20" fill="#e6f4ec"/><rect x="2" y="36" width="44" height="4" rx="2" fill="#003d21"/><path d="M17 22 h14 M24 16 v12" stroke="#007a3a" stroke-width="3"/></svg>
+      <h3>Online</h3><p>Molti buoni hanno un codice da inserire al pagamento sul sito del marchio.</p></div>
+  </div>
+  <div class="indice">
+    <div><i>1</i>Il portale e le regole<em>2</em></div>
+    <div><i>5</i>Far entrare il tuo negozio<em>6</em></div>
+    <div><i>2</i>Scegliere e usare un buono<em>3</em></div>
+    <div><i>6</i>Domande frequenti e assistenza<em>7</em></div>
+    <div><i>3</i>WelfareFinder: caricare il credito<em>4</em></div>
+    <div><i>7</i>Tutti i buoni disponibili<em>8</em></div>
+    <div><i>4</i>WelfareFinder: pagare in negozio<em>5</em></div>
+    <div><i>?</i>Chi chiamare: i delegati CISL FP<em>9</em></div>
+  </div>
+  <div class="piedino"><span>Guida a cura di <b>CISL FP Padova Rovigo</b> · informazioni verificate al 15/12/2026</span><span>AOUP Padova · ULSS 6 Euganea · ULSS 5 Polesana · IOV</span></div>
+</div>
+
+<!-- 2 CAPITOLO 1 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f1.jpg)"><div class="in"><span class="cap">CAPITOLO 1</span><h2>Il portale<br>e le regole</h2></div></div>
+  <div class="corpo">
+    <p class="lead">Si entra da <b>sssregioneveneto.welfare.it</b> con email, password e codice SMS. Le istruzioni arrivano dalla mail di <b>assistenza@welfare.it</b>.</p>
+    <div><div class="shot"><img src="portale.jpg" alt=""></div><div class="didas">La sezione «Buoni acquisto». In alto le tre famiglie: WelfareFinder, «Per tutti i giorni» (spesa e carburante) e «Shopping».</div></div>
+    <h4>Dove trovi le cose</h4>
+    <table>
+      <tr><th style="width:34mm">VOCE</th><th>COSA CONTIENE</th></tr>
+      <tr><td>«I miei crediti»</td><td>Il riquadro a sinistra: credito residuo (350 €) e «Massimale (Art. 51 c. 3)».</td></tr>
+      <tr><td>«Buoni acquisto»</td><td>Il catalogo, nel menu a sinistra. Categorie: buoni spesa, carburante, casa, elettronica, moda, ristoranti, salute e bellezza, viaggi.</td></tr>
+      <tr><td>«Portafoglio»</td><td>I movimenti del credito (ricarica di 350 € con fonte «Welfare SSSR»).</td></tr>
+      <tr><td>«Ordini»</td><td>I buoni acquistati: qui trovi il voucher da scaricare.</td></tr>
+      <tr><td>«Familiari»</td><td>Nell'area utente (clic sul tuo nome), insieme a Profilo, Preferiti e Ticket.</td></tr>
+    </table>
+    <h4>Le regole da sapere prima di ordinare</h4>
+    <div class="card4">
+      <div class="c"><small>PAGAMENTO</small><strong>Solo con il credito</strong><p>Non puoi pagare una parte con il credito e il resto con la tua carta. Se il buono costa più del credito rimasto, il portale non te lo fa ordinare.</p></div>
+      <div class="c"><small>CARRELLO</small><strong>Un prodotto per ordine</strong><p>Nel carrello entra un solo articolo. Completa l'ordine o svuota il carrello prima di sceglierne un altro.</p></div>
+      <div class="c ro"><small>ANNULLARE</small><strong>Quasi mai possibile</strong><p>Solo se l'ordine è ancora «In attesa», con un ticket. I buoni a consegna immediata già consegnati non si annullano.</p></div>
+      <div class="c gi"><small>SCADENZA</small><strong>30 novembre 2027</strong><p>È la scadenza del credito sul portale. Ogni buono ha poi la sua validità, scritta nella scheda.</p></div>
+    </div>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>2</span></div>
+</div>
+
+<!-- 3 CAPITOLO 2 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f2.jpg)"><div class="in"><span class="cap">CAPITOLO 2</span><h2>Scegliere e usare<br>un buono</h2></div></div>
+  <div class="corpo">
+    <p class="lead">Ogni buono ha una scheda con quattro voci: <b>Tipologia</b> (come arriva), <b>Validità</b>, <b>Punti di spendibilità</b>, <b>Condizioni di utilizzo</b>. Leggila prima di ordinare: cambia molto da un marchio all'altro.</p>
+    <div class="due">
+      <div class="passi">
+        <div class="p"><div class="n">1</div><div><h5>Scegli il buono e il taglio</h5><div>Clicca sul marchio, scegli l'importo se ci sono più tagli, spunta <span class="k">Sì</span> alla conferma delle condizioni e premi <span class="k">ORDINA ORA</span>.</div></div></div>
+        <div class="p"><div class="n">2</div><div><h5>Ricevi il voucher</h5><div>Di solito subito, nella sezione <span class="k">Ordini</span>, con una mail. Se il buono non è disponibile, arriva al massimo entro il 10 del mese successivo. Alcuni marchi lo mandano per mail entro 5 giorni lavorativi.</div></div></div>
+      </div>
+      <div class="passi">
+        <div class="p"><div class="n">3</div><div><h5>Attivalo, se serve</h5><div>Molte card (Despar, Alì, MediaWorld, H&amp;M, Feltrinelli) vanno attivate entro un anno: da quel momento parte la loro scadenza.</div></div></div>
+        <div class="p"><div class="n">4</div><div><h5>Usalo</h5><div>In negozio mostri o stampi il buono con il codice a barre; online inserisci il codice al pagamento.</div></div></div>
+      </div>
+    </div>
+    <h4>Esempi verificati</h4>
+    <table>
+      <tr><th>BUONO</th><th>DOVE</th><th>IN CASSA</th><th>IN PIÙ VOLTE</th><th>RESTO</th><th>VALIDITÀ</th></tr>
+      <tr><td>Despar Nordest</td><td>Solo negozi Aspiag Service (non affiliati)</td><td>Voucher digitale da attivare</td><td>Sì</td><td>No</td><td>Attivazione entro 6 mesi</td></tr>
+      <tr><td>Alì e Alìper</td><td>Tutti i negozi Alì (Veneto, Emilia-R.)</td><td>Stampa il voucher</td><td>Sì</td><td>No</td><td>1 anno</td></tr>
+      <tr><td>Conad (Mig4You)</td><td>Solo negozi fisici convenzionati</td><td>PDF, meglio stampato</td><td>No, tutto subito</td><td>No</td><td>Circa 1 anno</td></tr>
+      <tr><td>MediaWorld</td><td>Negozi, sito e app (no marketplace)</td><td>Attiva e stampa la Gift Card</td><td>Cumulabile</td><td>—</td><td>12 mesi</td></tr>
+      <tr><td>H&amp;M</td><td>Negozi in Italia e hm.com</td><td>—</td><td>Sì</td><td>—</td><td>3 anni</td></tr>
+      <tr><td>la Feltrinelli</td><td>Negozi Feltrinelli, RED, Ricordi e sito</td><td>Stampa la card (barcode)</td><td>Sì</td><td>—</td><td>6 mesi dall'attivazione</td></tr>
+    </table>
+    <div class="didas" style="margin-top:-2.4mm">«—» = la scheda non lo dice. Condizioni lette nelle schede del portale il 15/12/2026: possono cambiare.</div>
+    <div class="box gi"><span class="ic">€</span><div><b>Consiglio pratico.</b> I tagli piccoli (Conad, Basko, Decò, Tosano e altri da 1 €) servono a non perdere il credito che resta: se ti avanzano 7 €, puoi comprare 7 buoni da 1 €. Per i buoni che non danno resto, scegli un importo che spenderai tutto.</div></div>
+    <div class="box ro"><span class="ic">!</span><div><b>Amazon non c'è.</b> Nel catalogo non esistono buoni Amazon né gift card multimarca libere. Per comprare online ci sono i buoni dei singoli siti (Zalando, IBS, Decathlon, Wish List e altri).</div></div>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>3</span></div>
+</div>
+
+<!-- 4 CAPITOLO 3 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f3.jpg)"><div class="in"><span class="cap">CAPITOLO 3</span><h2>WelfareFinder:<br>caricare il credito</h2></div></div>
+  <div class="corpo">
+    <p class="lead">È l'app di DoubleYou per spendere il welfare nei <b>negozi della tua zona</b>, anche quelli piccoli: parrucchiere, panificio, bar, ottico, cartoleria. Nel portale della Regione c'è: è la prima voce di «Buoni acquisto».</p>
+    <div><div class="shot"><img src="finder.jpg" alt=""></div><div class="didas">La scheda «WelfareFinder» nel portale (sezione «WELFARE FINDER APP TERRITORIALE»).</div></div>
+    <div class="card3">
+      <div class="c"><small>TAGLI</small><strong>25 € o 50 €</strong><p>Nella scheda puoi scegliere anche la quantità, entro il credito che hai.</p></div>
+      <div class="c gi"><small>VALIDITÀ</small><strong>5 anni</strong><p>Il credito caricato nell'app dura più del 30/11/2027 del portale.</p></div>
+      <div class="c"><small>COSTO</small><strong>Nessuno</strong><p>L'app è gratuita, per te e per il negoziante.</p></div>
+    </div>
+    <h4>Come si carica, passo per passo</h4>
+    <div class="passi">
+      <div class="p"><div class="n">1</div><div><h5>Nel portale scegli «WelfareFinder»</h5><div>Seleziona <span class="k">Buono da 25 euro</span> o <span class="k">Buono da 50 euro</span>, spunta <span class="k">Sì</span> e premi <span class="k">ORDINA ORA</span>.</div></div></div>
+      <div class="p"><div class="n">2</div><div><h5>Ricevi il codice</h5><div>Arriva subito nella tua area personale (<span class="k">Ordini</span>) e con una mail di istruzioni.</div></div></div>
+      <div class="p"><div class="n">3</div><div><h5>Scarica l'app «WelfareFinder»</h5><div>Da Google Play o App Store (sviluppatore DoubleYou Srl). <b>Attenzione:</b> «WelfareFinder Business» è quella per i negozianti.</div></div></div>
+      <div class="p"><div class="n">4</div><div><h5>Registrati</h5><div>Nome, cognome, email, telefono e codice fiscale; accetti privacy e termini. Confermi l'email con un codice di 4 cifre. Nelle impostazioni puoi scegliere un PIN e l'accesso con impronta o volto.</div></div></div>
+      <div class="p"><div class="n">5</div><div><h5>Premi «Riscatta» in alto a destra</h5><div>Inserisci il codice del portale: l'importo compare subito come <span class="k">Disponibilità</span> e nelle transazioni come «Riscatto Buono Welfare».</div></div></div>
+    </div>
+    <div class="box ro"><span class="ic">!</span><div><b>Prima di convertire tutto:</b> controlla nell'app che nella tua zona ci siano negozi che ti interessano. Il credito convertito non torna sul portale, ma puoi sempre usarlo per gift card di grandi marchi (capitolo successivo).</div></div>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>4</span></div>
+</div>
+
+<!-- 5 CAPITOLO 4 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f4.jpg)"><div class="in"><span class="cap">CAPITOLO 4</span><h2>WelfareFinder:<br>pagare in negozio</h2></div></div>
+  <div class="corpo">
+    <p class="lead">Si paga dal telefono, <b>senza buoni da stampare</b>: scegli il negozio, scrivi l'importo, invii. Il pagamento passa sul circuito bancario SEPA e lo vedi subito tra le transazioni.</p>
+    <div class="tel">
+      <div><div class="ph"><div class="top"><small>DISPONIBILITÀ</small><strong>50,00 €</strong></div><div class="bd"><div class="bt">+ Riscatta</div><div class="riga"><span>Codice</span><span>••••••</span></div><div style="font-weight:700;margin-top:1mm">Attività vicino a te</div><div class="riga"><span>Parrucchiera Anna</span></div><div class="riga"><span>Panificio Rossi</span></div><div class="riga"><span>Ferramenta Centro</span></div></div></div>
+        <div class="lab">1 · Riscatta</div><div>Inserisci il codice del portale</div></div>
+      <div><div class="ph"><div class="top"><small>FILTRA ATTIVITÀ</small><strong>Cerca</strong></div><div class="bd"><div class="map"><i style="left:20%;top:30%"></i><i style="left:55%;top:55%;background:#e0b000"></i><i style="left:75%;top:22%"></i></div><div class="riga"><span>☐ Casa &amp; Design</span></div><div class="riga"><span>☐ Elettronica</span></div><div class="riga"><span>☐ Moda &amp; Accessori</span></div><div class="riga" style="background:var(--menta)"><span>☑ Salute &amp; Bellezza</span></div></div></div>
+        <div class="lab">2 · Trova il negozio</div><div>Per nome, categoria o posizione</div></div>
+      <div><div class="ph"><div class="top"><small>NEGOZIO</small><strong style="font-size:9.5pt">Parrucchiera Anna</strong></div><div class="bd"><div class="riga" style="justify-content:center;font-family:M;font-weight:900;font-size:13pt">€ 18</div><div class="bt">Invia</div><div class="key"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div></div>
+        <div class="lab">3 · Paga</div><div>Scrivi l'importo e premi «Invia»</div></div>
+      <div><div class="ph"><div class="top"><small>DISPONIBILITÀ</small><strong>32,00 €</strong></div><div class="bd"><div class="riga"><span>I tuoi voucher</span><span>›</span></div><div style="font-weight:700;margin-top:1mm">Le tue transazioni</div><div class="riga"><span>Parrucchiera Anna<br><small style="color:#6b7378">oggi</small></span><b style="color:#c8102e">−18,00 €</b></div><div class="riga"><span>Riscatto Buono Welfare<br><small style="color:#6b7378">ieri</small></span><b style="color:#007a3a">+50,00 €</b></div></div></div>
+        <div class="lab">4 · Controlla</div><div>Saldo e movimenti in tempo reale</div></div>
+    </div>
+    <div class="didas" style="margin-top:-2mm">Schermate ridisegnate a scopo illustrativo dal video tutorial ufficiale; nomi di negozi e importi sono di esempio.</div>
+    <h4>Le altre funzioni dell'app</h4>
+    <div class="card3">
+      <div class="c"><small>VOUCHER</small><strong>Gift card dei grandi marchi</strong><p>Dalla sezione «Acquista un voucher» compri gift card (per esempio MD, Carrefour, Decathlon, Eni, Esselunga, Ikea) e le usi nel negozio o sul sito del marchio.</p></div>
+      <div class="c gi"><small>INVITA</small><strong>Il tuo negozio non c'è?</strong><p>Con «Invita negozio» segnali un esercente: nome, contatti, partita IVA, indirizzo. DoubleYou lo contatta per il convenzionamento.</p></div>
+      <div class="c"><small>SUPPORTO</small><strong>Assistenza in app</strong><p>Da Impostazioni → «Supporto» scrivi oggetto e note. Oppure per mail: customer.support@welfarefinder.it</p></div>
+    </div>
+    <div class="box ve"><span class="ic">✓</span><div>Prima di pagare, <b>chiedi al negoziante se è su WelfareFinder</b> e fatti dire l'importo esatto. Paghi dopo aver ricevuto il prodotto o il servizio, scrivendo la cifra esatta: non ci sono buoni da cambiare né resto da gestire.</div></div>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>5</span></div>
+</div>
+
+<!-- 6 CAPITOLO 5 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f5.jpg);background-position:center 30%;height:50mm"><div class="in"><span class="cap">CAPITOLO 5</span><h2>Far entrare<br>il tuo negozio</h2></div></div>
+  <div class="corpo">
+    <p class="lead">Se il negozio dove vai sempre non è nell'app, puoi farlo convenzionare. <b>Per il negoziante è gratis</b>: nessun costo di iscrizione e nessuna commissione sulle vendite.</p>
+    <h4>Cosa fai tu</h4>
+    <div class="passi">
+      <div class="p"><div class="n">1</div><div><h5>Dall'app premi «Invita negozio»</h5><div>Inserisci i dati che conosci: nome del negozio, telefono, email, partita IVA, indirizzo.</div></div></div>
+      <div class="p"><div class="n">2</div><div><h5>Avvisa il negoziante</h5><div>Riceverà una mail da WelfareFinder con il link per registrarsi. Nel portale, in fondo alla scheda WelfareFinder, c'è una guida informativa da mostrargli.</div></div></div>
+      <div class="p"><div class="n">3</div><div><h5>Aspetta l'approvazione</h5><div>Quando il negozio è attivo lo trovi tra le «Attività vicino a te». Se il convenzionamento non va in porto, puoi proporre un altro negozio o usare le gift card.</div></div></div>
+    </div>
+    <h4>Cosa fa il negoziante</h4>
+    <div class="didas" style="margin-top:-2.6mm">Riassunto della guida ufficiale «WelfareFinder Business».</div>
+    <div class="card4">
+      <div class="c"><small>1 · ACCOUNT</small><strong>Si registra dal link ricevuto</strong><p>Nome, cognome, email e password, poi conferma con il link di attivazione via mail.</p></div>
+      <div class="c"><small>2 · AZIENDA</small><strong>Inserisce i dati dell'attività</strong><p>Ragione sociale, partita IVA, IBAN su cui ricevere gli incassi, contatti, logo. Carica il documento d'identità del titolare e un documento che dimostra la titolarità del conto.</p></div>
+      <div class="c"><small>3 · NEGOZI</small><strong>Aggiunge i punti vendita</strong><p>Categoria, insegna, indirizzo, contatti, orari e descrizione di prodotti o servizi.</p></div>
+      <div class="c gi"><small>4 · APP</small><strong>Approvazione entro una settimana</strong><p>Poi installa l'app «WelfareFinder Business», accede con partita IVA e codice, e vede incassi e movimenti.</p></div>
+    </div>
+    <div class="box ve"><span class="ic">@</span><div>Contatti per i negozianti: <b>business.support@welfarefinder.it</b> · <b>www.welfarefinder.it</b></div></div>
+    <h4>Pro e contro, in onestà</h4>
+    <table>
+      <tr><th style="width:50%">A FAVORE</th><th>DA SAPERE</th></tr>
+      <tr><td style="font-weight:500">Spendi il welfare sotto casa, anche dal parrucchiere o in panetteria.</td><td>Il credito convertito resta nell'app: non torna sul portale.</td></tr>
+      <tr><td style="font-weight:500">Il credito dura 5 anni.</td><td>La rete di negozi dipende dalla zona: controlla prima.</td></tr>
+      <tr><td style="font-weight:500">Paghi la cifra esatta, niente buoni da stampare.</td><td>Diverse recensioni sugli store segnalano codici SMS in ritardo all'accesso: riprova con pazienza o scrivi al supporto.</td></tr>
+    </table>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>6</span></div>
+</div>
+
+<!-- 7 CAPITOLO 6 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f6.jpg);background-position:center 25%"><div class="in"><span class="cap">CAPITOLO 6</span><h2>Domande frequenti<br>e assistenza</h2></div></div>
+  <div class="corpo">
+    <table>
+      <tr><th style="width:52mm">DOMANDA</th><th>RISPOSTA</th></tr>
+      <tr><td>Posso usare i buoni su Amazon?</td><td>No: nel catalogo non ci sono buoni Amazon né gift card multimarca libere.</td></tr>
+      <tr><td>Posso aggiungere soldi miei se il buono costa di più?</td><td>No. Si ordina solo entro il credito residuo.</td></tr>
+      <tr><td>Non mi è arrivata la mail di conferma.</td><td>Guarda nello spam. Se sotto il carrello c'è «1 articolo», l'ordine non è stato completato. Se l'ordine è in «Ordini» e la mail non c'è, apri un ticket con il numero d'ordine.</td></tr>
+      <tr><td>Cosa vuol dire lo stato dell'ordine?</td><td>«In attesa»: da elaborare · «Preso in carico»: in lavorazione · «In generazione»: voucher in preparazione · «Evaso»: concluso, il voucher è disponibile · «Ordinato»: passato al fornitore.</td></tr>
+      <tr><td>Posso annullare un ordine?</td><td>Solo se è ancora «In attesa», con un ticket dall'icona «?» accanto all'ordine.</td></tr>
+      <tr><td>Ho perso il buono.</td><td>Le schede dicono che i buoni non sono rimborsabili né sostituibili in caso di smarrimento o furto. Se il voucher ti è stato consegnato nel portale, lo ritrovi nella sezione «Ordini».</td></tr>
+      <tr><td>Posso comprare per un familiare?</td><td>Sì, per i familiari dell'art. 12 TUIR: coniuge, figli, genitori, generi e nuore, suoceri, fratelli e sorelle. Se la scheda lo chiede, deve essere a carico e convivente.</td></tr>
+      <tr><td>Cos'è il «Massimale (Art. 51 c. 3)»?</td><td>Il tetto fiscale dei buoni acquisto (bollino rosa «Art. 51c3»). Lo vedi sotto «I miei crediti».</td></tr>
+    </table>
+    <h4>Come contattare l'assistenza</h4>
+    <div><div class="shot" style="height:40mm"><img src="assistenza.jpg" alt=""></div><div class="didas">La pagina «Canali di assistenza» del portale.</div></div>
+    <div class="card3">
+      <div class="c gi"><small>TELEFONO</small><strong>02 30457035</strong><p>Lun–ven 9.00–13.00 e 14.30–18.00. Chiama dal cellulare registrato nel portale; se non c'è, aggiungilo nella tua anagrafica.</p></div>
+      <div class="c"><small>TICKET</small><strong>Dal portale</strong><p>Pulsante «Assistenza» in basso a destra, poi «Invia un ticket». Le risposte le trovi in «Ticket», cliccando sul tuo nome.</p></div>
+      <div class="c"><small>WELFAREFINDER</small><strong>Supporto app</strong><p>Dall'app: Impostazioni → «Supporto». Per mail: customer.support@ welfarefinder.it</p></div>
+    </div>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>7</span></div>
+</div>
+
+<!-- 8 CAPITOLO 7 -->
+<div class="pag">
+  <div class="fascia" style="background-image:url(f7.jpg)"><div class="in"><span class="cap">CAPITOLO 7</span><h2>Tutti i buoni<br>disponibili</h2></div></div>
+  <div class="corpo">
+    <p class="lead">Il catalogo al 15 dicembre 2026: <b>51 buoni</b> per spesa e carburante e <b>126</b> per lo shopping. Può cambiare nel tempo.</p>
+    <div class="cat">
+      <div><h6>WelfareFinder</h6>App per i negozi di zona (25 o 50 €)</div>
+      <div><h6>Supermercati</h6>Alì e Alìper · Basko · Bennet · Carrefour · Conad · Coop · Cortilia · Decò · Despar Nordest · Elite · Esselunga · Everli · Il Gigante · Iper · Iperal · Italmark · Maxi Di · MD · Megamark · Mercatò · Migross · NaturaSì · Pam Panorama · Penny · Sigma · Tigros · Tosano · Unes</div>
+      <div><h6>Carburante e mobilità</h6>Eni Station · IP · Q8 · Tamoil · Uber · Trenitalia · Italo · Flixbus · ITA Airways · Iberia</div>
+      <div><h6>Animali</h6>Arcaplanet</div>
+      <div><h6>Moda e sport</h6>ASOS · AW Lab · Bata · Calliope · Calzedonia · Carrera · Cisalfa · Coccinelle · Coin · Decathlon · Falconeri · Foot Locker · H&amp;M · Intimissimi · Kiabi · Nike · OVS · Pittarosso · Primark · Rinascimento · Scarpe&amp;Scarpe · Terranova · Tezenis · YOOX · Zalando</div>
+      <div><h6>Libri</h6>la Feltrinelli · Giunti al Punto · IBS.it · Libraccio.it · Librerie Coop · Mondadori</div>
+      <div><h6>Elettronica e intrattenimento</h6>Expert · Gamelife · MediaWorld · Samsung · Trony · Unieuro · Yeppon · DAZN · Disney+ · Netflix · Fever</div>
+      <div><h6>Casa</h6>Brico Io · Bricocenter · Ikea · Kasanova · Nespresso · Plenitude · SMEG Store</div>
+      <div><h6>Salute e bellezza</h6>Acqua e Sapone · Bottega Verde · Douglas · Esserbella · Farmacia Online · KIKO · L'Erbolario · Lush · Marionnaud · Tigotà · QC Terme · Thermalia</div>
+      <div><h6>Ottica</h6>GrandVision · Ray-Ban · Salmoiraghi &amp; Viganò</div>
+      <div><h6>Bambini e giochi</h6>Bimbostore · Chicco · Funko · Lego · Prenatal · Toys Center</div>
+      <div><h6>Ristoranti e gusto</h6>Deliveroo · Eataly · Old Wild West · Signorvino · Slow Food · Tannico · TheFork</div>
+      <div><h6>Viaggi ed esperienze</h6>Airbnb · Best Western · Borghi più belli d'Italia · Boscolo · Gruppo UNA · Jacuzzi · Lastminute · Volagratis · 1STicket · cofanetti Wonderbox</div>
+      <div><h6>Regali e altro</h6>GoGift (5 marchi) · Interflora · Wish List · Wonder Ecard · Swarovski · Luxury Zone · Scalo Milano Outlet · Altroconsumo · 50 ML</div>
+    </div>
+    <div class="box gi"><span class="ic">V</span><div><b>Per la spesa in Veneto</b> trovi nel catalogo Alì, Despar, Tosano, Conad, Coop, Esselunga, MD, Penny e Unes. Controlla sempre nella scheda i punti vendita aderenti: per esempio la card Despar non vale nei negozi affiliati.</div></div>
+  </div>
+  <div class="pp"><span><b>Buoni welfare 2026</b> · Come si usano</span><span>8</span></div>
+</div>
+
+<!-- 9 RETRO -->
+<div class="pag retro">
+  <div class="foto"></div>
+  <div class="in">
+    <div><div class="logo" style="display:inline-block;margin-bottom:4mm"><img src="logo.png" alt="CISL FP Padova Rovigo" style="height:14mm"></div>
+    <h2>Un dubbio? <span>Ci siamo noi.</span></h2></div>
+    <p class="lead">Chiama il tuo delegato CISL FP: ti aiutiamo con il portale, con i buoni e con l'app WelfareFinder.</p>
+    <div class="ter">
+      <div class="t">AOUP Padova · cisl.fp@aopd.veneto.it</div>
+      <div class="d"><span>Achille Pagliaro</span><b>391 127 1018</b></div><div class="d"><span>Giovanna Vullo</span><b>389 928 5301</b></div>
+      <div class="t">ULSS 6 Euganea · IOV</div>
+      <div class="d"><span>Fabio Turato</span><b>335 686 5715</b></div><div class="d"><span>Brenda Bergo</span><b>339 313 5967</b></div>
+      <div class="d"><span>Emiliano Bedon</span><b>346 743 0752</b></div><div class="d"><span>Alessandro Piovan</span><b>335 746 9671</b></div>
+      <div class="t">ULSS 5 Polesana</div>
+      <div class="d"><span>Carlo Cogo</span><b>335 109 9506</b></div><div></div>
+    </div>
+    <div class="mail"><div><small>CISL FP Padova Rovigo</small><strong>fp.padova.rovigo@cisl.it</strong></div><div class="pill">WELFARE 2026</div></div>
+  </div>
+</div>
+
+</body></html>
