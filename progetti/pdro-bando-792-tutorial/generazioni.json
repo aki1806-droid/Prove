@@ -1,0 +1,18 @@
+{
+  "immagini_higgsfield_gpt_image_2_6": {
+    "1": "c4bba600-721f-4077-b9e0-67f3b1e33155", "2": "77759b29-7866-4275-a162-3e99e67478fc",
+    "3": "bbe7a857-733b-4f23-8915-a5b04a7a1104", "4": "0481add6-b6aa-4a79-a3f6-8b23072600ac",
+    "5": "6cdacbb7-f3bd-4a49-9ad0-ae9d317e16b8", "6": "b626f8bb-0e48-45f9-a26e-37fa86f95d7c",
+    "7": "dec721cd-fba9-452b-a749-91c939c51f2a", "8": "8d038e47-c982-4186-9416-df77bf7085a6"
+  },
+  "clip_higgsfield": {
+    "1_seedance": "e50374bb-90c1-42dd-a69f-a3853467cdaa", "2_grok": "918488dd-ab3c-4d70-a3a4-0d15b826498f",
+    "3_grok": "de917211-b1e7-4109-8a3f-c57a039230d1", "4_grok": "94907adc-2de1-49e4-a999-0a0538360f4b",
+    "5_grok": "18a004ba-a2f3-42bf-9820-19fd02246461", "6_grok": "8fe8a30d-de77-4b94-9399-741a6e1a30f5",
+    "7_seedance": "54506477-c38d-4fb6-9920-343fa8bc9f85", "8_seedance": "0e41e537-aa66-4d69-a358-5001b5118b33"
+  },
+  "avatar_heygen1": {
+    "asset_audio_v00": "85f8ae99563649f795555313c7c3e73d", "video_apertura": "6bb657ddfbd0e549c9f15f9be3148127",
+    "asset_audio_v27": "a3ea05d74e404c88adf64900001e02d1", "video_chiusura": "ba68f872afdf276fa473d9aacf8d3f74"
+  }
+}
