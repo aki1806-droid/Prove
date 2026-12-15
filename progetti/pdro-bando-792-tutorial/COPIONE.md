@@ -83,7 +83,7 @@ E ricontrolla la schermata dopo ogni risposta: un «sì» può aprire nuovi camp
 ### 9. Scheda 4 – Requisiti specifici (circa 30 s)
 [Pagina 9]
 
-Qui dichiari la laurea in Infermieristica, classe L SNT uno, o un titolo equipollente, e l'iscrizione all'Ordine.
+Qui dichiari la laurea in Infermieristica, classe elle esse enne ti uno, o un titolo equipollente, e l'iscrizione all'Ordine.
 Dichiarare di avere la laurea però non basta: la laurea va registrata anche nella scheda dei titoli, che vediamo tra poco. Per un titolo estero serve il provvedimento di riconoscimento, non solo la traduzione.
 
 ### 10. Scheda 5 – Scelta dell'azienda (circa 60 s)
@@ -125,7 +125,7 @@ I corsi ECM non vanno qui: vanno nella formazione.
 ### 15. Scheda 10 – Servizi nella PA come dipendente (circa 45 s)
 [Pagina 15: schermata del menu «Tipo rapporto»; grafica con l'esempio dei due periodi]
 
-È la scheda che conta di più per il punteggio. Per ogni periodo indica ente, sede, profilo, tipo di contratto, date e orario.
+Qui dichiari i periodi di lavoro da dipendente di un ente pubblico. Per ogni periodo indica ente, sede, profilo, tipo di contratto, date e orario.
 La regola d'oro: se cambia qualcosa, apri un nuovo periodo. Esempio: da febbraio ad agosto duemilaventiquattro a tempo pieno, poi da settembre part-time al settantacinque per cento. Sono due righe, non una media.
 E non attribuirti il profilo di infermiere per periodi in cui facevi un altro lavoro.
 
@@ -153,7 +153,7 @@ Corsi, convegni e congressi: un evento alla volta, con organizzatore, data, ruol
 
 Le schede «Altro», «Competenze linguistiche», «Bilancio competenze» e «Ulteriori dichiarazioni» sono spesso del curriculum e potrebbero non comparire nella domanda. Se compaiono, compila solo quello che è vero e utile; se non hai nulla, usa l'opzione di non dichiarazione.
 Per l'inglese: compilare il campo non sostituisce la prova, che si fa all'orale.
-Le «Informazioni aggiuntive», invece, sono della candidatura e cambiano da bando a bando. Aprile, leggi ogni domanda e compila tutti i campi con l'asterisco. Non saltarle solo perché il curriculum era già completo.
+Le «Informazioni aggiuntive», invece, sono della candidatura e cambiano da bando a bando. Apri la sezione, leggi ogni domanda e compila tutti i campi con l'asterisco. Non saltarle solo perché il curriculum era già completo.
 
 ## TAPPA 4 – ALLEGA
 [Immagine copertina «Allega» + clip Grok: cartellina con documenti che si caricano in una nuvola]
