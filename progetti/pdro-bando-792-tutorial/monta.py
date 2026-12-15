@@ -173,7 +173,7 @@ def clip_flusso(c, inizio=0.0):
     return Flusso(['-stream_loop', '-1', '-ss', f'{inizio:.2f}', '-i', os.path.join(LAV, f'pp{c}.mp4')], W, H)
 AV_S = 0.92; AV_W, AV_H = int(1920 * AV_S) // 2 * 2, int(1080 * AV_S) // 2 * 2
 def avatar_flusso(nome):
-    return Flusso(['-c:v', 'libvpx-vp9', '-i', M('avatar', nome), '-vf', f'scale={AV_W}:{AV_H}'], AV_W, AV_H, 'RGBA')
+    return Flusso(['-c:v', 'libvpx-vp9', '-i', M('avatar', nome), '-vf', f'fps={FPS},scale={AV_W}:{AV_H}'], AV_W, AV_H, 'RGBA')
 AV_X, AV_Y = 1530 - int(982 * AV_S), H - AV_H
 
 _img = {}
