@@ -32,3 +32,7 @@ data,via,modello,costo,progetto,nota
 2026-12-14,higgsfield,gpt_image_2_6+elevenlabs_v4,35.29,pictures2-t6,10 immagini 2k (8 + 2 rifatte per collage) e 11 voci; saldo 2847.98->2812.69
 2026-12-14,elevenlabs,kling-2.5-turbo,14847,pictures2-t6,7 clip 5 s a 2.121 l'una (69.509->54.662)
 2026-12-14,heygen2,avatar6-turbo,4,pictures2-t6,"avatar maglione crema 12,7 s (79->75)"
+2026-12-15,higgsfield,gpt_image_2_6,12,welfare-registrazione-portale,6 immagini 2k (2 crediti l'una)
+2026-12-15,higgsfield,seedance_2_5,70,welfare-registrazione-portale,"2 clip 5 s 720p (s1, s10)"
+2026-12-15,higgsfield,grok_video_v15_lite,15,welfare-registrazione-portale,"3 clip 5 s 720p (s4, s6, s8)"
+2026-12-15,higgsfield,elevenlabs_v4,8.05,welfare-registrazione-portale,"voce Luca, 10 pezzi, ~105 s grezzi"

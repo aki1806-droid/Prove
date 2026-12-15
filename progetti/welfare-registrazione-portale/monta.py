@@ -365,8 +365,8 @@ def s2(t, a, b, fondo, L):
     incolla(L, ombra(br), W / 2, 900, pop(t, a, 0.4) * 0.98)
     incolla(L, etichetta('PASSO 1 · IL PORTALE', 44, fg=BIANCO, bg=NERO, rot=-2), W / 2, 330, pop(t, a + 0.2))
     if a + 3.3 < t:
-        x = etichetta('SENZA  www', 50, fg=BIANCO, bg=ROSSO, rot=4); incolla(L, x, 790, 510, pop(t, a + 3.3))
-    if t > tb + 0.8: incolla(L, mano(0, 0), 700 + 40 * (1 - k(t, tb + 0.8, 0.8)), 1180 + 60 * (1 - k(t, tb + 0.8, 0.8)), 1.3)
+        x = etichetta('SENZA  www', 50, fg=BIANCO, bg=ROSSO, rot=4); incolla(L, x, W / 2, 1440, pop(t, a + 3.3))
+    if t > tb + 0.8: incolla(L, mano(0, 0), 900 + 40 * (1 - k(t, tb + 0.8, 0.8)), 1180 + 60 * (1 - k(t, tb + 0.8, 0.8)), 1.3)
     sottotitolo(L, t)
 
 def s3(t, a, b, fondo, L):
@@ -381,8 +381,8 @@ def s4(t, a, b, fondo, L, clip):
     fr = min(1, max(0, (t - a - 0.3) / (b - a - 0.8)))
     key = round(fr * 80)
     if key not in _cache_mod: _cache_mod[key] = ombra(modulo(key / 80))
-    incolla(L, _cache_mod[key], W / 2, 960, pop(t, a, 0.4) * 0.92)
-    incolla(L, etichetta('PASSO 2 · IL MODULO', 44, fg=BIANCO, bg=NERO, rot=-2), W / 2, 260, pop(t, a + 0.2))
+    incolla(L, _cache_mod[key], W / 2, 1010, pop(t, a, 0.4) * 0.92)
+    incolla(L, etichetta('PASSO 2 · IL MODULO', 44, fg=BIANCO, bg=NERO, rot=-2), W / 2, 330, pop(t, a + 0.2))
     sottotitolo(L, t)
 
 def s5(t, a, b, fondo, L):
@@ -393,9 +393,9 @@ def s5(t, a, b, fondo, L):
 
 def s6(t, a, b, fondo, L, clip):
     fondo.paste(clip.frame()); velo(L, 220, 1250, 170)
-    incolla(L, etichetta('PASSO 4 · ATTIVA L\'ACCESSO', 44, fg=BIANCO, bg=NERO, rot=-2), W / 2, 300, pop(t, a))
+    incolla(L, etichetta('PASSO 4 · ATTIVA L\'ACCESSO', 44, fg=BIANCO, bg=NERO, rot=-2), W / 2, 330, pop(t, a))
     tt = [a + 0.2, a + 6.0, a + 7.6]
-    for i, (p, t0) in enumerate(zip(PASSI6, tt)): incolla(L, ombra(p), W / 2, 520 + i * 230, pop(t, t0, 0.35))
+    for i, (p, t0) in enumerate(zip(PASSI6, tt)): incolla(L, ombra(p), W / 2, 560 + i * 230, pop(t, t0, 0.35))
     tl = a + 11.9
     if t > tl:
         velo(L, 1180, 1620, 200)
