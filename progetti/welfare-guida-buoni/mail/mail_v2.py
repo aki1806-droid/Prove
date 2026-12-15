@@ -71,7 +71,7 @@ h = f'''{STYLE}<div style="display:none;font-size:1px;color:#e9f4ec;line-height:
 {capitolo(IMG['c3'], '03', '#c8102e', 'E IN PIÙ', 'Tutti i buoni e le domande frequenti', "L'elenco dei buoni disponibili, come far entrare il tuo negozio di fiducia e a chi chiedere aiuto.", '#fdecee')}
 </td></tr>
 
-<tr><td style="padding:26px 28px 28px;background:#06331a;background-image:linear-gradient(180deg,#eaf6ee 0%,#d4eedc 100%);{F}">
+<tr><td style="padding:26px 28px 28px;background:#e3f3e8;background-image:linear-gradient(180deg,#eaf6ee 0%,#d4eedc 100%);{F}">
 <p style="margin:0 0 4px;padding:0 6px;font-size:12px;font-weight:800;color:#007a3a;text-transform:uppercase;letter-spacing:2px;">Preferisci guardare?</p>
 <p style="margin:0 0 16px;padding:0 6px;font-size:22px;font-weight:900;color:#06331a;">🎬 Due video, pochi minuti</p>
 <table width="100%" {T}><tr>{video(IMG['v1'], V1, 1, 'Come registrarsi al portale', 'REGISTRAZIONE')}{video(IMG['v2'], V2, 2, 'Come si usano i buoni da 350 €', '3 MINUTI')}</tr></table></td></tr>
