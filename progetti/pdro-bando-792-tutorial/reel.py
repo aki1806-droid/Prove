@@ -46,11 +46,15 @@ def gancio(titolo):
 
 def frame_reel(fr, p, tl, gan, subs, finale):
     out = fondo().convert('RGBA'); i = p['sez']
-    piena = p['tipo'] == 'bump' or i == 26 or (i == 10 and tl - p['lead'] >= M.tw(10, 'Se la prima scelta', -0.3))
-    if piena:
+    t = tl - p.get('lead', 0)
+    if i == 10 and p['tipo'] == 'sez' and t >= M.tw(10, 'Se la prima scelta', -0.3):
+        lista10(out, t); ysub = 1720
+    elif p['tipo'] == 'bump' or i == 26:
         bg = fr.resize((int(1920 * RH / 1080), RH)).crop((int((1920 * RH / 1080 - RW) / 2), 0, int((1920 * RH / 1080 + RW) / 2), RH))
-        bg = bg.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45))
-        out.paste(bg); out.alpha_composite(fr.resize((RW, 608), Image.LANCZOS).convert('RGBA'), (0, 640)); ysub = 1380
+        bg = bg.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45)); out.paste(bg)
+        box = (0, 0, 1215, 1080) if p['tipo'] == 'bump' else (60, 120, 1600, 1000)
+        pz = fr.crop(box); h = int(pz.height * RW / pz.width); out.paste(pz.resize((RW, h), Image.LANCZOS), (0, 400 if p['tipo'] == 'bump' else 520))
+        ysub = 1500
     else:
         sc = fr.crop((M.CX, M.CY, M.CX + M.CW, M.CY + M.CH)).resize((880, int(M.CH * 880 / M.CW)), Image.LANCZOS)
         m = M.MASCHERA.resize(sc.size); out.paste(sc, (100, 300), m)
@@ -61,11 +65,34 @@ def frame_reel(fr, p, tl, gan, subs, finale):
         t = tl - p['lead']
         for a, b, s in subs:
             if a <= t < b:
-                im = M.testo_im(s, M.F('m9', 56), M.BIANCO, RW - 120, 1.05, stroke=8, sf=M.NERO)
+                im = M.testo_im(s, M.F('m9', 56), M.BIANCO, RW - 120, 1.05, stroke=5, sf=M.NERO)
                 out.alpha_composite(im, (int(RW / 2 - im.width / 2), int(ysub - im.height / 2))); break
     if finale:
         c = M.chip('GUIDA COMPLETA: VIDEO SU YOUTUBE', 34, padx=30, pady=16); out.alpha_composite(c, (int(RW / 2 - c.width / 2), RH - 170))
     return out.convert('RGB')
+
+def lista10(out, t):
+    """le due liste dell'azienda, impaginate in verticale"""
+    k, tw = M.k, M.tw; ev = t >= tw(10, 'Un esempio', -0.1)
+    M.incolla(out, M.chip('PRIMA SCELTA TRA QUESTE?', 34, padx=26, pady=14), 60, 320)
+    l1 = M.lista('PRIMA SCELTA', M.PRIME, 'AOU Padova' if ev else None, 960, M.VERDE); M.incolla(out, l1, 60, 400)
+    t3 = tw(10, 'Puoi scegliere solo', -0.2)
+    if t >= t3:
+        b = k(t, t3, 0.5); d = ImageDraw.Draw(out)
+        d.polygon([(RW / 2 - 40, 1000), (RW / 2 + 40, 1000), (RW / 2, 1050)], fill=M.GIALLO + (int(255 * b),))
+        M.incolla(out, M.chip('SERVE UNA SECONDA OPZIONE, SOLO TRA:', 30, padx=24, pady=12), 60, 1062, b)
+        l2 = M.lista('SECONDA OPZIONE', M.SECONDE, 'ULSS 6 Euganea' if ev else None, 960, (27, 58, 140)); M.incolla(out, l2, 60, 1130 + 40 * (1 - b), b)
+    if ev: M.incolla(out, M.chip('ESEMPIO: PADOVA + ULSS 6 EUGANEA', 34, padx=26, pady=14), 60, 1500, k(t, tw(10, 'Un esempio'), 0.3))
+    y = 1500
+    for s_, f in [('Non è una seconda domanda', 'La seconda opzione'), ('Già di ruolo lì? Non puoi sceglierla', 'E ricorda'), ('Dopo la scadenza non si cambia', 'Dopo la scadenza')]:
+        ts = tw(10, f, -0.1)
+        if t >= ts and not ev or (ev and f != 'La seconda opzione' and t >= ts):
+            pass
+    att = [(s_, tw(10, f, -0.1)) for s_, f in [('Non è una seconda domanda', 'La seconda opzione'), ('Già di ruolo lì? Non puoi sceglierla', 'E ricorda'), ('Dopo la scadenza non si cambia', 'Dopo la scadenza')]]
+    vis = [x for x in att if t >= x[1]]
+    if vis and not (ev and t < att[1][1]):
+        s_, ts = vis[-1]
+        M.incolla(out, M.chip(s_, 34, fg=M.BIANCO, bg=M.ROSSO if 'scadenza' in s_ else M.NERO, r=20, padx=26, pady=14), 60, 1590, k(t, ts))
 
 def fai(n):
     titolo, sezioni = REEL[n]; pezzi = [p for p in M.PEZZI if p['sez'] in sezioni]
