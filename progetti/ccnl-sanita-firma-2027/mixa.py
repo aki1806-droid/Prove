@@ -16,7 +16,7 @@ effetti = [('timbro.mp3', SC[0][0] + (SC[0][1] - SC[0][0]) * 0.62, 0.5),   # fir
            ('notifica.mp3', SC[1][0] + 0.9, 0.45), ('notifica.mp3', SC[1][1] - 0.4, 0.45),
            ('notifica.mp3', SC[2][0] + 0.8, 0.5),   # arretrati
            ('riser.mp3', max(0, SC[4][0] - 2.0), 0.35), ('timbro.mp3', SC[4][0] + 0.1, 0.5),   # non è un caso
-           ('timbro.mp3', SC[6][0] + (SC[6][1] - SC[6][0]) * 0.35, 0.5)]   # 30 anni
+           ('timbro.mp3', SC[5][0] + (SC[5][1] - SC[5][0]) * 0.35, 0.5)]   # 30 anni
 fx = []
 for j, (f, t, vol) in enumerate(effetti):
     ing += ['-i', f'{SU}/{f}']

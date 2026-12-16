@@ -1,7 +1,7 @@
 # CCNL Sanità 2025-2027: la firma definitiva · testi social (provinciale)
 
 Canali: YouTube 18260, TikTok 18053, Instagram 18045, Facebook 29022 + 18051, Telegram 30477.
-Tarantelli: detto come suo insegnamento, senza virgolette (la frase esatta non è stata trovata in nessuna fonte).
+Tarantelli: tolto del tutto (Achille, 16/12).
 
 ## Post 1 · Reel + volantino «Firma definitiva»
 
@@ -27,14 +27,14 @@ Vi terremo aggiornati sui prossimi sviluppi.
 
 #CISLFP #CCNL #SanitàPubblica #Arretrati #Contratto #Padova #Rovigo
 
-## Post 2 · Volantino «Non è un caso»
+## Post 2 · Volantino «Non è un caso» (o un altro dei sei)
 
 🔓 NON È UN CASO.
 
 Il 4 gennaio 2027 si firma in via definitiva il CCNL Sanità pubblica 2025-2027, e a febbraio arrivano gli arretrati.
 Tutto questo è stato possibile grazie alla nostra linea: abbiamo firmato il contratto 2022-2024 e così abbiamo sbloccato le risorse per il 2025-2027.
 
-📚 È la lezione di Ezio Tarantelli: il primo atto contro l'inflazione è firmare i contratti collettivi. E firmarli in tempo.
+📈 Firmare i contratti in tempo è il primo modo per difendere gli stipendi dall'inflazione: gli aumenti arrivano prima, non anni dopo.
 
 ⏳ Per la prima volta in 30 anni un contratto viene firmato mentre è ancora in vigenza. Chi firma porta gli aumenti in busta paga. Chi non firma, li rimanda.
 
@@ -47,7 +47,7 @@ CISL FP Padova Rovigo: noi i contratti li firmiamo. ✍️
 🏥 IOV: Fabio Turato 335 686 5715
 📧 fp.padova.rovigo@cisl.it
 
-#CISLFP #CCNL #Tarantelli #SanitàPubblica #Contrattazione #Padova #Rovigo
+#CISLFP #CCNL #SanitàPubblica #Contrattazione #Padova #Rovigo
 
 ## Commenti (ogni post)
 
@@ -60,4 +60,7 @@ CISL FP Padova Rovigo: noi i contratti li firmiamo. ✍️
 - TikTok: «CCNL Sanità: firma il 4 gennaio, arretrati a febbraio»
 - Storie: «CCNL Sanità: firma il 4 gennaio, arretrati a febbraio» · «Non è un caso: la nostra linea»
 
-Archivio reel: https://resource2.heygen.ai/video/1cf0869ab04848ceafc3c5fc0bdd7778/original.mp4
+Archivio reel (senza Tarantelli e senza sottotitoli, 16/12): https://resource2.heygen.ai/video/0cb16458e3fa40eda72bbf5355cc2809/original.mp4
+
+## Volantini (6 stili, feed 4:5)
+v1 manifesto tipografico · v2 calendario da strappo · v3 busta paga · v4 firma a mano · v5 linea del tempo «Non è un caso» · v6 ultim'ora

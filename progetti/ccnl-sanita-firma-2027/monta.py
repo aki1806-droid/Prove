@@ -1,6 +1,6 @@
 """Montaggio «CCNL Sanità 2025-2027: la firma definitiva», PROVINCIALE, senza avatar (voce Luca su Higgsfield), 9:16.
     python3 voce.py; python3 monta.py [anteprima 1 2 ...]; python3 mixa.py  ->  output/CCNL_Sanita_firma_provinciale.mp4
-Otto scene: sette su clip Higgsfield (1, 3, 8 Seedance; 2, 4, 5, 7 Grok), la 6 (Tarantelli) su tinta CISL."""
+Sette scene, tutte su clip Higgsfield (1, 3, 7 Seedance; 2, 4, 5, 6 Grok). Tarantelli tolto il 16/12 su richiesta di Achille."""
 import math, os, subprocess, sys, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -9,7 +9,7 @@ QUI = os.path.dirname(os.path.abspath(__file__)); P = lambda *a: os.path.join(QU
 W, H, FPS = 1080, 1920, 30
 ANTE = 'anteprima' in sys.argv
 os.makedirs(P('output'), exist_ok=True); os.makedirs(P('lavoro'), exist_ok=True)
-N = 8
+N = 7
 GAP, INTRO, CODA = 0.4, 0.4, 5.0
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 SC = []; t = INTRO
@@ -139,7 +139,6 @@ VOCE = [
     "E a febbraio arrivano gli arretrati contrattuali, in busta paga.",
     "Finalmente si applicano gli aumenti stipendiali e le novità normative del rinnovo.",
     "Non è un caso. È il frutto della nostra linea: firmando il contratto duemilaventidue, duemilaventiquattro, abbiamo sbloccato le risorse per il duemilaventicinque, duemilaventisette.",
-    "È la lezione di Ezio Tarantelli: il primo atto contro l'inflazione è firmare i contratti collettivi. E firmarli in tempo.",
     "Ed è la prima volta in trent'anni: un contratto firmato mentre è ancora in vigenza.",
     "Noi i contratti li firmiamo, e li facciamo arrivare in busta paga. Per qualsiasi dubbio, contatta il tuo delegato CISL FP.",
 ]
@@ -168,10 +167,8 @@ def pezzi_sub():
     return out
 SUB = pezzi_sub()
 def sottotitolo(layer, t):
-    for a, b, s in SUB:
-        if a <= t < b:
-            im = scritta(s, F('m9', 46), BIANCO, stroke=7, sf=NERO)
-            layer.alpha_composite(im, (int(W / 2 - im.width / 2), 1660)); return
+    """niente sottotitoli (Achille, 16/12)"""
+    return
 
 
 # ---------- oggetti ----------
@@ -230,20 +227,6 @@ def catena(x):
     d.text((w / 2, 470), 'RISORSE SBLOCCATE' if on else 'risorse bloccate', font=F('m9', 40), fill=VERDE if on else (170, 170, 170), anchor='mm')
     return im
 
-def tarantelli(n_parole):
-    w, h = 960, 900; im = scheda(w, h); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, 150), 30, fill=VERDE + (255,)); d.rectangle((0, 120, w - 1, 150), fill=VERDE + (255,))
-    d.text((50, 60), 'LA LEZIONE DI', font=F('m9', 34), fill=GIALLO, anchor='lm')
-    d.text((50, 108), 'EZIO TARANTELLI', font=F('m9', 52), fill=BIANCO, anchor='lm')
-    righe = [('Il primo atto', NERO), ("contro l'inflazione", NERO), ('è firmare i', NERO), ('contratti collettivi.', VERDE),
-             ('E firmarli', ROSSO_C), ('in tempo.', ROSSO_C)]
-    y = 220
-    for j, (s, c) in enumerate(righe):
-        if j < n_parole: d.text((60, y), s, font=F('m9', 74), fill=c, anchor='lm')
-        y += 104
-    d.text((w - 50, h - 40), 'economista, 1941-1985', font=F('im', 28), fill=GRIGIO, anchor='rs')
-    return im
-
 def contatore(t, t0):
     n = int(round(30 * min(1, max(0, (t - t0) / 1.2))))
     return etichetta(f'{n} ANNI', 150, fg=BIANCO, bg=ROSSO_C, rot=-3, padx=56)
@@ -288,28 +271,21 @@ def s5(t, a, b, fondo, L, clip):
         incolla(L, ombra(catena(x if t < quando(5, 'abbiamo sbloccato') + 0.8 else 1)), W / 2, 1000, pop(t, t0, 0.4))
     sottotitolo(L, t)
 
-def s6(t, a, b, fondo, L):
-    fondo.paste(G_CISL)
-    soglie = ['il primo', "contro l'inflazione", 'è firmare', 'contratti collettivi', 'E firmarli', 'in tempo']
-    n = sum(1 for f in soglie if t > quando(6, f, -0.15))
-    incolla(L, ombra(tarantelli(n)), W / 2, 860, pop(t, a, 0.4))
+def s6(t, a, b, fondo, L, clip):
+    fondo.paste(clip.frame()); velo(L, 200, 1000, 150)
+    incolla(L, etichetta('PER LA PRIMA VOLTA IN', 52, rot=-2), W / 2, 340, pop(t, a))
+    if t > quando(6, "trent'anni", -0.3): incolla(L, contatore(t, quando(6, "trent'anni", -0.6)), W / 2, 540, pop(t, quando(6, "trent'anni", -0.3)))
+    incolla(L, etichetta('CONTRATTO FIRMATO', 62, fg=BIANCO, bg=VERDE, rot=2), W / 2, 760, pop(t, quando(6, 'un contratto', -0.2)))
+    incolla(L, etichetta('IN VIGENZA', 80, fg=NERO, bg=GIALLO, rot=-2), W / 2, 920, pop(t, quando(6, 'in vigenza', -0.3)))
     sottotitolo(L, t)
 
 def s7(t, a, b, fondo, L, clip):
-    fondo.paste(clip.frame()); velo(L, 200, 1000, 150)
-    incolla(L, etichetta('PER LA PRIMA VOLTA IN', 52, rot=-2), W / 2, 340, pop(t, a))
-    if t > quando(7, "trent'anni", -0.3): incolla(L, contatore(t, quando(7, "trent'anni", -0.6)), W / 2, 540, pop(t, quando(7, "trent'anni", -0.3)))
-    incolla(L, etichetta('CONTRATTO FIRMATO', 62, fg=BIANCO, bg=VERDE, rot=2), W / 2, 760, pop(t, quando(7, 'un contratto', -0.2)))
-    incolla(L, etichetta('IN VIGENZA', 80, fg=NERO, bg=GIALLO, rot=-2), W / 2, 920, pop(t, quando(7, 'in vigenza', -0.3)))
-    sottotitolo(L, t)
-
-def s8(t, a, b, fondo, L, clip):
     fondo.paste(clip.frame())
-    tc = quando(8, 'Per qualsiasi')
+    tc = quando(7, 'Per qualsiasi')
     if t < tc + 0.3:
         velo(L, 200, 760, 130)
         incolla(L, etichetta('NOI I CONTRATTI', 72, fg=BIANCO, bg=VERDE, rot=-3), W / 2, 380, pop(t, a))
-        incolla(L, etichetta('LI FIRMIAMO', 84, rot=2), W / 2, 570, pop(t, quando(8, 'li firmiamo', -0.2)))
+        incolla(L, etichetta('LI FIRMIAMO', 84, rot=2), W / 2, 570, pop(t, quando(7, 'li firmiamo', -0.2)))
     if t > tc:
         v = Image.new('RGBA', (W, H), (0, 40, 20, int(200 * k(t, tc, 0.5)))); L.alpha_composite(v)
         incolla(L, ombra(CONTATTI), W / 2, 1000, pop(t, tc, 0.4) * 0.98)
@@ -317,7 +293,7 @@ def s8(t, a, b, fondo, L, clip):
     if t < tc: sottotitolo(L, t)
 
 # ---------- render ----------
-CLIPS = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 7: 7, 8: 8}
+CLIPS = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 7, 7: 8}
 def main():
     out = P('lavoro', 'video_muto.mp4')
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', f'{FPS}', '-i', '-',
