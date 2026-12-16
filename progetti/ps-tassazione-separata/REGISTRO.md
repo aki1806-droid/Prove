@@ -36,3 +36,11 @@
   dell'ULSS 6, e i codici delle voci sono quelli del suo cedolino.
 - «L'Agenzia ci ha dato ragione» è la formula richiesta; l'interpello formalmente l'ha presentato la Regione Veneto
   (lo dicono sia la voce sia i post).
+
+## Pubblicazione (16/12/2026, «Pubblica ora»)
+- Post 1337782, pubblicato subito alle 08:28: Facebook Sanità Social Club (29022) ✓, Instagram cislaop (18045) ✓
+  https://www.instagram.com/reel/DhAESrpu_XY/, TikTok (18053) ✓, Telegram 30474 e 30477 ✓ (testo ridotto: limite 1.024
+  caratteri con video). Facebook 18051 rifiutato («flagged by Facebook»): è la pagina bloccata dal 18/11. Etichette IA su
+  tutti, due commenti dove si può.
+- YouTube: il post 1337784 è fallito («daily quota exceeded»); 16, 18 e 19/12 sono pieni (limite 5 al giorno), quindi
+  rifatto come post 1337865, programmato il **22/12 alle 12:40**, con etichetta «contenuto sintetico».
