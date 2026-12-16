@@ -453,9 +453,9 @@ def mixa(muto):
     out = P('media', 'output', 'Reel_trattenuta_sciopero_9x16.mp4')
     effetti = [(SC[i][0], 'timbro.mp3' if SC[i][2] in ('cedolino', 'contatti') else 'riser.mp3') for i in range(1, len(SC))]
     ing = ['-i', muto, '-i', P('media', 'audio', 'voce.mp3'), '-stream_loop', '-1', '-i', f'{SU}/musica.mp3']
-    fc = [f'[1:a]atempo={ATEMPO},adelay={int(LEAD*1000)}|{int(LEAD*1000)},apad,atrim=0:{DUR:.2f}[v]',
+    fc = [f'[1:a]atempo={ATEMPO},adelay={int(LEAD*1000)}|{int(LEAD*1000)},apad,atrim=0:{DUR:.2f},asplit=2[v][vs]',
           f'[2:a]atrim=0:{DUR:.2f},volume=0.16,afade=t=out:st={DUR-1.8:.2f}:d=1.8[m]',
-          '[m][v]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md]']
+          '[m][vs]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md]']
     mix = ['[v]', '[md]']
     for j, (tt, f) in enumerate(effetti):
         ing += ['-i', f'{SU}/{f}']
@@ -474,5 +474,7 @@ if __name__ == '__main__':
         for i, im in enumerate(ims): s.paste(im, (i * 360, 0))
         s.save(sys.argv[-1] if sys.argv[-1].endswith('.jpg') else '/tmp/claude-0/s/782035574644/scratchpad/ante.jpg')
         print('scene', [(round(a, 2), n) for a, _, n in SC], 'durata', round(DUR, 2))
+    elif len(sys.argv) > 1 and sys.argv[1] == 'mixa':
+        mixa(P('media', 'output', 'muto.mp4'))
     else:
         rendi()
