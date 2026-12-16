@@ -2,7 +2,7 @@
 
 Materiali: `output/Cartellino_fine_anno_provinciale.mp4` (reel 9:16), `out/volantino_feed.jpg` (4:5), `out/volantino_storia.jpg` (storia).
 Canali su Robin: YouTube 18260 (Short), TikTok 18053, Instagram 18045, Facebook 29022 + 18051, Telegram 30477.
-**Non programmati**: prima li vede Achille.
+**Non programmati**: prima li vede Achille. Copia d'archivio del reel: https://resource2.heygen.ai/video/6c4638f7f50c4d4ea55d1fa33040f901/original.mp4
 
 ## Testo del post (reel e volantino)
 

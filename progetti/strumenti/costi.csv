@@ -51,3 +51,7 @@ data,via,modello,costo,progetto,nota
 2026-12-16,elevenlabs,eleven_scribe_v1,382,aoup-sciopero-trattenuta,trascrizione per i tempi
 2026-12-16,higgsfield,seedance_2_5,70,aoup-sciopero-trattenuta,2 clip 5 s
 2026-12-16,higgsfield,grok_video_v15_lite,20,aoup-sciopero-trattenuta,4 clip 5 s
+2026-12-16,higgsfield,gpt_image_2_6,7,pdro-cartellino-fine-anno,"7 immagini 9:16 (stima sul saldo: 106,6 in tutto)"
+2026-12-16,higgsfield,seedance_2_5,70,pdro-cartellino-fine-anno,2 clip 5 s
+2026-12-16,higgsfield,grok_video_v15_lite,25,pdro-cartellino-fine-anno,5 clip 5 s
+2026-12-16,higgsfield,elevenlabs_v4,4.6,pdro-cartellino-fine-anno,"voce Luca 8 pezzi, 50 s"
