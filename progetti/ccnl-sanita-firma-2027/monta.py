@@ -271,10 +271,10 @@ def s3(t, a, b, fondo, L, clip):
     sottotitolo(L, t)
 
 def s4(t, a, b, fondo, L, clip):
-    fondo.paste(clip.frame()); velo(L, 200, 900, 140)
-    incolla(L, etichetta('FINALMENTE', 70, rot=-3), W / 2, 360, pop(t, a))
-    incolla(L, etichetta('AUMENTI STIPENDIALI', 64, fg=BIANCO, bg=VERDE, rot=2), W / 2, 540, pop(t, quando(4, 'gli aumenti', -0.2)))
-    incolla(L, etichetta('NOVITÀ NORMATIVE', 64, fg=NERO, bg=BIANCO, rot=-2), W / 2, 710, pop(t, quando(4, 'le novità', -0.2)))
+    fondo.paste(clip.frame()); velo(L, 180, 700, 140)
+    incolla(L, etichetta('FINALMENTE', 60, rot=-3), W / 2, 300, pop(t, a))
+    incolla(L, etichetta('AUMENTI STIPENDIALI', 56, fg=BIANCO, bg=VERDE, rot=2), W / 2, 440, pop(t, quando(4, 'gli aumenti', -0.2)))
+    incolla(L, etichetta('NOVITÀ NORMATIVE', 56, fg=NERO, bg=BIANCO, rot=-2), W / 2, 580, pop(t, quando(4, 'le novità', -0.2)))
     sottotitolo(L, t)
 
 def s5(t, a, b, fondo, L, clip):
@@ -290,7 +290,7 @@ def s5(t, a, b, fondo, L, clip):
 
 def s6(t, a, b, fondo, L):
     fondo.paste(G_CISL)
-    soglie = ['Il primo', "contro l'inflazione", 'è firmare', 'contratti collettivi', 'E firmarli', 'in tempo']
+    soglie = ['il primo', "contro l'inflazione", 'è firmare', 'contratti collettivi', 'E firmarli', 'in tempo']
     n = sum(1 for f in soglie if t > quando(6, f, -0.15))
     incolla(L, ombra(tarantelli(n)), W / 2, 860, pop(t, a, 0.4))
     sottotitolo(L, t)
