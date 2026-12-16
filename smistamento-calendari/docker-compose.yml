@@ -1,0 +1,13 @@
+# Uso: copia .env.esempio in .env, compilalo, poi:  docker compose up -d --build
+# L'app ascolta su 127.0.0.1:8010: mettila dietro un proxy HTTPS (Caddy, Nginx, Traefik).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8010:8010"
+    volumes:
+      - dati:/data
+volumes:
+  dati:

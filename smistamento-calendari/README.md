@@ -18,11 +18,24 @@ Il repo è pubblico: **nessun dato degli iscritti va committato** (`.gitignore` 
 I dati vivono solo nel database sul server (`/var/lib/smistamento-calendari`), con backup giornaliero
 in `/var/backups/smistamento-calendari`.
 
-## Installazione su VPS (Ubuntu)
+## Installazione con Docker
+```bash
+cp .env.esempio .env   # compila SECRET_KEY e ADMIN_PASSWORD
+docker compose up -d --build
+```
+L'app risponde su `127.0.0.1:8010`: va pubblicata dietro un proxy HTTPS.
+
+## Installazione su VPS (Ubuntu) senza Docker
 ```bash
 DOMINIO=calendari.esempio.it ADMIN_EMAIL=... ADMIN_PASSWORD=... bash deploy/install.sh
 ```
+Lo script installa Python, Caddy (HTTPS automatico), il servizio systemd e il backup giornaliero.
 Per aggiornare il codice basta rilanciare lo script (con il solo `DOMINIO`).
+
+## Primo utilizzo
+1. Entra con l'email e la password dell'amministratore, poi cambia la password da *Profilo*.
+2. *Importa PDF* → carica il PDF delle deleghe del mese.
+3. Manda ai delegati il link `/iscrizione`: scelgono il reparto, tu li approvi da *Utenti*.
 
 ## Sviluppo locale
 ```bash
