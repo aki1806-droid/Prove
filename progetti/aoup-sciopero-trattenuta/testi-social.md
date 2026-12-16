@@ -2,7 +2,11 @@
 
 Materiali: `Reel_trattenuta_sciopero_9x16.mp4` (reel), `out/volantino_feed.jpg` (4:5), `out/volantino_storia.jpg` (storia).
 Canali AOUP: YouTube 18260 (Short), TikTok 18053, Instagram 18045, Facebook 29022 + 18051, Telegram 30477.
-**Non programmati**: prima li vede Achille.
+**Pubblicati il 16/12/2026** (Robin):
+- reel, post 1338626: YouTube Short https://www.youtube.com/watch?v=KpeL_R8cgmM, Instagram https://www.instagram.com/reel/DhAVQQbsvG2/, TikTok, Facebook 29022, Telegram;
+- volantino, post 1338628: Instagram https://www.instagram.com/p/DhAVPwVGD8_/, TikTok foto, Facebook 29022, Telegram;
+- storia, post 1338630: Instagram e Facebook 29022.
+Facebook 18051 rifiutato su tutti e tre (pagina bloccata, OAuthException 368).
 
 ## Testo del post (reel e volantino)
 
