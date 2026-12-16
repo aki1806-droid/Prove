@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="box stretto">
+  <h1>{{ me.nome }}</h1>
+  <p>{{ me.email }} — {{ 'Amministratore (tutti i reparti)' if me.ruolo=='admin' else 'Delegato' }}</p>
+  {% if reparti is not none %}
+  <h3>Reparti assegnati</h3>
+  <ul>{% for r in reparti %}<li>{{ r }}</li>{% else %}<li>Nessuno: chiedi a un amministratore.</li>{% endfor %}</ul>
+  {% endif %}
+  <h3>Cambia password</h3>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Password attuale <input type="password" name="attuale" required></label>
+    <label>Nuova password <input type="password" name="nuova" minlength="8" required></label>
+    <label>Ripeti nuova <input type="password" name="nuova2" minlength="8" required></label>
+    <button class="btn">Aggiorna</button>
+  </form>
+</div>
+{% endblock %}

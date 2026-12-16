@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="box stretto">
+  <h1>Iscrizione delegato</h1>
+  <p class="piccolo">Dopo l'iscrizione un amministratore approva l'account e ti assegna il reparto: vedrai e potrai segnare solo gli iscritti di quel reparto.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Nome e cognome <input name="nome" value="{{ form.get('nome','') }}" required></label>
+    <label>Email <input type="email" name="email" value="{{ form.get('email','') }}" required></label>
+    <label>Telefono (facoltativo) <input name="telefono" value="{{ form.get('telefono','') }}"></label>
+    <label>Reparto di cui ti occupi
+      <input class="filtro-lista" data-target="sel-reparto" placeholder="Cerca reparto…">
+      <select name="reparto" id="sel-reparto" size="8" required>
+        {% for s in sedi %}<option {{ 'selected' if form.get('reparto')==s }}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    {% if not sedi %}<p class="flash info">Non ci sono ancora reparti: l'amministratore deve prima importare il PDF delle deleghe.</p>{% endif %}
+    <label>Password (almeno 8 caratteri) <input type="password" name="password" minlength="8" required></label>
+    <label>Ripeti password <input type="password" name="password2" minlength="8" required></label>
+    <button class="btn">Invia iscrizione</button>
+  </form>
+  <p class="piccolo"><a href="{{ url_for('login') }}">Ho già un account</a></p>
+</div>
+{% endblock %}

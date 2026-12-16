@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="box"><h1>Registro attività</h1>
+<table class="tab"><thead><tr><th>Quando</th><th>Chi</th><th>Azione</th><th>Dettaglio</th></tr></thead>
+<tbody>{% for r in righe %}<tr><td class="piccolo">{{ r.creato_il }}</td><td>{{ r.nome or '—' }}</td><td>{{ r.azione }}</td><td class="piccolo">{{ r.dettaglio }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

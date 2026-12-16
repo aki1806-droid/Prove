@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="box">
+  <h1>Riepilogo per reparto</h1>
+  <p>{{ cons }} consegnati su {{ tot }} ({{ (cons*100/tot)|round(1) if tot else 0 }}%)</p>
+  <div class="barra grande"><div style="width: {{ (cons*100/tot)|round(1) if tot else 0 }}%"></div></div>
+  <table class="tab">
+    <thead><tr><th>Reparto</th><th>Delegati</th><th class="num">Iscritti</th><th class="num">Consegnati</th><th class="num">Mancano</th><th>Avanzamento</th><th></th></tr></thead>
+    <tbody>
+    {% for r in righe %}
+      <tr class="{{ 'fatto' if r.cons == r.tot }}">
+        <td><a href="{{ url_for('elenco', sede=r.sede) }}">{{ r.sede }}</a></td>
+        <td class="piccolo">{{ (delegati.get(r.sede) or ['—'])|join(', ') }}</td>
+        <td class="num">{{ r.tot }}</td><td class="num">{{ r.cons }}</td><td class="num">{{ r.tot - r.cons }}</td>
+        <td><div class="barra"><div style="width: {{ (r.cons*100/r.tot)|round(1) }}%"></div></div></td>
+        <td><a class="piccolo" target="_blank" href="{{ url_for('pdf', sede=r.sede) }}">PDF</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

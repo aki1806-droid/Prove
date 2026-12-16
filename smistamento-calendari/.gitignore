@@ -1,0 +1,7 @@
+# MAI nel repo (pubblico): dati personali degli iscritti
+*.db
+*.db-*
+app/data/
+*.pdf
+__pycache__/
+.env

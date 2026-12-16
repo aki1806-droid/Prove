@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="box">
+  <h1>Utenti</h1>
+  <p class="piccolo">Gli <b>amministratori</b> vedono tutti i reparti, importano i PDF e gestiscono gli utenti. I <b>delegati</b> vedono e segnano solo i reparti assegnati qui. Chi si iscrive resta <i>in attesa</i> finché non lo attivi.</p>
+  {% for u in utenti %}
+  <details class="utente {{ u.stato }}" {{ 'open' if u.stato=='in_attesa' }}>
+    <summary>
+      <b>{{ u.nome }}</b> <span class="piccolo">{{ u.email }}{% if u.telefono %} · {{ u.telefono }}{% endif %}</span>
+      <span class="badge {{ u.ruolo }}">{{ 'Amministratore' if u.ruolo=='admin' else 'Delegato' }}</span>
+      <span class="badge stato-{{ u.stato }}">{{ STATI[u.stato] }}</span>
+      <span class="piccolo">{{ (rep.get(u.id) or [])|join(' · ') if u.ruolo!='admin' else 'tutti i reparti' }}</span>
+    </summary>
+    <form method="post" action="{{ url_for('admin_utente_salva', uid=u.id) }}" class="griglia">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Ruolo <select name="ruolo"><option value="delegato" {{ 'selected' if u.ruolo=='delegato' }}>Delegato</option><option value="admin" {{ 'selected' if u.ruolo=='admin' }}>Amministratore</option></select></label>
+      <label>Stato <select name="stato">{% for k,v in STATI.items() %}<option value="{{ k }}" {{ 'selected' if u.stato==k }}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Nuova password (facoltativa) <input type="password" name="nuova_password" minlength="8" autocomplete="new-password"></label>
+      <div class="largo">
+        <b>Reparti assegnati</b> {% if u.reparto_richiesto %}<span class="piccolo">— richiesto all'iscrizione: {{ u.reparto_richiesto }}</span>{% endif %}
+        <input class="filtro-check" data-target="rep-{{ u.id }}" placeholder="Cerca reparto…">
+        <div class="checklist" id="rep-{{ u.id }}">
+          {% for s in sedi %}<label class="chk"><input type="checkbox" name="reparti" value="{{ s }}" {{ 'checked' if s in (rep.get(u.id) or []) }}> {{ s }}</label>{% endfor %}
+        </div>
+      </div>
+      <div class="largo">
+        <button class="btn" name="azione" value="salva">{{ 'Approva e salva' if u.stato=='in_attesa' else 'Salva' }}</button>
+        {% if u.id != me.id %}<button class="btn rosso" name="azione" value="elimina" onclick="return confirm('Eliminare {{ u.nome }}?')">Elimina</button>{% endif %}
+        <span class="piccolo">iscritto il {{ u.creato_il }}</span>
+      </div>
+    </form>
+  </details>
+  {% endfor %}
+</div>
+<div class="box">
+  <h2>Aggiungi utente</h2>
+  <form method="post" action="{{ url_for('admin_utente_nuovo') }}" class="griglia">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Nome <input name="nome" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password iniziale <input type="password" name="password" minlength="8" required></label>
+    <label>Ruolo <select name="ruolo"><option value="delegato">Delegato</option><option value="admin">Amministratore</option></select></label>
+    <div class="largo"><b>Reparti</b>
+      <input class="filtro-check" data-target="rep-nuovo" placeholder="Cerca reparto…">
+      <div class="checklist" id="rep-nuovo">{% for s in sedi %}<label class="chk"><input type="checkbox" name="reparti" value="{{ s }}"> {{ s }}</label>{% endfor %}</div>
+    </div>
+    <div class="largo"><button class="btn">Crea utente</button></div>
+  </form>
+</div>
+{% endblock %}

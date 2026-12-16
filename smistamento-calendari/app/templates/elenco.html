@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="layout">
+<aside class="filtri box">
+  <form method="get" id="form-filtri">
+    <h2>Filtri</h2>
+    <label>Cerca <input name="q" value="{{ f.q }}" placeholder="cognome, nome, matricola…"></label>
+    <div class="campo">
+      <div class="riga-tit"><b>Reparti</b> <span class="piccolo">({{ sedi|length }})</span>
+        <a href="#" data-tutti="sede">tutti</a> · <a href="#" data-nessuno="sede">nessuno</a></div>
+      <input class="filtro-check" data-target="lista-sedi" placeholder="Cerca reparto…">
+      <div class="checklist" id="lista-sedi">
+        {% for s in sedi %}<label class="chk"><input type="checkbox" name="sede" value="{{ s }}" {{ 'checked' if s in f.sedi }}> {{ s }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="campo">
+      <div class="riga-tit"><b>Qualifica</b></div>
+      <div class="checklist corta">
+        {% for a in aree %}<label class="chk"><input type="checkbox" name="qualifica" value="{{ a }}" {{ 'checked' if a in f.qualifiche }}> {{ a }}</label>{% endfor %}
+      </div>
+    </div>
+    <label>Stato calendario
+      <select name="stato">
+        <option value="tutti" {{ 'selected' if f.stato=='tutti' }}>Tutti</option>
+        <option value="da_consegnare" {{ 'selected' if f.stato=='da_consegnare' }}>Da consegnare</option>
+        <option value="consegnati" {{ 'selected' if f.stato=='consegnati' }}>Consegnati</option>
+      </select></label>
+    <div class="due">
+      <label>Cognomi da <input name="lettera_da" maxlength="1" value="{{ f.lettera_da }}" placeholder="A"></label>
+      <label>a <input name="lettera_a" maxlength="1" value="{{ f.lettera_a }}" placeholder="Z"></label>
+    </div>
+    <label>Ordina
+      <select name="ordine">
+        <option value="sede" {{ 'selected' if f.ordine=='sede' }}>Per reparto, poi cognome</option>
+        <option value="cognome" {{ 'selected' if f.ordine=='cognome' }}>Per cognome (elenco unico)</option>
+      </select></label>
+    <button class="btn">Applica filtri</button>
+    <a class="btn chiaro" href="{{ url_for('elenco') }}">Azzera</a>
+  </form>
+</aside>
+
+<section class="risultati">
+  <div class="box testata">
+    <div>
+      <h1>{{ tot }} iscritti</h1>
+      <div class="barra"><div style="width: {{ (cons*100/tot)|round(1) if tot else 0 }}%"></div></div>
+      <span class="piccolo"><b id="n-cons">{{ cons }}</b> calendari consegnati, <b id="n-da">{{ tot-cons }}</b> da consegnare</span>
+    </div>
+    <details class="pdf-box">
+      <summary class="btn">⬇ Crea PDF dell'elenco</summary>
+      <form method="get" action="{{ url_for('pdf') }}" target="_blank">
+        {% for s in f.sedi %}<input type="hidden" name="sede" value="{{ s }}">{% endfor %}
+        {% for q in f.qualifiche %}<input type="hidden" name="qualifica" value="{{ q }}">{% endfor %}
+        <input type="hidden" name="q" value="{{ f.q }}"><input type="hidden" name="stato" value="{{ f.stato }}">
+        <input type="hidden" name="lettera_da" value="{{ f.lettera_da }}"><input type="hidden" name="lettera_a" value="{{ f.lettera_a }}">
+        <input type="hidden" name="ordine" value="{{ f.ordine }}">
+        <label>Titolo <input name="titolo" value="Smistamento calendari — elenco di consegna"></label>
+        <label class="chk"><input type="checkbox" name="pagina" value="1"> Ogni reparto su una pagina nuova</label>
+        <label class="chk"><input type="hidden" name="firma" value="0"><input type="checkbox" name="firma" value="1" checked> Colonna firma / note</label>
+        <label class="chk"><input type="hidden" name="qual" value="0"><input type="checkbox" name="qual" value="1" checked> Colonna qualifica</label>
+        <button class="btn">Genera PDF</button>
+      </form>
+    </details>
+  </div>
+
+  {% if righe %}
+  <form method="post" action="{{ url_for('consegna') }}" id="form-massa" class="box azioni-massa">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="valore" id="valore-massa" value="1">
+    <span><b id="n-sel">0</b> selezionati</span>
+    <button class="btn piccolo-btn" onclick="document.getElementById('valore-massa').value=1">✔ Segna consegnati</button>
+    <button class="btn chiaro piccolo-btn" onclick="document.getElementById('valore-massa').value=0">↺ Togli consegna</button>
+  </form>
+  <div class="box tabella-wrap">
+  <table class="tab">
+    <thead><tr>
+      <th><input type="checkbox" id="sel-tutti" title="Seleziona tutti"></th>
+      <th>Consegnato</th><th>Cognome</th><th>Nome</th><th>Matricola</th><th>Qualifica</th>{% if f.ordine=='cognome' %}<th>Reparto</th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% set ns = namespace(sede=None) %}
+    {% for r in righe %}
+      {% if f.ordine != 'cognome' and r.sede != ns.sede %}{% set ns.sede = r.sede %}
+      <tr class="sede-riga"><td colspan="6">{{ r.sede }}</td></tr>{% endif %}
+      <tr class="{{ 'fatto' if r.consegnato_il }}" data-m="{{ r.matricola }}">
+        <td><input type="checkbox" class="sel" form="form-massa" name="matricola" value="{{ r.matricola }}"></td>
+        <td class="flag">
+          <label class="switch"><input type="checkbox" class="flag-cons" {{ 'checked' if r.consegnato_il }}><span></span></label>
+          <span class="quando piccolo">{% if r.consegnato_il %}{{ r.consegnato_il[8:10] }}/{{ r.consegnato_il[5:7] }} {{ r.consegnato_da_nome or '' }}{% endif %}</span>
+        </td>
+        <td><b>{{ r.cognome }}</b></td><td>{{ r.nome }}</td><td>{{ r.matricola }}</td>
+        <td class="piccolo">{{ r.qualifica }}</td>{% if f.ordine=='cognome' %}<td class="piccolo">{{ r.sede }}</td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="box"><p>Nessun iscritto da mostrare.{% if me.ruolo != 'admin' %} Se non vedi il tuo reparto, chiedi a un amministratore di assegnartelo.{% endif %}</p></div>
+  {% endif %}
+</section>
+</div>
+{% endblock %}
