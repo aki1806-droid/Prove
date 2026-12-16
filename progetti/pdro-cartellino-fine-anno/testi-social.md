@@ -48,3 +48,10 @@ Facebook: i due commenti separati. Instagram e YouTube: un solo commento con il 
 
 - YouTube Short: «Un minuto di debito orario ti blocca il premio: controlla il cartellino #Shorts»
 - TikTok: «Fine anno: controlla il cartellino»
+
+## Pubblicazione (16/12/2026, Robin, «Pubblica tutto ora»)
+
+- **Reel** (post 1339438): YouTube https://www.youtube.com/watch?v=zOfz0D_LzHo · Instagram https://www.instagram.com/reel/DhAo2qRParC/ · TikTok https://www.tiktok.com/@cislfpaop/video/7719882753340247298 · Facebook 29022 https://www.facebook.com/993407946903771 · Telegram ✓
+- **Volantino** (post 1339439): Instagram https://www.instagram.com/p/DhAo2HrnXog/ · TikTok foto https://www.tiktok.com/@cislfpaop/video/7719882669605047574 · Facebook 29022 https://www.facebook.com/1491234727405020_122110779189570091 · Telegram ✓
+- **Storia** (post 1339441): Instagram ✓ · Facebook 29022 ✓
+- Facebook 18051 (CISL FP - Sanità AOUP Social Club): rifiutato su tutti e tre (pagina bloccata da Facebook, OAuthException 368 / «flagged»).
