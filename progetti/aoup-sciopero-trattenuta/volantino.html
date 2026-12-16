@@ -1,42 +1,43 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=block');
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--n:#0B0F3A;--b:#2340FF;--v:#8A2BE2;--l:#B6FF3B;--c:#FF4D6D;--y:#FFE14D;--w:#fff}
+:root{--n:#003D24;--b:#00633B;--v:#00633B;--l:#FFFFFF;--c:#D6042B;--y:#FFFFFF;--w:#fff;--g2:#00A25A}
 body{width:1080px;height:var(--H);font-family:Inter,sans-serif;color:var(--n);overflow:hidden;display:flex;flex-direction:column;position:relative;
- background:radial-gradient(circle at 85% 10%,#FF3CAC 0,transparent 38%),radial-gradient(circle at 0% 60%,#00D4FF 0,transparent 40%),linear-gradient(150deg,var(--b) 0%,var(--v) 70%,#5A189A 100%)}
+ background:repeating-linear-gradient(-45deg,rgba(255,255,255,.045) 0 22px,transparent 22px 56px),radial-gradient(circle at 90% 8%,#0FA35E 0,transparent 42%),linear-gradient(160deg,#00824D 0%,var(--b) 45%,var(--n) 100%)}
+.fascia{position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,var(--b) 0 33%,#fff 33% 66%,var(--c) 66%)}
 .deco{position:absolute;font:900 520px/1 Poppins;opacity:.13;color:#fff;pointer-events:none}
 .deco.m{right:-40px;top:calc(var(--H) * .42);transform:rotate(-12deg)}.deco.p{left:-60px;bottom:120px;transform:rotate(10deg)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:40px 52px 0;position:relative}
 .logo{background:#fff;padding:12px 18px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.logo img{width:150px;display:block}
-.tag{background:var(--l);color:var(--n);font:900 26px Poppins;padding:12px 26px;border-radius:50px;transform:rotate(3deg);box-shadow:0 0 0 5px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.3)}
+.tag{background:var(--c);color:#fff;font:900 26px Poppins;padding:12px 26px;border-radius:50px;transform:rotate(3deg);box-shadow:0 0 0 5px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.3)}
 .foto{margin:30px 52px 0;height:var(--F);border-radius:28px;box-shadow:0 0 0 6px #fff,0 24px 50px rgba(0,0,0,.35);background-size:cover;background-position:center;position:relative;flex:none}
-.foto .bollo{position:absolute;right:-20px;bottom:-34px;background:var(--l);border-radius:50%;width:200px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 22px/1.05 Poppins;text-align:center;transform:rotate(-10deg);box-shadow:0 0 0 7px #fff,0 16px 36px rgba(0,0,0,.35);color:var(--n)}
+.foto .bollo{position:absolute;right:-20px;bottom:-34px;background:var(--c);color:#fff!important;border-radius:50%;width:200px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 22px/1.05 Poppins;text-align:center;transform:rotate(-10deg);box-shadow:0 0 0 7px #fff,0 16px 36px rgba(0,0,0,.35);}
 .foto .bollo b{font-size:42px}
-.kick{margin:38px 52px 0;align-self:flex-start;font:800 24px Poppins;letter-spacing:2px;background:var(--y);color:var(--n);padding:8px 18px;border-radius:10px;transform:rotate(-1.5deg);text-transform:uppercase}
+.kick{margin:38px 52px 0;align-self:flex-start;font:800 24px Poppins;letter-spacing:2px;background:#fff;color:var(--b);padding:8px 18px;border-radius:10px;transform:rotate(-1.5deg);text-transform:uppercase}
 h1{margin:16px 52px 0;font:900 var(--T)/1.05 Poppins;letter-spacing:-2px;text-transform:uppercase;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.25)}
-h1 .meno{color:var(--c)}h1 span{background:var(--l);color:var(--n);padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1 .meno{color:#fff;background:var(--c);padding:0 12px;border-radius:14px}h1 span{background:#fff;color:var(--b);padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .corpo{margin:26px 52px 0;flex:1;display:flex;flex-direction:column;gap:var(--G);min-height:0}
 .riga{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.96);border-radius:20px;padding:14px 20px;box-shadow:0 12px 30px rgba(11,15,58,.3);font:700 var(--R)/1.2 Inter}
-.riga .n{flex:none;width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:900 28px Poppins}
-.riga.v .n{background:var(--l);color:var(--n)}
-.riga b{font-weight:800;color:var(--v)}
+.riga .n{flex:none;width:54px;height:54px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font:900 28px Poppins}
+.riga.v .n{background:var(--g2);color:#fff}
+.riga b{font-weight:800;color:var(--b)}
 .ced{background:#fff;border-radius:20px;box-shadow:0 14px 34px rgba(11,15,58,.35);overflow:hidden}
-.ced h3{background:var(--n);color:var(--y);font:800 var(--S) Poppins;padding:10px 18px;display:flex;justify-content:space-between;letter-spacing:.5px}
+.ced h3{background:var(--b);color:#fff;font:800 var(--S) Poppins;padding:10px 18px;display:flex;justify-content:space-between;letter-spacing:.5px}
 .ced .r{display:grid;grid-template-columns:1.6fr .7fr 1fr .4fr 1fr 1.25fr;gap:6px;align-items:center;padding:10px 18px;font:700 var(--S) Inter}
 .ced .r span:nth-child(n+2){text-align:right}
-.ced .r.p{background:#EEFFD6}.ced .r.m{background:#FFE4EA}
+.ced .r.p{background:#E2F5EA}.ced .r.m{background:#FCE3E8}
 .ced .r em{font-style:normal;font:900 var(--S) Poppins;text-align:right}
-.ced .r.p em{color:#2E8B00}.ced .r.m em{color:var(--c)}
-.ced .tot{background:linear-gradient(90deg,var(--b),var(--v));color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font:800 var(--S) Inter}
-.ced .tot b{color:var(--l);font:900 calc(var(--S) * 1.7) Poppins;text-shadow:0 0 18px rgba(182,255,59,.6)}
-.algebra{display:flex;align-items:center;gap:18px;background:var(--y);border-radius:20px;padding:14px 20px;box-shadow:0 12px 30px rgba(11,15,58,.3);font:700 var(--R)/1.2 Inter}
-.algebra .f{flex:none;font:900 calc(var(--R) * 1.5) Poppins;background:var(--n);color:var(--l);padding:6px 14px;border-radius:12px}
-.foot{flex:none;height:124px;background:var(--n);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 52px;margin-top:30px;border-top:6px solid var(--l)}
-.foot .a{font:800 22px/1.35 Inter}.foot .a b{color:var(--l);font:900 25px Poppins}
-.foot .m{text-align:right;font:700 19px/1.35 Inter;color:#C9CCFF}.foot .m b{color:var(--y)}
-</style></head><body><div class="deco m">−</div><div class="deco p">+</div>
+.ced .r.p em{color:var(--b)}.ced .r.m em{color:var(--c)}
+.ced .tot{background:var(--n);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font:800 var(--S) Inter}
+.ced .tot b{color:#fff;background:var(--g2);padding:2px 14px;border-radius:10px;font:900 calc(var(--S) * 1.6) Poppins}
+.algebra{display:flex;align-items:center;gap:18px;background:#fff;border:5px solid var(--c);border-radius:20px;padding:14px 20px;box-shadow:0 12px 30px rgba(11,15,58,.3);font:700 var(--R)/1.2 Inter}
+.algebra .f{flex:none;font:900 calc(var(--R) * 1.5) Poppins;background:var(--c);color:#fff;padding:6px 14px;border-radius:12px}
+.foot{flex:none;height:124px;background:var(--n);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 52px;margin-top:30px;border-top:6px solid var(--c)}
+.foot .a{font:800 22px/1.35 Inter}.foot .a b{color:#fff;font:900 25px Poppins}
+.foot .m{text-align:right;font:700 19px/1.35 Inter;color:#BFE3CF}.foot .m b{color:#fff}
+</style></head><body><div class="fascia"></div><div class="deco m">−</div><div class="deco p">+</div>
 <div class="top"><div class="logo"><img src="asset/logo.png"></div><div class="tag">BUSTA PAGA</div></div>
-<div class="foto" style="background-image:url(asset/img1.jpg);background-position:center 8%"><div class="bollo"><b>+17,56 €</b>nell'esempio</div></div>
+<div class="foto" style="background-image:url(asset/img1.jpg);background-position:center 21%"><div class="bollo"><b>+17,56 €</b>nell'esempio</div></div>
 <div class="kick">Trattenuta per lo sciopero</div><h1>Quel <em class="meno" style="font-style:normal">meno</em> <span>è un più</span></h1>
 <div class="corpo">
 <div class="riga"><div class="n">1</div><div>In passato l'algoritmo ha trattenuto <b>un po' più del dovuto</b></div></div>
