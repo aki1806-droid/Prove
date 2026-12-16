@@ -59,3 +59,5 @@ CISL FP Padova Rovigo: noi i contratti li firmiamo. ✍️
 - YouTube: «CCNL Sanità 2025-2027: il 4 gennaio la firma, a febbraio gli arretrati #Shorts»
 - TikTok: «CCNL Sanità: firma il 4 gennaio, arretrati a febbraio»
 - Storie: «CCNL Sanità: firma il 4 gennaio, arretrati a febbraio» · «Non è un caso: la nostra linea»
+
+Archivio reel: https://resource2.heygen.ai/video/1cf0869ab04848ceafc3c5fc0bdd7778/original.mp4
