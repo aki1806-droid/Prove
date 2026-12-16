@@ -55,3 +55,7 @@ data,via,modello,costo,progetto,nota
 2026-12-16,higgsfield,seedance_2_5,70,pdro-cartellino-fine-anno,2 clip 5 s
 2026-12-16,higgsfield,grok_video_v15_lite,25,pdro-cartellino-fine-anno,5 clip 5 s
 2026-12-16,higgsfield,elevenlabs_v4,4.6,pdro-cartellino-fine-anno,"voce Luca 8 pezzi, 50 s"
+2026-12-16,higgsfield,gpt_image_2_6,7,ccnl-sanita-firma-2027,7 immagini 9:16
+2026-12-16,higgsfield,seedance_2_5,105,ccnl-sanita-firma-2027,3 clip 5 s
+2026-12-16,higgsfield,grok_video_v15_lite,20,ccnl-sanita-firma-2027,4 clip 5 s
+2026-12-16,higgsfield,elevenlabs_v4,4.83,ccnl-sanita-firma-2027,"voce Luca 8 pezzi, ~48 s"
