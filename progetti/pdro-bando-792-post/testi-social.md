@@ -1,7 +1,7 @@
 # Concorso 792 infermieri: 4 post con volantino (provinciale)
 
 Immagini in `out/`: `postN_feed.jpg` (4:5, 1080×1350) per il feed, `postN_storia.jpg` (9:16, 1080×1920) per le storie.
-Immagini riusate dal tutorial (già pagate): spesa 0 crediti. **Non programmati su Robin**: prima li vede Achille.
+Immagini riusate dal tutorial (già pagate): spesa 0 crediti. **Pubblicati il 16/12/2026** su Robin (post 1338403-1338413); tutorial su YouTube: https://www.youtube.com/watch?v=1TvtIRqSqh4
 
 Commenti: Facebook due commenti separati; Instagram e YouTube un solo commento con i due testi; TikTok e storie niente.
 
@@ -41,7 +41,7 @@ Hai un dubbio? Scrivici su WhatsApp: Achille 391 127 1018 o Giovanna Vullo 389 9
 
 **Commento 2 (stile del post)**
 
-> ▶️ Il video completo: [LINK YOUTUBE DEL TUTORIAL, da inserire quando è pubblicato]
+> ▶️ Il video completo: https://www.youtube.com/watch?v=1TvtIRqSqh4
 > Tagga il collega che deve fare la domanda: guardatelo insieme e fatela il primo giorno 👇
 
 ---
