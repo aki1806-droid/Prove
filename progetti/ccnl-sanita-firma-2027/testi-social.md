@@ -64,3 +64,8 @@ Archivio reel (senza Tarantelli e senza sottotitoli, 16/12): https://resource2.h
 
 ## Volantini (6 stili, feed 4:5)
 v1 manifesto tipografico · v2 calendario da strappo · v3 busta paga · v4 firma a mano · v5 linea del tempo «Non è un caso» · v6 ultim'ora
+
+## Programmazione Robin (17/12/2026 ore 8:00)
+- Post 1342277: reel su TikTok, Instagram (reel), Facebook 29022 + 18051, Telegram.
+- Post 1342278: carosello dei 6 volantini su TikTok (foto con musica), Instagram, Facebook 29022 + 18051, Telegram.
+- YouTube 18260: bloccato il 16/12 dal limite di 5 video creati al giorno del piano Robin; promemoria per crearlo dopo mezzanotte, sempre per le 8.
