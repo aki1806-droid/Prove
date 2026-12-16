@@ -46,7 +46,7 @@ data,via,modello,costo,progetto,nota
 2026-12-15,higgsfield,seedance_2_5,105,pdro-bando-792-tutorial,3 clip copertina 5 s (35 l una)
 2026-12-15,higgsfield,grok_video_v15_lite,25,pdro-bando-792-tutorial,5 clip 5 s (5 l una)
 2026-12-15,heygen1_connettore,avatar_webm,18,pdro-bando-792-tutorial,"apertura 26 s + chiusura 27,5 s (saldo 743 -> 725)"
-2026-12-16,higgsfield,gpt_image_2_6,18,aoup-sciopero-trattenuta,6 immagini 9:16 (stima 3 l'una)
+2026-12-16,higgsfield,gpt_image_2_6,7,aoup-sciopero-trattenuta,6 immagini 9:16 (misurato sul saldo: 97 in tutto)
 2026-12-16,elevenlabs,eleven_v4,544,aoup-sciopero-trattenuta,"voce 69,5 s"
 2026-12-16,elevenlabs,eleven_scribe_v1,382,aoup-sciopero-trattenuta,trascrizione per i tempi
 2026-12-16,higgsfield,seedance_2_5,70,aoup-sciopero-trattenuta,2 clip 5 s
