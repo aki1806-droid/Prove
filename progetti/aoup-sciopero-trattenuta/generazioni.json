@@ -1,0 +1,9 @@
+{
+  "immagini_higgsfield_gpt_image_2_6": {"1": "6661c152-6965-41da-a46f-71ff44ae333f", "2": "2e9cc693-918a-49b8-b5dd-7cd8156b9b16",
+    "3": "d67c19d8-830e-41f6-bc88-7cfaf810c683", "4": "e9070853-a743-4986-a0e0-c65f887ad4c2",
+    "5": "dced29f4-aab3-487d-8ed4-1759865ffcb3", "6": "b282a71b-4730-4e6e-ae09-108836c05e90"},
+  "clip_higgsfield": {"1_seedance": "ea5e6d29-a657-464f-a544-ff7c88b968a1", "2_grok": "0d1c5968-31a9-4a6f-8741-5af181ac044d",
+    "3_grok": "1d8ad1c8-8f61-4c3b-b56a-018af717b8bb", "4_grok": "72f43a2e-b5e8-406b-a4b9-0757e49228a4",
+    "5_grok": "b50be848-12a8-48cf-89f4-1b9d683786b9", "6_seedance": "1f47004e-eac5-49d4-85b3-a36f6319e64b"},
+  "voce_elevenlabs": {"flow": "GEVE6ZJwmwVTA0Giv5Po", "generazione": "raYIYpwXJVekQkY12rk9", "trascrizione": "db2FvOFZi99Y0mCsi40Y"}
+}
