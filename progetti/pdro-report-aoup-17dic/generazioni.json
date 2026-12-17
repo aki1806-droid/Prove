@@ -1,0 +1,53 @@
+{
+ "voce_lunga": {
+  "0": "0d4a8aca-18a2-48ce-8b5c-8c2a4ddc7fae",
+  "1": "f54e14ab-514a-44bf-ad3f-b3abbd0a6c08",
+  "2": "9af1dde4-75af-44c2-8c9c-a28fbe86326c",
+  "3": "a8aa2a65-9fbf-423b-b1b5-21940d04def7",
+  "4": "773d1ec4-8b3c-43e0-8268-18c627beb3d2",
+  "5": "522ac79c-c16d-4c1c-be30-2dad8dcc6edf",
+  "6": "0cc4ce16-216d-4be6-a94d-25ab298ac758",
+  "7": "e485a10f-1ffb-4cdb-9d82-62cdb600f5ad",
+  "8": "53b98ad4-48a1-46d9-929c-03372de919f5"
+ },
+ "immagini": {
+  "0": "4dfd3bae-4a0b-422f-b42e-3c2939c3514c",
+  "1": "e9f1c466-072d-4a10-aae9-5e030022dcb0",
+  "2": "2a6b2433-14df-4750-815d-a9d2e9315cc7",
+  "3": "0d40d533-554b-4d8b-a23f-4f47e4f134fc",
+  "4": "1a284160-ee8f-440c-bc0e-f0ebd3892349",
+  "5": "21c8bb11-34b9-49e2-9088-de44f34594bb",
+  "6": "8b19d8f0-3439-402b-b9ce-44a1c447a27e",
+  "7": "a39b43e6-f757-4a8b-a3f8-048f9a67eeb7",
+  "8": "d09aa1e5-33a9-40e2-945a-5d26f57d8aa8"
+ },
+ "voce_reel": {
+  "101": "bd05f37b-96aa-44a3-a487-8015a4e4a8ba",
+  "102": "cb218596-b7fc-42ad-b6a2-40b434d139ff",
+  "103": "f0e48b04-ce7b-4669-a1d7-634beedf2141",
+  "104": "9b6ce883-111f-45cb-adf7-06ffb2c1f75d",
+  "105": "b9ffbd85-7c09-45fe-b1da-fd36faa1739c",
+  "106": "2c046501-e028-40a6-8384-84af47b02430",
+  "107": "c02dc890-345a-4885-92fd-bbd3c335fca7",
+  "108": "ba6fe566-5f05-42ed-9f5a-8576b36c1a83"
+ },
+ "clip": {
+  "0": "0cab05e3-8510-4c21-8137-58f8f99ee4bc",
+  "1": "0dd573d2-b396-4f44-8358-cd0916b37f48",
+  "2": "626ad4ef-52c7-4d4c-b87f-99ebe658a53f",
+  "3": "223f021a-1e1e-433f-a3eb-2372b2cc31bf",
+  "4": "f6df5866-48c1-407b-b8e2-2b8b31d8c55e",
+  "5": "c3f0ea3a-d710-44a5-bea2-6f51fffc4ffc",
+  "6": "3fa08798-510f-47e8-9325-36dd4034a86a",
+  "7": "8d1c3d89-f9cf-4621-a4ae-2aec16043491",
+  "8": "b1fe563c-3ec9-4105-ad52-1dda9a5df014"
+ },
+ "avatar_heygen1": {
+  "apertura": "0d7268abdf2e7fb7e7b280c0619d0ae4",
+  "chiusura": "5952171adc22f1203fb57b16b4ba1e0b",
+  "asset_audio": [
+   "4298c34ee4cb404da3e01af2eae6d100",
+   "aea7e47b2bf9455299242e0965ef2844"
+  ]
+ }
+}
