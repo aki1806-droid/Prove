@@ -59,3 +59,7 @@ data,via,modello,costo,progetto,nota
 2026-12-16,higgsfield,seedance_2_5,105,ccnl-sanita-firma-2027,3 clip 5 s
 2026-12-16,higgsfield,grok_video_v15_lite,20,ccnl-sanita-firma-2027,4 clip 5 s
 2026-12-16,higgsfield,elevenlabs_v4,4.83,ccnl-sanita-firma-2027,"voce Luca 8 pezzi, ~48 s"
+2026-12-17,higgsfield,seedance_2_5,105,report-aoup-17dic,3 clip copertina x35
+2026-12-17,higgsfield,grok_video_v15_lite,30,report-aoup-17dic,6 clip x5
+2026-12-17,higgsfield,gpt_image_2_6+elevenlabs_v4,28.78,report-aoup-17dic,9 immagini + 17 tracce voce Achille-1 (saldo 1899.16->1735.38)
+2026-12-17,heygen1,avatar_webm,9,report-aoup-17dic,apertura 15.6s + chiusura 11.7s (725->716)

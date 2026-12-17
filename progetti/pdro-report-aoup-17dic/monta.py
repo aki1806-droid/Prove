@@ -151,7 +151,7 @@ class Flusso:
 def clip_flusso(c, inizio):
     return Flusso(['-stream_loop', '-1', '-ss', f'{inizio:.2f}', '-i', P('lavoro', f'pp{c}_{FMT}.mp4')], W, H)
 AV_S = 0.92; AV_W, AV_H = int(1920 * AV_S) // 2 * 2, int(1080 * AV_S) // 2 * 2
-AV_X, AV_Y = W - AV_W + 140, H - AV_H
+AV_X, AV_Y = W - AV_W + 400, H - AV_H
 def avatar_flusso(nome):
     return Flusso(['-c:v', 'libvpx-vp9', '-i', P('avatar', nome)], AV_W, AV_H, 'RGBA', vf=f'fps={FPS},scale={AV_W}:{AV_H}')
 
@@ -205,7 +205,7 @@ def s_chiusura(t, L, a, b):
     if t >= tc: incolla(L, contatti(), X0, 580, k(t, tc, 0.5), dy=40)
 
 def contatti():
-    w, h = (900, 400) if FMT == '16x9' else (960, 470)
+    w, h = (860, 400) if FMT == '16x9' else (960, 470)
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(255, 255, 255, 250))
     d.rounded_rectangle((0, 0, w - 1, 84), 28, fill=VERDE + (255,)); d.rectangle((0, 50, w - 1, 84), fill=VERDE + (255,))
