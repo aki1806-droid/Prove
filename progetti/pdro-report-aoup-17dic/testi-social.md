@@ -39,3 +39,24 @@ Oggi eravamo al tavolo con l'Amministrazione dell'Azienda Ospedale-Università d
 17 dicembre, tavolo con l'AOUP: organici, assunzioni, pediatria, SPDC, ISTAR 3, welfare. Ecco cosa abbiamo portato dai reparti 👇
 Contatti: cisl.fp@aopd.veneto.it · 391 127 1018 · 389 928 5301
 #CISLFP #AOUPadova #Infermieri #OSS #Sanità
+
+## Volantino 1 · «Dal reparto al tavolo» (out/v1.jpg)
+
+📋 Dal reparto al tavolo: il report dell'incontro del 17 dicembre con l'AOUP in un colpo d'occhio.
+−40 infermieri sulla carta, 120 posti dal concorso di Azienda Zero, pediatria non prima di fine gennaio, rischio SPDC da riconoscere, ISTAR 3 e 12 ore solo su base volontaria, 147 corsi di formazione 2027. E il voucher welfare da 350 € è già attivo.
+E dal tavolo, di nuovo a voi: continuate a segnalarci tutto.
+📞 Achille 391 127 1018 · Giovanna Vullo 389 928 5301 · ✉️ cisl.fp@aopd.veneto.it
+#CISLFP #AOUPadova #Sanità #Infermieri #OSS
+
+Commento 2 (stile del post): 👇 Quale di questi punti pesa di più nel tuo reparto? Scrivilo nei commenti.
+(Commento 1: lo stesso invito agli altri social del post del video.)
+
+## Volantino 2 · «77.000 €» (out/v2.jpg)
+
+💸 L'anno scorso sono rimasti sul tavolo quasi 77.000 € di welfare mai usati, e 106 colleghi del comparto non hanno speso nemmeno un euro.
+Quest'anno no: il tuo voucher da 350 € è attivo dal 15 dicembre. Sono soldi tuoi.
+✉️ Controlla la mail aziendale e attivalo adesso. Hai problemi? Scrivici: cisl.fp@aopd.veneto.it · Achille 391 127 1018 · Giovanna Vullo 389 928 5301
+#CISLFP #AOUPadova #Welfare #Sanità
+
+Commento 2 (stile del post): 🏷️ Tagga un collega che non ha ancora attivato il suo voucher: non lasciamo un euro sul tavolo.
+(Commento 1: lo stesso invito agli altri social.)
