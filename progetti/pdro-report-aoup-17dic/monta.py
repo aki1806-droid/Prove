@@ -1,6 +1,6 @@
 """Montaggio «Report incontro sindacale AOUP, 17 dicembre 2026» (solo AOUP, voce Achille-1 su Higgsfield).
     python3 voce.py
-    python3 monta.py prepara                 -> clip a ping-pong (lavoro/ppN_16x9.mp4, ppN_9x16.mp4)
+    python3 monta.py prepara                 -> clip solo in avanti + fermo con zoom lento (lavoro/avN_16x9.mp4, avN_9x16.mp4)
     python3 monta.py 16x9 anteprima [scene]  -> fotogrammi chiave in lavoro/ante_*.jpg
     python3 monta.py 16x9 | 9x16             -> lavoro/muto_<formato>.mp4 (scene in parallelo)
     python3 mixa.py 16x9 | 9x16              -> output/...
@@ -123,13 +123,18 @@ def testata(L, t):
 
 # ---------------- clip e avatar ----------------
 def prepara():
-    """clip rallentata 1,25x in avanti e indietro (ping-pong), nel formato giusto"""
+    """clip solo in avanti (mai avanti e indietro: Achille, 18/12), rallentata 1,5x; poi l'ultimo fotogramma resta fermo.
+    Su tutta la durata una lenta spinta in avanti (zoom 1,00 -> 1,10), così il fermo immagine non si nota."""
+    L = 36   # secondi: più lunga della scena più lunga
     for f, (w, h) in (('16x9', (1920, 1080)), ('9x16', (1080, 1920))):
         for c in range(9):
-            out = P('lavoro', f'pp{c}_{f}.mp4')
+            out = P('lavoro', f'av{c}_{f}.mp4')
             if os.path.exists(out): continue
-            vf = (f'[0:v:0]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setpts=1.25*PTS,fps={FPS},'
-                  'eq=brightness=-0.04:saturation=1.05,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0')
+            W2, H2 = w * 3 // 2, h * 3 // 2
+            vf = (f'[0:v:0]scale={W2}:{H2}:force_original_aspect_ratio=increase,crop={W2}:{H2},setpts=1.5*PTS,fps={FPS},'
+                  f'tpad=stop_mode=clone:stop_duration={L},trim=duration={L},'
+                  f"zoompan=z='1+0.10*on/({L}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={w}x{h}:fps={FPS},"
+                  'eq=brightness=-0.04:saturation=1.05')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', P('clip', f'c{c}.mp4'), '-filter_complex', vf, '-an',
                             '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', out], check=True)
             print(out)
@@ -149,7 +154,7 @@ class Flusso:
         except Exception: pass
 
 def clip_flusso(c, inizio):
-    return Flusso(['-stream_loop', '-1', '-ss', f'{inizio:.2f}', '-i', P('lavoro', f'pp{c}_{FMT}.mp4')], W, H)
+    return Flusso(['-ss', f'{inizio:.2f}', '-i', P('lavoro', f'av{c}_{FMT}.mp4')], W, H)
 AV_S = 0.92; AV_W, AV_H = int(1920 * AV_S) // 2 * 2, int(1080 * AV_S) // 2 * 2
 AV_X, AV_Y = W - AV_W + 400, H - AV_H
 def avatar_flusso(nome):

@@ -226,3 +226,13 @@ Achille (13/12): Gemini si aggiunge tra le API. La chiave è un segreto di rete 
   con `gemini-3-pro-image` genera l'immagine ma l'accesso compatibile non la restituisce («Unhandled generated data mime
   type: image/jpeg»), e l'immagine probabilmente si paga lo stesso (~0,13 $). **Finché il segreto ha l'intestazione
   `Authorization`, Gemini non serve né per immagini né per clip**: serve `x-goog-api-key` e l'API nativa.
+
+## Clip: mai avanti e indietro
+
+Dal 18 dicembre 2026 (Achille: «non mi piace il fatto che le clip vanno avanti e indietro, è fastidioso, non farlo mai
+a meno che non sia un effetto utile»): **nel montaggio le clip non si mandano mai a ping-pong** (avanti e poi al
+contrario, `reverse` + `concat`). Se la scena dura più della clip, la clip va solo in avanti (rallentata fino a 1,5×) e
+poi resta sull'ultimo fotogramma con una spinta in avanti lentissima su tutta la scena (zoom 1,00 → 1,10), oppure si
+passa a un'altra clip o immagine. Il contrario si usa solo quando è un effetto voluto e utile al racconto (un
+riavvolgimento, un «torniamo indietro»), e lo si dice ad Achille. Esempio pronto: `prepara()` in
+`progetti/pdro-report-aoup-17dic/monta.py`.
