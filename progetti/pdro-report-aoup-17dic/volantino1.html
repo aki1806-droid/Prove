@@ -1,32 +1,44 @@
-<!doctype html><html><head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=block');*{box-sizing:border-box;margin:0;padding:0}
-:root{--v:#00633B;--vs:#003D24;--vc:#00A25A;--r:#D6042B;--rs:#8E0018;--g:#FFCC00;--n:#0E1A14}
-body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:Inter,sans-serif}
-.logo{background:#fff;border-radius:16px;padding:10px 16px;display:inline-block}.logo img{width:150px;display:block}
-.cont{display:flex;align-items:center;justify-content:space-between;gap:18px;font:700 24px Inter}
-.cont b{font:900 26px Poppins}.cont .m{background:var(--g);color:var(--n);font:900 26px Poppins;padding:10px 20px;border-radius:12px}
+<!doctype html><html><head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,100;1,9..144,600..900,100&family=Unbounded:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block');*{box-sizing:border-box;margin:0;padding:0}
+:root{--v:#00633B;--vs:#00321F;--vc:#1FB673;--r:#D6042B;--rs:#7A0016;--g:#FFCC00;--n:#0E1A14}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Plus Jakarta Sans',sans-serif}
+.fr{font-family:Fraunces,serif;font-variation-settings:'SOFT' 100,'opsz' 144}
+.logo{background:rgba(255,255,255,.94);border-radius:28px;padding:12px 20px;display:inline-block;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.logo img{width:150px;display:block}
+.vetro{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:18px;font:600 23px/1.4 'Plus Jakarta Sans'}
+.cont b{font:800 24px 'Plus Jakarta Sans'}
+.cont .m{background:var(--g);color:var(--n);font:800 25px 'Plus Jakarta Sans';padding:14px 26px;border-radius:999px;box-shadow:0 8px 24px rgba(255,204,0,.35)}
+.bolla{position:absolute;border-radius:50%;filter:blur(60px)}
 </style></head><body><style>
-body{background:var(--vs);color:#fff}
-.foto{position:absolute;left:0;right:0;top:0;height:560px;background:url(img/i8.png) center 45%/cover}
-.foto::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,24,.25),rgba(0,61,36,1) 96%)}
+body{background:radial-gradient(120% 80% at 20% 100%,#00552F 0%,var(--vs) 60%,#001A10 100%);color:#fff}
+.foto{position:absolute;inset:0 0 auto 0;height:760px;background:url(img/i8.png) center 40%/cover;
+ -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,transparent 100%);filter:saturate(1.1)}
+.velo{position:absolute;inset:0 0 auto 0;height:760px;background:linear-gradient(160deg,rgba(0,50,31,.15),rgba(0,99,59,.55) 70%)}
+.b1{width:420px;height:420px;left:-120px;top:420px;background:rgba(31,182,115,.45)}
+.b2{width:360px;height:360px;right:-80px;top:860px;background:rgba(255,204,0,.22)}
 .top{position:absolute;top:44px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center}
-.data{background:var(--r);font:900 26px Poppins;padding:10px 20px;border-radius:10px;letter-spacing:.5px}
-.eti{position:absolute;left:56px;top:300px;background:var(--g);color:var(--n);font:900 26px Poppins;padding:6px 16px;border-radius:8px}
-.titolo{position:absolute;left:56px;right:40px;top:350px;font:400 112px/.92 Anton;text-transform:uppercase}
-.titolo span{color:var(--g)}
-.griglia{position:absolute;left:56px;right:56px;top:600px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.s{display:flex;align-items:center;gap:16px;background:#fff;color:var(--n);border-radius:18px;padding:14px 18px;min-height:112px}
-.s .n{flex:0 0 120px;height:84px;border-radius:14px;display:grid;place-items:center;font:400 46px Anton;color:#fff;background:var(--v)}
-.s.r .n{background:var(--r)}
-.s .t{font:600 19px/1.25 Inter;color:#3b4a42}.s .t b{display:block;font:800 22px/1.15 Poppins;color:var(--n);margin-bottom:4px}
-.wel{position:absolute;left:56px;right:56px;top:1018px;background:var(--g);color:var(--n);border-radius:18px;padding:14px 22px;
-display:flex;align-items:center;gap:20px;font:700 23px/1.25 Inter}
-.wel .n{font:400 64px Anton;color:var(--rs);white-space:nowrap}.wel b{font-weight:900}
-.piede{position:absolute;left:56px;right:56px;bottom:40px;border-top:3px solid rgba(255,255,255,.25);padding-top:22px}
-.piede h4{font:400 32px Anton;letter-spacing:1px;margin-bottom:12px;color:var(--g)}
-</style><div class="foto"></div>
-<div class="top"><div class="logo"><img src="asset/logo.png"></div><div class="data">REPORT · 17 DICEMBRE 2026</div></div>
-<div class="eti">AZIENDA OSPEDALE-UNIVERSITÀ PADOVA</div>
-<div class="titolo">Dal reparto<br><span>al tavolo.</span></div>
-<div class="griglia"><div class="s r"><div class="n">−40</div><div class="t"><b>infermieri sulla carta</b>Criteri degli organici da aggiornare</div></div><div class="s v"><div class="n">120</div><div class="t"><b>posti dal concorso Azienda Zero</b>Chiesto il tempo determinato subito</div></div><div class="s v"><div class="n">GEN</div><div class="t"><b>pediatria: non prima di fine gennaio</b>Prima un incontro con il personale</div></div><div class="s r"><div class="n">SPDC</div><div class="t"><b>rischio da riconoscere</b>Azienda: stime in corso</div></div><div class="s r"><div class="n">12 h</div><div class="t"><b>ISTAR 3</b>Volontarietà libera e consapevole</div></div><div class="s v"><div class="n">147</div><div class="t"><b>corsi di formazione 2027</b>Ore riconosciute a tutti</div></div></div>
-<div class="wel"><div class="n">350 €</div><div><b>Voucher welfare attivo dal 15 dicembre.</b> L'anno scorso quasi 77.000 € inutilizzati: controlla la mail aziendale.</div></div>
-<div class="piede"><h4>E DAL TAVOLO, DI NUOVO A VOI. CONTINUATE A SEGNALARCI TUTTO</h4><div class="cont"><div>Achille <b>391 127 1018</b><br>Giovanna Vullo <b>389 928 5301</b></div><div class="m">cisl.fp@aopd.veneto.it</div></div></div></body></html>
+.data{font:800 22px Unbounded;padding:14px 24px;border-radius:999px;letter-spacing:.5px}
+.goccia{position:absolute;right:60px;top:330px;width:250px;height:250px;border-radius:62% 38% 55% 45%/48% 60% 40% 52%;
+ background:url(img/i1.png) center/cover;border:6px solid rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.eti{position:absolute;left:56px;top:330px;font:700 22px 'Plus Jakarta Sans';letter-spacing:3px;text-transform:uppercase;color:#D8F3E4}
+.titolo{position:absolute;left:50px;top:362px;font:900 118px/.9 Fraunces;font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-2px}
+.titolo i{font-style:italic;color:var(--g);font-weight:800}
+.griglia{position:absolute;left:56px;right:56px;top:618px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s{display:flex;align-items:center;gap:16px;border-radius:30px;padding:12px 16px;min-height:104px}
+.s .n{flex:0 0 88px;height:88px;border-radius:50%;display:grid;place-items:center;font:900 26px Unbounded;color:#fff;
+ background:radial-gradient(circle at 30% 25%,#2fd389,var(--v) 70%);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.s.r .n{background:radial-gradient(circle at 30% 25%,#ff5a76,var(--r) 70%)}
+.s .t{font:500 18px/1.3 'Plus Jakarta Sans';color:#CFE9DB}.s .t b{display:block;font:800 21px/1.2 'Plus Jakarta Sans';color:#fff;margin-bottom:4px}
+.wel{position:absolute;left:56px;right:56px;top:1036px;border-radius:999px;padding:12px 30px 12px 12px;display:flex;align-items:center;gap:22px;
+ background:linear-gradient(90deg,#FFD84D,#FFB800);color:var(--n);font:600 21px/1.3 'Plus Jakarta Sans';box-shadow:0 14px 40px rgba(255,190,0,.28)}
+.wel .n{flex:0 0 auto;background:var(--n);color:var(--g);border-radius:999px;padding:16px 24px;font:900 34px Unbounded}.wel b{font-weight:800}
+.piede{position:absolute;left:56px;right:56px;bottom:40px}
+.piede h4{font:italic 800 34px Fraunces;font-variation-settings:'SOFT' 100;margin-bottom:14px;color:#fff}.piede h4 span{color:var(--g)}
+</style><div class="foto"></div><div class="velo"></div><div class="bolla b1"></div><div class="bolla b2"></div>
+<div class="top"><div class="logo"><img src="asset/logo.png"></div><div class="data vetro">REPORT · 17.12.2026</div></div>
+<div class="goccia"></div>
+<div class="eti">Azienda Ospedale-Università Padova</div>
+<div class="titolo">Dal reparto<br><i>al tavolo.</i></div>
+<div class="griglia"><div class="s vetro r"><div class="n">−40</div><div class="t"><b>infermieri sulla carta</b>Criteri degli organici da aggiornare</div></div><div class="s vetro v"><div class="n">120</div><div class="t"><b>posti da Azienda Zero</b>Chiesto il tempo determinato subito</div></div><div class="s vetro v"><div class="n">GEN</div><div class="t"><b>pediatria, non prima di fine gennaio</b>Prima un incontro con il personale</div></div><div class="s vetro r"><div class="n">SPDC</div><div class="t"><b>rischio da riconoscere</b>Azienda: stime in corso</div></div><div class="s vetro r"><div class="n">12h</div><div class="t"><b>ISTAR 3</b>Volontarietà libera e consapevole</div></div><div class="s vetro v"><div class="n">147</div><div class="t"><b>corsi di formazione 2027</b>Ore riconosciute a tutti</div></div></div>
+<div class="wel"><div class="n">350 €</div><div><b>Voucher welfare attivo dal 15 dicembre.</b> L'anno scorso quasi 77.000 € non usati: controlla la mail aziendale.</div></div>
+<div class="piede"><h4>E dal tavolo, <span>di nuovo a voi.</span></h4><div class="cont"><div>Achille <b>391 127 1018</b><br>Giovanna Vullo <b>389 928 5301</b></div><div class="m">cisl.fp@aopd.veneto.it</div></div></div></body></html>
