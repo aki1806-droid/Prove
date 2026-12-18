@@ -60,3 +60,14 @@ Quest'anno no: il tuo voucher da 350 € è attivo dal 15 dicembre. Sono soldi t
 
 Commento 2 (stile del post): 🏷️ Tagga un collega che non ha ancora attivato il suo voucher: non lasciamo un euro sul tavolo.
 (Commento 1: lo stesso invito agli altri social.)
+
+## Programmazione Robin (18/12/2026, «Programma tutto per le 8»)
+
+Tutti e tre i post sono per venerdì 18/12 alle 8:00 (ora di Roma), con etichetta «Report AOUP 17-12".
+- **Volantini** (post 1348981): carosello v1 + v2 su Instagram 18045, TikTok foto 18053, Facebook 29022 + 18051, Telegram 30477.
+  Facebook: il testo del report di Achille e Giovanna, integrale. Facebook accetta 5.000 caratteri e il testo ne ha 7.741:
+  la prima parte (fino a Oncoematologia) è nel post, il resto (da SPDC alla firma) nel primo commento; poi i due commenti
+  di regola. Instagram e TikTok accettano 2.200 caratteri: versione breve degli stessi punti. Telegram: versione breve.
+- **Video 16:9** (post 1348983): Facebook 29022 + 18051, con etichetta IA.
+- **Reel** (post 1348984): Instagram reel 18045, TikTok 18053, Telegram 30477, con etichetta IA.
+- **YouTube 18260: non programmato.** Il canale ha già 5 video al giorno dal 18 al 21/12 (limite di Robin).
