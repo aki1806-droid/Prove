@@ -67,7 +67,7 @@ def F(k, px):
     if key not in _c:
         if k in ('serif', 'serifl', 'mano'):
             f = ImageFont.truetype(f'{FD}/{"Caveat" if k == "mano" else "Fraunces"}.ttf', int(px))
-            try: f.set_variation_by_axes([144, 50, 0, 600] if k == 'serif' else ([72, 100, 0, 300] if k == 'serifl' else [700]))
+            try: f.set_variation_by_axes([144, 620, 50, 0] if k == 'serif' else ([72, 420, 100, 0] if k == 'serifl' else [700]))
             except Exception: pass
         else:
             f = ImageFont.truetype({'m8': f'{FD}/m800.ttf', 'm9': f'{FD}/m900.ttf', 'i': '/usr/share/fonts/opentype/inter/Inter-Bold.otf',
@@ -181,9 +181,9 @@ CAPITOLI = {  # prima del paragrafo n: (clip, etichetta, titolo, sottotitolo)
 EV = {
     0: [(0.0, 'nero'), ('Con qualcuno', 'clip', 0)],
     2: [(0.0, 'titolo2026')],
-    3: [(0.0, 'album'), ('Il dieci', 'foto', '131_1', '10 GENNAIO · SCHIAVONIA'),
+    3: [(0.0, 'album'), (0.0, 'foto', '131_1', '10 GENNAIO · SCHIAVONIA'),
         ('Pochi giorni', 'foto', '129_1', '12 GENNAIO · OSPEDALI AL LIMITE'), ('Il nodo', 'foto', '129_2', None)],
-    4: [(0.0, 'foto', '126_1', '19 GENNAIO · VESTIZIONE'), ('cinque euro', 'num', 5.5, '{:.1f} €'.replace('.', ','), "lorde l'ora: irricevibile")],
+    4: [(0.0, 'foto', '126_1', '19 GENNAIO · VESTIZIONE'), ('cinque euro', 'num', 5.5, '{:.1f} €', "lorde l'ora: irricevibile")],
     5: [(0.0, 'clip', 2), ('A febbraio', 'album'), ('A febbraio', 'foto', '124_1', '17 FEBBRAIO · FORMAZIONE DELEGATI'),
         ('delegati del pubblico', 'foto', '124_2', None), ('per ripartire', 'foto', '124_4', None)],
     6: [(0.0, 'clip', 4)],
@@ -336,16 +336,17 @@ def disegna_numero(L, t):
     if not att: return
     t0, (val, fmt, lab) = att[-1]
     # resta fino al numero successivo o a un cambio di fondo
-    nxt = [x for x, _ in NUMERI if x > t0] + [f[0] for f in FONDI if f[0] > t0]
+    nxt = [x for x, _ in NUMERI if x > t0] + [f[0] for f in FONDI if f[0] > t0] + [f[0] for f in FOTO if f[0] > t0 + 0.3]
     fine = min(nxt) if nxt else DUR
     if t > fine + 0.4: return
     p = ease((t - t0) / 1.3); v = val * p
-    if isinstance(val, float): txt = (fmt or '{}').format(v)
+    if isinstance(val, float): txt = (fmt or '{}').format(v).replace('.', ',')
     else:
         iv = int(round(v)); txt = (fmt or '{}').format(f'{iv:,}'.replace(',', '.'))
     a = k(t, t0, 0.4) * (1 - k(t, fine, 0.4))
     x = 1310
     big = scritta(txt, F('m9', 150), BIANCO)
+    if big.width > 540: big = scritta(txt, F('m9', int(150 * 540 / big.width)), BIANCO)
     incolla(L, big, x, 360, a, dy=40)
     lb = blocco(lab, F('i', 44), (225, 240, 230), 540)
     incolla(L, lb, x + 8, 360 + big.height + 18, a, dy=40)
@@ -413,16 +414,17 @@ def disegna_mappa(L, t):
     fine = quando(i, 'Banchetti')
     if not (t0 - 0.1 <= t <= fine + 0.6): return
     a = k(t, t0, 0.6) * (1 - k(t, fine, 0.5))
-    X0, Y0, S = 1060, 140, 1500            # proiezione semplice
+    X0, Y0, SX, SY = 1060, 110, 1400, 1250    # proiezione semplice
     lon0, lat1 = 11.62, 45.72
-    pt = lambda lo, la: (X0 + (lo - lon0) * S, Y0 + (lat1 - la) * S * 1.4)
+    pt = lambda lo, la: (X0 + (lo - lon0) * SX, Y0 + (lat1 - la) * SY)
     d = ImageDraw.Draw(L)
     # fiumi stilizzati e confine provincia: solo un tratto leggero
-    pp = [pt(11.62, 45.70), pt(12.15, 45.66), pt(12.20, 45.25), pt(12.10, 45.02), pt(11.62, 45.00), pt(11.60, 45.35)]
-    d.polygon(pp, outline=(255, 255, 255, int(70 * a)), fill=(255, 255, 255, int(14 * a)))
+    pp = [pt(11.62, 45.70), pt(12.15, 45.66), pt(12.20, 45.25), pt(12.10, 45.03), pt(11.62, 45.03), pt(11.60, 45.35)]
+    d.polygon(pp, outline=(255, 255, 255, int(150 * a)), fill=(255, 255, 255, int(22 * a)), width=3)
     att = []
     for nome, lo, la in CITTA:
         tc = quando(i, nome); x, y = pt(lo, la); b = k(t, tc, 0.35) * a
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(255, 255, 255, int(110 * a)))
         if b <= 0.01: continue
         att.append((x, y))
         r = 14 + 26 * (1 - b)
@@ -434,7 +436,7 @@ def disegna_mappa(L, t):
     n = sum(1 for nome, _, _ in CITTA if t >= quando(i, nome))
     if n:
         big = scritta(str(n), F('m9', 170), BIANCO); incolla(L, big, 160, 230, a)
-        incolla(L, blocco('ospedali in un giorno solo', F('i', 46), (225, 240, 230), 520), 170, 230 + big.height + 10, a)
+        incolla(L, blocco('ospedali in un giorno solo', F('i', 46), (225, 240, 230), 640), 170, 230 + big.height + 10, a)
 
 def disegna_capitolo(L, t):
     att = [(t0, a) for t0, a in CAPS if t0 <= t <= t0 + CAP + 0.2]
@@ -476,7 +478,7 @@ def disegna_titolo2026(L, t):
     tt = scritta('2026', F('serif', 260), BIANCO); s = scritta('Un anno insieme', F('serifl', 96), BIANCO)
     incolla(L, tt, W / 2, 420, a, dy=40, centro=True)
     incolla(L, s, W / 2, 600, k(t, t0 + 0.6, 0.9) * (1 - k(t, fine - 0.8, 0.7)), dy=30, centro=True)
-    incolla(L, logo(170), W / 2, 790, k(t, t0 + 1.2, 0.9) * (1 - k(t, fine - 0.8, 0.7)), centro=True)
+    incolla(L, logo(210), W / 2, 800, k(t, t0 + 1.2, 0.9) * (1 - k(t, fine - 0.8, 0.7)), centro=True)
 
 # mosaico finale: la linea del tempo si riavvolge e le foto dell'anno riempiono lo schermo, poi si raccolgono nel logo
 MOS = []

@@ -67,3 +67,5 @@ data,via,modello,costo,progetto,nota
 2026-12-19,higgsfield,grok_video_v15_lite,25,pdro-nidi-regione-900mila,5 clip
 2026-12-19,higgsfield,gpt_image_2_6+elevenlabs_v4,22.03,pdro-nidi-regione-900mila,"8 immagini + 15 voci Luca (totale misurato 152,03)"
 2026-12-19,higgsfield,elevenlabs_v4,30.59,pdro-anno-insieme-2026,"voce Luca, 30 tracce, 5m56s"
+2026-12-19,higgsfield,gpt_image_2_6,14,pdro-anno-insieme-2026,14 immagini ponte
+2026-12-19,higgsfield,seedance_2_5+grok_video_v15_lite,220,pdro-anno-insieme-2026,14 clip: 5 Seedance + 9 Grok
