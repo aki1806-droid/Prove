@@ -27,3 +27,14 @@ Brani brevi (20-90 s): si concatenano per capitolo, dal calmo al pieno.
 - In crescita (primavera, estate, autunno): fa9fddde92a84153b6a089040cf2de0d da piano rado a pieno (87 s) ·
   b303b6b1f6c942a8965988990016816e archi e ottoni (74 s) · 879bad4e1f2142c9b8f1a1079fe9320e (70 s)
 - Finale: e8c0d14141aa43d99ba83563f3dfca80 crescendo (60 s) · a198d320ce434d688bcdbef4b0f71c40 (55 s)
+
+## Fatto (19/12/2026)
+
+- Narrazione approvata: `NARRAZIONE.md` (con il 20 marzo aggiunto su richiesta di Achille).
+- Voce «Luca» su Higgsfield, 30 tracce (`paragrafi.json`, `voce.py`): 5 min 56 s, 30,59 crediti.
+- 14 immagini ponte gpt_image_2_6 (14 crediti) e 14 clip (5 Seedance 2.5 + 9 Grok, 220 crediti): `ponti.json`.
+- Musica dal catalogo HeyGen: ec14c91b (calma), 0f3594b1 (crescita), e864a4dc (finale).
+- Montaggio `monta.py` (album di foto vere solo con zoom e spostamenti, linea del tempo, mappa dei 6 ospedali, numeri
+  animati, mosaico finale), mix `mixa.py`. Durata 7:11, 1920×1080.
+- Video completo: https://resource2.heygen.ai/video/ae4fd38837c54990b70d223ff2f87746/original.mp4 (199 MB)
+- Versione leggera in 5 parti sotto i 30 MB: `output/Anno_insieme_2026_parteNdi5.mp4` (non nel repository).

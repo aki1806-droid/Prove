@@ -215,8 +215,7 @@ EV = {
          ('A ottobre', 'foto', '025_1', '22 OTTOBRE · ULSS 5 IN PREFETTURA'),
          ('almeno cinquanta', 'num', 50, None, 'operatori socio sanitari che mancano'),
          ('A Vicenza', 'foto', '023_1', '27 OTTOBRE · VICENZA'), ('sul Patto', 'foto', '023_2', None),
-         ('E a fine ottobre', 'foto', '022_1', '27 OTTOBRE · RSU LUSIA E VILLANOVA'),
-         ('Il giorno dopo', 'foto', '019_1', '28 OTTOBRE · FUNZIONI LOCALI FIRMATO')],
+         ('E a fine ottobre', 'foto', '019_1', '27–28 OTTOBRE · RSU E FUNZIONI LOCALI')],
     22: [(0.0, 'album'), (0.0, 'foto', '015_1', '24 NOVEMBRE · SENTIRSI PER SENTIRE'), ('Il ventiquattro', 'foto', '012_1', None),
          ('Perché per fermare', 'foto', '012_2', None), ('Anche dentro', 'foto', '012_3', None)],
     23: [(0.0, 'foto', '009_1', '25 NOVEMBRE · NESSUNA SCUSA'), ('E prepariamo', 'foto', '007_1', '4 DICEMBRE · CHI CURA CHI CURA?')],
@@ -235,7 +234,8 @@ MESE_N = {m: i for i, m in enumerate(['GENNAIO', 'FEBBRAIO', 'MARZO', 'APRILE', 
 def pos_data(etichetta):
     """posizione 0..1 sull'anno dalla data dell'etichetta («17 SETTEMBRE · ...»)"""
     pz = etichetta.split('·')[0].replace('°', '').split()
-    g = next((int(x) for x in pz if x.isdigit()), 15 if 'FINE' not in pz else 28)
+    import re
+    g = next((int(re.match(r'\d+', x).group()) for x in pz if re.match(r'\d+', x)), 15 if 'FINE' not in pz else 28)
     m = next(MESE_N[x] for x in pz if x in MESE_N)
     return (m + (g - 1) / 30.5) / 12
 
@@ -430,7 +430,8 @@ def disegna_mappa(L, t):
         r = 14 + 26 * (1 - b)
         d.ellipse((x - r, y - r, x + r, y + r), outline=ROSSO + (int(200 * b),), width=4)
         d.ellipse((x - 11, y - 11, x + 11, y + 11), fill=ROSSO + (int(255 * b),), outline=(255, 255, 255, int(255 * b)), width=3)
-        incolla(L, scritta(nome, F('m8', 34), BIANCO), x + 22, y - 26, b)
+        nm = scritta(nome, F('m8', 34), BIANCO)
+        incolla(L, nm, x + 22 if x + 22 + nm.width < W - 30 else x - 22 - nm.width, y - 26, b)
     if len(att) > 1:
         d.line(att, fill=(255, 255, 255, int(90 * a)), width=2)
     n = sum(1 for nome, _, _ in CITTA if t >= quando(i, nome))
@@ -550,8 +551,8 @@ def sfondo_album(t):
         base = Image.blend(base, bl, 0.55 * (a if len(n) == 1 else 1))
     return base
 
-def fotogramma(t, clip_img):
-    jf, f = fondo_a(t)
+def fotogramma(t, clip_img, jforza=None):
+    jf, f = fondo_a(t) if jforza is None else (jforza, FONDI[jforza])
     tipo = f[1]
     if tipo == 'clip': fondo = clip_img.convert('RGBA')
     elif tipo == 'album': fondo = sfondo_album(t)
@@ -608,7 +609,7 @@ def rendi(pz):
         if cp: cp.chiudi()
     for fr in range(f0, f1):
         t = fr / FPS
-        im = fotogramma(t, cl.frame() if cl else None).convert('RGB')
+        im = fotogramma(max(t, f[0]), cl.frame() if cl else None, j).convert('RGB')
         if prev is not None and t - f[0] < 0.7: im = Image.blend(prev, im, ease((t - f[0]) / 0.7))
         g = min(1, (DUR - t) / 1.5)
         if g < 1: im = Image.blend(Image.new('RGB', (W, H)), im, max(g, 0))
