@@ -19,3 +19,11 @@ Brief di Achille (19/12/2026), in sintesi:
 Scelte di Achille (19/12): **Equilibrio alto su Higgsfield** (immagini gpt_image_2_6; 5 clip Seedance 2.5 sulle copertine, 9 Grok;
 preventivo ~256 crediti HF); **musica dal catalogo HeyGen** (royalty free); **foto vere solo con zoom e pan**, nessuna animazione IA;
 niente avatar; niente Robin (proiezione in sala). Destinatari: provinciale.
+
+## Musica: candidati dal catalogo HeyGen (19/12, `heygen_api.py musica`)
+Brani brevi (20-90 s): si concatenano per capitolo, dal calmo al pieno.
+- Calmi (apertura, inverno, novembre): 2c2319a469bc473ebe6e2143b89ee311 piano che cresce piano (65 s) ·
+  8d02fec6977c4ae99667593977ccd4ff piano e archi caldi (58 s) · 5bce53a274f243b8ac88d6611232adee (49 s)
+- In crescita (primavera, estate, autunno): fa9fddde92a84153b6a089040cf2de0d da piano rado a pieno (87 s) ·
+  b303b6b1f6c942a8965988990016816e archi e ottoni (74 s) · 879bad4e1f2142c9b8f1a1079fe9320e (70 s)
+- Finale: e8c0d14141aa43d99ba83563f3dfca80 crescendo (60 s) · a198d320ce434d688bcdbef4b0f71c40 (55 s)
