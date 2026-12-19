@@ -36,11 +36,15 @@ Lunghezza: circa 5.300 caratteri, cioè 6 minuti e mezzo di voce più le pause d
 
 ## 3. Primavera — Formarsi, mobilitarsi (marzo–maggio)
 
-*Clip ponte: cambio di stagione. Cartelli: «MARZO–MAGGIO – FORMAZIONE», «17 APRILE – SCIOPERO SANITÀ PRIVATA», «1° MAGGIO – MARGHERA», «OPSA – 178 VOTI, 56%».*
+*Clip ponte: cambio di stagione. Cartelli: «MARZO–MAGGIO – FORMAZIONE», «17 APRILE – SCIOPERO SANITÀ PRIVATA», «20 MARZO – NON SOLO OGGI MA OGNI GIORNO», «1° MAGGIO – MARGHERA», «OPSA – 178 VOTI, 56%».*
 
 > La primavera è fatta di aule e di piazze.
 >
-> A marzo parte a Padova il piano formativo nazionale. Poi gli incontri, uno dopo l'altro: i diritti sindacali, lo Statuto dei lavoratori, il diritto di sciopero. Perfino la busta paga, riga per riga, perché un diritto che non conosci è un diritto che non hai.
+> A marzo parte a Padova il piano formativo nazionale.
+>
+> E il venti marzo, per la festa delle donne, una giornata che resta nel cuore: «Non solo oggi, ma ogni giorno». Una sala piena, le nostre bandiere, e accanto a noi la CISL FP nazionale. Perché il rispetto per le donne non ha una data sul calendario. Vale ogni giorno.
+>
+> Poi gli incontri, uno dopo l'altro: i diritti sindacali, lo Statuto dei lavoratori, il diritto di sciopero. Perfino la busta paga, riga per riga, perché un diritto che non conosci è un diritto che non hai.
 >
 > Il diciassette aprile siamo a Roma, con la sanità privata e le RSA in sciopero: trecentomila lavoratori senza contratto da otto e da quattordici anni.
 > A fine aprile, a Marghera, i rappresentanti per la sicurezza si ritrovano in un capannone del Petrolchimico. E lì torniamo il primo maggio, per il lavoro dignitoso.
@@ -49,7 +53,7 @@ Lunghezza: circa 5.300 caratteri, cioè 6 minuti e mezzo di voce più le pause d
 >
 > E mentre a maggio i giornali scrivono che all'ULSS 6 mancano duecentoquaranta operatori, noi siamo di nuovo in aula. A formarci. A prepararci.
 
-*Foto: post116, post113, post101, post100_2–5, post094, post090_1–5, grafica OPSA, post084, post082–078.*
+*Foto: post116, post111_1–5 (20 marzo, foto forte del capitolo), post113, post101, post100_2–5, post094, post090_1–5, grafica OPSA, post084, post082–078.*
 
 ## 4. Estate — Non ci fermiamo (giugno–agosto)
 
@@ -139,5 +143,5 @@ Lunghezza: circa 5.300 caratteri, cioè 6 minuti e mezzo di voce più le pause d
 - **Contratti nazionali** (Funzioni Locali, Funzioni Centrali): citati senza cifre. Le cifre ci sono nei post
   (es. 150 € a regime), ma le ho tolte perché nel video conta l'attività locale. Si possono aggiungere.
 - **«Centotrenta episodi nel 2025»** viene da Polesine24 (ULSS 5), per questo ho scritto «solo nel Polesine».
-- **20 marzo e 26 marzo** («Non solo oggi ma ogni giorno», Terzo Settore) non li ho messi: dai post non si capisce
-  bene di cosa si trattasse.
+- **20 marzo** «Non solo oggi ma ogni giorno» (festa delle donne, con il nazionale): aggiunto su indicazione di Achille.
+- **26 marzo** (Terzo Settore, CISL Veneto) resta fuori: dal post non si capisce bene l'iniziativa.
