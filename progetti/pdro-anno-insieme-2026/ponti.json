@@ -1,0 +1,114 @@
+[
+ {
+  "id": 0,
+  "nome": "apertura_alba",
+  "clip": "seedance",
+  "prompt": "Padova at dawn seen from above the rooftops: terracotta roofs, domes and bell towers emerging from a light winter mist, first warm sunlight on the horizon, a calm and hopeful mood. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Slow aerial push forward over the rooftops as the mist drifts and the sunrise light grows warmer."
+ },
+ {
+  "id": 1,
+  "nome": "inverno_corridoio",
+  "clip": "grok",
+  "prompt": "A long hospital emergency department corridor at night in winter, cool fluorescent light, an empty stretcher along the wall, a nurse in blue scrubs seen from behind walking away in the distance, sense of fatigue and dedication. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Slow dolly forward down the corridor, the nurse keeps walking away, lights flicker softly."
+ },
+ {
+  "id": 2,
+  "nome": "inverno_brina",
+  "clip": "grok",
+  "prompt": "Winter early morning outside a modern Italian hospital: frost on the parked cars and on the hedge, breath vapour, warm lights inside the windows, staff arriving for the shift seen from far away. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Gentle pan right, breath vapour and light mist move, people walk toward the entrance."
+ },
+ {
+  "id": 3,
+  "nome": "primavera_alberi",
+  "clip": "seedance",
+  "prompt": "Spring in a Venetian town: a tree-lined avenue with white and pink blossoms, petals floating in soft morning light, bicycles leaning on a wall, a sense of renewal. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "nature_animals",
+  "moto": "Petals drift down through the air, slow forward camera move along the avenue, leaves sway."
+ },
+ {
+  "id": 4,
+  "nome": "primavera_aula",
+  "clip": "grok",
+  "prompt": "An Italian conference room before a training session: rows of chairs, notebooks and pens on the tables, sunlight through tall windows, green and white flags folded on a side table, warm and attentive atmosphere. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Slow lateral dolly along the empty tables, sunlight beams shift slightly, dust in the light."
+ },
+ {
+  "id": 5,
+  "nome": "estate_piazza",
+  "clip": "seedance",
+  "prompt": "A wide Italian piazza in midsummer afternoon heat, heat haze above the stones, long shadows of arcades, swallows in the sky, golden light. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Slow push in across the piazza, heat haze shimmering, swallows flying across the sky."
+ },
+ {
+  "id": 6,
+  "nome": "estate_mani",
+  "clip": "grok",
+  "prompt": "Close-up of the hands of a home care worker gently holding the wrinkled hands of an elderly person on a kitchen table, summer light through a curtain, tenderness and dignity. Only hands visible. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "people_lifestyle",
+  "moto": "The caregiver's thumb gently strokes the elderly hand, subtle breathing movement, very slow push in."
+ },
+ {
+  "id": 7,
+  "nome": "autunno_turno",
+  "clip": "seedance",
+  "prompt": "6:40 in the morning, autumn: a nurse in scrubs seen from behind walking through the sliding doors into a hospital, warm interior light, blue dawn outside, wet leaves on the ground. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "film_story",
+  "moto": "The nurse walks through the sliding doors which open, camera follows slowly, leaves move in the breeze."
+ },
+ {
+  "id": 8,
+  "nome": "autunno_foglie",
+  "clip": "grok",
+  "prompt": "Autumn leaves red and orange falling slowly in front of a hospital entrance with a bench, overcast soft light, quiet and reflective mood. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "nature_animals",
+  "moto": "Autumn leaves fall slowly in front of the entrance, gentle breeze, static camera with slight drift."
+ },
+ {
+  "id": 9,
+  "nome": "novembre_filo",
+  "clip": "grok",
+  "prompt": "A long wooden table in an aula magna with a single red thread running along it between empty chairs and open notebooks, warm lamp light, intimate and reflective atmosphere. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Slow dolly along the table following the red thread, lamp light flickers warmly."
+ },
+ {
+  "id": 10,
+  "nome": "dicembre_bandiere",
+  "clip": "seedance",
+  "prompt": "A crowd of people seen from behind in a December square in front of a hospital, many plain green-white-red flags waving in the wind, winter daylight, sense of unity and determination. Flags without any writing. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "people_lifestyle",
+  "moto": "Flags wave strongly in the wind, the crowd moves slightly, slow push forward."
+ },
+ {
+  "id": 11,
+  "nome": "dicembre_ospedale",
+  "clip": "grok",
+  "prompt": "A hospital building at dusk in December, lit windows, light snow-free winter evening, Christmas lights on a nearby tree, calm and warm. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "places",
+  "moto": "Christmas lights twinkle, dusk sky slowly darkens, slow push toward the lit entrance."
+ },
+ {
+  "id": 12,
+  "nome": "chiusura_mani",
+  "clip": "grok",
+  "prompt": "Many hands of different people joined together in the centre, seen from above, sleeves of a nurse's scrub, a work jacket and a sweater, warm soft light, unity. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "people_lifestyle",
+  "moto": "The joined hands press together firmly and rise slightly, slow camera rotation from above."
+ },
+ {
+  "id": 13,
+  "nome": "chiusura_alba2027",
+  "clip": "grok",
+  "prompt": "Sunrise over the Euganean hills and the Venetian plain, golden light breaking through clouds, fields and a distant town, wide and hopeful. Cinematic documentary photograph, 16:9, natural light, shallow depth of field, Northern Italy. No text, no signs with readable words, no logos, no recognizable faces.",
+  "use_case": "nature_animals",
+  "moto": "The sun rises over the hills, light rays spread across the plain, slow aerial push forward."
+ }
+]
