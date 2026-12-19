@@ -32,3 +32,7 @@ Fonte: comunicato CISL FP Padova Rovigo, Padova 18/12/2026.
 2 genitori in divisa sanitaria in cucina con la bolletta della retta · 3 tavolo di trattativa con documenti · 4 cambio turno in corsia,
 personale giovane · 5 nuovo nido luminoso dentro una struttura sanitaria · 6 mamma in divisa abbraccia il figlio all'uscita dal nido
 (Seedance) · 7 ospedale al tramonto con il giardino del nido (Seedance)
+
+## Uscite (19/12/2026)
+- 16:9, 2:02 — https://resource2.heygen.ai/video/c7827d9222d34b0996089059cdac9a67/original.mp4
+- reel 9:16, 48 s — https://resource2.heygen.ai/video/672dde468952485c8e99804c791727a4/original.mp4

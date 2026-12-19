@@ -252,8 +252,9 @@ def s2(t, L, i, a, b):
     incolla(L, riga('40+', 'famiglie coinvolte', ROSSO, 560, 40), X0, Y0 + 190, k(t, quando(i, 'più di quaranta', -0.2)), dy=30)
     t0 = quando(i, 'quattrocentoventisette', -0.3)
     incolla(L, scritta('427 €', F('m9', 120), BIANCO), X0, Y0 + 330, k(t, t0), dx=-30)
-    incolla(L, scritta('›', F('m9', 120), GIALLO), X0 + 380, Y0 + 330, k(t, quando(i, 'a seicentocinquanta', -0.4)))
-    incolla(L, scritta('650 €', F('m9', 120), ROSSO), X0 + 480, Y0 + 330, k(t, quando(i, 'a seicentocinquanta', -0.2)), dx=30)
+    w1 = scritta('427 €', F('m9', 120), BIANCO).width; fr_ = scritta('›', F('m9', 120), GIALLO)
+    incolla(L, fr_, X0 + w1 + 40, Y0 + 330, k(t, quando(i, 'a seicentocinquanta', -0.4)))
+    incolla(L, scritta('650 €', F('m9', 120), ROSSO), X0 + w1 + 80 + fr_.width, Y0 + 330, k(t, quando(i, 'a seicentocinquanta', -0.2)), dx=30)
     incolla(L, scritta('retta mensile', F('i', 36), BIANCO), X0 + 6, Y0 + 470, k(t, t0 + 0.4))
     incolla(L, callout('+223 € al mese: oltre +52%'), X0, Y0 + 560, k(t, quando(i, 'Duecentoventitré', -0.2)), dy=30)
 
@@ -318,7 +319,7 @@ def r7(t, L, i, a, b):
     incolla(L, CONTATTI, X0, Y0 + 120, k(t, quando(i, 'I contatti', -0.6), 0.5), dy=40)
 SCENE9 = [r1,
           r_gen('IL VOUCHER', 1, 'RETTE DEL NIDO PER TUTTO IL PERSONALE', 'AOUP, IOV, ULSS 6 e ULSS 5', None),
-          r_gen('DA DOVE NASCE', 2, 'DA 427 € A 650 € AL MESE', 'Camposampiero e Cittadella', '+52% di retta'),
+          r_gen('DA DOVE NASCE', 2, '650 € AL MESE', 'prima erano 427 €: a Camposampiero e Cittadella', '+52% di retta'),
           r_gen('LA CISL FP', 3, 'LE FAMIGLIE AL TAVOLO', 'con l’ULSS 6', 'E la Regione ha risposto'),
           r_gen('COSA CHIEDIAMO', 4, 'VOUCHER DA GENNAIO 2027', 'e nuovi nidi a Piove di Sacco e Schiavonia', None),
           r_gen('UN GRANDE RISULTATO', 5, 'PER LE FAMIGLIE', None, 'Ora certezze e tempi rapidi'),
