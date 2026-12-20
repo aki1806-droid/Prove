@@ -17,7 +17,17 @@ for d in ('lavoro', 'output', 'clip'): os.makedirs(P(d), exist_ok=True)
 W, H, FPS = 1920, 1080, 30
 IMG = P('materiale', 'immagini')
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
+ALTRI = os.path.join(QUI, '..')  # grafiche dei corsi, dagli altri progetti del repository
+EXTRA = {
+    'pv_scala': os.path.join(ALTRI, 'pdro-corso-progressioni-verticali', 'img', 'pv_scala.png'),
+    'pv_studio': os.path.join(ALTRI, 'pdro-corso-progressioni-verticali', 'img', 'pv_studio.png'),
+    'pv_carriera': os.path.join(ALTRI, 'pdro-corso-progressioni-verticali', 'grafiche', 'S02A.png'),
+    'inf_volantino': os.path.join(ALTRI, 'pdro-trailer-corso-infermieri-v4', 'materiali', 'volantino-corso-1080x1350.png'),
+    'inf_12900': os.path.join(ALTRI, 'pdro-trailer-corso-infermieri-v4', 'materiali', 'post-12900-domande-1080x1350.png'),
+    'inf_studio': os.path.join(ALTRI, 'pdro-trailer-corso-infermieri-v4', 'materiali', 'foto', 'studio.jpg'),
+}
 def foto(k):
+    if k in EXTRA: return EXTRA[k]
     g = sorted(glob.glob(os.path.join(IMG, f'*_post{k}.jpg')))
     if not g: raise FileNotFoundError(k)
     return g[0]
@@ -168,13 +178,17 @@ def cornice(f, stile, maxw, maxh, didascalia=None):
 # ---------------- il piano: blocchi in ordine ----------------
 PAR = json.load(open(P('paragrafi.json')))
 TESTI = [p['testo'] for p in PAR]
-VOCI = [P('voce', f'v{i:02d}.wav') for i in range(len(PAR))]
+# ordine di lettura: il capitolo «Crescere» (31-35) dopo Novembre, le AFT (30) dopo la sanità privata
+ORDINE = list(range(0, 24)) + [31, 32, 33, 34, 35] + [24, 30] + list(range(25, 30))
+assert sorted(ORDINE) == list(range(len(PAR)))
+VOCI = [P('voce', f'v{i:02d}.wav') for i in ORDINE]
 CAPITOLI = {  # prima del paragrafo n: (clip, etichetta, titolo, sottotitolo)
     3: (1, 'GENNAIO — FEBBRAIO', 'Inverno', 'Ci siamo'),
     6: (3, 'MARZO — MAGGIO', 'Primavera', 'Formarsi, mobilitarsi'),
     13: (5, 'GIUGNO — AGOSTO', 'Estate', 'Non ci fermiamo'),
     17: (8, 'SETTEMBRE — OTTOBRE', 'Autunno', 'Basta violenza, costruiamo rispetto'),
     21: (9, 'NOVEMBRE', 'Novembre', 'Ascoltare per cambiare'),
+    31: (14, 'AGOSTO — DICEMBRE', 'Crescere', 'La formazione che apre le porte'),
     24: (10, 'DICEMBRE', 'Dicembre', 'In piazza per la sanità pubblica'),
 }
 # eventi per paragrafo: (frammento del parlato | frazione, azione, argomenti...)
@@ -203,8 +217,8 @@ EV = {
          ('A luglio', 'foto', '067_1', '21 LUGLIO · FUNZIONI LOCALI'), ('Ad agosto', 'foto', '055_1', 'AGOSTO · FUNZIONI CENTRALI')],
     15: [(0.0, 'foto', '066_1', '5 AGOSTO · ALLARME SERVIZI'), ("L'undici agosto", 'foto', '058_1', '11 AGOSTO · PREFETTURA DI PADOVA'),
          ('quaranta lavoratrici', 'num', 40, None, 'lavoratrici e lavoratori'), ('circa seicento', 'num', 600, None, 'anziani fragili'),
-         ('Il tavolo', 'foto', '058_2', None), ('Ma noi restiamo', 'clip', 6)],
-    16: [(0.0, 'album'), (0.0, 'foto', '056_1', '19 AGOSTO · CORSO CONCORSO OSS'), ('A fine agosto', 'foto', '053_1', 'FINE AGOSTO · ULSS 5 ROVIGO')],
+         ('Noi restiamo', 'foto', '058_2', None), ('Con loro', 'clip', 6)],
+    16: [(0.0, 'album'), (0.0, 'foto', '053_1', 'FINE AGOSTO · ULSS 5 ROVIGO')],
     17: [(0.0, 'clip', 7), (0.05, 'ora')],
     18: [(0.0, 'album'), (0.0, 'mappa', '17 SETTEMBRE · 6 OSPEDALI IN UN GIORNO'), ('Banchetti', 'foto', '048_1', None),
          ('la violenza non cura', 'foto', '047_1', None), ('Nel duemilaventicinque', 'foto', '046_1', None),
@@ -221,6 +235,16 @@ EV = {
     23: [(0.0, 'foto', '009_1', '25 NOVEMBRE · NESSUNA SCUSA'), ('E prepariamo', 'foto', '007_1', '4 DICEMBRE · CHI CURA CHI CURA?')],
     24: [(0.0, 'album'), (0.0, 'foto', '006_1', '1 DICEMBRE · SANITÀ PRIVATA'), ('Perché i contratti', 'foto', '006_2', None),
          ('Subito', 'foto', '006_3', None)],
+    30: [(0.0, 'foto', '003_1', '12 DICEMBRE · AFT, 300 SENZA CERTEZZE'),
+         ('oltre trecento', 'num', 300, None, 'lavoratrici e lavoratori senza certezze')],
+    31: [(0.0, 'album'), (0.0, 'foto', 'pv_scala', None)],
+    32: [(0.0, 'foto', 'pv_carriera', '18 OTTOBRE · PROGRESSIONI VERTICALI'), ('Si segue', 'foto', 'pv_studio', None)],
+    33: [(0.0, 'foto', '056_1', '19 AGOSTO · CONCORSO OSS AZIENDA ZERO')],
+    34: [(0.0, 'foto', 'inf_volantino', '3 DICEMBRE · CONCORSO INFERMIERI'),
+         ('settecentonovantadue', 'num', 792, None, 'posti da infermiere'), ('Ventiquattro', 'num', 24, None, 'moduli'),
+         ('centonovantacinque', 'num', 195, None, 'video lezioni'), ('quattrocentotrenta', 'num', 430, None, "simulazioni d'esame"),
+         ('Gratuito', 'foto', 'inf_12900', None)],
+    35: [(0.0, 'clip', 14)],
     25: [(0.0, 'foto', '005_1', '14 DICEMBRE · SCHIAVONIA'), ('Trecento posti', 'num', 300, None, 'posti di lavoro persi in quattro anni'),
          ('centocinquanta', 'num', 150, None, 'infermieri che mancano'), ('e cento', 'num', 100, None, 'operatori socio sanitari che mancano'),
          ('Basta promesse', 'foto', '002_1', None)],
@@ -241,10 +265,10 @@ def pos_data(etichetta):
 
 # ---------------- tempi ----------------
 GAP, CAP, INTRO = 0.75, 5.2, 4.0
-SC, BLOCCHI, t = [], [], INTRO
-for i, v in enumerate(VOCI):
+SC, BLOCCHI, t = {}, [], INTRO
+for i, v in zip(ORDINE, VOCI):
     if i in CAPITOLI: BLOCCHI.append(('cap', i, t, t + CAP)); t += CAP
-    d = dur(v); SC.append((t, t + d)); BLOCCHI.append(('voce', i, t, t + d)); t += d + GAP
+    d = dur(v); SC[i] = (t, t + d); BLOCCHI.append(('voce', i, t, t + d)); t += d + GAP
     if i == 2: t += 4.5           # il titolo resta
     if i == 26: BLOCCHI.append(('pausa', 11, t, t + 4.2)); t += 4.2
 DUR = t + 9.0                     # scritta finale
@@ -297,6 +321,7 @@ def card(n):
         stile = STILI[n % len(STILI)]
         nume = any(t0 - 0.2 <= tn <= fine_foto(n) for tn, _ in NUMERI) or mappa_attiva(t0)
         mw, mh = (980, 700) if nume else (1240, 760)
+        if k_ in EXTRA or k_ == '056_1': mh = 880   # i corsi: grafiche alte, più grandi
         did = et.split('·')[0].strip().title() if (et and stile == 'polaroid') else None
         c = cornice(foto(k_), stile, mw, mh, did)
         ang = [-3.2, 2.4, -1.6, 3.0, -2.2, 1.4][n % 6]
@@ -529,7 +554,7 @@ def disegna_finale(L, t, fondo):
     a = k(t, t0, 0.9)
     tt = scritta("Grazie a chi c'era.", F('serif', 120), BIANCO)
     incolla(L, tt, W / 2, 380, a, dy=30, centro=True)
-    t2 = SC[-1][1] + 0.6
+    t2 = SC[ORDINE[-1]][1] + 0.6
     s = scritta('Il 2027 lo costruiamo insieme', F('serifl', 78), (235, 245, 238))
     incolla(L, s, W / 2, 530, k(t, t2, 1.0), dy=24, centro=True)
     d = ImageDraw.Draw(L); b = k(t, t2 + 0.4, 0.8)
@@ -639,5 +664,5 @@ if __name__ == '__main__':
     with Pool(4) as p: fatti = p.map(rendi, PZ)
     lista = P('lavoro', 'lista.txt'); open(lista, 'w').write(''.join(f"file '{x}'\n" for x in fatti))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-c', 'copy', P('lavoro', 'muto.mp4')], check=True)
-    json.dump({'scene': SC, 'durata': DUR, 'voci': VOCI, 'capitoli': [c[0] for c in CAPS]}, open(P('lavoro', 'tempi.json'), 'w'))
+    json.dump({'scene': [SC[i] for i in ORDINE], 'durata': DUR, 'voci': VOCI, 'capitoli': [c[0] for c in CAPS]}, open(P('lavoro', 'tempi.json'), 'w'))
     print('ok', DUR)

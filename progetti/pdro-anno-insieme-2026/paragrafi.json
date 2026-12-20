@@ -76,13 +76,13 @@
  },
  {
   "id": "c4p3",
-  "testo": "Ma l'estate porta anche le ferite. Servizi che rischiano di chiudere, l'assistenza domiciliare a rischio, lavoratrici senza stipendio. L'undici agosto siamo davanti alla Prefettura di Padova, sotto il sole, per quaranta lavoratrici e lavoratori con vent'anni di esperienza, che si prendono cura di circa seicento anziani fragili. Il tavolo va male. Ma noi restiamo lì. Con loro.",
-  "parlato": "[serious] Ma l'estate porta anche le ferite. Servizi che rischiano di chiudere, l'assistenza domiciliare a rischio, lavoratrici senza stipendio. L'undici agosto siamo davanti alla Prefettura di Padova, sotto il sole, per quaranta lavoratrici e lavoratori con vent'anni di esperienza, che si prendono cura di circa seicento anziani fragili. Il tavolo va male. Ma noi restiamo lì. Con loro."
+  "testo": "Ma l'estate porta anche le ferite. Servizi che rischiano di chiudere, l'assistenza domiciliare a rischio, lavoratrici senza stipendio. L'undici agosto siamo davanti alla Prefettura di Padova, sotto il sole, per quaranta lavoratrici e lavoratori con vent'anni di esperienza, che si prendono cura di circa seicento anziani fragili. Noi restiamo lì. Con loro.",
+  "parlato": "[serious] Ma l'estate porta anche le ferite. Servizi che rischiano di chiudere, l'assistenza domiciliare a rischio, lavoratrici senza stipendio. L'undici agosto siamo davanti alla Prefettura di Padova, sotto il sole, per quaranta lavoratrici e lavoratori con vent'anni di esperienza, che si prendono cura di circa seicento anziani fragili. Noi restiamo lì. Con loro."
  },
  {
   "id": "c4p4",
-  "testo": "E intanto prepariamo chi vuole entrare nella sanità pubblica: un corso per il concorso da operatore socio sanitario di Azienda Zero, gratuito per gli iscritti. A fine agosto, a Rovigo, la carenza di personale all'ULSS 5 diventa una voce sola, insieme agli altri sindacati.",
-  "parlato": "[warm] E intanto prepariamo chi vuole entrare nella sanità pubblica: un corso per il concorso da operatore socio sanitario di Azienda Zero, gratuito per gli iscritti. A fine agosto, a Rovigo, la carenza di personale all'ULSS cinque diventa una voce sola, insieme agli altri sindacati."
+  "testo": "A fine agosto, a Rovigo, la carenza di personale all'ULSS 5 diventa una voce sola, insieme agli altri sindacati.",
+  "parlato": "[warm] A fine agosto, a Rovigo, la carenza di personale all'ULSS cinque diventa una voce sola, insieme agli altri sindacati."
  },
  {
   "id": "c5p1",
@@ -116,8 +116,8 @@
  },
  {
   "id": "c6p3",
-  "testo": "Il venticinque novembre lo diciamo con tutta la CISL FP del Veneto: nessuna scusa, nessun silenzio. E prepariamo il passo successivo, a Rovigo, con il patrocinio della Regione: una domanda semplice e difficile. Chi cura chi cura?",
-  "parlato": "[warm] Il venticinque novembre lo diciamo con tutta la CISL FP del Veneto: nessuna scusa, nessun silenzio. E prepariamo il passo successivo, a Rovigo, con il patrocinio della Regione: una domanda semplice e difficile. Chi cura chi cura?"
+  "testo": "Il venticinque novembre lo diciamo con tutta la CISL FP del Veneto: nessuna scusa, nessun silenzio. E prepariamo il passo successivo, a Rovigo, con il patrocinio dell'ULSS 5 Polesana: una domanda semplice e difficile. Chi cura chi cura?",
+  "parlato": "[warm] Il venticinque novembre lo diciamo con tutta la CISL FP del Veneto: nessuna scusa, nessun silenzio. E prepariamo il passo successivo, a Rovigo, con il patrocinio dell'ULSS cinque Polesana: una domanda semplice e difficile. Chi cura chi cura?"
  },
  {
   "id": "c7p1",
@@ -148,5 +148,35 @@
   "id": "c8p3",
   "testo": "Grazie a chi c'era.",
   "parlato": "[warm] Grazie a chi c'era."
+ },
+ {
+  "id": "c7p1b",
+  "testo": "Il dodici dicembre lo scriviamo sui giornali: a quindici giorni dall'avvio delle Aggregazioni Funzionali Territoriali dei medici di famiglia, oltre trecento lavoratrici e lavoratori del Padovano non hanno alcuna certezza sul proprio futuro. Posti e diritti non si toccano: siamo pronti alla mobilitazione.",
+  "parlato": "[serious] Il dodici dicembre lo scriviamo sui giornali: a quindici giorni dall'avvio delle Aggregazioni Funzionali Territoriali dei medici di famiglia, oltre trecento lavoratrici e lavoratori del Padovano non hanno alcuna certezza sul proprio futuro. Posti e diritti non si toccano: siamo pronti alla mobilitazione."
+ },
+ {
+  "id": "c6bp1",
+  "testo": "C'è un modo concreto di stare accanto alle persone: aiutarle a crescere. Quest'anno abbiamo costruito tre percorsi per chi vuole fare un passo avanti nel proprio lavoro.",
+  "parlato": "[warm] C'è un modo concreto di stare accanto alle persone: aiutarle a crescere. Quest'anno abbiamo costruito tre percorsi per chi vuole fare un passo avanti nel proprio lavoro."
+ },
+ {
+  "id": "c6bp2",
+  "testo": "Il corso per le progressioni verticali, per salire all'area superiore: video lezioni brevi, simulazioni delle prove, la preparazione al colloquio. Si segue quando si vuole, anche dal telefono, anche dopo il turno.",
+  "parlato": "[warm] Il corso per le progressioni verticali, per salire all'area superiore: video lezioni brevi, simulazioni delle prove, la preparazione al colloquio. Si segue quando si vuole, anche dal telefono, anche dopo il turno."
+ },
+ {
+  "id": "c6bp3",
+  "testo": "Il corso di preparazione al concorso da operatore socio sanitario di Azienda Zero, gratuito per gli iscritti, per arrivare alla prova preparati, passo dopo passo.",
+  "parlato": "[warm] Il corso di preparazione al concorso da operatore socio sanitario di Azienda Zero, gratuito per gli iscritti, per arrivare alla prova preparati, passo dopo passo."
+ },
+ {
+  "id": "c6bp4",
+  "testo": "E il corso per il concorso infermieri di Azienda Zero, settecentonovantadue posti. Ventiquattro moduli, centonovantacinque lezioni, quattrocentotrenta simulazioni d'esame. Gratuito per gli iscritti CISL FP Padova Rovigo.",
+  "parlato": "[warm] E il corso per il concorso infermieri di Azienda Zero, settecentonovantadue posti. Ventiquattro moduli, centonovantacinque lezioni, quattrocentotrenta simulazioni d'esame. Gratuito per gli iscritti CISL FP Padova Rovigo."
+ },
+ {
+  "id": "c6bp5",
+  "testo": "Tantissimi colleghi si sono già iscritti. Perché prepararsi bene è il primo diritto di chi vuole crescere.",
+  "parlato": "[warm] Tantissimi colleghi si sono già iscritti. Perché prepararsi bene è il primo diritto di chi vuole crescere."
  }
 ]
