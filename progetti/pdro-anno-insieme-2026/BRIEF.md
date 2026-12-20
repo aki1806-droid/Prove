@@ -38,3 +38,13 @@ Brani brevi (20-90 s): si concatenano per capitolo, dal calmo al pieno.
   animati, mosaico finale), mix `mixa.py`. Durata 7:11, 1920×1080.
 - Video completo: https://resource2.heygen.ai/video/ae4fd38837c54990b70d223ff2f87746/original.mp4 (199 MB)
 - Versione leggera in 5 parti sotto i 30 MB: `output/Anno_insieme_2026_parteNdi5.mp4` (non nel repository).
+
+## Correzioni di Achille (20/12/2026)
+- Agosto: tolto «Il tavolo va male»; il 4 dicembre il patrocinio è dell'ULSS 5 Polesana (non della Regione).
+- Nuovo passaggio sulle AFT (articoli del 12/12, 300 lavoratori senza certezze) dopo la sanità privata.
+- Nuovo capitolo «Crescere — La formazione che apre le porte» tra Novembre e Dicembre: progressioni verticali,
+  concorso OSS Azienda Zero, concorso infermieri (792 posti, 24 moduli, 195 lezioni, 430 simulazioni); nessun numero
+  di iscritti; per le progressioni non si dice «gratuito» (offerta da verificare). Il corso OSS tolto da agosto.
+- Voce: 9 tracce Luca (paragrafi 15, 16, 23 rifatti; 30-35 nuovi), 10,12 crediti Higgsfield. Ordine di lettura in
+  `ORDINE` di monta.py. Clip 14 = studio.jpg del corso infermieri animata al montaggio (gratis).
+- Musica in quattro tratti: m1, m2 (180 s), m1b, m3. Durata 8:18.
