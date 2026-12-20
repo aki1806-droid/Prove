@@ -64,9 +64,8 @@ Lunghezza: circa 5.300 caratteri, cioè 6 minuti e mezzo di voce più le pause d
 > A luglio arriva la pre-intesa del contratto delle Funzioni Locali. Ad agosto la firma delle Funzioni Centrali. Sono numeri che entrano nelle buste paga delle persone.
 >
 > Ma l'estate porta anche le ferite. Servizi che rischiano di chiudere, l'assistenza domiciliare a rischio, lavoratrici senza stipendio.
-> L'undici agosto siamo davanti alla Prefettura di Padova, sotto il sole, per quaranta lavoratrici e lavoratori con vent'anni di esperienza, che si prendono cura di circa seicento anziani fragili. Il tavolo va male. Ma noi restiamo lì. Con loro.
+> L'undici agosto siamo davanti alla Prefettura di Padova, sotto il sole, per quaranta lavoratrici e lavoratori con vent'anni di esperienza, che si prendono cura di circa seicento anziani fragili. Noi restiamo lì. Con loro.
 >
-> E intanto prepariamo chi vuole entrare nella sanità pubblica: un corso per il concorso da operatore socio sanitario di Azienda Zero, gratuito per gli iscritti.
 > A fine agosto, a Rovigo, la carenza di personale all'ULSS 5 diventa una voce sola, insieme agli altri sindacati.
 
 *Foto: post076, ritaglio 05/08, post058_1–5, post057_1, grafiche ULSS 5.*
@@ -101,9 +100,25 @@ Lunghezza: circa 5.300 caratteri, cioè 6 minuti e mezzo di voce più le pause d
 > Il ventiquattro novembre la sala è piena. Perché per fermare la violenza bisogna prima saperla ascoltare. Anche dentro di sé.
 >
 > Il venticinque novembre lo diciamo con tutta la CISL FP del Veneto: nessuna scusa, nessun silenzio.
-> E prepariamo il passo successivo, a Rovigo, con il patrocinio della Regione: una domanda semplice e difficile. Chi cura chi cura?
+> E prepariamo il passo successivo, a Rovigo, con il patrocinio dell'ULSS 5 Polesana: una domanda semplice e difficile. Chi cura chi cura?
 
 *Foto: post012_1–5, grafica 25/11, post008, grafica «Chi cura chi cura?» (post007).*
+
+## 6 bis. Crescere — La formazione che apre le porte (NUOVO)
+
+*Titolo di capitolo su clip dello studio serale; numeri grandi animati; grafiche dei tre corsi.*
+
+> C'è un modo concreto di stare accanto alle persone: aiutarle a crescere. Quest'anno abbiamo costruito tre percorsi per chi vuole fare un passo avanti nel proprio lavoro.
+>
+> Il corso per le progressioni verticali, per salire all'area superiore: video lezioni brevi, simulazioni delle prove, la preparazione al colloquio. Si segue quando si vuole, anche dal telefono, anche dopo il turno.
+>
+> Il corso di preparazione al concorso da operatore socio sanitario di Azienda Zero, gratuito per gli iscritti, per arrivare alla prova preparati, passo dopo passo.
+>
+> E il corso per il concorso infermieri di Azienda Zero, settecentonovantadue posti. Ventiquattro moduli, centonovantacinque lezioni, quattrocentotrenta simulazioni d'esame. Gratuito per gli iscritti CISL FP Padova Rovigo.
+>
+> Tantissimi colleghi si sono già iscritti. Perché prepararsi bene è il primo diritto di chi vuole crescere.
+
+*Numeri: 792 posti · 24 moduli · 195 lezioni · 430 simulazioni (dati verificati del 3/12). Grafiche: corso progressioni (scala), volantino corso OSS (19 agosto), volantino e «12.900 domande» del corso infermieri.*
 
 ## 7. Dicembre — In piazza per la sanità pubblica
 
@@ -111,6 +126,8 @@ Lunghezza: circa 5.300 caratteri, cioè 6 minuti e mezzo di voce più le pause d
 
 > Dicembre comincia con una parola che non usiamo spesso. Vergogna.
 > Perché i contratti della sanità privata vanno rinnovati. Subito.
+>
+> Il dodici dicembre lo scriviamo sui giornali: a quindici giorni dall'avvio delle Aggregazioni Funzionali Territoriali dei medici di famiglia, oltre trecento lavoratrici e lavoratori del Padovano non hanno alcuna certezza sul proprio futuro. Posti e diritti non si toccano: siamo pronti alla mobilitazione. *(NUOVO: articolo Padovaoggi sulle AFT, cartello «12 DICEMBRE · AFT, 300 LAVORATORI SENZA CERTEZZE»)*
 >
 > E poi la piazza. Il quattordici dicembre, davanti all'ospedale di Schiavonia.
 > Trecento posti di lavoro persi negli ultimi quattro anni. Mancano almeno centocinquanta infermieri e cento operatori socio sanitari.
