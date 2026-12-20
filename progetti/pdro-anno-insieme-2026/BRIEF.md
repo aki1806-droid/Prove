@@ -47,4 +47,4 @@ Brani brevi (20-90 s): si concatenano per capitolo, dal calmo al pieno.
   di iscritti; per le progressioni non si dice «gratuito» (offerta da verificare). Il corso OSS tolto da agosto.
 - Voce: 9 tracce Luca (paragrafi 15, 16, 23 rifatti; 30-35 nuovi), 10,12 crediti Higgsfield. Ordine di lettura in
   `ORDINE` di monta.py. Clip 14 = studio.jpg del corso infermieri animata al montaggio (gratis).
-- Musica in quattro tratti: m1, m2 (180 s), m1b, m3. Durata 8:18.
+- Musica in quattro tratti: m1, m2 (180 s), m1b, m3. Durata 8:18. Archivio HeyGen 1: asset f743e6bb99b7427782aa42bf12fbe0f1.
