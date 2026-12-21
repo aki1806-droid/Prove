@@ -31,6 +31,14 @@ def metti(L, im, x, y, a=1.0):
     if a < .995: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
     L.alpha_composite(im, (int(x), int(y)))
 def righe(testo, f, maxw):
+    """a capo bilanciato: stesso numero di righe, ma senza parole sole in fondo"""
+    r0 = _righe(testo, f, maxw); m = maxw
+    while len(r0) > 1 and m > 60:
+        r1 = _righe(testo, f, m - 12)
+        if len(r1) > len(r0) or max(_d.textlength(x, font=f) for x in r1) > maxw: break
+        m -= 12; r0 = r1
+    return r0
+def _righe(testo, f, maxw):
     out, r = [], ''
     for p in testo.split():
         q = (r + ' ' + p).strip()
@@ -52,15 +60,15 @@ def NUM(v, px, col=B, suf=' €', nota=None):
         def dis(L, x, y, p, dt):
             n = v * ease(dt / .9); tx = f'{int(round(n)):,}'.replace(',', '.') + suf
             im = testo_img(tx, f, col, 5000, .98).crop((0, 0, LARG + 60, h + 20)); metti(L, im, x, y, p)
-            if nt: metti(L, nt, x, y + h + 6 * s, p)
-        return h + (nt.height + int(6 * s) if nt else 0), dis
+            if nt: metti(L, nt, x, y + h + 14 * s, p)
+        return h + (nt.height + int(14 * s) if nt else 0), dis
     return fai
 def COPPIA(a, na, b, nb, t2):
     """due numeroni affiancati; il secondo entra dopo t2 secondi dal primo"""
     def fai(s):
         f = F('x', 190 * s); fn = F('s', 36 * s); c = LARG // 2 - 10
         ia, ib = testo_img(a, f, B, c + 40, 1), testo_img(b, f, B, c + 40, 1); na_, nb_ = testo_img(na, fn, B, c - 20, 1.15), testo_img(nb, fn, B, c - 20, 1.15)
-        h = int(196 * s)
+        h = int(206 * s)
         def dis(L, x, y, p, dt):
             metti(L, ia, x, y, p); metti(L, na_, x, y + h, p); q = ease((dt - t2) / .45); metti(L, ib, x + c + 20, y + 26 * (1 - q), q); metti(L, nb_, x + c + 20, y + h, q)
         return h + max(na_.height, nb_.height), dis
@@ -135,7 +143,7 @@ SCENE = [
  [(.4, T('Corte dei conti: i tempi', 60, VC, 'c')), (4.2, T('5 anni', 220)), G(16), (4.8, LINEA()), G(8), (5.6, T('Dal fatto, non da quando si scopre', 50, B, 's', 1.14)), G(22), (8.05, FASCIA('Salvo danno nascosto con dolo', R, 42))],
  [(1.5, T('1 gennaio 2027', 146)), G(8), (4.0, T('Polizza obbligatoria per chi assume incarichi di gestione di risorse pubbliche', 50, B, 's', 1.14)), G(28), (9.1, T('Chi, esattamente?', 80, VC)), (11.0, T('Un elenco ufficiale non c’è', 50, B, 's', 1.14)), G(24), (12.8, FASCIA('Conta quello che fai davvero, non la qualifica', V, 44))],
  [(.3, T('Professioni sanitarie', 100)), G(8), (3.0, T('Copertura già prevista dalla legge 24/2017', 50, B, 's', 1.14)), G(34), (6.7, T('Tutti gli altri', 100)), G(8), (9.7, T('Non aspettare di sapere se sei obbligato', 50, B, 's', 1.14)), G(24), (12.4, FASCIA('Il rischio c’è lo stesso', R))],
- [(.4, T('Per gli iscritti CISL FP', 60, VC, 'c')), (1.8, T('Polizza base compresa nella tessera', 92)), G(16), (4.3, NUM(250000, 190, B, ' €', 'a persona')), G(18), (6.4, VOCE('0', 'franchigia', 48)), (7.4, VOCE('0', 'massimale aggregato', 48)), G(16), (9.4, FASCIA('È tua: non la dividi con nessuno', V))],
+ [(.4, T('Per gli iscritti CISL FP', 60, VC, 'c')), (1.8, T('Polizza base compresa nella tessera', 92)), G(16), (4.3, NUM(250000, 190, B, ' €', 'a persona')), G(18), (6.4, T('Nessuna franchigia', 54, VC, 'b', 1.2)), (7.4, T('Nessun massimale aggregato', 54, VC, 'b', 1.2)), G(16), (9.4, FASCIA('È tua: non la dividi con nessuno', V))],
  [(.8, T('Tre domande a ogni polizza', 108)), G(30), (3.45, VOCE(1, 'Certificato personale, dalla compagnia o dal broker?', 48)), G(20), (7.9, VOCE(2, 'Vale anche davanti al giudice civile?', 48)), G(20), (10.2, VOCE(3, 'Posso leggerla tutta?', 48))],
  [(1.2, T('31 dicembre', 128, (255, 120, 140))), (1.6, T('scadono le polizze di quest’anno', 48, B, 's', 1.14)), G(14), (3.35, T('1 gennaio', 128, VC)), (3.7, T('partono le nuove', 48, B, 's', 1.14)), G(24), (5.8, T('Area riservata: mag.fpcisl.it', 56, B, 'c')), G(12), (7.6, PASSI((0, .75, 1.5)))],
 ]
@@ -195,12 +203,13 @@ def disegna(i, t, fondo, fl):
             if dt >= t0: dis(L, X0, y, ease((dt - t0) / .45), dt - t0)
     fissi(L, i, t); fondo.alpha_composite(L); return fondo
 def prepara():
-    LU = 24
+    LU = 18.5
     def uno(c):
         o = P('lavoro', f'av_{FMT}_{c}.mp4'); W2, H2 = W * 3 // 2, H * 3 // 2
         return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-i', P('clip', f'{FMT}_{c}.mp4'), '-vf', f"scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W2}:{H2},setpts=1.5*PTS,fps={FPS},tpad=stop_mode=clone:stop_duration={LU},trim=duration={LU},zoompan=z='1+0.10*on/({LU}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}", '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', o])
-    for g in ((0, 1, 2, 3, 4), (5, 6, 7, 8, 9)):
-        for p in [uno(c) for c in g]: assert p.wait() == 0
+    v = [int(x) for x in sys.argv if x.isdigit()] or list(range(10))
+    for j in range(0, len(v), 4):
+        for p in [uno(c) for c in v[j:j + 4]]: assert p.wait() == 0
 def fotogramma(i, t):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t - VIS[i][0]:.2f}', '-i', P('lavoro', f'av_{FMT}_{CLIP[i]}.mp4'), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], capture_output=True).stdout
     return Image.frombytes('RGBA', (W, H), r)

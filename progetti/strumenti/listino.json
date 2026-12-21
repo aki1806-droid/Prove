@@ -174,10 +174,10 @@
   "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
   "saldi_ultimi": {
     "_data": "2026-12-21",
-    "higgsfield": 1298.89,
+    "higgsfield": 987.62,
     "heygen1": 716,
     "heygen2": 75,
-    "elevenlabs": 163576,
+    "elevenlabs": 161536,
     "heygen1_api_usd": 1.11
   },
   "_voci_escluse": "I connettori HeyGen (account 1) e Heygen 2 con create_speech usano HeyGen Voice (heygen-voice-1), il TTS proprio di HeyGen: vietato dalla regola, non provato.",

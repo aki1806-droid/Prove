@@ -36,3 +36,8 @@ Le polizze di quest'anno scadono il trentuno dicembre. Le nuove partono il primo
 
 **11. Chiusura** (contatti e codice QR a schermo)
 Un errore può capitare a chiunque lavori. Affrontarlo da soli, no. Per qualsiasi dubbio contatta il tuo delegato di riferimento: i riferimenti sono qui, insieme al vademecum completo.
+
+## Archivio (HeyGen 1)
+- 16:9: https://resource2.heygen.ai/video/50d984957c95499d9788736ac8527aa9/original.mp4
+- 9:16: https://resource2.heygen.ai/video/3ddbca0118524e99a4003eb2254b513b/original.mp4
+- Durata 2:27. Voce Luca, musica HeyGen 0f3594b1. Costo 311,27 crediti Higgsfield.

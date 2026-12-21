@@ -7,7 +7,7 @@ for i, (a, b) in enumerate(SC): ing += ['-i', P('voce', f'v{i:02d}.wav')]; f.app
 n = len(SC) + 1; ing += ['-i', P('musica', 'm2.wav')]
 fx = [('riser.mp3', SC[3][0] - 1.6, .22), ('timbro.mp3', SC[2][0] + 6.3, .3), ('timbro.mp3', SC[7][0] + 4.3, .3), ('timbro.mp3', SC[10][0] + 4.5, .35)]
 for j, (x, t, v) in enumerate(fx): ing += ['-i', f'{S}/{x}']; f.append(f'[{n+1+j}:a]aresample=48000,volume={v},adelay={int(t*1000)}:all=1[e{j}]')
-f.append(''.join(f'[v{i}]' for i in range(len(SC))) + f'amix=inputs={len(SC)}:normalize=0,asplit=2[vo][ch]')
+f.append(''.join(f'[v{i}]' for i in range(len(SC))) + f'amix=inputs={len(SC)}:normalize=0,apad,atrim=0:{D},asplit=2[vo][ch]')
 f.append(f'[{n}:a]aresample=48000,atrim=0:{D},volume=0.32,afade=t=in:d=1,afade=t=out:st={D-3}:d=3[m]'); f.append('[m][ch]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md]')
 f.append('[vo][md]' + ''.join(f'[e{j}]' for j in range(len(fx))) + f'amix=inputs={2+len(fx)}:normalize=0,apad,atrim=0:{D},loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89[o]')
 o = P('output', f'Colpa_grave_due_binari_{F}.mp4')

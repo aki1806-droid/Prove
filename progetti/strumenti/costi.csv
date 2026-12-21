@@ -70,3 +70,7 @@ data,via,modello,costo,progetto,nota
 2026-12-19,higgsfield,gpt_image_2_6,14,pdro-anno-insieme-2026,14 immagini ponte
 2026-12-19,higgsfield,seedance_2_5+grok_video_v15_lite,220,pdro-anno-insieme-2026,14 clip: 5 Seedance + 9 Grok
 2026-12-20,higgsfield,elevenlabs_v4,10.12,pdro-anno-insieme-2026,"correzioni 20/12: 9 tracce voce Luca (3 rifatte, 6 nuove), saldo 1310,01 -> 1299,89"
+2026-12-21,higgsfield,seedance_2_5,210,pdro-colpa-grave-vademecum,6 clip 5 s (3 scene chiave x 2 formati)
+2026-12-21,higgsfield,grok_video_v15_lite,70,pdro-colpa-grave-vademecum,14 clip 5 s
+2026-12-21,higgsfield,gpt_image_2_6,20,pdro-colpa-grave-vademecum,"20 immagini, 10 per formato"
+2026-12-21,higgsfield,elevenlabs_v4,11.27,pdro-colpa-grave-vademecum,"voce Luca 11 pezzi 133 s (totale misurato sul saldo 1298,89 -> 987,62)"
