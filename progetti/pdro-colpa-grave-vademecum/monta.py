@@ -158,21 +158,16 @@ def imposta(i):
         s -= .03
     y0 = Y_A + (Y_B - Y_A - y) / 2
     return [(y0 + a, b, c) for a, b, c in fl], round(s, 2)
-# --- fissi: velo, logo, linea ferroviaria delle scene ---
+# --- fissi: velo e logo ---
 def velo():
     if VERT: a = np.clip((np.linspace(0, 1, H)[:, None] - .34) / .15, 0, 1) * 226; a = np.maximum(a, np.clip(1 - np.linspace(0, 1, H)[:, None] / .16, 0, 1) * 150); a = np.repeat(a, W, 1)
-    else: a = np.clip(1.42 - np.linspace(0, 1, W)[None, :] * 1.75, 0, 1) * 228; a = np.repeat(a, H, 0); a = np.maximum(a, np.clip((np.linspace(0, 1, H)[:, None] - .84) / .12, 0, 1) * 170)
+    else: a = np.clip(1.42 - np.linspace(0, 1, W)[None, :] * 1.75, 0, 1) * 228; a = np.repeat(a, H, 0)
     v = Image.new('RGBA', (W, H), (0, 30, 18, 255)); v.putalpha(Image.fromarray(a.astype(np.uint8), 'L')); return v
 VELO = velo()
 _l = Image.open(P('logo.png')).convert('RGBA'); _w = 210 if not VERT else 230; _l = _l.resize((_w, round(_w * _l.height / _l.width)), Image.LANCZOS)
 LOGO = Image.new('RGBA', (_l.width + 40, _l.height + 28), B + (255,)); LOGO.alpha_composite(_l, (20, 14))
 def fissi(L, i, t):
-    L.alpha_composite(LOGO, (X0, 60 if not VERT else 120)); d = ImageDraw.Draw(L); y = 1010 if not VERT else 1700; a, b = X0, W - X0
-    pos = lambda j: a + (b - a) * j / (N - 1); u, v = VIS[i]; q = min(1, max(0, (t - u) / (v - u))); xx = pos(i) + (pos(min(i + 1, N - 1)) - pos(i)) * q
-    d.rectangle((a, y - 3, b, y + 3), fill=(255, 255, 255, 90)); d.rectangle((a, y - 3, xx, y + 3), fill=VC + (255,))
-    for j in range(N):
-        r = 9 if j <= i else 6; d.ellipse((pos(j) - r, y - r, pos(j) + r, y + r), fill=(B if j <= i else (150, 180, 165)) + (255,))
-    d.ellipse((xx - 13, y - 13, xx + 13, y + 13), fill=R + (255,), outline=B + (255,), width=4)
+    L.alpha_composite(LOGO, (X0, 60 if not VERT else 120))   # niente linea di avanzamento: Achille, 21/12
 # --- chiusura con contatti ---
 CONT = [('AOUP Padova', ['Achille Pagliaro 391 127 1018', 'Giovanna Vullo 389 928 5301', 'cisl.fp@aopd.veneto.it']), ('ULSS 6 Euganea', ['Fabio Turato 335 686 5715', 'Brenda Bergo 339 313 5967', 'Emiliano Bedon 346 743 0752', 'Alessandro Piovan 335 746 9671']), ('ULSS 5 Polesana', ['Carlo Cogo 335 109 9506']), ('IOV', ['Fabio Turato 335 686 5715'])]
 def pannello():
