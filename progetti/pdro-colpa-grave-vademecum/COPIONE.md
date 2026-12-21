@@ -1,6 +1,6 @@
 # Video «Colpa grave: due binari, una tutela»
 
-Durata prevista circa 3 minuti, 16:9 (più una versione verticale breve se serve). Voce di Achille.
+Durata prevista circa 3 minuti. Voce narrante: Luca (Higgsfield). Senza avatar. Due formati nativi, 16:9 e 9:16.
 Idea visiva: la ferrovia del vademecum. Un binario, uno scambio, due treni; le stazioni sono i capitoli.
 Nessun sottotitolo impresso, nessun numero di telefono letto a voce, nessun altro sindacato nominato.
 
@@ -34,5 +34,5 @@ Qualunque polizza ti propongano, fai tre domande. Mi date un certificato persona
 **10. Che cosa fare** (area riservata, grafica)
 Le polizze di quest'anno scadono il trentuno dicembre. Le nuove partono il primo gennaio. Quindi entra nella tua area riservata, controlla, attiva e scarica il certificato.
 
-**11. Chiusura** (Achille in avatar, contatti e codice QR a schermo)
+**11. Chiusura** (contatti e codice QR a schermo)
 Un errore può capitare a chiunque lavori. Affrontarlo da soli, no. Per qualsiasi dubbio contatta il tuo delegato di riferimento: i riferimenti sono qui, insieme al vademecum completo.
