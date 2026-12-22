@@ -74,3 +74,4 @@ data,via,modello,costo,progetto,nota
 2026-12-21,higgsfield,grok_video_v15_lite,70,pdro-colpa-grave-vademecum,14 clip 5 s
 2026-12-21,higgsfield,gpt_image_2_6,20,pdro-colpa-grave-vademecum,"20 immagini, 10 per formato"
 2026-12-21,higgsfield,elevenlabs_v4,11.27,pdro-colpa-grave-vademecum,"voce Luca 11 pezzi 133 s (totale misurato sul saldo 1298,89 -> 987,62)"
+2026-12-22,higgsfield,gpt_image_2_6,19,pdro-colpa-grave-vademecum,4 foto 2k + 8 oggetti 3D 1k per la guida PDF
