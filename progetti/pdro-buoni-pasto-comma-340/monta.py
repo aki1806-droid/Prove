@@ -4,9 +4,9 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 Q = os.path.dirname(os.path.abspath(__file__)); P = lambda *a: os.path.join(Q, *a)
-W, H, FPS, DUR = 1080, 1920, 30, 66.0
+W, H, FPS, DUR = 1080, 1920, 30, 64.32
 V, VM, VS, R, B, CH, RC = (0, 99, 58), (14, 129, 80), (0, 34, 22), (216, 0, 39), (255, 255, 255), (214, 236, 224), (255, 120, 130)
-S = dict(s1=0, s2=2.5, s3=7.45, c340=12.45, piatti=17.9, s4=22.8, s5=26.4, s6=33.7, s7=38.8, s8=46.05, s9=53.45, fine=59.75)
+S = dict(s1=0.0, s2=2.47, s3=7.25, c340=12.29, piatti=17.6, s4=22.49, s5=25.85, s6=32.95, s7=37.73, s8=44.57, s9=52.02, fine=58.07)
 ORD = list(S); FINE = {k: (S[ORD[i + 1]] if i + 1 < len(ORD) else DUR) for i, k in enumerate(ORD)}
 CLIP = ('s1', 's2', 's4', 's7', 's9')
 ease = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
@@ -91,39 +91,39 @@ def scena(t):
     if k == 's1': L = clip(k, dt); velo(L); tit(L, ['Ore 3.', 'Arriva la cena.'], 118, 270, t, -.3)
     elif k == 's2':
         L = clip(k, dt); velo(L)
-        if t < 6.15: tit(L, ['La cena', 'è servita'], 150, 250, t, 2.6)
-        else: tit(L, ['Il piatto', 'è vuoto'], 150, 250, t, 6.2)
+        if t < 5.87: tit(L, ['La cena', 'è servita'], 150, 250, t, 2.56)
+        else: tit(L, ['Il piatto', 'è vuoto'], 150, 250, t, 5.92)
     elif k == 's3': L = foto(k, dt, 1.0, 1.16, .75)
     elif k == 'c340':
-        L = fondo(t); tit(L, ['Non è una battuta.'], 92, 330, t, 12.55); tit(L, ['Legge di bilancio 2027'], 62, 640, t, 14.3, CH, 700); tit(L, ['comma'], 110, 730, t, 16.0); p = ease((t - 16.3) / .35)
-        if t > 16.3:
-            z = 1.35 - .35 * p; im = testo(['340'], 420); m = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR); metti(L, m, 540 - m.width / 2, 1060 - m.height / 2, p); q = ease((t - 16.75) / .4)
+        L = fondo(t); tit(L, ['Non è una battuta.'], 92, 330, t, 12.38); tit(L, ['Legge di bilancio 2027'], 62, 640, t, 14.07, CH, 700); tit(L, ['comma'], 110, 730, t, 15.8); p = ease((t - 16.05) / .35)
+        if t > 16.05:
+            z = 1.35 - .35 * p; im = testo(['340'], 420); m = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR); metti(L, m, 540 - m.width / 2, 1060 - m.height / 2, p); q = ease((t - 16.48) / .4)
             if q > 0: ImageDraw.Draw(L).rectangle([540 - 330 * q, 1330, 540 + 330 * q, 1350], fill=R)
         onde(L, t)
     elif k == 'piatti':
-        L = fondo(t); tit(L, ['Mensa e buoni pasto:'], 78, 260, t, 18.55); tit(L, ['decide ogni azienda,'], 92, 360, t, 20.0); tit(L, ['per conto suo'], 92, 464, t, 21.65)
+        L = fondo(t); tit(L, ['Mensa e buoni pasto:'], 78, 260, t, 18.23); tit(L, ['decide ogni azienda,'], 92, 360, t, 19.77); tit(L, ['per conto suo'], 92, 464, t, 21.41)
         for i, tp in enumerate((0, 3, 1, 2, 3, 0)):
             p = ease((dt - .35 - i * .32) / .4); m = piatto(tp); z = .7 + .3 * p; n = m.resize((int(400 * z),) * 2, Image.BILINEAR) if p < 1 else m
             metti(L, n, (300 if i % 2 == 0 else 780) - n.width / 2, 830 + (i // 2) * 375 - n.height / 2, p)
-    elif k == 's4': L = clip(k, dt); velo(L); tit(L, ['Le regole del contratto'], 72, 235, t, 22.95, CH, 700); tit(L, ['smettono di valere'], 98, 325, t, 24.55, RC)
+    elif k == 's4': L = clip(k, dt); velo(L); tit(L, ['Le regole del contratto'], 72, 235, t, 22.63, CH, 700); tit(L, ['smettono di valere'], 98, 325, t, 24.27, RC)
     elif k == 's5':
         L = foto(k, dt, 1.0, 1.12, .8); velo(L, 1000, .7)
-        if t < 31.2: tit(L, [euro(5.16 * ease((t - 27.6) / .9))], 230, 270, t, 27.5); tit(L, ['il buono pasto'], 66, 540, t, 27.5, CH, 700); tit(L, ['Le vecchie 10.000 lire'], 74, 640, t, 29.5)
-        else: tit(L, ['1,16 €'], 230, 270, t, 31.3, RC); tit(L, ['li metti già tu'], 96, 550, t, 32.1)
-    elif k == 's6': L = foto(k, dt, 1.0, 1.10, .7); velo(L); tit(L, ['Un diritto.'], 150, 260, t, 33.85); tit(L, ['Non un favore.'], 120, 440, t, 37.3)
+        if t < 30.59: tit(L, [euro(5.16 * ease((t - 26.82) / .9))], 230, 270, t, 26.72); tit(L, ['il buono pasto'], 66, 540, t, 26.72, CH, 700); tit(L, ['Le vecchie 10.000 lire'], 74, 640, t, 28.89)
+        else: tit(L, ['1,16 €'], 230, 270, t, 30.7, RC); tit(L, ['li metti già tu'], 96, 550, t, 31.56)
+    elif k == 's6': L = foto(k, dt, 1.0, 1.10, .7); velo(L); tit(L, ['Un diritto.'], 150, 260, t, 33.05); tit(L, ['Non un favore.'], 120, 440, t, 36.48)
     elif k == 's7':
         L = clip(k, dt); velo(L, 1050, .92)
-        if t < 42.85: tit(L, ['La CISL FP', 'risponde'], 130, 270, t, 39.0)
-        else: tit(L, ['«Una vera e propria', 'invasione di campo»'], 94, 270, t, 42.9)
-        tit(L, ['Roberto Chierchia', 'segretario generale CISL FP'], 48, 580, t, 43.2, CH, 700, 1.25)
+        if t < 41.53: tit(L, ['La CISL FP', 'risponde'], 130, 270, t, 37.88)
+        else: tit(L, ['«Una vera e propria', 'invasione di campo»'], 94, 270, t, 41.58)
+        tit(L, ['Roberto Chierchia', 'segretario generale CISL FP'], 48, 580, t, 41.9, CH, 700, 1.25)
     elif k == 's8':
         L = foto(k, dt, 1.0, 1.12, .8); velo(L, 1000, .75)
-        if t < 49.2: tit(L, ['Non è ancora', 'definitiva'], 140, 260, t, 46.3)
-        else: tit(L, ['Cambiate', 'quella norma'], 140, 260, t, 49.4); tit(L, ['Adesso.'], 140, 560, t, 50.85, RC)
+        if t < 47.86: tit(L, ['Non è ancora', 'definitiva'], 140, 260, t, 44.74)
+        else: tit(L, ['Cambiate', 'quella norma'], 140, 260, t, 48.06); tit(L, ['Adesso.'], 140, 560, t, 49.85, RC)
     elif k == 's9':
         L = clip(k, dt); velo(L, 760, .7)
-        if t < 57.7: tit(L, ['Chi cura'], 130, 230, t, 53.6); tit(L, ['chiede rispetto'], 122, 370, t, 56.2)
-        else: tit(L, ['La CISL', 'non ci sta'], 160, 210, t, 57.8)
+        if t < 55.88: tit(L, ['Chi cura'], 130, 230, t, 52.12); tit(L, ['chiede rispetto'], 122, 370, t, 54.21)
+        else: tit(L, ['La CISL', 'non ci sta'], 160, 210, t, 55.95)
     else:
         L = fondo(t); p = ease(dt / .4)
         if 'logo' not in _c:

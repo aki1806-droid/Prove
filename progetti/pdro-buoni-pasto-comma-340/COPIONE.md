@@ -12,3 +12,4 @@ Chi cura non chiede la cena servita. Chiede rispetto.
 La CISL non ci sta.
 
 Archivio video: https://resource2.heygen.ai/video/4a13048c47cb40d9b2f615754d744aed/original.mp4
+Versione con voce Luca (23/12, scelta da Achille): asset HeyGen 8401140be30f48ec8f21b34d77219e96. Tempi riagganciati con ritempi.py, parole in parole_luca.json.

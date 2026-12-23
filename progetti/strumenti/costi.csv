@@ -84,3 +84,8 @@ data,via,modello,costo,progetto,nota
 2026-12-23,higgsfield,grok_video_v15_lite,15,pdro-buoni-pasto-comma-340,3 clip 5 s
 2026-12-23,higgsfield,seedance_2_5,70,pdro-buoni-pasto-comma-340,2 clip 5 s
 2026-12-23,elevenlabs,eleven_v4,472,pdro-buoni-pasto-comma-340,voce Achille 59 s
+2026-12-23,higgsfield,gpt_image_2_6,10.5,pdro-ulss6-part-time-2027,6 immagini 2K
+2026-12-23,higgsfield,grok_video_v15_lite,15,pdro-ulss6-part-time-2027,3 clip 5 s
+2026-12-23,higgsfield,magi_2,12.5,pdro-ulss6-part-time-2027,1 clip 5 s
+2026-12-23,elevenlabs,eleven_v4,521,pdro-ulss6-part-time-2027,voce Luca 63 s
+2026-12-23,elevenlabs,eleven_v4,472,pdro-buoni-pasto-comma-340,rifatta con Luca 58 s
