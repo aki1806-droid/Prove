@@ -80,3 +80,7 @@ data,via,modello,costo,progetto,nota
 2026-12-23,higgsfield,grok_video_v15_lite,10,pdro-calcolatore-arretrati-reel,reel arretrati
 2026-12-23,higgsfield,gpt_image_2_6,1.75,pdro-calcolatore-arretrati-reel,reel arretrati
 2026-12-23,elevenlabs,eleven_v4,328,pdro-calcolatore-arretrati-reel,voce Luca Ward 43 s
+2026-12-23,higgsfield,gpt_image_2_6,19.25,pdro-buoni-pasto-comma-340,11 immagini 2K
+2026-12-23,higgsfield,grok_video_v15_lite,15,pdro-buoni-pasto-comma-340,3 clip 5 s
+2026-12-23,higgsfield,seedance_2_5,70,pdro-buoni-pasto-comma-340,2 clip 5 s
+2026-12-23,elevenlabs,eleven_v4,472,pdro-buoni-pasto-comma-340,voce Achille 59 s
