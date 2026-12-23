@@ -63,13 +63,13 @@ def prepara():
         if not os.path.exists(P('clip', k + '.mp4')): print('manca', k); continue
         o = P('lavoro', k); os.makedirs(o, exist_ok=True); [os.remove(f) for f in glob.glob(o + '/*.png') + glob.glob(o + '/*.jpg')]
         d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', P('clip', k + '.mp4')]).split()[0])
-        need = (S['inf'] if k == 's1' else FINE[k] - S[k]); r = min(max(need / d, 1), 1.5)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', P('clip', k + '.mp4'), '-vf', f'setpts={r}*PTS,fps=30,scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,crop=1080:1920,unsharp=5:5:0.4', '-q:v', '2', o + '/%04d.jpg'], check=True)
+        need = (S['inf'] if k == 's1' else FINE[k] - S[k]); r = min(max(need / d, 1), 1.5) if k == 's1' else 1.5   # s6 e s7: solo la parte iniziale, dove il foglio resta illeggibile e le persone sono cinque
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', P('clip', k + '.mp4'), '-vf', f'setpts={r}*PTS,' + ('minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,' if r > 1.2 else 'fps=30,') + f'scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,crop=1080:1920,unsharp=5:5:0.4', '-t', str(2.0 if k == 's7' else need + .1), '-q:v', '2', o + '/%04d.jpg'], check=True)
         print(k, round(d, 2), 'rallentata', round(r, 2), len(glob.glob(o + '/*.jpg')))
 def clip(k, dt):
     ff = _c.setdefault('n' + k, sorted(glob.glob(P('lavoro', k, '*.jpg')))); i = int(dt * FPS); im = Image.open(ff[min(i, len(ff) - 1)]).convert('RGB')
     e = dt - len(ff) / FPS
-    if e > 0: z = 1 + .02 * e; w, h = W / z, H / z; im = im.resize((W, H), Image.BICUBIC, box=((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2))
+    if e > 0: z = 1 + (.035 if k == 's7' else .02) * e; w, h = W / z, H / z; im = im.resize((W, H), Image.BICUBIC, box=((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2))
     return im
 def scontorna(im):
     """toglie il fondo verde pieno: solo la zona collegata ai bordi, cosi' i bordini verdi della divisa restano"""
@@ -104,8 +104,8 @@ def persona(L, nome, chi, v, t, t0, conta):
     im = img(nome, 900); z = 60 * (1 - p); metti(L, im, 90 + (120 * (1 - p)), H - im.height + 130, p); onde(L, t)
     titolo(L, T(nome, [chi], 66), 262, p)
     q = ease((t - conta) / 1.0) if t > conta else 0
-    if t > conta - .15: titolo(L, testo([euro(v * q)], 210), 338, ease((t - conta + .15) / .25)); titolo(L, T('lordi', ['lordi, stima'], 60), 552, ease((t - conta) / .3))
-    titolo(L, T('nota', ['Stima a tempo pieno da gennaio 2025,', 'pagamento a febbraio 2027'], 36, CH, 600, 1.2), 636, p)
+    if t > conta - .15: titolo(L, testo([euro(v * q)], 205), 330, ease((t - conta + .15) / .25)); titolo(L, T('lordi', ['lordi (stima)'], 58), 566, ease((t - conta) / .3))
+    titolo(L, T('nota', ['Stima a tempo pieno da gennaio 2025,', 'pagamento a febbraio 2027'], 36, CH, 600, 1.2), 650, p)
 def velo(L, h=760, forza=.93):
     k = ('velo', h)
     if k not in _c: _c[k] = Image.fromarray(np.uint8(np.repeat((np.clip(1.25 - np.arange(h) / h * 1.25, 0, 1) ** .8 * 255 * forza)[:, None], W, 1)))
@@ -115,9 +115,9 @@ def scena(t):
     k = [q for q in ORD if S[q] <= t + 1e-6][-1]; dt = t - S[k]; L = base()
     if k == 's1':
         g = ease((t + .25) / .7); r = cerchio(450); m = r.resize((max(2, int(r.width * g)),) * 2, Image.BILINEAR); metti(L, m, W / 2 - m.width / 2, 1200 - m.height / 2)
-        metti(L, scontorna(clip('s1', dt)), 0, 190); onde(L, t)
+        metti(L, scontorna(clip('s1', dt)), 0, 105); onde(L, t)
         titolo(L, T('t1', ['Quanti arretrati', 'ti spettano?'], 124), 262, max(.35, ease((t + .3) / .5)))
-    elif k == 'inf': persona(L, 'inf', 'Infermiere', 2841, t, S[k], 7.75)
+    elif k == 'inf': persona(L, 'inf', 'Infermiere', 2841, t, S[k], 5.1)
     elif k == 'oss': persona(L, 'oss', 'Operatore socio-sanitario', 2168, t, S[k], 11.65)
     elif k == 'tu':
         c = cerchio(430); z = .75 + .25 * ease(dt / .5); m = c.resize((int(c.width * z),) * 2, Image.BILINEAR); metti(L, m, W / 2 - m.width / 2, 900 - m.height / 2)
@@ -129,15 +129,15 @@ def scena(t):
         titolo(L, T(tit[0], tit, 92 if len(tit[0]) < 20 else 78), 300, 1 if k == 'a5' else ease(dt / .3))
     elif k == 's6':
         im = clip('s6', dt)
-        if 'mf' not in _c: m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(0, 640), (520, 560), (640, 1010), (430, 1180), (330, 1230), (0, 1010)], fill=255); _c['mf'] = m.filter(ImageFilter.GaussianBlur(45))
+        if 'mf' not in _c: m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(0, 640), (520, 560), (640, 1010), (430, 1180), (330, 1230), (0, 1010)], fill=255); ImageDraw.Draw(m).polygon([(230, 1480), (860, 1330), (1000, 1480), (560, 1740), (330, 1740)], fill=255); _c['mf'] = m.filter(ImageFilter.GaussianBlur(45))
         L = Image.composite(im.filter(ImageFilter.GaussianBlur(9)), im, _c['mf']); velo(L); titolo(L, T('t6', ['È una stima,', 'non un cedolino'], 112), 262, ease(dt / .35))
     elif k == 's7':
         L = clip('s7', dt); velo(L, 700); titolo(L, T('t7', ['Compila il modulo,', 'ti arriva via mail'], 102), 262, ease(dt / .35))
     else:
-        c = cerchio(430); metti(L, c, W / 2 - c.width / 2, 960 - c.height / 2); p = ease(dt / .4)
+        c = cerchio(345); metti(L, c, W / 2 - c.width / 2, 900 - c.height / 2); p = ease(dt / .4)
         titolo(L, T('link', ['Link nel post'], 138), 285, p)
-        l = img('logo', 560); q = ease((dt - .3) / .45); card = Image.new('RGBA', (680, l.height + 110), (0, 0, 0, 0)); ImageDraw.Draw(card).rounded_rectangle([0, 0, 679, card.height - 1], 36, fill=B); card.alpha_composite(l, (60, 55)); metti(L, card, 200, 780 + 40 * (1 - q), q)
-        titolo(L, T('cisl', ['CISL FP Padova Rovigo'], 74), 1235, q); titolo(L, T('firma', ['Cifre stimate. Firma definitiva', 'del contratto prevista il 4 gennaio 2027'], 38, B, 600, 1.2), 1390, q); onde(L, t)
+        l = img('logo', 560); q = ease((dt - .3) / .45); card = Image.new('RGBA', (680, l.height + 110), (0, 0, 0, 0)); ImageDraw.Draw(card).rounded_rectangle([0, 0, 679, card.height - 1], 36, fill=B); card.alpha_composite(l, (60, 55)); metti(L, card, 200, 900 - card.height / 2 + 40 * (1 - q), q)
+        titolo(L, T('cisl', ['CISL FP Padova Rovigo'], 74), 1322, q); titolo(L, T('firma', ['Cifre stimate. Firma definitiva', 'del contratto prevista il 4 gennaio 2027'], 38, B, 600, 1.2), 1440, q); onde(L, t)
     sottotitolo(L, t); return L
 # --- sottotitoli: (righe, prima parola, ultima parola) sugli indici di parole.json
 PAR = json.load(open(P('parole.json')))
@@ -150,7 +150,7 @@ for s, n in SOT:
 assert i == len(PAR), (i, len(PAR))
 def sottotitolo(L, t):
     for j, (r, a, b) in enumerate(SUB):
-        f = min(b + .35, SUB[j + 1][1] - .02) if j + 1 < len(SUB) else b + .3
+        f = min([b + .35] + [x[1] - .02 for x in SUB[j + 1:j + 2]] + [v for v in S.values() if v > a + .3])
         if a - .04 <= t < f:
             k = ('sub', j)
             if k not in _c:
