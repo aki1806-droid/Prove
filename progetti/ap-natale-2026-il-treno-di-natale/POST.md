@@ -26,3 +26,7 @@ Immagini e voce realizzate con l'intelligenza artificiale.
 🚂 Se quel treno passasse stanotte, davanti a quale finestra vorresti che si fermasse? Raccontamelo qui. Oppure manda questo video a chi è dietro quella finestra.
 
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
+
+## Archivio
+Copia leggera su HeyGen account 1: https://resource2.heygen.ai/video/588f8adb461548c584f37ed9d327e404/original.mp4
+Costo: 295,49 crediti Higgsfield (preventivo 303 + 9 di voce) e 3 HeyGen 1 per la musica.

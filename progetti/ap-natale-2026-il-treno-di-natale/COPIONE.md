@@ -1,4 +1,4 @@
-# Achille Pagliaro scrittore, 25 dicembre 2026: «Il treno di Natale» (PROPOSTA, da approvare, circa 2 minuti)
+# Achille Pagliaro scrittore, 25 dicembre 2026: «Il treno di Natale» (APPROVATO il 24/12, 2:07)
 
 Dicono che la notte di Natale, a un'ora che gli orologi non segnano, passi un treno.
 Sul tabellone non c'è. Lo sente soltanto chi ha qualcuno che gli manca.
@@ -31,7 +31,7 @@ Scendi.
 
 Buon Natale.
 
-## Scene (18 clip, nessuna immagine ferma)
+## Scene (20 clip; il capotreno, 5, è immagine con movimento perché la clip è stata bloccata dal filtro; aggiunte: abbraccio, treno che riparte, bambino da solo)
 1 stazione vuota, neve · 2 il treno illuminato esce dal buio · 3 l'uomo solo sul binario · 4 sale · 5 il capotreno con l'orologio ·
 6 la madre impasta e canta · 7 la mano sul vetro · 8 il padre corre dietro alla bicicletta rossa · 9 il volto del padre ·
 10 la ragazza sotto l'ombrello · 11 il ragazzo arriva di corsa · 12 due bambini (maschi, capelli corti) che dormono ·
