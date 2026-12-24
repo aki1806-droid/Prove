@@ -174,8 +174,8 @@
   "_qualita": "3 = piena (standard attuale), 2 = buona (uso normale), 1 = solo bozza. PROVVISORIO dal confronto del 13/12: si aggiorna con la scelta alla cieca di Achille.",
   "saldi_ultimi": {
     "_data": "2026-12-24",
-    "higgsfield": 5397.89,
-    "heygen1": 707,
+    "higgsfield": 4750.77,
+    "heygen1": 701,
     "heygen2": 75,
     "elevenlabs": 89945,
     "heygen1_api_usd": 1.11
