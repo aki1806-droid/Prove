@@ -25,3 +25,4 @@ Immagini e voce realizzate con l'intelligenza artificiale.
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 
 **Robin, 24/12/2026 13:48**: post 1384983 (Facebook 29022 e 18051, TikTok, Instagram). YouTube 18260 non inserito: limite di 3 al giorno già pieno.
+Esito finale: Facebook 29022 https://www.facebook.com/29222254387456403, TikTok https://www.tiktok.com/@cislfpaop/video/7722851572849462550, Instagram https://www.instagram.com/reel/DhVPYFRB9fU/. Facebook 18051 rifiutato (pagina bloccata).
