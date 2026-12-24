@@ -27,3 +27,5 @@ Buon Natale a: analisti, architetti, assistenti amministrativi, assistenti dell'
 🤲 Che cosa fanno, ogni giorno, le tue mani? Scrivilo qui sotto con il tuo lavoro. Poi passa la luce: tagga il collega a cui la daresti.
 
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
+
+**Archivio HeyGen 1:** copia leggera 9:16, asset d21f24bc6a0e479289c698a732bbd205
