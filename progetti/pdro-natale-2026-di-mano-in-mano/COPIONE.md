@@ -1,4 +1,4 @@
-# «Di mano in mano» (PROPOSTA, da approvare)
+# «Di mano in mano» (approvato da Achille il 24/12/2026)
 
 Al posto delle finestre: solo mani. Una luce piccola passa di mano in mano, 22 professioni, una inquadratura ciascuna.
 In fondo tutte le mani insieme e la luce al centro. Voce Luca, circa 95 s, 9:16 e 16:9.
@@ -25,3 +25,7 @@ E di mano in mano, sei tornato a casa.
 
 A voi, che siete quelle mani: buon Natale.
 Dalla CISL FP Padova Rovigo.
+
+**Aggiunta del 24/12 (Achille: «devi includere tutte le professioni previste dal contratto»):** dopo «sei tornato a casa» e la dedica,
+sopra la candela scorrono tutti i profili (`professioni.py`): Allegato A del CCNL Comparto Sanità 2022-2024, i profili storici citati
+nelle tabelle delle indennità, la ricerca sanitaria e la dirigenza (medica, veterinaria, sanitaria, delle professioni sanitarie, PTA).
