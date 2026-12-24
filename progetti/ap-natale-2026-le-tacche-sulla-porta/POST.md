@@ -27,3 +27,6 @@ Immagini e voce realizzate con l'intelligenza artificiale.
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 Canali d'autore: YouTube 18261, TikTok 24681, Facebook 12322 e 12323, Instagram 18047.
 Musica: lo stesso tema di «Neve di carta» (la musica nuova è stata rifiutata dal filtro di HeyGen, nessun costo).
+
+Archivio HeyGen 1 (copia leggera 9:16), 24/12/2026: 29b875a8c0f840aab9065a38955e008f
+Costo: 400,05 crediti Higgsfield (preventivo ~401); musica 0.
