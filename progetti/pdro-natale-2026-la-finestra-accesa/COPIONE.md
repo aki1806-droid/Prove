@@ -1,4 +1,4 @@
-# CISL FP, Natale 2026 per tutti i lavoratori della sanità: «La finestra accesa» (BOZZA 2, in attesa di approvazione, circa 80 s)
+# CISL FP, Natale 2026 per tutti i lavoratori della sanità: «La finestra accesa» (APPROVATO il 24/12/2026, voce Luca, 86 s)
 Richiesta di Achille (24/12): non solo la notte; anche tecnico di radiologia, fisioterapista, OSS, tecnico di laboratorio, amministrativo, operatore tecnico.
 
 In ospedale c'è una finestra accesa a ogni ora del giorno.

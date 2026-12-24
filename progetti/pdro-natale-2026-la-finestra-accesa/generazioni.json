@@ -1,0 +1,31 @@
+{
+ "img": {
+  "s1": "9fe16545-aa36-4d7e-ad0e-a50c4743cedf",
+  "s2": "5eaa8781-3179-488f-a04e-1228c13ae47f",
+  "s3": "1a027ae4-dfef-4f62-954a-0730cdc035b0",
+  "s4": "54e0b363-6659-451b-91db-d2ff085f924e",
+  "s5": "a3704e6f-521a-4219-922a-a3f3de2e4c8f",
+  "s6": "29834170-cfcf-4a64-973d-78126d4f0373",
+  "s7": "41024a46-e1db-48ff-80fc-5da844d25d7d",
+  "s8": "16b422c0-e8b1-4600-b514-bad0adba4165",
+  "s9": "a0b95f63-b7bb-401f-a8db-730d6fee5a38",
+  "s10": "dd80c873-6a55-470b-8a7e-0e154762ae52"
+ },
+ "clip": {
+  "s1": "0cc39f75-1528-4c9d-b546-f1b1254f2a5b",
+  "s2": "f71f3ac0-feaf-4f3c-bf56-604e7bc14fc3",
+  "s3": "acd7903a-59e5-4b2f-b307-82a8899cf90d",
+  "s4": "b81a4867-97b5-4a00-9fd6-289cbb66b99d",
+  "s5": "f001c7b7-6814-4584-8b85-091c61f7d1a5",
+  "s6": "24e76273-2f18-458a-b618-ec486f656eda",
+  "s7": "01e0bd41-8c70-40bb-8f9e-970bf099f73e",
+  "s8": "45edb33a-7ecc-4319-ad0f-0e44eadf95fe",
+  "s9": "b362fb3f-0eb0-4ba9-9b4d-87a95b8b1ad0"
+ },
+ "voce": {
+  "voce": "1d79db43-971d-44da-9d56-e955ae11ef08"
+ },
+ "musica_heygen1": {
+  "lyria-4": "c3136b3eff30558faeb8b1db98dbb431"
+ }
+}
