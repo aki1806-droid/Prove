@@ -1,30 +1,42 @@
-# Messaggi WhatsApp per i tre video di Natale
+# Messaggi WhatsApp per i tre video di Natale (versione lunga)
 
 ## 1. Il posto a tavola
 
 🕯️ *Il posto a tavola*
 
-Stanotte, in tante case, ci sarà una sedia vuota.
-È quella di chi sta lavorando: in corsia, in ambulanza, accanto a qualcuno che non può restare solo.
+Stanotte, in tante case, qualcuno apparecchierà per una persona che non c'è.
+Metterà il piatto, il bicchiere, il tovagliolo piegato. Poi guarderà l'orologio e dirà ai bambini: «Arriva domani mattina».
 
-Se quella sedia è la tua, questo video è per te.
-Se è di qualcuno che ami, mandaglielo adesso: gli arriverà tra un campanello e l'altro.
+Quella persona, intanto, sta tenendo la mano a uno sconosciuto. Sta guidando un'ambulanza nella nebbia. Sta rimboccando le coperte a una madre che non è la sua. Sta vedendo nascere un bambino, alle tre di notte, mentre il suo dorme senza averla salutata.
 
-Non è un posto vuoto. *È il posto più pieno della tavola.*
+Nessuno le farà un applauso. Tornerà a casa con la luce del mattino, il segno della mascherina sul viso e la cena da scaldare.
 
-Buon Natale 💚
+Ci hanno insegnato che a Natale conta esserci. È vero. Ma c'è chi, per esserci accanto a qualcuno, deve mancare a qualcun altro. E questo è un modo di voler bene che si vede poco, e pesa tanto.
+
+Se quella sedia è la tua, vogliamo dirti una cosa sola: non è vuota.
+*È il posto più pieno della tavola.*
+
+Se invece è di qualcuno che ami, mandagli questo video adesso. Lo aprirà in un momento di silenzio, tra un campanello e l'altro. E per un minuto sarà a casa.
+
+Buon Natale a chi c'è sempre 💚
 _CISL FP Padova Rovigo_
 
 ## 2. Il tuo nome
 
 ✒️ *Il tuo nome*
 
-Il giorno in cui sei nato, qualcuno ha scritto il tuo nome su un registro.
-Poi qualcuno ti ha consolato al nido, ti ha messo in mano un libro, ha sparso il sale di notte perché tu arrivassi a casa.
+Il giorno in cui sei nato, prima ancora che tu sapessi di averne uno, qualcuno ha scritto il tuo nome su un registro. Con cura, lettera per lettera. Per lo Stato, sei cominciato lì.
 
-Non sai come si chiamano. Sono le persone del servizio pubblico.
+Poi qualcuno ti ha asciugato le lacrime al nido, la mattina in cui tua madre è uscita in fretta per non farti vedere le sue. Qualcuno ti ha messo in mano un libro. Qualcuno ha fermato le auto per farti attraversare. Qualcuno ha sparso il sale di notte, mentre dormivi, perché al mattino la strada fosse solo una strada.
 
-Se sei una di loro, questo video è per te. Se ne conosci una, mandaglielo, e scrivi il suo nome accanto al grazie.
+E un giorno qualcuno ha bussato alla porta di tua madre, quando era rimasta sola.
+
+Non sai come si chiamano. Non te lo hanno mai detto, e tu forse non lo hai mai chiesto. Hanno fatto il loro lavoro e sono tornati a casa. Ma se metti in fila quei gesti, uno dopo l'altro, ti accorgi che lì dentro c'è la tua vita.
+
+Il servizio pubblico è questo: persone che si prendono cura di altre persone, senza sapere se qualcuno se ne accorgerà.
+
+Se sei una di loro, stasera siamo noi a dirtelo: ce ne siamo accorti.
+Se ne conosci una, mandale questo video. E accanto al grazie scrivi il suo nome. Per una volta, il suo.
 
 *A te, che da sempre scrivi i nomi degli altri: buon Natale* 💚
 _CISL FP Padova Rovigo_
@@ -33,12 +45,19 @@ _CISL FP Padova Rovigo_
 
 ✨ *La finestra accesa*
 
-In ospedale c'è una finestra accesa a ogni ora del giorno.
-Dietro c'è chi spinge un carrello all'alba, chi accompagna, chi cerca una risposta in una goccia, chi conta il primo passo, chi pettina un uomo anziano perché arrivano i nipoti.
+C'è una finestra, in ospedale, che non si spegne mai.
 
-Un giorno quella finestra l'abbiamo guardata tutti. E ci siamo sentiti meno soli.
+Alle sei del mattino, dietro quella luce, qualcuno spinge un carrello in un corridoio vuoto. Alle otto qualcuno alza gli occhi dallo schermo, vede la paura in un viso e dice: «Venga, l'accompagno». Alle dieci qualcuno ti chiede di non respirare, e trattiene il fiato insieme a te. A mezzogiorno qualcuno cerca, in una goccia, la risposta che una famiglia aspetta da giorni.
+Alle tre qualcuno conta un passo. Uno solo, ma è il primo.
+Alle cinque qualcuno pettina un uomo anziano, piano, perché stanno arrivando i nipoti e lui vuole essere bello.
+E quando fa buio, qualcuno si siede accanto a un letto. Qualcun altro lascia accesa la luce piccola.
 
-Manda questo video a chi la tiene accesa, qualunque lavoro faccia nella sanità.
+Sono lavori diversi, e di alcuni non si parla quasi mai. Ma se ne manca uno, quella finestra si spegne.
 
-*Buon Natale a te, che sei quella luce* 💚
+Prima o poi l'abbiamo guardata tutti. Da un letto, contando le ore. O dalla strada, con le chiavi della macchina in mano e nessuna voglia di andare via. Non sapevamo chi ci fosse, là dentro. Sapevamo che c'era qualcuno. E bastava a farci sentire meno soli.
+
+Se quel qualcuno sei tu, qualunque sia la tua divisa o la tua scrivania, questo video è per te.
+Mandalo a chi tiene accesa la luce insieme a te.
+
+*A te, che la tieni accesa: buon Natale* 💚
 _CISL FP Padova Rovigo_
