@@ -25,3 +25,7 @@ Immagini e voce realizzate con l'intelligenza artificiale.
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 
 Archivio HeyGen 1 (copia leggera 9:16) caricato il 24/12/2026: due asset, 751c037dbc6748cb827b1d646ca682dc e 87b6bf12a2144c79bab5938310c25e22 (uno per ciascun video di Natale).
+
+## Pubblicato
+24/12/2026, 10:31, Robin post 1384225 (9:16): YouTube 18261 https://www.youtube.com/watch?v=rR2yhZIAlRE, TikTok 24681,
+Facebook 12322 e 12323, Instagram 18047. Etichetta IA e due commenti.
