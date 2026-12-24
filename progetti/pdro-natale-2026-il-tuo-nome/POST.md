@@ -25,3 +25,5 @@ Immagini e voce realizzate con l'intelligenza artificiale.
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 
 **Robin, 24/12/2026 13:46**: post 1384982. Pubblicato su Facebook 29022 https://www.facebook.com/1184328510980303, TikTok, Instagram https://www.instagram.com/reel/DhVPDZ0uI6N/. Facebook 18051 rifiutato (pagina bloccata). YouTube 18260 non inserito: limite di 3 al giorno già pieno.
+
+**Telegram «Sanità Social Club»** (profilo 30477): pubblicato il 24/12/2026, post Robin 1385195, messaggio 174.

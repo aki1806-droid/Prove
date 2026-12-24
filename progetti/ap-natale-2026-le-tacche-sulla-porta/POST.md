@@ -1,0 +1,29 @@
+# «Le tacche sulla porta»: testi dei post (non programmati: prima lo vede Achille)
+**Titolo YouTube:** Le tacche sulla porta · Una storia di Natale di Achille Pagliaro
+
+**Testo**
+In una casa, sullo stipite di una porta, ci sono delle tacche. A matita. ✏️
+
+Ogni Natale un padre misurava i suoi due bambini. Il piccolo si alzava sulle punte. Lui lo vedeva, e faceva finta di niente.
+Poi, un anno, la matita è rimasta nel cassetto. Nessuno ti avvisa, quando è l'ultima tacca.
+
+I figli crescono. I padri, un Natale alla volta, si fanno più piccoli.
+E c'è un punto, su ogni porta, in cui ci si guarda negli occhi.
+
+Se stanotte sei lì, non misurare niente. Abbraccia.
+
+Buon Natale.
+Achille Pagliaro
+
+Immagini e voce realizzate con l'intelligenza artificiale.
+#BuonNatale #LeTaccheSullaPorta #AchillePagliaro #Padri #Figli
+
+**Commento 1 (altri canali)**
+📲 Le mie parole continuano anche sugli altri canali: Achille Pagliaro su YouTube e Facebook, Cartografi dell'Anima su Instagram e TikTok.
+
+**Commento 2 (nello stile del post)**
+✏️ C'è una porta con le tacche, nella tua casa o in quella dei tuoi? Raccontamela qui. Oppure manda questo video a chi, una volta, ha fatto finta di niente.
+
+Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
+Canali d'autore: YouTube 18261, TikTok 24681, Facebook 12322 e 12323, Instagram 18047.
+Musica: lo stesso tema di «Neve di carta» (la musica nuova è stata rifiutata dal filtro di HeyGen, nessun costo).

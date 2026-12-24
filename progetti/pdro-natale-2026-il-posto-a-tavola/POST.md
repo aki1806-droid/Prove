@@ -25,3 +25,5 @@ Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 Archivio HeyGen 1 (copia leggera 9:16) caricato il 24/12/2026: due asset, 751c037dbc6748cb827b1d646ca682dc e 87b6bf12a2144c79bab5938310c25e22 (uno per ciascun video di Natale).
 
 **Robin, 24/12/2026 13:44**: post 1384981. Pubblicato su Facebook 29022 https://www.facebook.com/1823496746451038, TikTok, Instagram https://www.instagram.com/reel/DhVO1BEA1mo/. Facebook 18051 rifiutato (pagina bloccata). YouTube 18260 non inserito: limite di 3 al giorno già pieno.
+
+**Telegram «Sanità Social Club»** (profilo 30477): pubblicato il 24/12/2026, post Robin 1385194, messaggio 173.

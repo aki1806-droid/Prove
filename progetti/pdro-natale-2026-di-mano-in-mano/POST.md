@@ -29,3 +29,5 @@ Buon Natale a: analisti, architetti, assistenti amministrativi, assistenti dell'
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 
 **Archivio HeyGen 1:** copia leggera 9:16, asset d21f24bc6a0e479289c698a732bbd205
+
+**Telegram «Sanità Social Club»** (profilo 30477): pubblicato il 24/12/2026, post Robin 1385197, messaggio 176.
