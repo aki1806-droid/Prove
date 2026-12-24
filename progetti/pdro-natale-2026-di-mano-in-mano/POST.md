@@ -1,4 +1,4 @@
-# «Di mano in mano»: testi dei post (non programmati)
+# «Di mano in mano»: testi dei post
 **Titolo YouTube:** Di mano in mano · Buon Natale a tutte le professioni della sanità · CISL FP Padova Rovigo
 
 **Testo (Instagram, TikTok, Facebook)**
@@ -31,3 +31,6 @@ Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 **Archivio HeyGen 1:** copia leggera 9:16, asset d21f24bc6a0e479289c698a732bbd205
 
 **Telegram «Sanità Social Club»** (profilo 30477): pubblicato il 24/12/2026, post Robin 1385197, messaggio 176.
+
+**Programmato il 24/12/2026 (chiesto da Achille) per il 25/12 alle 9:00:** post Robin 1386341 (Instagram 18045, TikTok 18053) e
+1386342 (Facebook 29022 e 18051, con l'elenco completo delle professioni). YouTube 18260 escluso: il 25/12 ha già 4 video in calendario.
