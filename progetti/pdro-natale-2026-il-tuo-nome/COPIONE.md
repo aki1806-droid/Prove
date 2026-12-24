@@ -1,4 +1,4 @@
-# CISL FP, Natale 2026 per tutto il pubblico impiego: «Il tuo nome» (DA APPROVARE, circa 65 s)
+# CISL FP, Natale 2026 per tutto il pubblico impiego: «Il tuo nome» (APPROVATO il 24/12/2026, circa 65 s)
 Il giorno in cui sei nato, qualcuno ha scritto il tuo nome. Per la prima volta, in un registro.
 Qualcuno ti ha asciugato le lacrime, il primo giorno di nido.
 Qualcuno ti ha messo in mano un libro, in una biblioteca silenziosa.

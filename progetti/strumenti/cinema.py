@@ -19,7 +19,7 @@ class Film:
             f = s.P('clip', c['clip'] + '.mp4'); d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', f]).split()[0]) - c.get('da', 0)
             r = min(max((s.fine(i) + s.diss - c['t']) / d, 1), 1.5)
             return ['ffmpeg', '-v', 'error', '-y', '-ss', str(c.get('da', 0)), '-i', f, '-vf', f'setpts={r}*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase,crop={W}:{H},unsharp=5:5:0.45', '-t', str(s.fine(i) - c['t'] + s.diss + .1), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-g', '15', '-threads', '1', s.P('lavoro', f'c{i}.mp4')]
-        L = [cmd(i, c) for i, c in enumerate(s.scene) if 'clip' in c]
+        L = [cmd(i, c) for i, c in enumerate(s.scene) if 'clip' in c and os.path.exists(s.P('clip', c['clip'] + '.mp4')) and not os.path.exists(s.P('lavoro', f'c{i}.mp4'))]  # per rifare una clip si cancella lavoro/cN.mp4
         with Pool(4) as p: p.map(_run, L, 1)
     def video(s, i, dt):
         n = int(dt * FPS); r = s.r.get(i)
