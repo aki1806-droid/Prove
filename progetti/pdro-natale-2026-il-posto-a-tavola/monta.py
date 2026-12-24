@@ -9,4 +9,4 @@ TESTI = [dict(s='Il posto\na tavola', px=150, y=210, da=.9, a=7.6), dict(s='È N
          dict(s='Il posto più pieno\ndella tavola', px=104, it=True, y=250, da=53.1, a=57.0, velo=.35), dict(s='Buon Natale', px=168, y=190, da=57.9, velo=.45), dict(s="a chi c'è sempre", px=100, it=True, y=385, col=O, da=58.9), dict(logo=1, y=590, da=60.6, largo=360)]
 VOCE = [(0, 4.85, 2.4), (5.42, 10.85, 8.7), (11.44, 14.4, 15.1), (14.6, 17.0, 19.0), (17.28, 20.3, 22.6), (20.5, 23.8, 26.9), (24.0, 27.95, 31.0), (28.76, 33.1, 36.1), (33.57, 37.4, 41.6), (38.17, 42.85, 46.9), (42.94, 45.45, 53.0), (46.0, 48.45, 58.0), (48.64, 51.0, 60.9)]
 F = Film(Q, 67.5, SCENE, TESTI, neve=lambda t: .55 * min(1, max(0, (t - 52) / 4)), logo='logo.webp')
-if __name__ == '__main__': F.main(VOCE, 'm.mp3', "if(lt(t,52),0.17+0.10*max(0,1-t/3),if(lt(t,58),0.17+0.05*(t-52)/6,if(lt(t,63),0.22,min(0.75,0.22+0.2*(t-63)))))", 'Il_posto_a_tavola')
+if __name__ == '__main__': F.main(VOCE, 'm.mp3', "if(lt(t,14),1.0-0.03*t,if(lt(t,36),0.58-0.004*(t-14),if(lt(t,61),0.5,min(0.85,0.5+0.1*(t-61)))))", 'Il_posto_a_tavola')

@@ -1,4 +1,4 @@
-# Achille Pagliaro scrittore, Natale 2026: «Neve di carta» (DA APPROVARE, circa 70 s)
+# Achille Pagliaro scrittore, Natale 2026: «Neve di carta» (APPROVATO il 24/12/2026, circa 70 s)
 Dove vanno le parole che non abbiamo detto?
 Quel «mi manchi» rimasto in gola. Quello «scusa» scritto e cancellato. Quel «ti voglio bene» rimandato a domani.
 Io credo che non si perdano.

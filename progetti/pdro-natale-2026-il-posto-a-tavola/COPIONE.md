@@ -1,4 +1,4 @@
-# CISL FP, auguri di Natale 2026: «Il posto a tavola» (DA APPROVARE, circa 65 s)
+# CISL FP, auguri di Natale 2026: «Il posto a tavola» (APPROVATO il 24/12/2026, circa 65 s)
 La notte di Natale, in tante case, c'è un posto vuoto a tavola.
 Il piatto è coperto con un altro piatto, perché resti caldo. Nessuno lo tocca.
 È di chi stanotte tiene la mano a uno sconosciuto.

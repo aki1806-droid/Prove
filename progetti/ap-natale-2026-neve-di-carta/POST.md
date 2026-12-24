@@ -1,0 +1,27 @@
+# «Neve di carta»: testi dei post (non programmati)
+**Titolo YouTube:** Neve di carta · Una storia di Natale di Achille Pagliaro
+
+**Testo**
+Dove vanno le parole che non abbiamo detto?
+
+Io credo che non si perdano. Restano lassù, tutto l'anno, ad aspettare. Poi, una notte sola, diventano leggere. E scendono.
+Noi la chiamiamo neve. ❄️
+
+Stanotte, se nevica, non ripararti.
+E se non nevica, dillo tu.
+
+Buon Natale.
+Achille Pagliaro
+
+Immagini e voce realizzate con l'intelligenza artificiale.
+#BuonNatale #NeveDiCarta #AchillePagliaro #Parole
+
+**Commento 1 (altri canali)**
+📲 Le mie parole continuano anche sugli altri canali: Achille Pagliaro su YouTube e Facebook, Cartografi dell'Anima su Instagram e TikTok.
+
+**Commento 2 (nello stile del post)**
+❄️ Qual è la parola che non hai ancora detto? Scrivila qui, anche senza dire a chi. Oppure manda questo video a chi la sta aspettando.
+
+Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
+
+Archivio HeyGen 1 (copia leggera 9:16) caricato il 24/12/2026: due asset, 751c037dbc6748cb827b1d646ca682dc e 87b6bf12a2144c79bab5938310c25e22 (uno per ciascun video di Natale).

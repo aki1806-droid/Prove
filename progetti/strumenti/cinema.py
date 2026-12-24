@@ -88,19 +88,20 @@ class Film:
             l = Image.open(s.P(s.logo)).convert('RGBA'); w = x.get('largo', 380); l = l.resize((w, round(l.height * w / l.width)), Image.LANCZOS); c = Image.new('RGBA', (w + 70, l.height + 56), (0, 0, 0, 0)); ImageDraw.Draw(c).rounded_rectangle([0, 0, c.width - 1, c.height - 1], 28, fill=(255, 255, 255)); c.alpha_composite(l, (35, 28)); s.c['targa'] = c
         return s.c['targa']
     def pezzo(s, a):
-        i, da, b = a; o = s.P('lavoro', f'p{i}.mp4'); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-threads', '1', o], stdin=subprocess.PIPE)
+        i, da, b = a; o = s.P('lavoro', f'p{i}.mp4'); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-threads', '1', o], stdin=subprocess.PIPE)
         for n in range(da, b): p.stdin.write(s.fr(n / FPS).tobytes())
         p.stdin.close(); assert p.wait() == 0; s.r.clear(); return o
     def render(s):
         N = int(s.dur * FPS); k = 12; st = [round(N * i / k) for i in range(k + 1)]
-        with Pool(4) as po: out = po.map(s.pezzo, [(i, st[i], st[i + 1]) for i in range(k)], 1)
+        global _F; _F = s
+        with Pool(4) as po: out = po.map(_pezzo, [(i, st[i], st[i + 1]) for i in range(k)], 1)
         open(s.P('lavoro', 'l.txt'), 'w').write(''.join(f"file '{o}'\n" for o in out)); _run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', s.P('lavoro', 'l.txt'), '-c', 'copy', s.P('lavoro', 'muto.mp4')]); [os.remove(o) for o in out]
     def audio(s, voce, musica, volume, nome):
         """voce: (da, a, quando) nel grezzo -> nel video; volume: espressione ffmpeg per la musica"""
         f = [f'[0:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15.5:TP=-2:LRA=11,aresample=48000,asplit={len(voce)}' + ''.join(f'[a{i}]' for i in range(len(voce)))]
         for i, (a, b, q) in enumerate(voce): f.append(f'[a{i}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b - a - .12}:d=0.12,adelay={int(q * 1000)}:all=1[b{i}]')
-        f.append(''.join(f'[b{i}]' for i in range(len(voce))) + f'amix=inputs={len(voce)}:normalize=0:duration=longest,apad,atrim=0:{s.dur}[v]')
-        f.append(f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{s.dur},volume='{volume}':eval=frame,afade=t=in:d=1.2,afade=t=out:st={s.dur - 3}:d=3[m]"); f.append('[v][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8:level=disabled[o]')
+        f.append(''.join(f'[b{i}]' for i in range(len(voce))) + f'amix=inputs={len(voce)}:normalize=0:duration=longest,aresample=48000:async=1:first_pts=0,apad,atrim=0:{s.dur},asplit[v][sc]')
+        f.append(f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{s.dur},volume='{volume}':eval=frame,afade=t=in:d=1.2,afade=t=out:st={s.dur - 3}:d=3[m0]"); f.append('[m0][sc]sidechaincompress=threshold=0.02:ratio=2.6:attack=120:release=1100[m]'); f.append('[v][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8:level=disabled[o]')
         o = s.P('output', nome + '_9x16.mp4'); os.makedirs(s.P('output'), exist_ok=True)
         _run(['ffmpeg', '-v', 'error', '-y', '-i', s.P('voce', 'voce.mp3'), '-i', s.P('musica', musica), '-i', s.P('lavoro', 'muto.mp4'), '-filter_complex', ';'.join(f), '-map', '2:v', '-map', '[o]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(s.dur), o])
         r = subprocess.run(['ffmpeg', '-i', o, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; print(o, re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1])
@@ -114,4 +115,5 @@ class Film:
         elif 'audio' in a: s.audio(voce, musica, volume, nome)
         elif 'largo' in a: s.largo(nome)
         else: s.render()
+def _pezzo(a): return _F.pezzo(a)
 def _run(c): subprocess.run(c, check=True)
