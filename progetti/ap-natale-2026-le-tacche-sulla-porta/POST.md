@@ -35,3 +35,14 @@ Costo: 400,05 crediti Higgsfield (preventivo ~401); musica 0.
 24/12/2026, ore 22:00, Robin post 1385256 (9:16), chiesto da Achille: pagine d'autore (YouTube 18261, TikTok 24681, Instagram 18047,
 Facebook 12322 e 12323) e La Parola Giusta (YouTube 18259, TikTok 21613, Facebook 20523, Instagram 20526). Etichetta IA e due commenti
 (nel commento sugli altri canali è citata anche La Parola Giusta).
+
+## Pubblicato (24/12/2026 ore 22:00, 9 su 9)
+- YouTube Achille Pagliaro https://www.youtube.com/watch?v=GLh3o_bgCYs
+- YouTube La Parola Giusta https://www.youtube.com/watch?v=-njTeL-uSwU
+- Instagram cartografidellanima https://www.instagram.com/reel/DhWH1C-TBu9/
+- Instagram laparolagiustaofficial https://www.instagram.com/reel/DhWHxGzufo_/
+- TikTok Cartografi dell'Anima https://www.tiktok.com/@cartografidellanima/video/7722978725607804183
+- TikTok La Parola Giusta https://www.tiktok.com/@laparolagiustaofficial/video/7722978721971358998
+- Facebook Achille Pagliaro https://www.facebook.com/1179562184628493
+- Facebook La Rotta Giusta https://www.facebook.com/1696614705495691
+- Facebook La Parola Giusta https://www.facebook.com/2053942388615988
