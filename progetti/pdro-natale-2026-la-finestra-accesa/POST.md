@@ -23,3 +23,5 @@ Immagini e voce realizzate con l'intelligenza artificiale.
 🪟 A che ora si accende la tua finestra? Scrivilo qui sotto, con il lavoro che fai. Oppure tagga il collega che la tiene accesa insieme a te.
 
 Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
+
+**Robin, 24/12/2026 13:48**: post 1384983 (Facebook 29022 e 18051, TikTok, Instagram). YouTube 18260 non inserito: limite di 3 al giorno già pieno.
