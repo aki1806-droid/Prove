@@ -16,9 +16,9 @@ SCENE = [dict(t=0, clip='s1', z=(1, 1.03)), dict(t=s('cucina', -.8), clip='s2', 
          dict(t=s('prato', -.8), clip='s5', z=(1, 1.04)), dict(t=s('nata', -.5), clip='s6', z=(1, 1.04)), dict(t=s('portello', -.8), clip='s7', z=(1, 1.04)), dict(t=s('sedia', -.8), clip='s8', z=(1, 1.03)), dict(t=s('anche', -.5), clip='s9', z=(1, 1.06)),
          dict(t=s('nessuno', -.8), img='s2', z=(1.75, 1.9), c=(.52, .36)), dict(t=s('nessuno', 2.0), img='s5', z=(1.8, 1.95), c=(.3, .33)), dict(t=s('forse', .6), img='s7', z=(1.8, 1.95), c=(.5, .4)),
          dict(t=s('voi', -.7), clip='s10', z=(1, 1.04)), dict(t=s('pavimento', -.4), clip='s11', z=(1, 1.03)), dict(t=s('esame', -.5), clip='s12', z=(1, 1.04)), dict(t=s('agenda', -.4), clip='s13', z=(1, 1.04)), dict(t=s('letto', -.5), clip='s14', z=(1, 1.03)),
-         dict(t=s('riparato', -.5), clip='s15', z=(1, 1.04)), dict(t=s('studiato', -.5), clip='s16', z=(1, 1.04)), dict(t=s('turno', -.9), clip='s17', z=(1, 1.06), c=(.5, .3)), dict(t=s('quelle', -1.3), img='s18', z=(1.9, 1.5), c=(.62, .72)), dict(t=s('natale', -1.5), img='s18', z=(1.0, 1.08), c=(.5, .75))]  # la clip s18 ha il fumo che esce dai campanili: non usata
-TESTI = [dict(s='Le luci\ndi Padova', px=176, it=True, w=500, y=190, da=.9, a=6.2), dict(s='Buon Natale', px=172, it=True, w=500, y=130, da=T['natale'] - .1), dict(s='a chi lavora\nnell’Azienda Ospedale\nUniversità di Padova', px=84, it=True, w=500, y=325, da=T['natale'] + .9),
-         dict(logo=1, y=665, da=T['cisl'] - .1, largo=360)]
+         dict(t=s('riparato', -.5), clip='s15', z=(1, 1.04)), dict(t=s('studiato', -.5), clip='s16', z=(1, 1.04)), dict(t=s('turno', -.9), clip='s17', z=(1, 1.06), c=(.5, .3)), dict(t=s('quelle', -1.3), img='s18', z=(1.9, 1.5), c=(.62, .72)), dict(t=s('natale', -1.5), img='s18', z=(1.08, 1.0), c=(.5, .75))]  # la clip s18 ha il fumo che esce dai campanili: non usata
+TESTI = [dict(s='Le luci\ndi Padova', px=176, it=True, w=500, y=190, da=.9, a=6.2), dict(s='Buon Natale', px=160, it=True, w=500, y=70, da=T['natale'] - .1), dict(s='a chi lavora\nnell’Azienda Ospedale\nUniversità di Padova', px=76, it=True, w=500, y=245, da=T['natale'] + .9),
+         dict(logo=1, y=560, da=T['cisl'] - .1, largo=310)]
 NEVE = lambda t: .75 * ease((t - T['quelle'] + .8) / 3)
 F = Film(Q, FINE, SCENE, TESTI, neve=NEVE, logo='logo.webp')
 if __name__ == '__main__':
