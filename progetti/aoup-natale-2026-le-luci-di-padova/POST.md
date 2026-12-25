@@ -61,3 +61,6 @@ CISL FP Padova Rovigo
 ## Pubblicazione (chiesta da Achille, «Pubblica Ora», 25/12/2026)
 - Post Robin 1389333, lanciato alle 14:17: Instagram 18045, TikTok 18053, Facebook 29022 e 18051, Telegram 30477.
 - Post Robin 1389334: YouTube 18260 programmato per il 30/12/2026 alle 20:00 (il 25/12 il limite di Robin era già raggiunto).
+- Instagram https://www.instagram.com/reel/DhX3a4fOIwu/ · TikTok https://www.tiktok.com/@cislfpaop/video/7723230165383302422 · Facebook Sanità Social Club https://www.facebook.com/2054233098602490
+- Telegram: file pieno rifiutato (troppo grande, 82 MB); ripubblicato con la copia leggera, post Robin 1389355, messaggio 182. Per Telegram usare sempre la copia leggera.
+- Facebook 18051: rifiutato («flagged»), pagina bloccata dal 18/11.
