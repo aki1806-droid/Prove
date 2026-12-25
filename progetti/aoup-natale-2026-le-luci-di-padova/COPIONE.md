@@ -1,4 +1,4 @@
-# «Le luci di Padova»: auguri a tutti i lavoratori dell'Azienda Ospedale-Università di Padova (BOZZA, 25/12/2026, da approvare)
+# «Le luci di Padova»: auguri a tutti i lavoratori dell'Azienda Ospedale-Università di Padova (APPROVATO il 25/12/2026)
 
 Stasera, a Padova, si accendono le luci.
 
