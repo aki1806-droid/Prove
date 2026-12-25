@@ -35,3 +35,6 @@ Buon Natale, ai miei delegati.
 11 il ritorno a casa in silenzio · 12 il delegato in divisa che esce dal turno e apre l'agenda · 13 la donna della lettera che dorme serena ·
 14 mani che si stringono · 15 a casa, il piatto coperto tenuto in caldo · 16 i delegati insieme, volti diversi, abbraccio ·
 17 il delegato si risiede, il figlio riprende il racconto · 18 il telefono squilla, un'altra mano lo prende: «Rispondo io»
+
+## Logo (Achille, 25/12/2026)
+Nel finale il logo **CISL FP Padova Rovigo** completo (`logo.webp`), su targa bianca perché le scritte verdi e rosse si leggano.
