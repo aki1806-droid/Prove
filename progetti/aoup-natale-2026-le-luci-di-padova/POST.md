@@ -55,3 +55,5 @@ Quelle luci, un po', le avete accese voi.
 
 Achille Pagliaro
 CISL FP Padova Rovigo
+
+**Archivio HeyGen 1:** copia leggera 9:16, asset 01af8f3940c04a40b6d1122a24b0bb4f
