@@ -1,4 +1,4 @@
-# «Rispondo io»: auguri e grazie ai delegati CISL FP, 25/12/2026 (PROPOSTA, da approvare, circa 2 minuti)
+# «Rispondo io»: auguri e grazie ai delegati CISL FP, 25/12/2026 (APPROVATO il 25/12)
 
 C'è un telefono che squilla sempre all'ora sbagliata.
 A cena. La domenica. Mentre tuo figlio ti sta raccontando una cosa.
