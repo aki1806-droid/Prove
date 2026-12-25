@@ -14,7 +14,7 @@ for _n, a, b, g in S: _t += g; T[_n] = round(_t, 2); VOCE.append((a, b, T[_n]));
 FINE = round(_t + 6.5)
 s = lambda n, d=-.6: round(T[n] + d, 2)
 SCENE = [dict(t=0, clip='s1', z=(1, 1.03)), dict(t=s('sotto'), clip='s2', z=(1, 1.03)), dict(t=s('arco', -.9), clip='s3', z=(1, 1.05), c=(.5, .3)), dict(t=s('appoggiano', -.5), clip='s4', z=(1, 1.05)),
-         dict(t=s('tu', -1.0), clip='s5', z=(1, 1.06), c=(.5, .6)), dict(t=s('storti', -.5), img='s6', z=(1.05, 1.16), c=(.5, .6)), dict(t=s('porta', -.5), clip='s7', z=(1, 1.03)), dict(t=s('riunione', -.4), clip='s8', z=(1, 1.03)),
+         dict(t=s('tu', -1.0), clip='s5', z=(1, 1.06), c=(.5, .6)), dict(t=s('storti', -.5), img='s6', z=(1.05, 1.16), c=(.5, .6)), dict(t=s('porta', -.5), clip='s7', r=.66, z=(1, 1.03)), dict(t=s('riunione', -.4), clip='s8', z=(1, 1.03)),
          dict(t=s('niente', -.9), clip='s9', z=(1, 1.04)), dict(t=s('sedia', 2.2), clip='s10', z=(1, 1.03)), dict(t=s('bravo', -.8), clip='s11', z=(1, 1.03)), dict(t=s('bravi', -.4), clip='s12', z=(1, 1.02)), dict(t=s('parla', -.7), img='s11', z=(1.5, 1.6), c=(.5, .5)), dict(t=s('peso', -.4), img='s12', z=(1.35, 1.5), c=(.3, .45)),
          dict(t=s('visto', -.4), img='s10', z=(1.7, 1.85), c=(.7, .6)), dict(t=s('inverni', -.9), clip='s13', z=(1, 1.04)), dict(t=s('leggero', -.6), clip='s14', z=(1, 1.05)), dict(t=s('meta', -.9), img='s3', z=(1.25, 1.4), c=(.5, .28)),
          dict(t=s('mezzo', -.5), clip='s15', z=(1, 1.05)), dict(t=s('grazie', -1.4), img='s5', z=(1.5, 1.7), c=(.5, .55)), dict(t=s('anni', -.7), clip='s16', z=(1.0, 1.0))]
