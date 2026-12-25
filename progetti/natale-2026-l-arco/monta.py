@@ -19,7 +19,7 @@ SCENE = [dict(t=0, clip='s1', z=(1, 1.03)), dict(t=s('sotto'), clip='s2', z=(1, 
          dict(t=s('visto', -.4), img='s10', z=(1.7, 1.85), c=(.7, .6)), dict(t=s('inverni', -.9), clip='s13', z=(1, 1.04)), dict(t=s('leggero', -.6), clip='s14', z=(1, 1.05)), dict(t=s('meta', -.9), img='s3', z=(1.25, 1.4), c=(.5, .28)),
          dict(t=s('mezzo', -.5), clip='s15', z=(1, 1.05)), dict(t=s('grazie', -1.4), img='s5', z=(1.5, 1.7), c=(.5, .55)), dict(t=s('anni', -.7), clip='s16', z=(1.0, 1.0))]
 _f = os.path.join(Q, 'voce', 'nome.txt'); NOME = open(_f).read().strip() if os.path.exists(_f) else ''
-TESTI = [dict(s='L’arco', px=210, it=True, w=500, y=260, da=.9, a=T['sotto'] - .4), dict(s='Buon Natale' + (',\n' + NOME if NOME else ''), px=170, it=True, w=500, y=330, da=T['natale'] - .1)]
+TESTI = [dict(s='L’arco', px=230, it=True, w=500, y=1290, da=.9, a=T['sotto'] - .4), dict(s='Buon Natale' + (',\n' + NOME if NOME else ''), px=150, it=True, w=500, y=350, da=T['natale'] - .1)]
 NEVE = lambda t: 0
 F = Film(Q, FINE, SCENE, TESTI, neve=NEVE)
 if __name__ == '__main__':
