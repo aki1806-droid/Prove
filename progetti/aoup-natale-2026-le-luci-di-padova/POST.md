@@ -57,3 +57,7 @@ Achille Pagliaro
 CISL FP Padova Rovigo
 
 **Archivio HeyGen 1:** copia leggera 9:16, asset 01af8f3940c04a40b6d1122a24b0bb4f
+
+## Pubblicazione (chiesta da Achille, «Pubblica Ora», 25/12/2026)
+- Post Robin 1389333, lanciato alle 14:17: Instagram 18045, TikTok 18053, Facebook 29022 e 18051, Telegram 30477.
+- Post Robin 1389334: YouTube 18260 programmato per il 30/12/2026 alle 20:00 (il 25/12 il limite di Robin era già raggiunto).
