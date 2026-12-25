@@ -25,3 +25,7 @@ Per una volta, *rispondo io*.
 Buon Natale, ai miei delegati. 🎄
 
 Achille
+
+## Archivio
+
+Copia leggera (2:07): https://resource2.heygen.ai/video/d3408f5c9bb04d4ea378e6b656dde920/original.mp4
