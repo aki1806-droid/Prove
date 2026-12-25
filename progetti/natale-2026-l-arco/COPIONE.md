@@ -1,4 +1,4 @@
-# «L'arco»: auguri di Natale di Achille alla sua collega (proposta del 25/12/2026, DA APPROVARE)
+# «L'arco»: auguri di Natale di Achille alla sua collega (proposta del 25/12/2026, APPROVATA da Achille il 25/12 («Approvo, parti»), Cinema sulle copertine su Higgsfield, voce Achille-1, niente avatar ne logo, solo WhatsApp)
 Video personale, verticale, circa due minuti. Il nome non si scrive nel repository (pubblico).
 La collega non si mostra in volto: mani, spalle, due sedie, portici di Padova.
 
