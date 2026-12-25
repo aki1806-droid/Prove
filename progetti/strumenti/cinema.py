@@ -3,7 +3,7 @@ Ogni progetto ha un monta.py con: W,H fissi 1080x1920, SCENE, TESTI, VOCE (tagli
 import os, sys, math, re, subprocess
 from multiprocessing import Pool
 import numpy as np, av
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 W, H, FPS = 1080, 1920, 30
 ease = lambda x: (lambda q: q * q * (3 - 2 * q))(min(max(x, 0), 1))
 class Film:
@@ -74,7 +74,7 @@ class Film:
             G = Image.new('L', (W // 2, H // 2)); dr = ImageDraw.Draw(G)
             for a, b, c, e, f, g in s.fiocchi[:int(150 * min(n, 1))]:
                 r = 1 + 4 * c ** 3; y = (b * 1100 + t * (26 + 70 * c)) % 1040 - 40; x = (a * 620 + 26 * math.sin(t * (.4 + e) + f * 6) + t * 7) % 600 - 30; dr.ellipse([x - r, y - r, x + r, y + r], fill=int(110 + 130 * g))
-            G = G.filter(ImageFilter.GaussianBlur(1.2)).resize((W, H), Image.BILINEAR); L.paste((255, 240, 212), (0, 0), G)
+            G = G.filter(ImageFilter.GaussianBlur(1.2)).resize((W, H), Image.BILINEAR); G = ImageChops.multiply(G, s.finestra()) if getattr(s, 'vetro', None) else G; L.paste((255, 240, 212), (0, 0), G)
         for x in s.testi:
             a = s.alfa(x, t)
             if a > .01:
@@ -82,6 +82,10 @@ class Film:
                 if a < .995: im.putalpha(im.getchannel('A').point(lambda q: int(q * a)))
                 L.paste(im, ((W - im.width) // 2, int(x['y'] + 14 * (1 - ease((t - x['da']) / 1.2)))), im)
         return L if buio > .999 else Image.blend(Image.new('RGB', (W, H)), L, buio)
+    def finestra(s):
+        """neve solo dentro il riquadro s.vetro = (x0, y0, x1, y1), con bordo morbido"""
+        if 'fin' not in s.c: m = Image.new('L', (W, H)); ImageDraw.Draw(m).rectangle(s.vetro, fill=255); s.c['fin'] = m.filter(ImageFilter.GaussianBlur(24))
+        return s.c['fin']
     def alfa(s, x, t): return ease((t - x['da']) / x.get('su', .9)) * ease((x.get('a', 1e9) - t) / .7)
     def targa(s, x):
         if 'targa' not in s.c:
