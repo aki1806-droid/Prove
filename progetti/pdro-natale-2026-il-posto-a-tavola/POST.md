@@ -11,7 +11,6 @@ Se stanotte quel posto è il tuo, sappi una cosa: non è vuoto.
 Buon Natale a chi c'è sempre. 💚
 CISL FP Padova Rovigo
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #CISLFP #Sanità #Padova #Rovigo
 
 **Commento 1 (altri social)**

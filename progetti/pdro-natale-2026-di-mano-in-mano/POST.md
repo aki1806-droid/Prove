@@ -14,7 +14,6 @@ A voi, che siete quelle mani: buon Natale. 💚
 A tutte le professioni della sanità, nessuna esclusa. Nel finale del video ci sono tutte: cerca la tua.
 CISL FP Padova Rovigo
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #CISLFP #Sanità #Padova #Rovigo
 
 **In più, solo Facebook e YouTube (in fondo al testo)**
@@ -34,3 +33,10 @@ Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 
 **Programmato il 24/12/2026 (chiesto da Achille) per il 25/12 alle 9:00:** post Robin 1386341 (Instagram 18045, TikTok 18053) e
 1386342 (Facebook 29022 e 18051, con l'elenco completo delle professioni). YouTube 18260 escluso: il 25/12 ha già 4 video in calendario.
+
+## Pubblicato il 25/12/2026 alle 9:00
+- Instagram cislaop https://www.instagram.com/reel/DhXTSv-hGwy/
+- TikTok CISL FP AOUP https://www.tiktok.com/@cislfpaop/video/7723148764889861398
+- Facebook Sanità Social Club https://www.facebook.com/1178427107900623
+- Facebook 18051: rifiutato da Facebook («flagged»), pagina bloccata dal 18/11. Non ripubblicato.
+- Usciti ancora con la frase sull'intelligenza artificiale: la correzione non è stata applicata prima delle 9:00.

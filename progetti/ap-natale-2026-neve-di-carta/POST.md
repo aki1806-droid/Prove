@@ -13,7 +13,6 @@ E se non nevica, dillo tu.
 Buon Natale.
 Achille Pagliaro
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #NeveDiCarta #AchillePagliaro #Parole
 
 **Commento 1 (altri canali)**

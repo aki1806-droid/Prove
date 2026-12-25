@@ -16,7 +16,6 @@ Adesso ce l'hai. Scendi.
 Buon Natale.
 Achille Pagliaro
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #IlTrenoDiNatale #AchillePagliaro #Ricordi #Famiglia
 
 **Commento 1 (altri canali)**

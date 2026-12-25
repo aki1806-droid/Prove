@@ -13,7 +13,6 @@ A te, che la tieni accesa: buon Natale. 💚
 A tutte le lavoratrici e i lavoratori della sanità: operatori tecnici, amministrativi, tecnici di radiologia e di laboratorio, fisioterapisti, OSS, infermieri, medici e tutti gli altri.
 CISL FP Padova Rovigo
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #CISLFP #Sanità #Padova #Rovigo
 
 **Commento 1 (altri social)**

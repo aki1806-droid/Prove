@@ -15,7 +15,6 @@ Se stanotte sei lì, non misurare niente. Abbraccia.
 Buon Natale.
 Achille Pagliaro
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #LeTaccheSullaPorta #AchillePagliaro #Padri #Figli
 
 **Commento 1 (altri canali)**

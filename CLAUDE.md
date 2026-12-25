@@ -236,3 +236,11 @@ poi resta sull'ultimo fotogramma con una spinta in avanti lentissima su tutta la
 passa a un'altra clip o immagine. Il contrario si usa solo quando è un effetto voluto e utile al racconto (un
 riavvolgimento, un «torniamo indietro»), e lo si dice ad Achille. Esempio pronto: `prepara()` in
 `progetti/pdro-report-aoup-17dic/monta.py`.
+
+## Mai scrivere «immagini prodotte con l'IA» nei contenuti
+
+Dal 25 dicembre 2026 (Achille: «Non scrivere più immagini prodotte con ai, mai più, per nessun contenuto»): **in nessun
+contenuto** (testi dei post, commenti, descrizioni YouTube, messaggi WhatsApp, mail, volantini, guide, video) si scrive una
+frase come «Immagini e voce realizzate con l'intelligenza artificiale». Vale per CISL e per le pagine d'autore, e supera
+le vecchie note di regia che la chiedevano. Le etichette IA native delle piattaforme (opzioni di Robin) sono un'altra cosa:
+si impostano nelle opzioni del post, mai nel testo. Prima di programmare: `grep -niE "intelligenza artificiale|con (l')?IA" POST.md`.

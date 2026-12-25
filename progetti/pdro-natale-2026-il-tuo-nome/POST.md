@@ -13,7 +13,6 @@ Il tuo, noi lo conosciamo. 💚
 Alle lavoratrici e ai lavoratori di Comuni, Regione, sanità, ministeri, agenzie ed enti pubblici.
 CISL FP Padova Rovigo
 
-Immagini e voce realizzate con l'intelligenza artificiale.
 #BuonNatale #CISLFP #PubblicoImpiego #Padova #Rovigo
 
 **Commento 1 (altri social)**

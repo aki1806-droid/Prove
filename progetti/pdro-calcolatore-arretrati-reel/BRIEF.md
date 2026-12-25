@@ -91,7 +91,7 @@ Da evitare in tutte: mani deformate, volti che cambiano, scritte inventate, logh
 
 **Descrizione (tutti i canali):**
 Quanti arretrati ti spettano con il contratto della sanità pubblica 2025–2027? Lascia nome e mail e ti mandiamo il calcolatore gratuito: https://forms.gle/UAkqUVka3AJycbVB8
-È una stima, non un cedolino. Video con immagini create con l'intelligenza artificiale.
+È una stima, non un cedolino.
 CISL FP Padova Rovigo
 #arretrati #sanitàpubblica #CCNLsanità #infermieri #OSS #CISLFP
 
