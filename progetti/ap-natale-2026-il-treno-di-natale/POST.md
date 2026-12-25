@@ -1,4 +1,4 @@
-# «Il treno di Natale»: testi dei post (non programmati)
+# «Il treno di Natale»: testi dei post
 **Titolo YouTube:** Il treno di Natale · Una storia di Achille Pagliaro
 
 **Testo**
@@ -29,3 +29,14 @@ Instagram e YouTube: i due commenti in uno solo. TikTok: nessun commento.
 ## Archivio
 Copia leggera su HeyGen account 1: https://resource2.heygen.ai/video/588f8adb461548c584f37ed9d327e404/original.mp4
 Costo: 295,49 crediti Higgsfield (preventivo 303 + 9 di voce) e 3 HeyGen 1 per la musica.
+
+## Pubblicato (25/12/2026 ore 9:35, Robin 1388311, 9 su 9)
+- YouTube Achille Pagliaro https://www.youtube.com/watch?v=a-V-geAC3qM
+- YouTube La Parola Giusta https://www.youtube.com/watch?v=QhhKU9LQC8M
+- Instagram cartografidellanima https://www.instagram.com/reel/DhXXHT5OFMn/
+- Instagram laparolagiustaofficial https://www.instagram.com/reel/DhXXIOFupn6/
+- TikTok Cartografi dell'Anima https://www.tiktok.com/@cartografidellanima/video/7723157337027955990
+- TikTok La Parola Giusta https://www.tiktok.com/@laparolagiustaofficial/video/7723157358750223638
+- Facebook Achille Pagliaro https://www.facebook.com/4559569380959147
+- Facebook La Rotta Giusta https://www.facebook.com/1488859949389906
+- Facebook La Parola Giusta https://www.facebook.com/1200198056089305
