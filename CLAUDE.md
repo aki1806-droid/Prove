@@ -244,3 +244,12 @@ contenuto** (testi dei post, commenti, descrizioni YouTube, messaggi WhatsApp, m
 frase come «Immagini e voce realizzate con l'intelligenza artificiale». Vale per CISL e per le pagine d'autore, e supera
 le vecchie note di regia che la chiedevano. Le etichette IA native delle piattaforme (opzioni di Robin) sono un'altra cosa:
 si impostano nelle opzioni del post, mai nel testo. Prima di programmare: `grep -niE "intelligenza artificiale|con (l')?IA" POST.md`.
+
+## Pagine d'autore di Achille: i canali fissi su Robin
+
+Dal 27 dicembre 2026 (Achille: «aggiungi achillepagliaro ai canali fissi»): i post da autore vanno sempre su YouTube
+«Achille Pagliaro» 18261, TikTok «Cartografi dell'Anima» 24681, Instagram «cartografidellanima» 18047 **e
+«achillepagliaro» 32831** (collegato il 27/12), Facebook «Achille Pagliaro» 12322 e «La Rotta Giusta» 12323.
+Su Instagram i due commenti vanno in uno solo, come sempre.
+**La Parola Giusta su Instagram compare due volte** (20526 e 32830, stesso account «laparolagiustaofficial»): se ne usa
+uno solo, il 20526, altrimenti il post esce doppio.
