@@ -30,3 +30,4 @@ Archivio HeyGen 1 (copia leggera 9:16) caricato il 24/12/2026: due asset, 751c03
 Facebook 12322 e 12323, Instagram 18047. Etichetta IA e due commenti.
 
 27/12/2026, 23:10, Robin post 1405995: Instagram «achillepagliaro» 32831 (stesso video 9:16, testo senza la frase sull'IA, etichetta nativa attiva).
+Uscito: https://www.instagram.com/reel/Dhd9-WPKd5f/
