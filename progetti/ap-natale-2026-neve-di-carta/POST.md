@@ -28,3 +28,5 @@ Archivio HeyGen 1 (copia leggera 9:16) caricato il 24/12/2026: due asset, 751c03
 ## Pubblicato
 24/12/2026, 10:31, Robin post 1384225 (9:16): YouTube 18261 https://www.youtube.com/watch?v=rR2yhZIAlRE, TikTok 24681,
 Facebook 12322 e 12323, Instagram 18047. Etichetta IA e due commenti.
+
+27/12/2026, 23:10, Robin post 1405995: Instagram «achillepagliaro» 32831 (stesso video 9:16, testo senza la frase sull'IA, etichetta nativa attiva).
