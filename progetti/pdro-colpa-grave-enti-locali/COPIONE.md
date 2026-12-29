@@ -1,6 +1,6 @@
 # «Una goccia d'inchiostro» (colpa grave, personale amministrativo ed enti locali)
 
-STATO: in attesa di approvazione. Voce: Luca. Senza sottotitoli e senza numeri letti a voce.
+STATO: approvato il 29/12/2026. Voce: Luca (Higgsfield). Equilibrio alto. Senza sottotitoli e senza numeri letti a voce.
 Idea visiva: un Comune in miniatura fatto di carta (municipio di moduli, alberi di timbri, strade di righe di registro).
 Una goccia d'inchiostro è l'errore: cade, si allarga, e il video la segue fino al foglio di carta assorbente che la ferma.
 
