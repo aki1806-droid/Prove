@@ -1,0 +1,10 @@
+# Fatti e fonti (29/12/2026)
+- Definizione di colpa grave, tetto 30%/doppio della retribuzione, buona fede degli organi politici (art. 1, c. 1-ter),
+  prescrizione, polizza (c. 4-bis): testo della L. 7/1/2026 n. 1, https://ance.it/wp-content/uploads/allegati/legge_1-2026.pdf
+- Rinvio dell'obbligo all'1/1/2028: Milleproroghe, Consiglio dei ministri n. 203 del 22/12/2026.
+  https://www.pamagazine.it/statali-slitta-ancora-lobbligo-di-assicurarsi-contro-i-danni-erariali/ e Il Sole 24 Ore 18/12/2026.
+  NON trovata la pubblicazione in Gazzetta Ufficiale: ricontrollare prima di pubblicare.
+- Doppio binario: Cass. SU ord. 24765 del 25/8/2026 (letti i commenti, vedi ../pdro-colpa-grave-vademecum/FATTI.md)
+- Polizza base: https://cislfp.it/2026/01/08/colpa-grave-amministrativa-tutela-cisl-fp/ (condizioni 2026). Coperture 2026
+  scadono il 31/12/2026, nuove dall'1/1/2027 (mag.fpcisl.it): condizioni 2027 da confermare.
+- Lasciati fuori dalla trascrizione: confronti con altri sindacati, «l'unica che rilascia il certificato», danni a 500.000 euro.
