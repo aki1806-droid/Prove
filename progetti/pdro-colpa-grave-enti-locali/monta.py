@@ -11,7 +11,7 @@ ease = lambda x: (lambda q: q * q * (3 - 2 * q))(min(max(x, 0), 1))
 V, VS, R, CARTA, FONDO = (0, 99, 59), (0, 58, 36), (200, 10, 44), (246, 239, 222), (18, 48, 33)
 # --- voce: capitolo, file, da, a, pausa prima
 VO = [('1', 0, 0, 14.75, .9), ('2', 0, 15.6, 30.95, .9), ('3', 2, 0, 13.35, 1.0), ('4', 2, 14.2, 28.25, .9), ('5', 0, 60.4, 75.3, 1.1),
-      ('6', 1, 0, 10.85, 1.0), ('7', 1, 11.7, 26.55, 1.0), ('8', 1, 27.35, 41.45, 1.0), ('9', 1, 42.2, 59.5, 1.0), ('10', 1, 60.42, 70.45, 1.2)]
+      ('6', 1, 0, 10.85, 1.0), ('7', 1, 11.7, 26.55, 1.0), ('8', 3, 0, 15.75, 1.0), ('9', 1, 42.2, 59.5, 1.0), ('10', 1, 60.42, 70.45, 1.2)]
 A, VOCE, _t = {}, [], 0
 for n, g, a, b, p in VO: _t += p; A[n] = (a, _t); VOCE.append((g, a, b, _t)); _t += b - a
 T = lambda n, x: round(A[n][1] + x - A[n][0], 2)      # x = secondi nel grezzo
@@ -22,7 +22,7 @@ SC = [S(0, clip='s1', z=(1, 1.04)), S(T('1', 9.0) - .4, img='s3', z=(1.5, 1.62),
       S(T('3', 0) - .6, clip='s4', z=(1, 1.05)), S(T('4', 14.2) - .5, img='s4', z=(1.12, 1.25), c=(.6, .5)), S(T('4', 20.9) - .4, clip='s5', z=(1, 1.03)),
       S(T('5', 60.4) - .6, clip='s6', r=1.5, z=(1, 1.02)), S(T('5', 71.5) - .4, img='s6', z=(1.75, 1.95), c=(.80, .36)),
       S(T('6', 0) - .6, clip='s7', z=(1, 1.05)), S(T('7', 11.7) - .6, clip='s8', z=(1, 1.04)), S(T('7', 20.3) - .4, img='s8', z=(1.3, 1.45), c=(.35, .3)), S(T('7', 24.32) - .5, clip='s2', r=1.0, z=(1.05, 1.08)),
-      S(T('8', 27.35) - .6, clip='s9', z=(1, 1.05)), S(T('9', 42.2) - .6, clip='s10', r=1.0, dur=2.4, z=(1, 1)), S(T('9', 44.36) - .3, img='s10', z=(1.35, 1.45), c=(.5, .33)),
+      S(T('8', 0) - .6, clip='s9', z=(1, 1.05)), S(T('9', 42.2) - .6, clip='s10', r=1.0, dur=2.4, z=(1, 1)), S(T('9', 44.36) - .3, img='s10', z=(1.35, 1.45), c=(.5, .33)),
       S(T('9', 48.8) - .3, img='s10', z=(1.35, 1.45), c=(.52, .48)), S(T('9', 54.72) - .3, img='s10', z=(1.35, 1.45), c=(.5, .72)), S(T('10', 60.42) - .7, clip='s11', z=(1, 1.03))]
 # --- testi su strisce di carta: gruppi (da, a, [strisce]); striscia = (quando, testo, corpo, stile, [barra])
 G = lambda da, a, *r, **k: dict(da=da, a=a, r=r, **k)
@@ -38,8 +38,8 @@ GR = [G(.5, z('1', 3.9), (.5, 'Una goccia\nd’inchiostro', 170, 'titolo'), (1.5
       G(z('6', 3.9), z('6', 11.2), (z('6', 5.0), '5 anni dal fatto', 104, 'v'), (z('6', 6.6), 'Anche se il danno si scopre dopo', 58, 'c'), (z('6', 8.6), 'Salvo occultamento doloso', 44, 'c')),
       G(z('7', 13.4), z('7', 20.0), (z('7', 14.2), '1° gennaio 2027', 84, 'barrato', z('7', 17.9)), (z('7', 18.3), '1° gennaio 2028', 104, 'v'), (z('7', 18.7), 'Decreto approvato dal Governo il 22/12/2026', 42, 'c')),
       G(z('7', 21.6), z('7', 24.0), (z('7', 21.7), 'Rinviato l’obbligo', 84, 'c'), (z('7', 23.0), 'Non il rischio', 104, 'r')),
-      G(z('8', 28.6), z('8', 41.9), (z('8', 28.7), 'Polizza base CISL FP, in tessera', 54, 'v'), (z('8', 31.5), '250.000 € per ogni iscritto', 84, 'c')),
-      G(z('8', 34.1), z('8', 41.9), (z('8', 34.2), 'Senza franchigia', 52, 'c'), (z('8', 35.3), 'Senza massimale aggregato', 52, 'c'), (z('8', 39.5), 'Vale anche davanti al giudice civile', 52, 'v'), basso=1),
+      G(z('8', 1.3), z('8', 16.1), (z('8', 1.4), 'Polizza base CISL FP, in tessera', 54, 'v'), (z('8', 4.3), '300.000 € per ogni iscritto', 84, 'c')),
+      G(z('8', 6.3), z('8', 16.1), (z('8', 6.4), 'Senza franchigia', 52, 'c'), (z('8', 7.6), 'Senza massimale aggregato', 52, 'c'), (z('8', 12.0), 'Vale anche davanti al giudice civile', 52, 'c'), (z('8', 13.8), 'Retroattività: 10 anni', 68, 'v'), basso=1),
       G(z('9', 42.3), z('9', 44.3), (z('9', 42.3), 'Tre gesti, da oggi', 104, 'v')),
       G(z('9', 44.4), z('9', 48.7), (z('9', 44.45), '1. Chiedi un parere scritto', 80, 'c')),
       G(z('9', 48.8), z('9', 54.6), (z('9', 48.9), '2. Testo completo\ne certificato a tuo nome', 80, 'c')),
@@ -157,14 +157,14 @@ def pezzo(a):
 def run(c): subprocess.run(c, check=True)
 def audio():
     mu = P('lavoro', f'muto_{FMT}.mp4'); f = []
-    for j, (g, a, b, q) in enumerate(VOCE): f.append(f'[{g}:a]aresample=48000,aformat=channel_layouts=stereo,volume={(1, .93, .92)[g]},atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b - a - .1}:d=0.1,adelay={int(q * 1000)}:all=1[b{j}]')
+    for j, (g, a, b, q) in enumerate(VOCE): f.append(f'[{g}:a]aresample=48000,aformat=channel_layouts=stereo,volume={(1, .93, .92, .9)[g]},atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b - a - .1}:d=0.1,adelay={int(q * 1000)}:all=1[b{j}]')
     # goccia: un «plop» sintetico quando tocca la carta (due volte)
     pl = [SC[2]['t'] + 2.75 * 1.3, SC[13]['t'] + 2.75]
     for j, q in enumerate(pl): f.append(f"aevalsrc='0.5*exp(-22*t)*sin(2*PI*(260*t+1500*t*t))|0.5*exp(-22*t)*sin(2*PI*(260*t+1500*t*t))':s=48000:d=0.4,aecho=0.8:0.6:70|140:0.35|0.2,volume=0.55,adelay={int(q * 1000)}:all=1[p{j}]")
     n = len(VOCE); f.append(''.join(f'[b{j}]' for j in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,apad,atrim=0:{FINE},asplit[v][sc]')
-    f.append(f"[3:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{FINE},volume=0.55,afade=t=in:d=1,afade=t=out:st={FINE - 3}:d=3[m0]"); f.append('[m0][sc]sidechaincompress=threshold=0.02:ratio=3:attack=100:release=900[m]'); f.append('[v][m][p0][p1]amix=inputs=4:normalize=0:duration=first,alimiter=limit=0.8:level=disabled[o]')
-    o = P('output', f'Una_goccia_d_inchiostro_{FMT}.mp4'); I = sum((['-i', P('voce', f'g{j}.mp3')] for j in range(3)), [])
-    run(['ffmpeg', '-v', 'error', '-y', *I, '-i', P('musica', 'm2.wav'), '-i', mu, '-filter_complex', ';'.join(f), '-map', '4:v', '-map', '[o]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k', '-movflags', '+faststart', '-t', str(FINE), o])
+    f.append(f"[4:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{FINE},volume=0.55,afade=t=in:d=1,afade=t=out:st={FINE - 3}:d=3[m0]"); f.append('[m0][sc]sidechaincompress=threshold=0.02:ratio=3:attack=100:release=900[m]'); f.append('[v][m][p0][p1]amix=inputs=4:normalize=0:duration=first,alimiter=limit=0.8:level=disabled[o]')
+    o = P('output', f'Una_goccia_d_inchiostro_{FMT}.mp4'); I = sum((['-i', P('voce', f'g{j}.mp3')] for j in range(4)), [])
+    run(['ffmpeg', '-v', 'error', '-y', *I, '-i', P('musica', 'm2.wav'), '-i', mu, '-filter_complex', ';'.join(f), '-map', '5:v', '-map', '[o]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k', '-movflags', '+faststart', '-t', str(FINE), o])
     r = subprocess.run(['ffmpeg', '-i', o, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; print(o, os.path.getsize(o) // 10**6, 'MB', re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1])
 if __name__ == '__main__':
     a = sys.argv[1:]

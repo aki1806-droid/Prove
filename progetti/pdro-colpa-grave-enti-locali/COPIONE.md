@@ -26,7 +26,7 @@ Il tempo, almeno, è più chiaro. Davanti alla Corte dei conti la prescrizione �
 E la polizza obbligatoria? Doveva partire a gennaio 2027. A dicembre il Governo ha deciso il rinvio al 2028. Ma attenzione: è rinviato l'obbligo, non il rischio. Quella goccia può cadere anche domani mattina.
 
 **8. La carta assorbente**
-Per questo la CISL FP ha una polizza base compresa nella tessera. Duecentocinquantamila euro per ogni iscritto, senza franchigia e senza massimale aggregato: quella somma non la dividi con nessuno. E vale anche davanti al giudice civile.
+Per questo la CISL FP ha una polizza base compresa nella tessera. Trecentomila euro per ogni iscritto, senza franchigia e senza massimale aggregato: quella somma non la dividi con nessuno. E vale anche davanti al giudice civile, con una retroattività di dieci anni.
 
 **9. Tre gesti**
 Tre gesti, da oggi. Uno: nel dubbio, chiedi un parere scritto all'autorità competente. Due: di qualunque polizza, pretendi il testo completo e un certificato a tuo nome. Tre: entra nella tua area riservata e controlla che la copertura sia attiva.

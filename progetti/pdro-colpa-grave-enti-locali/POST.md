@@ -10,7 +10,8 @@ In due minuti e mezzo:
 🚪 perché davanti al giudice civile quel tetto non c'è
 ✍️ che cosa succede quando un atto porta la firma o il visto degli uffici
 📅 la polizza obbligatoria: il Governo ha deciso il rinvio al 1° gennaio 2028
-☂️ tre gesti da fare subito
+☂️ la polizza base CISL FP compresa nella tessera: 300.000 € per ogni iscritto, retroattività di 10 anni
+✅ tre gesti da fare subito
 
 È rinviato l'obbligo, non il rischio.
 

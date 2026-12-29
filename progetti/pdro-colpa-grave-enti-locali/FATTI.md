@@ -8,3 +8,5 @@
 - Polizza base: https://cislfp.it/2026/01/08/colpa-grave-amministrativa-tutela-cisl-fp/ (condizioni 2026). Coperture 2026
   scadono il 31/12/2026, nuove dall'1/1/2027 (mag.fpcisl.it): condizioni 2027 da confermare.
 - Lasciati fuori dalla trascrizione: confronti con altri sindacati, «l'unica che rilascia il certificato», danni a 500.000 euro.
+
+- 29/12/2026, Achille: massimale della polizza base elevato a 300.000 € per iscritto, retroattività 10 anni (sostituisce i 250.000 €).
