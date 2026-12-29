@@ -130,3 +130,7 @@ data,via,modello,costo,progetto,nota
 2026-12-25,higgsfield,gpt_image_2_6,35,natale-2026-l-arco,20 immagini 2K (4 rifatte)
 2026-12-25,higgsfield,magi_2,125,natale-2026-l-arco,10 clip 5 s
 2026-12-25,higgsfield,seedance_2_5,175,natale-2026-l-arco,5 clip 5 s 720p
+2026-12-29,higgsfield,gpt_image_2_6,19.25,pdro-colpa-grave-enti-locali,11 immagini 2k
+2026-12-29,higgsfield,seedance_2_5,140,pdro-colpa-grave-enti-locali,4 clip 5s 720p
+2026-12-29,higgsfield,grok_video_v15_lite,35,pdro-colpa-grave-enti-locali,7 clip 5s
+2026-12-29,higgsfield,elevenlabs_v4,12.88,pdro-colpa-grave-enti-locali,"voce Luca, 3 tracce (una rifatta)"
