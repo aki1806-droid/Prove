@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+__dirname+'/vademecum.html');await p.evaluate(()=>document.fonts.ready);
 // il testo cresce fino a riempire la pagina, poi si allargano gli spazi
 await p.evaluate(()=>{for(const s of document.querySelectorAll('.pag')){const c=s.querySelector('.carta,.col');if(!c)continue;const lim=s.querySelector('footer').getBoundingClientRect().top-24,k=[...c.children],giu=()=>c.lastElementChild.getBoundingClientRect().bottom;const Z=z=>k.forEach(e=>{if(e.tagName!='H2')e.style.zoom=z});let z=1;while(z<1.2){Z(z+.01);if(giu()>lim){Z(z);break}z+=.01}
-c.style.gap=parseFloat(getComputedStyle(c).gap)+Math.min(Math.max((lim-giu())/(k.length-1),0),14)+'px'}});
+const n=k.filter((e,i)=>i&&k[i-1].tagName!='H3').length,x=Math.min(Math.max((lim-giu())/n,0),20);c.style.gap=parseFloat(getComputedStyle(c).gap)+x+'px';k.forEach(e=>{if(e.tagName=='H3')e.style.marginBottom=-x/z-3+'px'})}});
 // controllo: niente deve arrivare al pie' di pagina o uscire dai lati
 console.log(JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.pag')].map((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('footer');const c=s.querySelector('.carta,.col');if(!c)return 'cop';const g=c.lastElementChild.getBoundingClientRect().bottom,o=[...c.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+2&&e.clientWidth).length;return {p:i+1,spazio_mm:Math.round((f.getBoundingClientRect().top-g)/3.78),larghi:o}}))));
 await p.pdf({path:__dirname+'/Vademecum_colpa_grave_enti_locali_CISL_FP_Padova_Rovigo.pdf',preferCSSPageSize:true,printBackground:true});await b.close()})()
