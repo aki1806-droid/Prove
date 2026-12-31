@@ -1,0 +1,25 @@
+// Carosello 4:5 (2160x2700). Uso: NODE_PATH=$(npm root -g) node rendi.js <cartella con i/ e font/>
+const fs=require('fs'),{chromium}=require('playwright'),D=process.argv[2];
+let s0=7;const r=()=>(s0=s0*16807%2147483647)/2147483647;
+// sole a pastello: n raggi su 10
+const sole=n=>{let g='';const L=(a,b,c,d,w)=>{for(let k=0;k<3;k++)g+=`<path d="M${a+r()*5-2} ${b+r()*5-2}Q${(a+c)/2+r()*10-5} ${(b+d)/2+r()*10-5} ${c+r()*5-2} ${d+r()*5-2}" stroke-width="${w-k}" opacity="${.9-k*.2}"/>`};
+ for(let k=0;k<n;k++){const a=-Math.PI/2+k*2*Math.PI/10;L(100+56*Math.cos(a),100+56*Math.sin(a),100+90*Math.cos(a),100+90*Math.sin(a),8)}
+ let p='';for(let t=0;t<Math.PI*2*(n>=10?6:2);t+=.25){const R=n>=10?44-t*1.05:42+Math.sin(t*3)*1.6;p+=(p?'L':'M')+(100+R*Math.cos(t)).toFixed(1)+' '+(100+R*Math.sin(t)).toFixed(1)}
+ return `<svg class=sole viewBox="0 0 200 200" fill="none" stroke="#f5b400" stroke-linecap="round" stroke-linejoin="round"><path d="${p}" stroke-width="7"/>${g}</svg>`};
+const bordo=()=>{let p='polygon(0 14px';for(let x=0;x<=1080;x+=18)p+=`,${x}px ${(6+r()*12).toFixed(0)}px`;return p+',100% 100%,0 100%)'};
+const M=[['s3','Gennaio','Fare un pupazzo di neve,<br>e prestargli il mio cappello.',-150],['s4','Marzo','Sbagliare strada, apposta.',-190],['s5','Maggio','Ballare in cucina.<br>Male, ma con convinzione.',-190],['s6','Luglio','Tuffarmi senza contare fino a tre.',-120],['s7','Settembre','Chiamare un vecchio amico,<br>e ridere della stessa storia.<br>Quella di sempre.',-170],['s8','Novembre','Pioverà. Uscire lo stesso.',-330]];
+const css=`@font-face{font-family:CG;src:url(font/tondo.ttf);font-weight:300 700}@font-face{font-family:CG;src:url(font/corsivo.ttf);font-weight:300 700;font-style:italic}
+*{margin:0;box-sizing:border-box}body{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:CG;background:#222}
+.f{position:absolute;inset:0;background-size:1080px auto;background-repeat:no-repeat}
+.p{position:absolute;left:0;right:0;bottom:0;height:396px;background:repeating-linear-gradient(transparent 0 61px,#d9c9a6 61px 63px) 0 118px,#fdf6e3;padding:44px 300px 0 72px;color:#3a2a1c}
+.p h2{font:italic 600 104px/1 CG;color:#b3261e;margin-bottom:22px}.p p{font:600 54px/63px CG;white-space:nowrap}
+.p .sole{position:absolute;right:52px;top:52px;width:230px}
+.t{position:absolute;left:60px;right:60px;text-align:center;color:#fff8e2;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+.v{position:absolute;inset:0}`;
+const pag=[];
+pag.push(`<div class=f style="background-image:url(i/s1.jpg);background-position:0 -330px"></div><div class=v style="background:linear-gradient(rgba(6,26,26,.75),transparent 48%,transparent 72%,rgba(14,7,3,.95) 92%)"></div><div class=t style="top:90px;font:italic 600 128px/1 CG">Un sole<br>su tutti i lunedì</div><div class=t style="bottom:58px;font:italic 700 50px/1 CG;color:#ffe08a">Achille Pagliaro&nbsp;&nbsp;·&nbsp;&nbsp;sfoglia la mia agenda →</div>`);
+M.forEach(([i,m,t,y],k)=>pag.push(`<div class=f style="background-image:url(i/${i}.jpg);background-position:0 ${y}px"></div><div style="position:absolute;inset:0;filter:drop-shadow(0 -8px 16px rgba(0,0,0,.35))"><div class=p style="clip-path:${bordo()}"><h2>${m}</h2><p>${t}</p>${sole(k+1)}</div></div>`));
+pag.push(`<div class=f style="background-image:url(i/s9.jpg);background-position:0 -40px"></div><div style="position:absolute;inset:0;filter:drop-shadow(0 -8px 16px rgba(0,0,0,.35))"><div class=p style="clip-path:${bordo()};padding-top:58px"><p style="font:italic 600 62px/1.12 CG;white-space:normal">Poi due bambini<br>mi hanno preso la penna.<br><span style="color:#b3261e">E hanno disegnato un sole.</span></p>${sole(10)}</div></div>`);
+pag.push(`<div class=f style="background-image:url(i/s10.jpg);background-position:0 -430px"></div><div class=v style="background:linear-gradient(transparent 52%,rgba(24,12,4,.9) 82%)"></div><div class=t style="bottom:70px;font:italic 600 76px/1.08 CG">Noi l’anno bello lo aspettiamo.<br><span style="color:#ffd23c">Loro lo disegnano.</span></div>`);
+pag.push(`<div class=f style="background-image:url(i/s12.jpg);background-position:0 -215px"></div><div class=v style="background:linear-gradient(rgba(35,44,68,.55),transparent 36%,transparent 76%,rgba(18,14,20,.92) 93%)"></div><div class=t style="top:48px;font:italic 600 88px/1.03 CG">Se un lunedì<br>non trovi il sole,<br><span style="color:#ffd23c">prendi la penna.</span></div><div class=t style="bottom:52px;font:italic 600 46px/1.2 CG;color:#ffe08a">Buon 2027&nbsp;&nbsp;·&nbsp;&nbsp;Achille Pagliaro</div>`);
+(async()=>{const b=await chromium.launch();await Promise.all(pag.map(async(h,k)=>{const n=String(k+1).padStart(2,'0');fs.writeFileSync(`${D}/${n}.html`,`<!doctype html><meta charset=utf-8><style>${css}</style>${h}`);const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});await p.goto(`file://${D}/${n}.html`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${D}/Carosello_sole_${n}.jpg`,type:'jpeg',quality:92})}));await b.close()})();
