@@ -1,4 +1,4 @@
-# Altri due video di fine anno 2026 (copioni da approvare)
+# Altri due video di fine anno 2026 (copioni approvati il 31/12)
 
 ## 3. «Un martedì qualunque», Achille Pagliaro (circa 1:25)
 1. Stasera qualcuno ti chiederà qual è stato il giorno più bello dell'anno.
@@ -15,7 +15,7 @@ Idea visiva: 365 lanterne sull'acqua scura, una per ogni giorno. Le più grandi 
 storta c'è una cucina, la pioggia, la vita. I figli sono due bambini maschi, fratelli.
 
 ## 4. «Le prime impronte», CISL FP per i lavoratori AOUP (circa 1:25)
-1. Domani mattina Padova dormirà fino a tardi. E l'anno nuovo sarà come la neve appena caduta: nessuno ci avrà ancora camminato.
+1. Stamattina Padova dorme fino a tardi. E l'anno nuovo è come la neve appena caduta: nessuno ci ha ancora camminato.
 2. Poi, all'alba, le prime impronte. Sono le tue.
 3. Di chi entra in reparto, e di chi ne esce con il segno della notte sul viso.
 4. Di chi accende un microscopio, e di chi accende i fornelli di una cucina.
