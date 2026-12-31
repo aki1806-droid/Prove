@@ -126,3 +126,30 @@ L'anno nuovo comincia sempre così: con qualcuno che apre le braccia. Le nostre 
 
 *Buon 2027* 💚
 _CISL FP Padova Rovigo_
+
+## 6. Achille Pagliaro, per «Un sole su tutti i lunedì»
+
+☀️ *Un sole su tutti i lunedì*
+
+Ho aperto l'agenda nuova. Trecentosessantacinque pagine bianche.
+Ci ho scritto subito le cose importanti. Non gli impegni: quelli sanno trovarmi da soli.
+
+*Gennaio*: fare un pupazzo di neve, e prestargli il mio cappello.
+*Marzo*: sbagliare strada, apposta.
+*Maggio*: ballare in cucina. Male, ma con convinzione.
+*Luglio*: tuffarmi senza contare fino a tre.
+*Settembre*: chiamare un vecchio amico, e ridere della stessa storia. Quella di sempre.
+*Novembre*: pioverà. Uscire lo stesso.
+
+Ero quasi soddisfatto. Poi due bambini mi hanno preso la penna.
+Non hanno scritto niente. Hanno disegnato un sole su tutti i lunedì. Storto, enorme, giallo fin fuori dai margini.
+
+Li ho guardati, e ho capito una cosa che a noi grandi sfugge ogni anno. Noi l'anno bello lo aspettiamo. Loro lo disegnano. Un giorno alla volta, senza chiedere il permesso al calendario.
+
+Allora a te non auguro un'agenda in ordine. Te la auguro piena di macchie: di caffè, di sugo, di mare. Con gli angoli piegati e qualche pagina che sa ancora di sole. Vuol dire che l'hai vissuta.
+
+E se un lunedì non trovi il sole, prendi la penna.
+Se la penna non ce l'hai, chiamami: ne porto una gialla.
+
+*Buon 2027*,
+_Achille Pagliaro_
