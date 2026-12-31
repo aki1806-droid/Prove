@@ -1,0 +1,30 @@
+# Altri due video di fine anno 2026 (copioni da approvare)
+
+## 3. «Un martedì qualunque», Achille Pagliaro (circa 1:25)
+1. Stasera qualcuno ti chiederà qual è stato il giorno più bello dell'anno.
+2. E tu cercherai quelli grandi. Le feste, i viaggi, le fotografie.
+3. Io, invece, penso a un martedì.
+4. Non ricordo nemmeno il mese. Pioveva. In cucina c'era odore di caffè, e qualcuno, di là, cantava piano, stonando.
+5. Penso a una mano piccola che ha preso la mia per attraversare la strada. Nessuno ti avverte, quando è l'ultima volta.
+6. Penso a una telefonata finita con: ci sentiamo domani. Come se domani fosse una cosa dovuta.
+7. La felicità non fa rumore. Passa in ciabatte, ti chiede se hai mangiato, e tu rispondi senza alzare gli occhi.
+8. Allora, per l'anno che viene, non ti auguro giorni straordinari.
+9. Ti auguro un martedì. E la grazia di accorgertene, mentre succede.
+
+Idea visiva: 365 lanterne sull'acqua scura, una per ogni giorno. Le più grandi e dorate sono vuote; in quella piccola e
+storta c'è una cucina, la pioggia, la vita. I figli sono due bambini maschi, fratelli.
+
+## 4. «Le prime impronte», CISL FP per i lavoratori AOUP (circa 1:25)
+1. Domani mattina Padova dormirà fino a tardi. E l'anno nuovo sarà come la neve appena caduta: nessuno ci avrà ancora camminato.
+2. Poi, all'alba, le prime impronte. Sono le tue.
+3. Di chi entra in reparto, e di chi ne esce con il segno della notte sul viso.
+4. Di chi accende un microscopio, e di chi accende i fornelli di una cucina.
+5. Di chi risponde al centralino. Di chi ripara un guasto. Di chi lava un pavimento, prima che qualcuno ci passi.
+6. Di chi fa nascere. Di chi rimette in piedi. Di chi cerca, in un laboratorio, la cura che ancora non c'è.
+7. E nei giorni dopo, le altre: gli uffici, gli ambulatori, le aule.
+8. Strade diverse, divise diverse. Ma se le guardi dall'alto, vanno tutte nello stesso posto: verso qualcuno che aspetta.
+9. E un giorno quel qualcuno seguirà le tue impronte al contrario. E tornerà a casa.
+10. A te, che cominci l'anno camminando verso gli altri: noi camminiamo con te. Buon 2027, dalla CISL FP dell'Azienda Ospedale Università di Padova.
+
+Idea visiva: la città sotto la neve intatta; ogni impronta si accende d'oro e racconta chi è passato. Dall'alto, tutte le
+scie luminose si uniscono come i rami di un albero.
