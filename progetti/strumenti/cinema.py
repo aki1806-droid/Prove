@@ -59,7 +59,8 @@ class Film:
         return s.c[k]
     def fr(s, t):
         i = max(j for j, c in enumerate(s.scene) if c['t'] <= t + 1e-6); L = s.quadro(i, t); d = t - s.scene[i]['t']
-        if i and d < s.diss: L = Image.blend(s.quadro(i - 1, t), L, ease(d / s.diss))
+        ds = s.scene[i].get('diss', s.diss)  # 'diss' per scena: stacchi più rapidi della dissolvenza del film
+        if i and d < ds: L = Image.blend(s.quadro(i - 1, t), L, ease(d / ds))
         A = np.asarray(L, np.float32)
         if 'vig' not in s.c:
             y, x = np.mgrid[0:H, 0:W]; s.c['vig'] = np.float32(1 - .42 * np.clip(np.hypot((x - 540) / 760, (y - 960) / 1260) - .45, 0, 1) ** 1.4)[..., None]; g = np.random.default_rng(3); s.c['gr'] = [np.float32(g.normal(0, 3.0, (H, W, 1))) for _ in range(6)]

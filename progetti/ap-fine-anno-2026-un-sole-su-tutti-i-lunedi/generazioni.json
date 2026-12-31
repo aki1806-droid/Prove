@@ -1,2 +1,32 @@
-{"via": "Higgsfield connettore", "data": "2026-12-31", "voce": "266df6b3-1a65-4d9c-9410-b30e92711021",
- "immagini": {"s1": "2ebe366b-46bb-4575-a050-a68666a5a33a", "s2": "dedb540a-20f2-476b-aac4-daa60028b78c", "s3": "7bc3d684-b6d7-4b16-a97c-77d27e5011ce", "s4": "90bc4011-6b3d-4c11-9a57-5cd7cab5d8e4", "s5": "4b0a1db6-8822-4ad9-8556-954a8c76cdf9", "s6": "413b8cd3-b5f2-4a4d-86b7-76d3b96a49a5", "s7": "ae7914e0-a6ff-4a50-9ae2-4ae9dbebdb80", "s8": "73d6d316-ef6f-4501-aa4a-e953911ff919", "s9": "44c3b35c-7f73-4445-9815-7f30dd1afb82", "s10": "5ac57057-41f8-4bcd-b537-3a7f01de4b12", "s11": "654aa3a3-6743-407a-86d1-59679e3634af", "s12": "11862183-3a3d-49df-a5f6-fac6415e2310"}}
+{
+ "via": "Higgsfield connettore",
+ "data": "2026-12-31",
+ "voce": "266df6b3-1a65-4d9c-9410-b30e92711021",
+ "immagini": {
+  "s1": "2ebe366b-46bb-4575-a050-a68666a5a33a",
+  "s2": "dedb540a-20f2-476b-aac4-daa60028b78c",
+  "s3": "7bc3d684-b6d7-4b16-a97c-77d27e5011ce",
+  "s4": "90bc4011-6b3d-4c11-9a57-5cd7cab5d8e4",
+  "s5": "4b0a1db6-8822-4ad9-8556-954a8c76cdf9",
+  "s6": "413b8cd3-b5f2-4a4d-86b7-76d3b96a49a5",
+  "s7": "ae7914e0-a6ff-4a50-9ae2-4ae9dbebdb80",
+  "s8": "73d6d316-ef6f-4501-aa4a-e953911ff919",
+  "s9": "44c3b35c-7f73-4445-9815-7f30dd1afb82",
+  "s10": "5ac57057-41f8-4bcd-b537-3a7f01de4b12",
+  "s11": "654aa3a3-6743-407a-86d1-59679e3634af",
+  "s12": "11862183-3a3d-49df-a5f6-fac6415e2310"
+ },
+ "clip": {
+  "s1": "81f20cc4-113b-4979-bda9-ff48233a63cd",
+  "s2": "ab158a5c-7e45-4b06-b042-c1f3c3fedaa7 (da s2 ritagliata: f058c686-6823-44ae-b752-3f6fe6183281)",
+  "s3": "ba8ed9e7-5da6-495f-862c-337176591c7c",
+  "s4": "201a7d97-38f6-4253-9cf9-48260d200f86",
+  "s5": "56cd4da8-91f9-4dcd-b8e3-713b8b71b7d1",
+  "s6": "5ebeb995-51b1-4616-afe0-bd1ca38f4b49",
+  "s7": "06d6baf2-294c-4826-8802-e833553851b2",
+  "s8": "9f6ecaf6-7bc7-4f02-8129-8c1e45f2f92b",
+  "s9": "bcbcd5a5-fc4a-47ed-9e07-346f65069675",
+  "s10": "bfa99002-8128-46e4-9f4f-6720f0cb37bf",
+  "s12": "244b5322-c8e9-4780-a00e-99ec56d9884b"
+ }
+}
