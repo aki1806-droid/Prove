@@ -24,21 +24,21 @@ function ombrello(q,R=110){const w=.12+.88*q,x=v=>v*w;let o=p_(`M0 ${-R*1.02} V$
 const G=[
 // 0 apertura: tre strumenti che anticipano i tre temi
 u=>{let o='';const T=[['Quanto rischi',2.6],['Che cosa cambia|sulla polizza',3.85],['Che cosa copre|la polizza CISL FP',5.6]];
- T.forEach(([s,a],i)=>{const y=i*276,q=an(u,a-.15,.55);if(q<=0)return;const l=s.split('|');let z=r(0,y,936,250,M,20);
+ T.forEach(([s,a],i)=>{const y=i*276,q=an(u,-.35+i*.15,.55),ac=.28+.72*an(u,a-.15,.4);if(q<=0)return;const l=s.split('|');let z=r(0,y,936,250,M,20);
  z+=i==0?g_(tachimetro(.15+.66*lis((u-a-.1)/1.1)+.02*Math.sin(u*5)),180,y+168,1.05):i==1?g_(calendario('2027','2028',lis((u-a-.5)/.7),190,168),86,y+44):g_(ombrello(mo((u-a-.1)*1.1),96),180,y+130);
- z+=l.map((w,j)=>t_(370,y+(l.length==1?144:112+j*66),w,58,K,800)).join('');o+=g_(z,(1-q)*120,0,1,q)});return o},
+ z+=l.map((w,j)=>t_(370,y+(l.length==1?144:112+j*66),w,58,K,800)).join('');o+=g_(z,(1-q)*120,0,1,q*ac)});return o},
 // 1 definizione: la regola spezzata, i fatti deformati dalla lente
-u=>{let o='';const a=an(u,1.5),b=an(u,3.7),k=lis((u-2.3)/.45);
+u=>{let o='';const a=an(u,.1),b=an(u,.25),a1=.28+.72*an(u,1.5),b1=.28+.72*an(u,3.7),k=lis((u-2.3)/.45);
  let f=r(0,0,452,560,M,20);const pag=(d,x,ro)=>`<g transform="translate(${x} 0) rotate(${ro} 226 200)"><path d="${d}" fill=#fff stroke="${L}" stroke-width=4 /></g>`;
  const zz='L252 60 L214 128 L246 196 L206 262 L236 340';f+=g_(`<path d="M106 60 ${zz} L106 340Z" fill=#fff stroke="${L}" stroke-width=4 />`+[110,150,250,290].map(y=>r(134,y,y==150?60:72,12,L,6)).join(''),-k*16,0,1,1,-k*4)+g_(`<path d="M346 60 ${zz} L346 340Z" fill=#fff stroke="${L}" stroke-width=4 />`+[110,150,250,290].map(y=>r(262,y,56,12,L,6)).join(''),k*24,-k*14,1,1,k*5);
  f+=k<=.02?p_('M252 62 L214 128 L246 196 L206 262 L236 338','none','#fff',5):p_('M252 50 L214 128 L246 196 L206 262 L236 352','none',RO,9*k,`stroke-dasharray=340 stroke-dashoffset=${340*(1-k)}`);
- f+=g_(c_(0,0,52,V)+t_(0,24,'§',74,BI,800,'middle'),120,330)+t_(226,448,'Violazione manifesta',42,K,800,'middle')+t_(226,498,'delle norme',42,K,800,'middle');if(a>0)o+=g_(f,0,(1-a)*40,1,a);
+ f+=g_(c_(0,0,52,V)+t_(0,24,'§',74,BI,800,'middle'),120,330)+t_(226,448,'Violazione manifesta',42,K,800,'middle')+t_(226,498,'delle norme',42,K,800,'middle');if(a>0)o+=g_(f,0,(1-a)*40,1,a*a1);
  let h=r(0,0,452,560,M,20)+r(96,56,260,300,BI,10,`stroke="${L}" stroke-width=4`)+[0,1,2,3,4].map(i=>r(126,96+i*48,[200,160,200,130,180][i],16,L,8)).join('');const x=226+64*Math.sin((u-3.7)*1.1),y=200+52*Math.cos((u-3.7)*.9);
  h+=`<defs><clipPath id=len><circle cx=${x} cy=${y} r=84 /></clipPath></defs>`+p_(`M${x+62} ${y+62} l74 74`,'none',K,26)+c_(x,y,90,BI,K,14)+`<g clip-path="url(#len)">`+[0,1,2,3,4].map(i=>{const yy=y+(96+i*48-y+8)*1.7,ww=[200,160,200,130,180][i];let d='';for(let j=0;j<=16;j++){const X=x+(126+ww*j/16-x)*1.7;d+=(j?'L':'M')+X+' '+(yy+13*Math.sin(j*1.1+u*3+i))}return p_(d,'none',RO,24)}).join('')+'</g>';
- h+=t_(226,448,'Travisamento',42,K,800,'middle')+t_(226,498,'dei fatti',42,K,800,'middle');if(b>0)o+=g_(h,484,(1-b)*40,1,b);
+ h+=t_(226,448,'Travisamento',42,K,800,'middle')+t_(226,498,'dei fatti',42,K,800,'middle');if(b>0)o+=g_(h,484,(1-b)*40,1,b*b1);
  return o+su(u,5.85,r(0,600,936,150,V,20)+t_(468,694,'Non basta un errore qualsiasi',56,BI,800,'middle'))},
 // 2 limite: trenta quadretti su cento, due annualita
-u=>{let o='',n=0;const a=an(u,1.4,.6),z=30*lis((u-2.5)/1.2);for(let i=0;i<100;i++){const x=(i%10)*43,y=(i/10|0)*43,on=i<z;o+=r(x+3,y+3,37,37,on?V:L,7,`opacity=${a}`)}
+u=>{let o='',n=0;const a=an(u,.1,.6),z=30*lis((u-2.5)/1.2);for(let i=0;i<100;i++){const x=(i%10)*43,y=(i/10|0)*43,on=i<z;o+=r(x+3,y+3,37,37,on?V:L,7,`opacity=${a}`)}
  o+=su(u,2.5,t_(0,540,mi(30*lis((u-2.5)/1.2))+'%',130,V,800)+t_(4,592,'del danno accertato',40,K,700));
  const m=(k,x)=>{let s='';for(let i=0;i<12;i++){const q=an(u,4.7+k*.45+i*.035,.25);if(q>0){const y=392-i*28-(1-q)*120;s+=`<g opacity=${q}><path d="M${x} ${y} v22 a88 22 0 0 0 176 0 v-22Z" fill=#D49A1B /><ellipse cx=${x+88} cy=${y} rx=88 ry=22 fill="${OR}" /><ellipse cx=${x+88} cy=${y} rx=62 ry=14 fill=none stroke=#D49A1B stroke-width=4 /></g>`}}return s};
  o+=m(0,516)+m(1,732)+su(u,4.9,t_(512,540,'2×',130,V,800)+t_(516,592,'la retribuzione',40,K,700)+t_(516,640,'lorda annua',40,K,700));
