@@ -1,7 +1,7 @@
 # «Colpa grave: cosa sapere» (versione informativa)
 
-STATO: DA APPROVARE (31/12/2026). Sostituisce «Una goccia d'inchiostro». Tono diretto, nessun racconto, nessuna metafora.
-Durata prevista: circa 1:50. Senza sottotitoli.
+STATO: approvato il 31/12/2026, sola grafica animata, voce Luca (Higgsfield). Sostituisce «Una goccia d'inchiostro». Tono diretto, nessun racconto, nessuna metafora.
+Durata prevista: 1:37. Senza sottotitoli.
 
 **1. Apertura**
 Colpa grave nella pubblica amministrazione: quanto rischi, che cosa cambia sulla polizza e che cosa copre quella della CISL FP.
