@@ -102,3 +102,27 @@ Forse non saprà il tuo nome. Ma la strada gliel'hai aperta tu.
 
 *A te, che cominci l'anno camminando verso gli altri: noi camminiamo con te. Buon 2027* 💚
 _CISL FP, Azienda Ospedale Università di Padova_
+
+## 5. CISL FP Padova Rovigo, per «Dieci secondi», versione allegra
+
+🎉 *Dieci secondi (di cose belle)*
+
+Stasera conteremo tutti insieme, all'indietro. Noi quest'anno abbiamo contato le cose belle. Quelle che hai fatto succedere tu, magari senza accorgertene.
+
+*Dieci*, i caffè offerti senza un motivo.
+*Nove*, le risate scoppiate nel momento meno adatto. E per questo, le migliori.
+*Otto*, le persone che, andando via, si sono voltate a salutarti.
+*Sette*, i colleghi che ormai chiami solo per soprannome.
+*Sei*, le volte che avete detto «non ce la faremo mai». E ce l'avete fatta.
+*Cinque*, le cose che hai imparato da chi era appena arrivato.
+*Quattro*, le torte portate al lavoro. Finite in quattro minuti.
+*Tre*, le parole che hanno raddrizzato la giornata a qualcuno: «Venga, la aiuto».
+*Due*, le mani. Le tue. Hanno aggiustato, accompagnato, salutato. Stasera, falle applaudire.
+*Uno*. Tu.
+
+E sai che cosa c'è, dopo l'uno? Non c'è lo zero. C'è un abbraccio.
+
+L'anno nuovo comincia sempre così: con qualcuno che apre le braccia. Le nostre sono già aperte.
+
+*Buon 2027* 💚
+_CISL FP Padova Rovigo_
