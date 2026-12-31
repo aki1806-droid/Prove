@@ -10,3 +10,6 @@
 - Lasciati fuori dalla trascrizione: confronti con altri sindacati, «l'unica che rilascia il certificato», danni a 500.000 euro.
 
 - 29/12/2026, Achille: massimale della polizza base elevato a 300.000 € per iscritto, retroattività 10 anni (sostituisce i 250.000 €).
+- 31/12/2026: riletto il testo della L. 1/2026 (c. 4-bis): NON fissa un massimale minimo per la polizza.
+  Rinvio al 2028: ancora nessuna Gazzetta trovata, solo stampa (ANSA 23/12, ItaliaOggi, lentepubblica).
+  Il sito CISL FP riporta ancora le condizioni 2026 (250.000 €, retroattività 5 anni): 300.000 € e 10 anni sono indicati da Achille.
