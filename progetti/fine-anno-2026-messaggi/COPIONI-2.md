@@ -43,3 +43,17 @@ scie luminose si uniscono come i rami di un albero.
 11. Uno. Tu.
 12. E sai che cosa c'è, dopo l'uno? Non c'è lo zero. C'è un abbraccio.
 13. L'anno nuovo comincia sempre così: con qualcuno che apre le braccia. Le nostre sono già aperte. Buon 2027, da CISL FP Padova Rovigo.
+
+## 6. «Un sole su tutti i lunedì», Achille Pagliaro (circa 1:25, versione positiva e allegra, da approvare)
+1. Ho aperto l'agenda nuova. Trecentosessantacinque pagine bianche.
+2. Ci ho scritto subito le cose importanti. Non gli impegni: quelli sanno trovarmi da soli.
+3. Gennaio: fare un pupazzo di neve, e prestargli il mio cappello.
+4. Marzo: sbagliare strada, apposta.
+5. Maggio: ballare in cucina. Male, ma con convinzione.
+6. Luglio: tuffarmi senza contare fino a tre.
+7. Settembre: chiamare un vecchio amico, e ridere della stessa storia. Quella di sempre.
+8. Novembre: pioverà. Uscire lo stesso.
+9. Poi due bambini mi hanno preso la penna. E hanno disegnato un sole su tutti i lunedì.
+10. Li ho guardati, e ho capito. L'anno bello non arriva. Si disegna. Un giorno alla volta, anche fuori dai margini.
+11. Allora a te non auguro un'agenda in ordine. Te la auguro piena di macchie: di caffè, di sugo, di mare. Vuol dire che l'hai vissuta.
+12. E se un lunedì non trovi il sole, prendi la penna. Buon 2027.
