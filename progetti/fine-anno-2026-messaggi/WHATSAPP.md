@@ -56,3 +56,49 @@ Io il mio foglio l'ho cominciato. E se stai leggendo queste righe, ci sei anche 
 
 Buon 2027,
 _Achille Pagliaro_
+
+## 3. Achille Pagliaro, per «Un martedì qualunque»
+
+☕ *Un martedì qualunque*
+
+Stasera qualcuno ti chiederà qual è stato il giorno più bello dell'anno.
+E tu, come facciamo tutti, cercherai quelli grandi. Le feste, i viaggi, le fotografie venute bene.
+
+Io, invece, penso a un martedì.
+Non ricordo nemmeno il mese. Pioveva. In cucina c'era odore di caffè, e qualcuno, di là, cantava piano, stonando. Non è successo niente. Per questo non l'ho fotografato, e per questo ho rischiato di perderlo.
+
+Penso a una mano piccola che ha preso la mia per attraversare la strada. Un giorno non lo farà più, e nessuno mi avvertirà che quella era l'ultima volta.
+Penso a una telefonata finita con «ci sentiamo domani». Come se domani fosse una cosa dovuta.
+
+Ho capito tardi che la felicità non fa rumore. Non bussa, non si annuncia, non si mette in posa. Passa in ciabatte, ti chiede se hai mangiato, e tu rispondi «sì» senza alzare gli occhi.
+Era lei. E noi stavamo guardando altrove, aspettando che arrivasse.
+
+Allora, per l'anno che viene, non ti auguro giorni straordinari. Quelli, se vengono, si fanno riconoscere da soli.
+Ti auguro un martedì. Un caffè che si fredda perché state parlando. Una voce stonata nell'altra stanza. Qualcuno che ti aspetta senza dirtelo.
+E la grazia di accorgertene, mentre succede.
+
+*Stasera, prima di mezzanotte, alza gli occhi un momento. Guarda chi c'è.*
+
+Buon 2027,
+_Achille Pagliaro_
+
+## 4. CISL FP per i lavoratori AOUP, per «Le prime impronte» (mattina del 1° gennaio)
+
+❄️ *Le prime impronte*
+
+Stamattina Padova dorme fino a tardi. L'anno nuovo è come la neve appena caduta: nessuno ci ha ancora camminato.
+Poi, all'alba, le prime impronte.
+Sono le tue.
+
+Di chi è entrato in reparto mentre gli altri rientravano dalla festa. Di chi ne è uscito con il segno della notte sul viso, e ha detto «buon anno» a un collega, sulla porta, a bassa voce.
+Di chi ha acceso un microscopio, e di chi ha acceso i fornelli di una cucina. Di chi risponde al centralino, di chi ripara un guasto, di chi trasporta, di chi prepara un farmaco. Di chi lava un pavimento, prima che qualcuno ci passi.
+Di chi fa nascere, di chi rimette in piedi, di chi cerca, in un laboratorio, la cura che ancora non c'è.
+E poi, nei giorni dopo, le altre: gli uffici, gli ambulatori, le aule.
+
+Strade diverse, divise diverse. Quasi nessuno conosce il passo degli altri. Ma se potessimo guardarle dall'alto, quelle impronte, vedremmo che vanno tutte nello stesso posto: verso qualcuno che aspetta.
+
+E un giorno quel qualcuno le seguirà al contrario, le tue impronte. Uscirà dalla porta da cui tu sei entrato, e tornerà a casa.
+Forse non saprà il tuo nome. Ma la strada gliel'hai aperta tu.
+
+*A te, che cominci l'anno camminando verso gli altri: noi camminiamo con te. Buon 2027* 💚
+_CISL FP, Azienda Ospedale Università di Padova_
