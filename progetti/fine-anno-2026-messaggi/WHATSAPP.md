@@ -37,7 +37,7 @@ Una volta, l'ultimo giorno dell'anno, si faceva una cosa che oggi non fa più ne
 Sembrava un lavoro da niente. Era il bilancio più sincero della vita.
 
 C'erano i nomi che la mano scriveva da sola, senza guardare. C'erano quelli su cui la penna rallentava: ci sentiamo ancora, noi due? C'erano quelli che saltavi, facendo finta di non averli visti.
-E poi c'era un nome che non serviva più ricopiare. Quel telefono non avrebbe risposto nessuno. Eppure la penna restava lì, sospesa, un minuto intero.
+E poi c'era un nome che non serviva più ricopiare. A quel telefono non avrebbe risposto nessuno. Eppure la penna restava lì, sospesa, un minuto intero.
 E alla fine lo scrivevi lo stesso.
 
 Io credo che l'amore sia questo. Continuare a dare un posto, nella pagina nuova, a chi non può più occuparlo.
