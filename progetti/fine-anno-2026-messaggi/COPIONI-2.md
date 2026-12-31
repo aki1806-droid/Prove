@@ -28,3 +28,18 @@ storta c'è una cucina, la pioggia, la vita. I figli sono due bambini maschi, fr
 
 Idea visiva: la città sotto la neve intatta; ogni impronta si accende d'oro e racconta chi è passato. Dall'alto, tutte le
 scie luminose si uniscono come i rami di un albero.
+
+## 5. «Dieci secondi», versione allegra, CISL FP Padova Rovigo (circa 1:30, da approvare)
+1. Stasera conteremo tutti insieme, all'indietro. Dieci secondi. Noi abbiamo contato le cose belle. Quelle che hai fatto succedere tu.
+2. Dieci. I caffè offerti senza un motivo.
+3. Nove. Le risate scoppiate nel momento meno adatto. E per questo, le migliori.
+4. Otto. Le persone che, andando via, si sono voltate a salutarti.
+5. Sette. I colleghi che ormai chiami solo per soprannome.
+6. Sei. Le volte che avete detto: non ce la faremo mai. E ce l'avete fatta.
+7. Cinque. Le cose che hai imparato da chi era appena arrivato.
+8. Quattro. Le torte portate al lavoro. Finite in quattro minuti.
+9. Tre. Le parole che hanno raddrizzato la giornata a qualcuno: venga, la aiuto.
+10. Due. Le mani. Le tue. Hanno aggiustato, accompagnato, salutato. Stasera, falle applaudire.
+11. Uno. Tu.
+12. E sai che cosa c'è, dopo l'uno? Non c'è lo zero. C'è un abbraccio.
+13. L'anno nuovo comincia sempre così: con qualcuno che apre le braccia. Le nostre sono già aperte. Buon 2027, da CISL FP Padova Rovigo.
