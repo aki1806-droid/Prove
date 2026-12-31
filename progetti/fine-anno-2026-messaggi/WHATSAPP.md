@@ -25,6 +25,8 @@ A mezzanotte il conto arriva a zero. Ma quello che hai dato non si azzera. Resta
 
 Per l'anno che viene non ti promettiamo che sarà facile. Ti promettiamo una cosa più piccola, e più vera: quando penserai «adesso basta», non dovrai pensarlo da solo.
 
+▶️ Il video: https://www.youtube.com/watch?v=C5CM2hihxnQ
+
 *Il primo secondo del nuovo anno lo dedichiamo a te. Buon 2027* 💚
 _CISL FP Padova Rovigo_
 

@@ -27,3 +27,7 @@ Restiamo insieme anche nel 2027 💚
 
 ## Commento 2 (stile del post)
 Sette, i colleghi che ti hanno coperto le spalle. Tagga il tuo e scrivigli grazie, prima di mezzanotte.
+
+## Pubblicato il 31/12/2026
+Video: Robin 1432797 (YouTube C5CM2hihxnQ), ore 18:46. Volantini: Robin 1432798, ore 18:54.
+Facebook 18051 non riuscita su entrambi (blocco 368 di Facebook); non ripubblicare alla cieca.
