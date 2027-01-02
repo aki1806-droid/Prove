@@ -55,3 +55,9 @@ Preventivo: 48 immagini, 40 clip da 5 s, 9,6 min di voce, 2 min di avatar. Nessu
 **Scelte di Achille (2/1/2027: «Confermo, Leggende di corsia, copia in boxcisl»):** pacchetto Equilibrio su Higgsfield; voce Higgsfield
 (Luca narratore, Achille-1 in chiusura); solo AOUP; avatar Heygen 2 maglione crema; Robin martedì e venerdì 17:30 dal 23/3 al 16/4/2027
 (ora di Roma: dal 28/3 è ora legale); copia dei video finiti in `boxcisl`. Copioni in `COPIONI_25_32.md`, da approvare prima di voci e immagini.
+
+**Copioni approvati il 2/1/2027.** Puntata 25 montata (71,96 s, -15,8 LUFS), mandata ad Achille per l'approvazione prima delle altre sette.
+Spesa: Higgsfield 62,06 (voci 5,06, immagini 10, clip 47: MAGI-2 7 s e 5 s, Grok 5, 5 e 7 s a 720p), Heygen 2: 4. Grok a 1080p costa 4 crediti/s, a 720p 1.
+Lavori Higgsfield: voci 7874db95, cb0a60f8; immagini c43ba2a2, 3fd2ff3f, 0a0fe895, 1a588921, 7218d4a4; clip 7670a7b2, f3ab9c69, 3bdd6a85,
+6f13744e, 6827c22a; avatar Heygen 2 cb5eb8662e0a27175e87904776cb48fa. D.Lgs. 81/2008, artt. 20, 41, 168 e 169: testo riletto, conferma 26 e 30.
+Orario Robin: le puntate 15-24 sono a 17:30 UTC, cioè 18:30 a Roma; da chiedere conferma per 25-32.
