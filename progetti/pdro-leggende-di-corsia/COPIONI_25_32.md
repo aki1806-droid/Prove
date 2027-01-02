@@ -254,7 +254,7 @@ Sono Achille Pagliaro, CISL FP Padova Rovigo. Le ferie non si regalano e non si 
 
 C'era una volta un principe che, mentre fuori cresceva la paura, chiuse le porte del castello e diede una festa. Sette sale, sette colori, musica tutta la notte.
 
-Fuori, nelle corsie, qualcuno alzava la voce. Poi qualcuno alzava le mani. Un'infermiera al triage. Un operatore di notte. Un medico in ambulatorio.
+Fuori, nelle corsie, qualcuno alzava la voce. Poi qualcuno alzava le mani. Un'infermiera al triage. Un operatore di notte. Una tecnica in ambulatorio.
 
 Al castello arrivavano i messaggi. Il principe li leggeva e diceva: sono cose che capitano. Fa parte del mestiere. E la musica ricominciava.
 

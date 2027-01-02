@@ -76,7 +76,7 @@ E = [
   chiusura="Le ferie sono un diritto. Irrinunciabile.", fonte_norma="CCNL Comparto Sanità 27/10/2025, art. 35: comma 9 (diritto irrinunciabile), comma 10 (autorizzazione espressa entro 15 giorni dalla richiesta, in periodi compatibili con le esigenze di servizio)."),
  dict(n='32', romano='XXXII', titolo='La festa a porte chiuse', fonte='La maschera della morte rossa',
   scene=["C'era una volta un principe che, mentre fuori cresceva la paura, chiuse le porte del castello e diede una festa. Sette sale, sette colori, musica tutta la notte.",
-   "Fuori, nelle corsie, qualcuno alzava la voce. Poi qualcuno alzava le mani. Un'infermiera al triage. Un operatore di notte. Un medico in ambulatorio.",
+   "Fuori, nelle corsie, qualcuno alzava la voce. Poi qualcuno alzava le mani. Un'infermiera al triage. Un operatore di notte. Una tecnica in ambulatorio.",
    "Al castello arrivavano i messaggi. Il principe li leggeva e diceva: sono cose che capitano. Fa parte del mestiere. E la musica ricominciava.",
    "A mezzanotte l'orologio batté dodici colpi. E nell'ultima sala apparve un ospite che nessuno aveva invitato. Aveva una maschera rossa. Il suo nome era: lo sapevate.",
    "Perché un'aggressione non fa parte del mestiere. Mai. E nessuna porta chiusa la tiene lontana.",
