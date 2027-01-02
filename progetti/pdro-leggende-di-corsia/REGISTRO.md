@@ -35,3 +35,19 @@ Strada di produzione, diversa dalle 01-15 per non consumare il portafoglio API:
   (`ln -sfn /opt/node22/lib/node_modules/playwright ...`), e ogni cartella nuova vuole il suo `logo.png`.
 
 Archivi (account 1): vedi `asset.json` (16-24 aggiunti a fine montaggio).
+
+## Puntate 25-32, stagione gotica (proposta del 2/1/2027, in attesa delle scelte di Achille)
+
+| n | titolo | fonte | tema |
+|---|---|---|---|
+| XXV | Il fantasma dell'organico | Il fantasma di Canterville | in pianta organica c'è, in turno no |
+| XXVI | La crepa nel muro | La caduta della casa degli Usher | sicurezza: segnalare prima |
+| XXVII | Il collega invisibile | L'uomo invisibile | chi pulisce, cucina, trasporta, ripara |
+| XXVIII | La voce al telefono | Il fantasma dell'Opera | richiamo nel giorno libero |
+| XXIX | Mai più | Il corvo | «si è sempre fatto così» |
+| XXX | Il campanaro | Notre-Dame de Paris | schiena e movimentazione dei carichi |
+| XXXI | Le ferie sepolte | La sepoltura prematura | ferie non godute |
+| XXXII | La festa a porte chiuse | La maschera della morte rossa | aggressioni al personale |
+
+Da verificare sulle fonti prima dei copioni: reperibilità e richiamo, ferie, sicurezza, aggressioni.
+Preventivo: 48 immagini, 40 clip da 5 s, 9,6 min di voce, 2 min di avatar. Nessuna spesa fatta.
