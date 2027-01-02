@@ -253,3 +253,13 @@ Dal 27 dicembre 2026 (Achille: «aggiungi achillepagliaro ai canali fissi»): i 
 Su Instagram i due commenti vanno in uno solo, come sempre.
 **La Parola Giusta su Instagram compare due volte** (20526 e 32830, stesso account «laparolagiustaofficial»): se ne usa
 uno solo, il 20526, altrimenti il post esce doppio.
+
+## Copia dei video nello smart storage: si chiede sempre in quale box
+
+Dal 2 gennaio 2027 (Achille): **per ogni video che produciamo si chiede sempre in quale box dello smart storage mettere
+una copia**. È una delle domande di sempre; se non ha risposto all'inizio, si chiede alla consegna del video finito.
+- Si propongono le box: `box`, `box2`, `box3`, `boxautore`, `boxcisl`, oppure una nuova. Non si sceglie da soli, nemmeno
+  se la volta prima ne ha indicata una. Le cartelle `agora-video`, `prova-agora` e `lavoro` non sono box.
+- Lo storage si raggiunge con il connettore «Server Aruba», come utente `desktop`, in `/home/desktop/smart-storage/`.
+- Si copia il video finito, con un nome leggibile e la data. Mai sovrascrivere o cancellare file già presenti: prima si
+  guarda se il nome esiste. Dopo la copia si confrontano dimensione e impronta con l'originale e si dice il percorso.
