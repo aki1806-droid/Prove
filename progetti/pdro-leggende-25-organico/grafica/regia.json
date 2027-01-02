@@ -1,0 +1,279 @@
+{
+ "bordi": [
+  9.74,
+  17.22,
+  25.18,
+  35.4,
+  43.06
+ ],
+ "coda_racconto": 1.4,
+ "coda_achille": 1.6,
+ "racconto": [
+  {
+   "k": "testata"
+  },
+  {
+   "k": "braci",
+   "n": 45,
+   "alto": 0.9
+  },
+  {
+   "k": "titolo",
+   "t": 0.4,
+   "fino": 6.2
+  },
+  {
+   "k": "parola",
+   "t": 7.1,
+   "fino": 9.45,
+   "size": 92,
+   "y": 1440,
+   "righe": [
+    [
+     "Anzi, tutti",
+     "p",
+     7.1
+    ],
+    [
+     "contavano",
+     "p",
+     8.02
+    ],
+    [
+     "su di lui.",
+     "a",
+     8.68
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 14.18,
+   "fino": 17.02,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Sulla carta,",
+     "p",
+     14.18
+    ],
+    [
+     "erano in sei.",
+     "a",
+     15.98
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 22.74,
+   "fino": 24.81,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Ogni giorno,",
+     "p",
+     22.74
+    ],
+    [
+     "ogni notte.",
+     "a",
+     23.8
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 28.48,
+   "fino": 31.03,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Al mattino",
+     "p",
+     28.48
+    ],
+    [
+     "era ancora piena.",
+     "a",
+     29.56
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 33.74,
+   "fino": 35.2,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Qui manca",
+     "p",
+     33.74
+    ],
+    [
+     "una persona.",
+     "a",
+     34.2
+    ]
+   ]
+  },
+  {
+   "k": "parola",
+   "t": 41.54,
+   "fino": 42.81,
+   "size": 92,
+   "y": 1500,
+   "righe": [
+    [
+     "Le persone sì.",
+     "a",
+     41.54
+    ]
+   ]
+  }
+ ],
+ "differenze": {
+  "t": [
+   43.98,
+   46.42,
+   47.98,
+   50.14,
+   51.68,
+   54.14
+  ]
+ },
+ "chiusura": {
+  "titolo": [
+   [
+    "I fantasmi",
+    "p"
+   ],
+   [
+    "non coprono i turni.",
+    "p"
+   ],
+   [
+    "Le persone sì.",
+    "a"
+   ]
+  ],
+  "sotto": "Raccontaci quanti siete davvero."
+ },
+ "suoni": [
+  [
+   "boom",
+   0.25,
+   0.55
+  ],
+  [
+   "vento",
+   0.0,
+   0.32
+  ],
+  [
+   "whoosh",
+   9.34,
+   0.4
+  ],
+  [
+   "whoosh",
+   16.82,
+   0.4
+  ],
+  [
+   "whoosh",
+   24.78,
+   0.4
+  ],
+  [
+   "whoosh",
+   35.0,
+   0.4
+  ],
+  [
+   "drone",
+   24.88,
+   0.5
+  ],
+  [
+   "vento",
+   25.18,
+   0.26
+  ],
+  [
+   "boom",
+   35.2,
+   0.45
+  ],
+  [
+   "scintilla",
+   7.02,
+   0.32
+  ],
+  [
+   "pagina",
+   22.66,
+   0.32
+  ],
+  [
+   "scintilla",
+   28.4,
+   0.32
+  ],
+  [
+   "pagina",
+   41.46,
+   0.32
+  ],
+  [
+   "colpo",
+   43.98,
+   0.33
+  ],
+  [
+   "colpo",
+   46.42,
+   0.33
+  ],
+  [
+   "colpo",
+   47.98,
+   0.33
+  ],
+  [
+   "colpo",
+   50.14,
+   0.33
+  ],
+  [
+   "colpo",
+   51.68,
+   0.33
+  ],
+  [
+   "colpo",
+   54.14,
+   0.33
+  ],
+  [
+   "boom",
+   55.44,
+   0.55
+  ],
+  [
+   "scintilla",
+   14.1,
+   0.32
+  ],
+  [
+   "scintilla",
+   33.66,
+   0.32
+  ]
+ ]
+}

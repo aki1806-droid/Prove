@@ -757,6 +757,41 @@
     "sotto": "Bandi, domande e permessi hanno sempre una scadenza."
    },
    "slug": "pendolo"
+  },
+  "25": {
+   "romano": "XXV",
+   "slug": "organico",
+   "img": [
+    "An old gothic hospital ward at night, tall arched windows and moonlight; among iron beds stands a gentle, kindly translucent ghost dressed in a modern nurse tunic, a little melancholic, not scary; two living nurses in scrubs smile at him as they pass.",
+    "A wooden board on a dark ward wall with six brass hooks in a row; five hooks hold lit lanterns, and on the sixth a pale ghostly lantern made of blue mist, half transparent. A nurse's hand reaches toward it. No text.",
+    "Five exhausted health workers in scrubs hurry down a long gothic hospital corridor pushing beds and trolleys at night, motion and effort; beside them a sixth empty pair of white clogs stands still on the floor in a pool of blue moonlight.",
+    "Dawn in a small hospital break room: on a wooden table one full untouched cup of black coffee in front of an empty chair, a faint ghostly blue shape dissolving in the chair; behind, a tired nurse with a hand on the chair back looks at it, realising.",
+    "Warm morning light in the same old ward: six real health workers in scrubs, men and women of different ages, all solid and alive, lift and help an elderly patient sit up together, calm and smiling; the sixth lantern on the wall behind them now glows warm orange."
+   ],
+   "mov": [
+    "Slow push-in, the ghost sways gently and nods, moonlight shimmers, curtains move.",
+    "Slow push-in, lantern flames flicker, the misty sixth lantern fades in and out.",
+    "Slow tracking shot along the corridor, the workers hurry past, the empty clogs stay still.",
+    "Very slow push-in on the full cup, the blue shape dissolves like smoke, dawn light grows.",
+    "Very slow pull-back, the workers help the patient sit up, warm light grows."
+   ],
+   "chiusura": {
+    "titolo": [
+     [
+      "I fantasmi",
+      "p"
+     ],
+     [
+      "non coprono i turni.",
+      "p"
+     ],
+     [
+      "Le persone sì.",
+      "a"
+     ]
+    ],
+    "sotto": "Raccontaci quanti siete davvero."
+   }
   }
  }
 }

@@ -144,3 +144,7 @@ data,via,modello,costo,progetto,nota
 2026-12-31,higgsfield,gpt_image_2_6+magi_2+elevenlabs_v4,276.06,fine-anno-2026-martedi-e-impronte,"23 immagini, 18 clip, 2 voci: misurato sul saldo"
 2026-12-31,higgsfield,misto,165.63,pdro-fine-anno-2026-dieci-secondi-allegra,"12 immagini gpt_image_2_6, 11 clip magi_2, voce Luca; misurato 4104.55 -> 3938.92"
 2026-12-31,higgsfield,misto,164.71,ap-fine-anno-2026-un-sole-su-tutti-i-lunedi,"12 immagini, 11 clip MAGI-2, voce Achille-1 (saldo 3938.92 -> 3774.21)"
+2027-01-02,higgsfield,elevenlabs_v4,5.06,leggende-25,narratore Luca + chiusura Achille-1
+2027-01-02,higgsfield,gpt_image_2_6,10,leggende-25,5 immagini alta 2k (2 crediti l'una)
+2027-01-02,higgsfield,magi_2,30,leggende-25,clip 7 s + 5 s
+2027-01-02,higgsfield,grok_video_v15_lite,17,leggende-25,clip 5+5+7 s 720p

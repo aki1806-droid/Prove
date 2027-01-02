@@ -63,7 +63,7 @@ def rendi(nome, scena, durata, usc):
 rendi('racconto', {'inizio': 0, 'el': R['racconto'], 'prova': R.get('prova', [1.5, 4, 8.5, 13, 18.5, 22, 27, 33, 37.5, 41.5, 45])},
       B[4] + 0.5, f'{M}/racconto.mov')
 i6 = B[4] - XF / 2
-rendi('differenze', {'inizio': i6, 'el': [{'k': 'testata'}, {'k': 'differenze', 'righe': json.load(open(f'{D}/../pdro-leggende-di-corsia/copioni.json'))[int(ep['n']) - 1]['diff'], **R['differenze']}],
+rendi('differenze', {'inizio': i6, 'el': [{'k': 'testata'}, {'k': 'differenze', 'righe': next(c for c in json.load(open(f'{D}/../pdro-leggende-di-corsia/copioni.json')) if c['n'] == ep['n'])['diff'], **R['differenze']}],
                      'prova': [2, 6, 10, 13]}, lun[5], f'{M}/differenze.mp4')
 rendi('chiusura', {'inizio': 1e6, 'el': [{'k': 'testata'}, {'k': 'chiusura', **R['chiusura']}], 'prova': [0.5, 3]}, lun[6], f'{M}/chiusura.mp4')
 if PROVA:
@@ -72,9 +72,11 @@ if PROVA:
 # 2) fondo delle scene 1-5: clip rallentate fino alla lunghezza del pezzo, con un velo scuro in basso e la vignettatura
 ins, fil = [], []
 for i in range(5):
-    c = f'{D}/clip_ai/S{i + 1:02d}.mp4'; k = max(lun[i] / dur(c), 1.0)
+    # solo in avanti, al massimo 1,5 volte più lenta; il poco che manca resta fermo sull'ultimo fotogramma
+    c = f'{D}/clip_ai/S{i + 1:02d}.mp4'; k = min(max(lun[i] / dur(c), 1.0), 1.5)
+    print(f'S{i + 1:02d} x{k:.2f}, fermo finale {max(0, lun[i] - dur(c) * k):.2f} s')
     ins += ['-i', c]
-    fil.append(f'[{i}:v]setpts=PTS*{k:.4f},fps=25,scale=1098:1920:flags=lanczos,crop=1080:1920,setsar=1,'
+    fil.append(f'[{i}:v]setpts=PTS*{k:.4f},fps=25,tpad=stop_mode=clone:stop_duration=4,scale=1098:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,'
                f'eq=contrast=1.04:saturation=1.06,vignette=PI/5,trim=0:{lun[i]:.3f},setpts=PTS-STARTPTS,format=yuv420p[p{i}]')
 ins += ['-i', f'{M}/differenze.mp4']; fil.append('[5:v]fps=25,setsar=1,format=yuv420p[p5]')
 # chiusura: avatar a testa e spalle (righe 100-900 del webm), in basso a destra, taglio sul bordo inferiore, niente cornice
