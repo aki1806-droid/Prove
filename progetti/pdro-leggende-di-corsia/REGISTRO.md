@@ -51,3 +51,7 @@ Archivi (account 1): vedi `asset.json` (16-24 aggiunti a fine montaggio).
 
 Da verificare sulle fonti prima dei copioni: reperibilità e richiamo, ferie, sicurezza, aggressioni.
 Preventivo: 48 immagini, 40 clip da 5 s, 9,6 min di voce, 2 min di avatar. Nessuna spesa fatta.
+
+**Scelte di Achille (2/1/2027: «Confermo, Leggende di corsia, copia in boxcisl»):** pacchetto Equilibrio su Higgsfield; voce Higgsfield
+(Luca narratore, Achille-1 in chiusura); solo AOUP; avatar Heygen 2 maglione crema; Robin martedì e venerdì 17:30 dal 23/3 al 16/4/2027
+(ora di Roma: dal 28/3 è ora legale); copia dei video finiti in `boxcisl`. Copioni in `COPIONI_25_32.md`, da approvare prima di voci e immagini.
