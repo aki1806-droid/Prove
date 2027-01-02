@@ -61,3 +61,10 @@ Spesa: Higgsfield 62,06 (voci 5,06, immagini 10, clip 47: MAGI-2 7 s e 5 s, Grok
 Lavori Higgsfield: voci 7874db95, cb0a60f8; immagini c43ba2a2, 3fd2ff3f, 0a0fe895, 1a588921, 7218d4a4; clip 7670a7b2, f3ab9c69, 3bdd6a85,
 6f13744e, 6827c22a; avatar Heygen 2 cb5eb8662e0a27175e87904776cb48fa. D.Lgs. 81/2008, artt. 20, 41, 168 e 169: testo riletto, conferma 26 e 30.
 Orario Robin: le puntate 15-24 sono a 17:30 UTC, cioè 18:30 a Roma; da chiedere conferma per 25-32.
+
+**Puntata 25 approvata il 2/1/2027.** Robin 1450017, martedì 23/3/2027 18:30 Roma (YouTube, TikTok, Instagram, Facebook 29022 e 18051, Telegram),
+media https://d2zf8b1xpl1udp.cloudfront.net/b7szxy9hgqrgm6hopxphj845kyah.mp4 ; copia in boxcisl, album «Leggende di corsia», id 735fed753266b72a961d, MD5 uguale.
+Il montaggio sta in /dev/shm: si svuota se il contenitore riparte, si rifà con monta.py.
+
+**Puntata 26 «La crepa nel muro»**, lavori Higgsfield: voci 3930db35, efa173cc; immagini 3667f7af, 7b19fc50, 8926d949, fdf8c575, 75966d58;
+clip 55835da0, 2c17e165, 72ec19d2, 29bd421f, 371f4d36. Avatar Heygen 2 be484309eeaa10e306d15e39ad81d974.

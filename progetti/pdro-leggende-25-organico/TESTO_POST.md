@@ -1,5 +1,5 @@
 # Leggende 25 · Il fantasma dell'organico (solo AOUP)
-Uscita prevista: martedì 23 marzo 2027, 18:30 o 17:30 (da allineare alle altre puntate)
+Uscita prevista: martedì 23 marzo 2027, 18:30 (Robin 1450017)
 
 🕯️ Leggende di corsia · Il fantasma dell'organico
 

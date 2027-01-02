@@ -792,6 +792,29 @@
     ],
     "sotto": "Raccontaci quanti siete davvero."
    }
+  },
+  "26": {
+   "romano": "XXVI",
+   "slug": "crepa",
+   "img": [],
+   "mov": [],
+   "chiusura": {
+    "titolo": [
+     [
+      "Una crepa",
+      "p"
+     ],
+     [
+      "segnalata",
+      "p"
+     ],
+     [
+      "non diventa un crollo.",
+      "a"
+     ]
+    ],
+    "sotto": "Segnala subito, e per iscritto."
+   }
   }
  }
 }
