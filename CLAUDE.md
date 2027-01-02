@@ -261,5 +261,11 @@ una copia**. È una delle domande di sempre; se non ha risposto all'inizio, si c
 - Si propongono le box: `box`, `box2`, `box3`, `boxautore`, `boxcisl`, oppure una nuova. Non si sceglie da soli, nemmeno
   se la volta prima ne ha indicata una. Le cartelle `agora-video`, `prova-agora` e `lavoro` non sono box.
 - Lo storage si raggiunge con il connettore «Server Aruba», come utente `desktop`, in `/home/desktop/smart-storage/`.
+- Le box sono gallerie con un indice: un file messo a mano nella cartella non si vede. Si carica dal programma della box, sul
+  server e come utente `desktop`: `curl --unix-socket /run/archivio-box/<box>.sock -H "X-Box3: 1" -H "Content-Type: video/mp4"
+  -T file.mp4 -X POST "http://localhost/api/carica?album=...&nome=..."` (provato il 2/1 su boxautore e boxcisl, poi si controlla
+  con `/api/elenco`: stato «pronto»). Il server prende il video dall'URL che ha già su Robin. Il connettore scade a 60 secondi:
+  i caricamenti si avviano in sottofondo e, se scade, si guarda l'elenco prima di ripetere. Il file resta in `originali/` con un
+  nome in codice; il nome leggibile sta nell'indice. `box` e `box2` hanno un programma diverso, da verificare.
 - Si copia il video finito, con un nome leggibile e la data. Mai sovrascrivere o cancellare file già presenti: prima si
   guarda se il nome esiste. Dopo la copia si confrontano dimensione e impronta con l'originale e si dice il percorso.

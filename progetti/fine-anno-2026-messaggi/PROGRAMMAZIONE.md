@@ -23,3 +23,7 @@ Bilancio: scelta la versione libro perché volantino e mail usano le stesse imma
 - Dieci secondi, le cose belle: uscito, YouTube 9ZHfXhf1K1I. Le prime impronte: YouTube NON uscito (quota esaurita alle 7:30;
   1 e 2 gennaio già a 3 video), da riprogrammare dal 3 gennaio. Facebook 18051 sempre bloccata (368).
 - Pomeriggio e sera: bilancio, colpa grave, Un sole (YouTube hOxN0pmQcUc) e carosello usciti ovunque, tranne Facebook 18051 (bloccata).
+
+## Copie nello smart storage (2/1/2027, album «Fine anno 2026»)
+- boxautore: L'agenda nuova, Un martedì qualunque, Un sole su tutti i lunedì.
+- boxcisl: Dieci secondi, Dieci secondi le cose belle, Le prime impronte.
