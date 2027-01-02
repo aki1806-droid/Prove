@@ -801,15 +801,15 @@
    "chiusura": {
     "titolo": [
      [
-      "Una crepa",
+      "Una crepa segnalata",
       "p"
      ],
      [
-      "segnalata",
-      "p"
+      "non diventa",
+      "a"
      ],
      [
-      "non diventa un crollo.",
+      "un crollo.",
       "a"
      ]
     ],
